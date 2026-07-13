@@ -1,0 +1,1799 @@
+{
+ "WRESBAL": {
+  "desc": "Reserve balances with Federal Reserve Banks, week average, USD_bn",
+  "n_obs_jun_dec": 30,
+  "n_in_window": 6,
+  "window_obs": [
+   {
+    "date": "2019-09-04",
+    "value": 1487555.0
+   },
+   {
+    "date": "2019-09-11",
+    "value": 1456796.0
+   },
+   {
+    "date": "2019-09-18",
+    "value": 1394122.0
+   },
+   {
+    "date": "2019-09-25",
+    "value": 1400171.0
+   },
+   {
+    "date": "2019-10-02",
+    "value": 1469200.0
+   },
+   {
+    "date": "2019-10-09",
+    "value": 1506455.0
+   }
+  ],
+  "source_urls": [
+   "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2019-06-01&coed=2019-12-31"
+  ],
+  "fetched_utc": "2026-07-13T20:43:26+00:00"
+ },
+ "WRBWFRBL": {
+  "desc": "Reserve balances with Federal Reserve Banks, Wednesday level, USD_bn",
+  "n_obs_jun_dec": 30,
+  "n_in_window": 6,
+  "window_obs": [
+   {
+    "date": "2019-09-04",
+    "value": 1454454.0
+   },
+   {
+    "date": "2019-09-11",
+    "value": 1458666.0
+   },
+   {
+    "date": "2019-09-18",
+    "value": 1385426.0
+   },
+   {
+    "date": "2019-09-25",
+    "value": 1427289.0
+   },
+   {
+    "date": "2019-10-02",
+    "value": 1486710.0
+   },
+   {
+    "date": "2019-10-09",
+    "value": 1528394.0
+   }
+  ],
+  "source_urls": [
+   "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRBWFRBL&cosd=2019-06-01&coed=2019-12-31"
+  ],
+  "fetched_utc": "2026-07-13T20:43:27+00:00"
+ },
+ "WALCL": {
+  "desc": "Fed total assets, Wednesday level, USD_mn",
+  "n_obs_jun_dec": 30,
+  "n_in_window": 6,
+  "window_obs": [
+   {
+    "date": "2019-09-04",
+    "value": 3761508.0
+   },
+   {
+    "date": "2019-09-11",
+    "value": 3769673.0
+   },
+   {
+    "date": "2019-09-18",
+    "value": 3844695.0
+   },
+   {
+    "date": "2019-09-25",
+    "value": 3857715.0
+   },
+   {
+    "date": "2019-10-02",
+    "value": 3945831.0
+   },
+   {
+    "date": "2019-10-09",
+    "value": 3949955.0
+   }
+  ],
+  "source_urls": [
+   "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WALCL&cosd=2019-06-01&coed=2019-12-31"
+  ],
+  "fetched_utc": "2026-07-13T20:43:27+00:00"
+ },
+ "TREAST": {
+  "desc": "SOMA US Treasury securities held outright, Wednesday level, USD_mn",
+  "n_obs_jun_dec": 30,
+  "n_in_window": 6,
+  "window_obs": [
+   {
+    "date": "2019-09-04",
+    "value": 2095164.0
+   },
+   {
+    "date": "2019-09-11",
+    "value": 2101169.0
+   },
+   {
+    "date": "2019-09-18",
+    "value": 2105826.0
+   },
+   {
+    "date": "2019-09-25",
+    "value": 2107683.0
+   },
+   {
+    "date": "2019-10-02",
+    "value": 2117130.0
+   },
+   {
+    "date": "2019-10-09",
+    "value": 2121485.0
+   }
+  ],
+  "source_urls": [
+   "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TREAST&cosd=2019-06-01&coed=2019-12-31"
+  ],
+  "fetched_utc": "2026-07-13T20:43:28+00:00"
+ },
+ "WSHOMCB": {
+  "desc": "SOMA MBS held outright, Wednesday level, USD_mn",
+  "n_obs_jun_dec": 30,
+  "n_in_window": 6,
+  "window_obs": [
+   {
+    "date": "2019-09-04",
+    "value": 1489605.0
+   },
+   {
+    "date": "2019-09-11",
+    "value": 1489605.0
+   },
+   {
+    "date": "2019-09-18",
+    "value": 1484434.0
+   },
+   {
+    "date": "2019-09-25",
+    "value": 1467257.0
+   },
+   {
+    "date": "2019-10-02",
+    "value": 1467260.0
+   },
+   {
+    "date": "2019-10-09",
+    "value": 1467273.0
+   }
+  ],
+  "source_urls": [
+   "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WSHOMCB&cosd=2019-06-01&coed=2019-12-31"
+  ],
+  "fetched_utc": "2026-07-13T20:43:29+00:00"
+ },
+ "WTREGEN": {
+  "desc": "Treasury General Account, Wednesday level, USD_bn",
+  "n_obs_jun_dec": 30,
+  "n_in_window": 6,
+  "window_obs": [
+   {
+    "date": "2019-09-04",
+    "value": 148740.0
+   },
+   {
+    "date": "2019-09-11",
+    "value": 185342.0
+   },
+   {
+    "date": "2019-09-18",
+    "value": 250226.0
+   },
+   {
+    "date": "2019-09-25",
+    "value": 314189.0
+   },
+   {
+    "date": "2019-10-02",
+    "value": 335171.0
+   },
+   {
+    "date": "2019-10-09",
+    "value": 318191.0
+   }
+  ],
+  "source_urls": [
+   "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2019-06-01&coed=2019-12-31"
+  ],
+  "fetched_utc": "2026-07-13T20:43:29+00:00"
+ },
+ "WLRRAFOIAL": {
+  "desc": "Reverse repos: foreign official accounts (foreign repo pool), Wednesday level, USD_mn",
+  "n_obs_jun_dec": 30,
+  "n_in_window": 6,
+  "window_obs": [
+   {
+    "date": "2019-09-04",
+    "value": 301201.0
+   },
+   {
+    "date": "2019-09-11",
+    "value": 290638.0
+   },
+   {
+    "date": "2019-09-18",
+    "value": 306208.0
+   },
+   {
+    "date": "2019-09-25",
+    "value": 290408.0
+   },
+   {
+    "date": "2019-10-02",
+    "value": 285564.0
+   },
+   {
+    "date": "2019-10-09",
+    "value": 289640.0
+   }
+  ],
+  "source_urls": [
+   "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WLRRAFOIAL&cosd=2019-06-01&coed=2019-12-31"
+  ],
+  "fetched_utc": "2026-07-13T20:43:30+00:00"
+ },
+ "WCURCIR": {
+  "desc": "Currency in circulation, Wednesday level, USD_bn",
+  "n_obs_jun_dec": 30,
+  "n_in_window": 6,
+  "window_obs": [
+   {
+    "date": "2019-09-04",
+    "value": 1760653.0
+   },
+   {
+    "date": "2019-09-11",
+    "value": 1766237.0
+   },
+   {
+    "date": "2019-09-18",
+    "value": 1762096.0
+   },
+   {
+    "date": "2019-09-25",
+    "value": 1761662.0
+   },
+   {
+    "date": "2019-10-02",
+    "value": 1762796.0
+   },
+   {
+    "date": "2019-10-09",
+    "value": 1766295.0
+   }
+  ],
+  "source_urls": [
+   "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WCURCIR&cosd=2019-06-01&coed=2019-12-31"
+  ],
+  "fetched_utc": "2026-07-13T20:43:31+00:00"
+ },
+ "RRPONTSYD": {
+  "desc": "ON RRP treasury sold by Fed (takeup), daily, USD_bn",
+  "n_obs_jun_dec": 152,
+  "n_in_window": 29,
+  "window_obs": [
+   {
+    "date": "2019-09-03",
+    "value": 1.754
+   },
+   {
+    "date": "2019-09-04",
+    "value": 1.425
+   },
+   {
+    "date": "2019-09-05",
+    "value": 1.075
+   },
+   {
+    "date": "2019-09-06",
+    "value": 0.88
+   },
+   {
+    "date": "2019-09-09",
+    "value": 2.787
+   },
+   {
+    "date": "2019-09-10",
+    "value": 3.608
+   },
+   {
+    "date": "2019-09-11",
+    "value": 3.612
+   },
+   {
+    "date": "2019-09-12",
+    "value": 3.469
+   },
+   {
+    "date": "2019-09-13",
+    "value": 2.675
+   },
+   {
+    "date": "2019-09-16",
+    "value": 2.202
+   },
+   {
+    "date": "2019-09-17",
+    "value": 1.825
+   },
+   {
+    "date": "2019-09-18",
+    "value": 18.91
+   },
+   {
+    "date": "2019-09-19",
+    "value": 5.004
+   },
+   {
+    "date": "2019-09-20",
+    "value": 7.552
+   },
+   {
+    "date": "2019-09-23",
+    "value": 7.485
+   },
+   {
+    "date": "2019-09-24",
+    "value": 0.101
+   },
+   {
+    "date": "2019-09-25",
+    "value": 0.133
+   },
+   {
+    "date": "2019-09-26",
+    "value": 5.18
+   },
+   {
+    "date": "2019-09-27",
+    "value": 5.33
+   },
+   {
+    "date": "2019-09-30",
+    "value": 7.057
+   },
+   {
+    "date": "2019-10-01",
+    "value": 2.706
+   },
+   {
+    "date": "2019-10-02",
+    "value": 3.054
+   },
+   {
+    "date": "2019-10-03",
+    "value": 3.297
+   },
+   {
+    "date": "2019-10-04",
+    "value": 5.325
+   },
+   {
+    "date": "2019-10-07",
+    "value": 5.65
+   },
+   {
+    "date": "2019-10-08",
+    "value": 3.976
+   },
+   {
+    "date": "2019-10-09",
+    "value": 1.469
+   },
+   {
+    "date": "2019-10-10",
+    "value": 1.1
+   },
+   {
+    "date": "2019-10-11",
+    "value": 2.95
+   }
+  ],
+  "source_urls": [
+   "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2019-06-01&coed=2019-12-31"
+  ],
+  "fetched_utc": "2026-07-13T20:43:31+00:00"
+ },
+ "IOER": {
+  "desc": "Interest on excess reserves, daily, percent",
+  "n_obs_jun_dec": 214,
+  "n_in_window": 39,
+  "window_obs": [
+   {
+    "date": "2019-09-03",
+    "value": 2.1
+   },
+   {
+    "date": "2019-09-04",
+    "value": 2.1
+   },
+   {
+    "date": "2019-09-05",
+    "value": 2.1
+   },
+   {
+    "date": "2019-09-06",
+    "value": 2.1
+   },
+   {
+    "date": "2019-09-07",
+    "value": 2.1
+   },
+   {
+    "date": "2019-09-08",
+    "value": 2.1
+   },
+   {
+    "date": "2019-09-09",
+    "value": 2.1
+   },
+   {
+    "date": "2019-09-10",
+    "value": 2.1
+   },
+   {
+    "date": "2019-09-11",
+    "value": 2.1
+   },
+   {
+    "date": "2019-09-12",
+    "value": 2.1
+   },
+   {
+    "date": "2019-09-13",
+    "value": 2.1
+   },
+   {
+    "date": "2019-09-14",
+    "value": 2.1
+   },
+   {
+    "date": "2019-09-15",
+    "value": 2.1
+   },
+   {
+    "date": "2019-09-16",
+    "value": 2.1
+   },
+   {
+    "date": "2019-09-17",
+    "value": 2.1
+   },
+   {
+    "date": "2019-09-18",
+    "value": 2.1
+   },
+   {
+    "date": "2019-09-19",
+    "value": 1.8
+   },
+   {
+    "date": "2019-09-20",
+    "value": 1.8
+   },
+   {
+    "date": "2019-09-21",
+    "value": 1.8
+   },
+   {
+    "date": "2019-09-22",
+    "value": 1.8
+   },
+   {
+    "date": "2019-09-23",
+    "value": 1.8
+   },
+   {
+    "date": "2019-09-24",
+    "value": 1.8
+   },
+   {
+    "date": "2019-09-25",
+    "value": 1.8
+   },
+   {
+    "date": "2019-09-26",
+    "value": 1.8
+   },
+   {
+    "date": "2019-09-27",
+    "value": 1.8
+   },
+   {
+    "date": "2019-09-28",
+    "value": 1.8
+   },
+   {
+    "date": "2019-09-29",
+    "value": 1.8
+   },
+   {
+    "date": "2019-09-30",
+    "value": 1.8
+   },
+   {
+    "date": "2019-10-01",
+    "value": 1.8
+   },
+   {
+    "date": "2019-10-02",
+    "value": 1.8
+   },
+   {
+    "date": "2019-10-03",
+    "value": 1.8
+   },
+   {
+    "date": "2019-10-04",
+    "value": 1.8
+   },
+   {
+    "date": "2019-10-05",
+    "value": 1.8
+   },
+   {
+    "date": "2019-10-06",
+    "value": 1.8
+   },
+   {
+    "date": "2019-10-07",
+    "value": 1.8
+   },
+   {
+    "date": "2019-10-08",
+    "value": 1.8
+   },
+   {
+    "date": "2019-10-09",
+    "value": 1.8
+   },
+   {
+    "date": "2019-10-10",
+    "value": 1.8
+   },
+   {
+    "date": "2019-10-11",
+    "value": 1.8
+   }
+  ],
+  "source_urls": [
+   "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IOER&cosd=2019-06-01&coed=2019-12-31"
+  ],
+  "fetched_utc": "2026-07-13T20:43:32+00:00"
+ },
+ "DFEDTARU": {
+  "desc": "Fed funds target range upper, daily, percent",
+  "n_obs_jun_dec": 214,
+  "n_in_window": 39,
+  "window_obs": [
+   {
+    "date": "2019-09-03",
+    "value": 2.25
+   },
+   {
+    "date": "2019-09-04",
+    "value": 2.25
+   },
+   {
+    "date": "2019-09-05",
+    "value": 2.25
+   },
+   {
+    "date": "2019-09-06",
+    "value": 2.25
+   },
+   {
+    "date": "2019-09-07",
+    "value": 2.25
+   },
+   {
+    "date": "2019-09-08",
+    "value": 2.25
+   },
+   {
+    "date": "2019-09-09",
+    "value": 2.25
+   },
+   {
+    "date": "2019-09-10",
+    "value": 2.25
+   },
+   {
+    "date": "2019-09-11",
+    "value": 2.25
+   },
+   {
+    "date": "2019-09-12",
+    "value": 2.25
+   },
+   {
+    "date": "2019-09-13",
+    "value": 2.25
+   },
+   {
+    "date": "2019-09-14",
+    "value": 2.25
+   },
+   {
+    "date": "2019-09-15",
+    "value": 2.25
+   },
+   {
+    "date": "2019-09-16",
+    "value": 2.25
+   },
+   {
+    "date": "2019-09-17",
+    "value": 2.25
+   },
+   {
+    "date": "2019-09-18",
+    "value": 2.25
+   },
+   {
+    "date": "2019-09-19",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-20",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-21",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-22",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-23",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-24",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-25",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-26",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-27",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-28",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-29",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-30",
+    "value": 2.0
+   },
+   {
+    "date": "2019-10-01",
+    "value": 2.0
+   },
+   {
+    "date": "2019-10-02",
+    "value": 2.0
+   },
+   {
+    "date": "2019-10-03",
+    "value": 2.0
+   },
+   {
+    "date": "2019-10-04",
+    "value": 2.0
+   },
+   {
+    "date": "2019-10-05",
+    "value": 2.0
+   },
+   {
+    "date": "2019-10-06",
+    "value": 2.0
+   },
+   {
+    "date": "2019-10-07",
+    "value": 2.0
+   },
+   {
+    "date": "2019-10-08",
+    "value": 2.0
+   },
+   {
+    "date": "2019-10-09",
+    "value": 2.0
+   },
+   {
+    "date": "2019-10-10",
+    "value": 2.0
+   },
+   {
+    "date": "2019-10-11",
+    "value": 2.0
+   }
+  ],
+  "source_urls": [
+   "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=2019-06-01&coed=2019-12-31"
+  ],
+  "fetched_utc": "2026-07-13T20:43:33+00:00"
+ },
+ "DFEDTARL": {
+  "desc": "Fed funds target range lower, daily, percent",
+  "n_obs_jun_dec": 214,
+  "n_in_window": 39,
+  "window_obs": [
+   {
+    "date": "2019-09-03",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-04",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-05",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-06",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-07",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-08",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-09",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-10",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-11",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-12",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-13",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-14",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-15",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-16",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-17",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-18",
+    "value": 2.0
+   },
+   {
+    "date": "2019-09-19",
+    "value": 1.75
+   },
+   {
+    "date": "2019-09-20",
+    "value": 1.75
+   },
+   {
+    "date": "2019-09-21",
+    "value": 1.75
+   },
+   {
+    "date": "2019-09-22",
+    "value": 1.75
+   },
+   {
+    "date": "2019-09-23",
+    "value": 1.75
+   },
+   {
+    "date": "2019-09-24",
+    "value": 1.75
+   },
+   {
+    "date": "2019-09-25",
+    "value": 1.75
+   },
+   {
+    "date": "2019-09-26",
+    "value": 1.75
+   },
+   {
+    "date": "2019-09-27",
+    "value": 1.75
+   },
+   {
+    "date": "2019-09-28",
+    "value": 1.75
+   },
+   {
+    "date": "2019-09-29",
+    "value": 1.75
+   },
+   {
+    "date": "2019-09-30",
+    "value": 1.75
+   },
+   {
+    "date": "2019-10-01",
+    "value": 1.75
+   },
+   {
+    "date": "2019-10-02",
+    "value": 1.75
+   },
+   {
+    "date": "2019-10-03",
+    "value": 1.75
+   },
+   {
+    "date": "2019-10-04",
+    "value": 1.75
+   },
+   {
+    "date": "2019-10-05",
+    "value": 1.75
+   },
+   {
+    "date": "2019-10-06",
+    "value": 1.75
+   },
+   {
+    "date": "2019-10-07",
+    "value": 1.75
+   },
+   {
+    "date": "2019-10-08",
+    "value": 1.75
+   },
+   {
+    "date": "2019-10-09",
+    "value": 1.75
+   },
+   {
+    "date": "2019-10-10",
+    "value": 1.75
+   },
+   {
+    "date": "2019-10-11",
+    "value": 1.75
+   }
+  ],
+  "source_urls": [
+   "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARL&cosd=2019-06-01&coed=2019-12-31"
+  ],
+  "fetched_utc": "2026-07-13T20:43:34+00:00"
+ },
+ "DPCREDIT": {
+  "desc": "Discount window primary credit rate, daily, percent",
+  "n_obs_jun_dec": 152,
+  "n_in_window": 29,
+  "window_obs": [
+   {
+    "date": "2019-09-03",
+    "value": 2.75
+   },
+   {
+    "date": "2019-09-04",
+    "value": 2.75
+   },
+   {
+    "date": "2019-09-05",
+    "value": 2.75
+   },
+   {
+    "date": "2019-09-06",
+    "value": 2.75
+   },
+   {
+    "date": "2019-09-09",
+    "value": 2.75
+   },
+   {
+    "date": "2019-09-10",
+    "value": 2.75
+   },
+   {
+    "date": "2019-09-11",
+    "value": 2.75
+   },
+   {
+    "date": "2019-09-12",
+    "value": 2.75
+   },
+   {
+    "date": "2019-09-13",
+    "value": 2.75
+   },
+   {
+    "date": "2019-09-16",
+    "value": 2.75
+   },
+   {
+    "date": "2019-09-17",
+    "value": 2.75
+   },
+   {
+    "date": "2019-09-18",
+    "value": 2.75
+   },
+   {
+    "date": "2019-09-19",
+    "value": 2.5
+   },
+   {
+    "date": "2019-09-20",
+    "value": 2.5
+   },
+   {
+    "date": "2019-09-23",
+    "value": 2.5
+   },
+   {
+    "date": "2019-09-24",
+    "value": 2.5
+   },
+   {
+    "date": "2019-09-25",
+    "value": 2.5
+   },
+   {
+    "date": "2019-09-26",
+    "value": 2.5
+   },
+   {
+    "date": "2019-09-27",
+    "value": 2.5
+   },
+   {
+    "date": "2019-09-30",
+    "value": 2.5
+   },
+   {
+    "date": "2019-10-01",
+    "value": 2.5
+   },
+   {
+    "date": "2019-10-02",
+    "value": 2.5
+   },
+   {
+    "date": "2019-10-03",
+    "value": 2.5
+   },
+   {
+    "date": "2019-10-04",
+    "value": 2.5
+   },
+   {
+    "date": "2019-10-07",
+    "value": 2.5
+   },
+   {
+    "date": "2019-10-08",
+    "value": 2.5
+   },
+   {
+    "date": "2019-10-09",
+    "value": 2.5
+   },
+   {
+    "date": "2019-10-10",
+    "value": 2.5
+   },
+   {
+    "date": "2019-10-11",
+    "value": 2.5
+   }
+  ],
+  "source_urls": [
+   "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DPCREDIT&cosd=2019-06-01&coed=2019-12-31"
+  ],
+  "fetched_utc": "2026-07-13T20:43:34+00:00"
+ },
+ "SOFR": {
+  "desc": "SOFR (FRED mirror, cross-check), daily, percent",
+  "n_obs_jun_dec": 152,
+  "n_in_window": 29,
+  "window_obs": [
+   {
+    "date": "2019-09-03",
+    "value": 2.17
+   },
+   {
+    "date": "2019-09-04",
+    "value": 2.21
+   },
+   {
+    "date": "2019-09-05",
+    "value": 2.21
+   },
+   {
+    "date": "2019-09-06",
+    "value": 2.15
+   },
+   {
+    "date": "2019-09-09",
+    "value": 2.12
+   },
+   {
+    "date": "2019-09-10",
+    "value": 2.14
+   },
+   {
+    "date": "2019-09-11",
+    "value": 2.15
+   },
+   {
+    "date": "2019-09-12",
+    "value": 2.2
+   },
+   {
+    "date": "2019-09-13",
+    "value": 2.2
+   },
+   {
+    "date": "2019-09-16",
+    "value": 2.43
+   },
+   {
+    "date": "2019-09-17",
+    "value": 5.25
+   },
+   {
+    "date": "2019-09-18",
+    "value": 2.55
+   },
+   {
+    "date": "2019-09-19",
+    "value": 1.95
+   },
+   {
+    "date": "2019-09-20",
+    "value": 1.86
+   },
+   {
+    "date": "2019-09-23",
+    "value": 1.85
+   },
+   {
+    "date": "2019-09-24",
+    "value": 1.96
+   },
+   {
+    "date": "2019-09-25",
+    "value": 2.01
+   },
+   {
+    "date": "2019-09-26",
+    "value": 1.85
+   },
+   {
+    "date": "2019-09-27",
+    "value": 1.82
+   },
+   {
+    "date": "2019-09-30",
+    "value": 2.35
+   },
+   {
+    "date": "2019-10-01",
+    "value": 1.88
+   },
+   {
+    "date": "2019-10-02",
+    "value": 1.85
+   },
+   {
+    "date": "2019-10-03",
+    "value": 1.84
+   },
+   {
+    "date": "2019-10-04",
+    "value": 1.82
+   },
+   {
+    "date": "2019-10-07",
+    "value": 1.83
+   },
+   {
+    "date": "2019-10-08",
+    "value": 1.85
+   },
+   {
+    "date": "2019-10-09",
+    "value": 1.85
+   },
+   {
+    "date": "2019-10-10",
+    "value": 1.85
+   },
+   {
+    "date": "2019-10-11",
+    "value": 1.85
+   }
+  ],
+  "source_urls": [
+   "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR&cosd=2019-06-01&coed=2019-12-31"
+  ],
+  "fetched_utc": "2026-07-13T20:43:35+00:00"
+ },
+ "EFFR": {
+  "desc": "EFFR (FRED mirror, cross-check), daily, percent",
+  "n_obs_jun_dec": 152,
+  "n_in_window": 29,
+  "window_obs": [
+   {
+    "date": "2019-09-03",
+    "value": 2.13
+   },
+   {
+    "date": "2019-09-04",
+    "value": 2.13
+   },
+   {
+    "date": "2019-09-05",
+    "value": 2.13
+   },
+   {
+    "date": "2019-09-06",
+    "value": 2.12
+   },
+   {
+    "date": "2019-09-09",
+    "value": 2.13
+   },
+   {
+    "date": "2019-09-10",
+    "value": 2.13
+   },
+   {
+    "date": "2019-09-11",
+    "value": 2.13
+   },
+   {
+    "date": "2019-09-12",
+    "value": 2.13
+   },
+   {
+    "date": "2019-09-13",
+    "value": 2.14
+   },
+   {
+    "date": "2019-09-16",
+    "value": 2.25
+   },
+   {
+    "date": "2019-09-17",
+    "value": 2.3
+   },
+   {
+    "date": "2019-09-18",
+    "value": 2.25
+   },
+   {
+    "date": "2019-09-19",
+    "value": 1.9
+   },
+   {
+    "date": "2019-09-20",
+    "value": 1.9
+   },
+   {
+    "date": "2019-09-23",
+    "value": 1.9
+   },
+   {
+    "date": "2019-09-24",
+    "value": 1.9
+   },
+   {
+    "date": "2019-09-25",
+    "value": 1.9
+   },
+   {
+    "date": "2019-09-26",
+    "value": 1.85
+   },
+   {
+    "date": "2019-09-27",
+    "value": 1.83
+   },
+   {
+    "date": "2019-09-30",
+    "value": 1.9
+   },
+   {
+    "date": "2019-10-01",
+    "value": 1.88
+   },
+   {
+    "date": "2019-10-02",
+    "value": 1.85
+   },
+   {
+    "date": "2019-10-03",
+    "value": 1.83
+   },
+   {
+    "date": "2019-10-04",
+    "value": 1.82
+   },
+   {
+    "date": "2019-10-07",
+    "value": 1.82
+   },
+   {
+    "date": "2019-10-08",
+    "value": 1.82
+   },
+   {
+    "date": "2019-10-09",
+    "value": 1.82
+   },
+   {
+    "date": "2019-10-10",
+    "value": 1.82
+   },
+   {
+    "date": "2019-10-11",
+    "value": 1.82
+   }
+  ],
+  "source_urls": [
+   "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EFFR&cosd=2019-06-01&coed=2019-12-31"
+  ],
+  "fetched_utc": "2026-07-13T20:43:36+00:00"
+ },
+ "DTB4WK": {
+  "desc": "4-week T-bill secondary market, daily, percent",
+  "n_obs_jun_dec": 152,
+  "n_in_window": 29,
+  "window_obs": [
+   {
+    "date": "2019-09-03",
+    "value": 2.03
+   },
+   {
+    "date": "2019-09-04",
+    "value": 2.01
+   },
+   {
+    "date": "2019-09-05",
+    "value": 2.01
+   },
+   {
+    "date": "2019-09-06",
+    "value": 2.01
+   },
+   {
+    "date": "2019-09-09",
+    "value": 2.01
+   },
+   {
+    "date": "2019-09-10",
+    "value": 2.01
+   },
+   {
+    "date": "2019-09-11",
+    "value": 1.98
+   },
+   {
+    "date": "2019-09-12",
+    "value": 1.95
+   },
+   {
+    "date": "2019-09-13",
+    "value": 1.95
+   },
+   {
+    "date": "2019-09-16",
+    "value": 2.05
+   },
+   {
+    "date": "2019-09-17",
+    "value": 2.06
+   },
+   {
+    "date": "2019-09-18",
+    "value": 1.91
+   },
+   {
+    "date": "2019-09-19",
+    "value": 1.97
+   },
+   {
+    "date": "2019-09-20",
+    "value": 1.92
+   },
+   {
+    "date": "2019-09-23",
+    "value": 1.91
+   },
+   {
+    "date": "2019-09-24",
+    "value": 1.87
+   },
+   {
+    "date": "2019-09-25",
+    "value": 1.76
+   },
+   {
+    "date": "2019-09-26",
+    "value": 1.88
+   },
+   {
+    "date": "2019-09-27",
+    "value": 1.87
+   },
+   {
+    "date": "2019-09-30",
+    "value": 1.88
+   },
+   {
+    "date": "2019-10-01",
+    "value": 1.76
+   },
+   {
+    "date": "2019-10-02",
+    "value": 1.72
+   },
+   {
+    "date": "2019-10-03",
+    "value": 1.75
+   },
+   {
+    "date": "2019-10-04",
+    "value": 1.7
+   },
+   {
+    "date": "2019-10-07",
+    "value": 1.73
+   },
+   {
+    "date": "2019-10-08",
+    "value": 1.65
+   },
+   {
+    "date": "2019-10-09",
+    "value": 1.66
+   },
+   {
+    "date": "2019-10-10",
+    "value": 1.71
+   },
+   {
+    "date": "2019-10-11",
+    "value": 1.73
+   }
+  ],
+  "source_urls": [
+   "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB4WK&cosd=2019-06-01&coed=2019-12-31"
+  ],
+  "fetched_utc": "2026-07-13T20:43:37+00:00"
+ },
+ "DTB3": {
+  "desc": "3-month T-bill secondary market, daily, percent",
+  "n_obs_jun_dec": 152,
+  "n_in_window": 29,
+  "window_obs": [
+   {
+    "date": "2019-09-03",
+    "value": 1.94
+   },
+   {
+    "date": "2019-09-04",
+    "value": 1.93
+   },
+   {
+    "date": "2019-09-05",
+    "value": 1.93
+   },
+   {
+    "date": "2019-09-06",
+    "value": 1.92
+   },
+   {
+    "date": "2019-09-09",
+    "value": 1.92
+   },
+   {
+    "date": "2019-09-10",
+    "value": 1.91
+   },
+   {
+    "date": "2019-09-11",
+    "value": 1.92
+   },
+   {
+    "date": "2019-09-12",
+    "value": 1.91
+   },
+   {
+    "date": "2019-09-13",
+    "value": 1.92
+   },
+   {
+    "date": "2019-09-16",
+    "value": 1.95
+   },
+   {
+    "date": "2019-09-17",
+    "value": 1.95
+   },
+   {
+    "date": "2019-09-18",
+    "value": 1.91
+   },
+   {
+    "date": "2019-09-19",
+    "value": 1.89
+   },
+   {
+    "date": "2019-09-20",
+    "value": 1.87
+   },
+   {
+    "date": "2019-09-23",
+    "value": 1.9
+   },
+   {
+    "date": "2019-09-24",
+    "value": 1.88
+   },
+   {
+    "date": "2019-09-25",
+    "value": 1.85
+   },
+   {
+    "date": "2019-09-26",
+    "value": 1.79
+   },
+   {
+    "date": "2019-09-27",
+    "value": 1.76
+   },
+   {
+    "date": "2019-09-30",
+    "value": 1.84
+   },
+   {
+    "date": "2019-10-01",
+    "value": 1.78
+   },
+   {
+    "date": "2019-10-02",
+    "value": 1.75
+   },
+   {
+    "date": "2019-10-03",
+    "value": 1.67
+   },
+   {
+    "date": "2019-10-04",
+    "value": 1.68
+   },
+   {
+    "date": "2019-10-07",
+    "value": 1.71
+   },
+   {
+    "date": "2019-10-08",
+    "value": 1.68
+   },
+   {
+    "date": "2019-10-09",
+    "value": 1.66
+   },
+   {
+    "date": "2019-10-10",
+    "value": 1.65
+   },
+   {
+    "date": "2019-10-11",
+    "value": 1.65
+   }
+  ],
+  "source_urls": [
+   "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3&cosd=2019-06-01&coed=2019-12-31"
+  ],
+  "fetched_utc": "2026-07-13T20:43:37+00:00"
+ },
+ "DGS2": {
+  "desc": "2y CMT, daily, percent",
+  "n_obs_jun_dec": 152,
+  "n_in_window": 29,
+  "window_obs": [
+   {
+    "date": "2019-09-03",
+    "value": 1.47
+   },
+   {
+    "date": "2019-09-04",
+    "value": 1.43
+   },
+   {
+    "date": "2019-09-05",
+    "value": 1.55
+   },
+   {
+    "date": "2019-09-06",
+    "value": 1.53
+   },
+   {
+    "date": "2019-09-09",
+    "value": 1.58
+   },
+   {
+    "date": "2019-09-10",
+    "value": 1.67
+   },
+   {
+    "date": "2019-09-11",
+    "value": 1.68
+   },
+   {
+    "date": "2019-09-12",
+    "value": 1.72
+   },
+   {
+    "date": "2019-09-13",
+    "value": 1.79
+   },
+   {
+    "date": "2019-09-16",
+    "value": 1.74
+   },
+   {
+    "date": "2019-09-17",
+    "value": 1.72
+   },
+   {
+    "date": "2019-09-18",
+    "value": 1.77
+   },
+   {
+    "date": "2019-09-19",
+    "value": 1.74
+   },
+   {
+    "date": "2019-09-20",
+    "value": 1.69
+   },
+   {
+    "date": "2019-09-23",
+    "value": 1.68
+   },
+   {
+    "date": "2019-09-24",
+    "value": 1.6
+   },
+   {
+    "date": "2019-09-25",
+    "value": 1.68
+   },
+   {
+    "date": "2019-09-26",
+    "value": 1.66
+   },
+   {
+    "date": "2019-09-27",
+    "value": 1.63
+   },
+   {
+    "date": "2019-09-30",
+    "value": 1.63
+   },
+   {
+    "date": "2019-10-01",
+    "value": 1.56
+   },
+   {
+    "date": "2019-10-02",
+    "value": 1.48
+   },
+   {
+    "date": "2019-10-03",
+    "value": 1.39
+   },
+   {
+    "date": "2019-10-04",
+    "value": 1.4
+   },
+   {
+    "date": "2019-10-07",
+    "value": 1.46
+   },
+   {
+    "date": "2019-10-08",
+    "value": 1.42
+   },
+   {
+    "date": "2019-10-09",
+    "value": 1.47
+   },
+   {
+    "date": "2019-10-10",
+    "value": 1.53
+   },
+   {
+    "date": "2019-10-11",
+    "value": 1.63
+   }
+  ],
+  "source_urls": [
+   "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2019-06-01&coed=2019-12-31"
+  ],
+  "fetched_utc": "2026-07-13T20:43:38+00:00"
+ },
+ "DGS10": {
+  "desc": "10y CMT, daily, percent",
+  "n_obs_jun_dec": 152,
+  "n_in_window": 29,
+  "window_obs": [
+   {
+    "date": "2019-09-03",
+    "value": 1.47
+   },
+   {
+    "date": "2019-09-04",
+    "value": 1.47
+   },
+   {
+    "date": "2019-09-05",
+    "value": 1.57
+   },
+   {
+    "date": "2019-09-06",
+    "value": 1.55
+   },
+   {
+    "date": "2019-09-09",
+    "value": 1.63
+   },
+   {
+    "date": "2019-09-10",
+    "value": 1.72
+   },
+   {
+    "date": "2019-09-11",
+    "value": 1.75
+   },
+   {
+    "date": "2019-09-12",
+    "value": 1.79
+   },
+   {
+    "date": "2019-09-13",
+    "value": 1.9
+   },
+   {
+    "date": "2019-09-16",
+    "value": 1.84
+   },
+   {
+    "date": "2019-09-17",
+    "value": 1.81
+   },
+   {
+    "date": "2019-09-18",
+    "value": 1.8
+   },
+   {
+    "date": "2019-09-19",
+    "value": 1.79
+   },
+   {
+    "date": "2019-09-20",
+    "value": 1.74
+   },
+   {
+    "date": "2019-09-23",
+    "value": 1.72
+   },
+   {
+    "date": "2019-09-24",
+    "value": 1.64
+   },
+   {
+    "date": "2019-09-25",
+    "value": 1.73
+   },
+   {
+    "date": "2019-09-26",
+    "value": 1.7
+   },
+   {
+    "date": "2019-09-27",
+    "value": 1.69
+   },
+   {
+    "date": "2019-09-30",
+    "value": 1.68
+   },
+   {
+    "date": "2019-10-01",
+    "value": 1.65
+   },
+   {
+    "date": "2019-10-02",
+    "value": 1.6
+   },
+   {
+    "date": "2019-10-03",
+    "value": 1.54
+   },
+   {
+    "date": "2019-10-04",
+    "value": 1.52
+   },
+   {
+    "date": "2019-10-07",
+    "value": 1.56
+   },
+   {
+    "date": "2019-10-08",
+    "value": 1.54
+   },
+   {
+    "date": "2019-10-09",
+    "value": 1.59
+   },
+   {
+    "date": "2019-10-10",
+    "value": 1.67
+   },
+   {
+    "date": "2019-10-11",
+    "value": 1.76
+   }
+  ],
+  "source_urls": [
+   "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2019-06-01&coed=2019-12-31"
+  ],
+  "fetched_utc": "2026-07-13T20:43:39+00:00"
+ }
+}

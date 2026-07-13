@@ -1,0 +1,1953 @@
+{
+ "meta": {
+  "source_urls": [
+   "https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2019-09-17&endDate=2019-10-11"
+  ],
+  "fetched_utc": "2026-07-13T20:43:25+00:00"
+ },
+ "operations": [
+  {
+   "operationId": "RP 091719 4",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-17",
+   "settlementDate": "2019-09-17",
+   "maturityDate": "2019-09-18",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "10:10",
+   "note": "See announcement from <a href=\"https://www.newyorkfed.org/markets/opolicy/operating_policy_190917.html\"> Sept 17, 2019</a>.",
+   "lastUpdated": "2019-09-17 10:12:59",
+   "totalAmtSubmitted": 53150000000,
+   "totalAmtAccepted": 53150000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 40850000000,
+     "amtAccepted": 40850000000,
+     "percentHighRate": 3.25,
+     "percentLowRate": 2.1,
+     "percentStopOutRate": 2.1,
+     "percentWeightedAverageRate": 2.481
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 600000000,
+     "amtAccepted": 600000000,
+     "percentHighRate": 3.5,
+     "percentLowRate": 3,
+     "percentStopOutRate": 3,
+     "percentWeightedAverageRate": 3.083
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 11700000000,
+     "amtAccepted": 11700000000,
+     "percentHighRate": 4.25,
+     "percentLowRate": 2.1,
+     "percentStopOutRate": 2.1,
+     "percentWeightedAverageRate": 2.802
+    }
+   ]
+  },
+  {
+   "operationId": "RP 091719 5",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-17",
+   "settlementDate": "2019-09-17",
+   "maturityDate": "2019-09-18",
+   "operationType": "Reverse Repo",
+   "operationMethod": "Fixed Rate",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "13:15",
+   "note": "",
+   "lastUpdated": "2019-09-17 13:16:27",
+   "participatingCpty": 4,
+   "acceptedCpty": 4,
+   "totalAmtSubmitted": 1825000000,
+   "totalAmtAccepted": 1825000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 1825000000,
+     "amtAccepted": 1825000000,
+     "percentAwardRate": 2
+    }
+   ],
+   "propositions": [
+    {
+     "counterpartyType": "bank",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "gse",
+     "amtAccepted": 1000000
+    },
+    {
+     "counterpartyType": "mmf",
+     "amtAccepted": 1824000000
+    },
+    {
+     "counterpartyType": "pd",
+     "amtAccepted": 0
+    }
+   ]
+  },
+  {
+   "operationId": "RP 091819 1",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-18",
+   "settlementDate": "2019-09-18",
+   "maturityDate": "2019-09-19",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "08:30",
+   "note": "See announcement from <a href=\"https://www.newyorkfed.org/markets/opolicy/operating_policy_190917a.html\"> Sept 18, 2019</a>.",
+   "lastUpdated": "2019-09-18 08:31:01",
+   "totalAmtSubmitted": 80050000000,
+   "totalAmtAccepted": 75000000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 51550000000,
+     "amtAccepted": 51550000000,
+     "percentHighRate": 2.36,
+     "percentLowRate": 2.1,
+     "percentStopOutRate": 2.1,
+     "percentWeightedAverageRate": 2.215
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 700000000,
+     "amtAccepted": 700000000,
+     "percentHighRate": 2.3,
+     "percentLowRate": 2.1,
+     "percentStopOutRate": 2.1,
+     "percentWeightedAverageRate": 2.243
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 27800000000,
+     "amtAccepted": 22750000000,
+     "percentHighRate": 2.76,
+     "percentLowRate": 2.1,
+     "percentStopOutRate": 2.1,
+     "percentWeightedAverageRate": 2.264
+    }
+   ]
+  },
+  {
+   "operationId": "RP 091819 2",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-18",
+   "settlementDate": "2019-09-18",
+   "maturityDate": "2019-09-19",
+   "operationType": "Reverse Repo",
+   "operationMethod": "Fixed Rate",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "13:15",
+   "note": "",
+   "lastUpdated": "2019-09-18 13:15:59",
+   "participatingCpty": 4,
+   "acceptedCpty": 4,
+   "totalAmtSubmitted": 18910000000,
+   "totalAmtAccepted": 18910000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 18910000000,
+     "amtAccepted": 18910000000,
+     "percentAwardRate": 2
+    }
+   ],
+   "propositions": [
+    {
+     "counterpartyType": "bank",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "gse",
+     "amtAccepted": 16530000000
+    },
+    {
+     "counterpartyType": "mmf",
+     "amtAccepted": 2380000000
+    },
+    {
+     "counterpartyType": "pd",
+     "amtAccepted": 0
+    }
+   ]
+  },
+  {
+   "operationId": "RP 091919 1",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-19",
+   "settlementDate": "2019-09-19",
+   "maturityDate": "2019-09-20",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "08:30",
+   "note": "See announcement from <a href=\"https://www.newyorkfed.org/markets/opolicy/operating_policy_190918\"> Sept 18, 2019</a>.",
+   "lastUpdated": "2019-09-19 08:31:19",
+   "totalAmtSubmitted": 83875000000,
+   "totalAmtAccepted": 75000000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 56325000000,
+     "amtAccepted": 55843000000,
+     "percentHighRate": 1.9,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.845
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 1400000000,
+     "amtAccepted": 0,
+     "percentHighRate": 1.83,
+     "percentLowRate": 1.8
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 26150000000,
+     "amtAccepted": 19157000000,
+     "percentHighRate": 1.95,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.85,
+     "percentWeightedAverageRate": 1.885
+    }
+   ]
+  },
+  {
+   "operationId": "RP 091919 2",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-19",
+   "settlementDate": "2019-09-19",
+   "maturityDate": "2019-09-20",
+   "operationType": "Reverse Repo",
+   "operationMethod": "Fixed Rate",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "13:15",
+   "note": "",
+   "lastUpdated": "2019-09-19 13:17:38",
+   "participatingCpty": 5,
+   "acceptedCpty": 5,
+   "totalAmtSubmitted": 5004000000,
+   "totalAmtAccepted": 5004000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 5004000000,
+     "amtAccepted": 5004000000,
+     "percentAwardRate": 1.7
+    }
+   ],
+   "propositions": [
+    {
+     "counterpartyType": "bank",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "gse",
+     "amtAccepted": 5000000000
+    },
+    {
+     "counterpartyType": "mmf",
+     "amtAccepted": 3000000
+    },
+    {
+     "counterpartyType": "pd",
+     "amtAccepted": 1000000
+    }
+   ]
+  },
+  {
+   "operationId": "RP 092019 1",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-20",
+   "settlementDate": "2019-09-20",
+   "maturityDate": "2019-09-23",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 3,
+   "term": "Overnight",
+   "closeTime": "08:30",
+   "note": "See announcement from <a href=\"https://www.newyorkfed.org/markets/opolicy/operating_policy_190919\"> Sept 19, 2019</a>.",
+   "lastUpdated": "2019-09-20 08:32:22",
+   "totalAmtSubmitted": 75550000000,
+   "totalAmtAccepted": 75000000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 59600000000,
+     "amtAccepted": 59150000000,
+     "percentHighRate": 1.85,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.823
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 600000000,
+     "amtAccepted": 500000000,
+     "percentHighRate": 1.86,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.86,
+     "percentWeightedAverageRate": 1.86
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 15350000000,
+     "amtAccepted": 15350000000,
+     "percentHighRate": 1.9,
+     "percentLowRate": 1.81,
+     "percentStopOutRate": 1.81,
+     "percentWeightedAverageRate": 1.866
+    }
+   ]
+  },
+  {
+   "operationId": "RP 092019 2",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-20",
+   "settlementDate": "2019-09-20",
+   "maturityDate": "2019-09-23",
+   "operationType": "Reverse Repo",
+   "operationMethod": "Fixed Rate",
+   "settlementType": "Same Day",
+   "termCalenderDays": 3,
+   "term": "Overnight",
+   "closeTime": "13:15",
+   "note": "",
+   "lastUpdated": "2019-09-20 13:16:08",
+   "participatingCpty": 1,
+   "acceptedCpty": 1,
+   "totalAmtSubmitted": 7552000000,
+   "totalAmtAccepted": 7552000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 7552000000,
+     "amtAccepted": 7552000000,
+     "percentAwardRate": 1.7
+    }
+   ],
+   "propositions": [
+    {
+     "counterpartyType": "bank",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "gse",
+     "amtAccepted": 7552000000
+    },
+    {
+     "counterpartyType": "mmf",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "pd",
+     "amtAccepted": 0
+    }
+   ]
+  },
+  {
+   "operationId": "RP 092319 1",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-23",
+   "settlementDate": "2019-09-23",
+   "maturityDate": "2019-09-24",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "08:30",
+   "note": "See announcement from <a href=\"https://www.newyorkfed.org/markets/opolicy/operating_policy_190920\"> Sept 20, 2019</a>.",
+   "lastUpdated": "2019-09-23 08:30:50",
+   "totalAmtSubmitted": 65750000000,
+   "totalAmtAccepted": 65750000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 49700000000,
+     "amtAccepted": 49700000000,
+     "percentHighRate": 1.84,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.816
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 600000000,
+     "amtAccepted": 600000000,
+     "percentHighRate": 1.83,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.825
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 15450000000,
+     "amtAccepted": 15450000000,
+     "percentHighRate": 1.87,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.839
+    }
+   ]
+  },
+  {
+   "operationId": "RP 092319 2",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-23",
+   "settlementDate": "2019-09-23",
+   "maturityDate": "2019-09-24",
+   "operationType": "Reverse Repo",
+   "operationMethod": "Fixed Rate",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "13:15",
+   "note": "",
+   "lastUpdated": "2019-09-23 13:15:33",
+   "participatingCpty": 2,
+   "acceptedCpty": 2,
+   "totalAmtSubmitted": 7485000000,
+   "totalAmtAccepted": 7485000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 7485000000,
+     "amtAccepted": 7485000000,
+     "percentAwardRate": 1.7
+    }
+   ],
+   "propositions": [
+    {
+     "counterpartyType": "bank",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "gse",
+     "amtAccepted": 7484000000
+    },
+    {
+     "counterpartyType": "mmf",
+     "amtAccepted": 1000000
+    },
+    {
+     "counterpartyType": "pd",
+     "amtAccepted": 0
+    }
+   ]
+  },
+  {
+   "operationId": "RP 092419 1",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-24",
+   "settlementDate": "2019-09-24",
+   "maturityDate": "2019-10-08",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 14,
+   "term": "Term",
+   "closeTime": "08:15",
+   "note": "See announcement from <a href=\"https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements/repurchase-agreement-operational-details\"> Sept 23, 2019</a>.",
+   "lastUpdated": "2019-09-24 08:15:52",
+   "totalAmtSubmitted": 62000000000,
+   "totalAmtAccepted": 30000000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 36400000000,
+     "amtAccepted": 22732000000,
+     "percentHighRate": 2.05,
+     "percentLowRate": 1.85,
+     "percentStopOutRate": 1.9,
+     "percentWeightedAverageRate": 1.961
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 200000000,
+     "amtAccepted": 0,
+     "percentHighRate": 1.9,
+     "percentLowRate": 1.9
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 25400000000,
+     "amtAccepted": 7268000000,
+     "percentHighRate": 2.25,
+     "percentLowRate": 1.85,
+     "percentStopOutRate": 1.95,
+     "percentWeightedAverageRate": 2.007
+    }
+   ]
+  },
+  {
+   "operationId": "RP 092419 2",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-24",
+   "settlementDate": "2019-09-24",
+   "maturityDate": "2019-09-25",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "08:45",
+   "note": "",
+   "lastUpdated": "2019-09-24 08:46:18",
+   "totalAmtSubmitted": 80200000000,
+   "totalAmtAccepted": 75000000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 58750000000,
+     "amtAccepted": 58750000000,
+     "percentHighRate": 1.95,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.851
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 600000000,
+     "amtAccepted": 360000000,
+     "percentHighRate": 1.83,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.83,
+     "percentWeightedAverageRate": 1.83
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 20850000000,
+     "amtAccepted": 15890000000,
+     "percentHighRate": 1.97,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.83,
+     "percentWeightedAverageRate": 1.896
+    }
+   ]
+  },
+  {
+   "operationId": "RP 092419 3",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-24",
+   "settlementDate": "2019-09-24",
+   "maturityDate": "2019-09-25",
+   "operationType": "Reverse Repo",
+   "operationMethod": "Fixed Rate",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "13:15",
+   "note": "",
+   "lastUpdated": "2019-09-24 13:15:56",
+   "participatingCpty": 2,
+   "acceptedCpty": 2,
+   "totalAmtSubmitted": 101000000,
+   "totalAmtAccepted": 101000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 101000000,
+     "amtAccepted": 101000000,
+     "percentAwardRate": 1.7
+    }
+   ],
+   "propositions": [
+    {
+     "counterpartyType": "bank",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "gse",
+     "amtAccepted": 100000000
+    },
+    {
+     "counterpartyType": "mmf",
+     "amtAccepted": 1000000
+    },
+    {
+     "counterpartyType": "pd",
+     "amtAccepted": 0
+    }
+   ]
+  },
+  {
+   "operationId": "RP 092519 1",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-25",
+   "settlementDate": "2019-09-25",
+   "maturityDate": "2019-09-26",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "08:30",
+   "note": "See announcement from <a href=\"https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements/repurchase-agreement-operational-details\"> Sept 24, 2019</a>.",
+   "lastUpdated": "2019-09-25 08:30:59",
+   "totalAmtSubmitted": 91950000000,
+   "totalAmtAccepted": 75000000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 56300000000,
+     "amtAccepted": 44350000000,
+     "percentHighRate": 1.95,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.81,
+     "percentWeightedAverageRate": 1.856
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 1000000000,
+     "amtAccepted": 1000000000,
+     "percentHighRate": 1.86,
+     "percentLowRate": 1.86,
+     "percentStopOutRate": 1.86,
+     "percentWeightedAverageRate": 1.86
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 34650000000,
+     "amtAccepted": 29650000000,
+     "percentHighRate": 1.97,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.84,
+     "percentWeightedAverageRate": 1.869
+    }
+   ]
+  },
+  {
+   "operationId": "RP 092519 2",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-25",
+   "settlementDate": "2019-09-25",
+   "maturityDate": "2019-09-26",
+   "operationType": "Reverse Repo",
+   "operationMethod": "Fixed Rate",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "13:15",
+   "note": "",
+   "lastUpdated": "2019-09-25 13:15:41",
+   "participatingCpty": 4,
+   "acceptedCpty": 4,
+   "totalAmtSubmitted": 133000000,
+   "totalAmtAccepted": 133000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 133000000,
+     "amtAccepted": 133000000,
+     "percentAwardRate": 1.7
+    }
+   ],
+   "propositions": [
+    {
+     "counterpartyType": "bank",
+     "amtAccepted": 2000000
+    },
+    {
+     "counterpartyType": "gse",
+     "amtAccepted": 1000000
+    },
+    {
+     "counterpartyType": "mmf",
+     "amtAccepted": 130000000
+    },
+    {
+     "counterpartyType": "pd",
+     "amtAccepted": 0
+    }
+   ]
+  },
+  {
+   "operationId": "RP 092619 1",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-26",
+   "settlementDate": "2019-09-26",
+   "maturityDate": "2019-10-10",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 14,
+   "term": "Term",
+   "closeTime": "08:15",
+   "note": "See announcement from <a href=\"https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements/repurchase-agreement-operational-details\"> Sept 25, 2019</a>.",
+   "lastUpdated": "2019-09-26 08:15:42",
+   "totalAmtSubmitted": 72750000000,
+   "totalAmtAccepted": 60000000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 43000000000,
+     "amtAccepted": 35750000000,
+     "percentHighRate": 2,
+     "percentLowRate": 1.85,
+     "percentStopOutRate": 1.86,
+     "percentWeightedAverageRate": 1.898
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 500000000,
+     "amtAccepted": 0,
+     "percentHighRate": 1.85,
+     "percentLowRate": 1.85
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 29250000000,
+     "amtAccepted": 24250000000,
+     "percentHighRate": 2.11,
+     "percentLowRate": 1.85,
+     "percentStopOutRate": 1.89,
+     "percentWeightedAverageRate": 1.934
+    }
+   ]
+  },
+  {
+   "operationId": "RP 092619 2",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-26",
+   "settlementDate": "2019-09-26",
+   "maturityDate": "2019-09-27",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "08:45",
+   "note": "See announcement from <a href=\"https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements/repurchase-agreement-operational-details\"> Sept 25, 2019</a>.",
+   "lastUpdated": "2019-09-26 08:46:03",
+   "totalAmtSubmitted": 50100000000,
+   "totalAmtAccepted": 50100000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 34550000000,
+     "amtAccepted": 34550000000,
+     "percentHighRate": 1.83,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.812
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 0,
+     "amtAccepted": 0
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 15550000000,
+     "amtAccepted": 15550000000,
+     "percentHighRate": 1.83,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.815
+    }
+   ]
+  },
+  {
+   "operationId": "RP 092619 3",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-26",
+   "settlementDate": "2019-09-26",
+   "maturityDate": "2019-09-27",
+   "operationType": "Reverse Repo",
+   "operationMethod": "Fixed Rate",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "13:15",
+   "note": "",
+   "lastUpdated": "2019-09-26 13:15:34",
+   "participatingCpty": 7,
+   "acceptedCpty": 7,
+   "totalAmtSubmitted": 5180000000,
+   "totalAmtAccepted": 5180000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 5180000000,
+     "amtAccepted": 5180000000,
+     "percentAwardRate": 1.7
+    }
+   ],
+   "propositions": [
+    {
+     "counterpartyType": "bank",
+     "amtAccepted": 3000000
+    },
+    {
+     "counterpartyType": "gse",
+     "amtAccepted": 2000000
+    },
+    {
+     "counterpartyType": "mmf",
+     "amtAccepted": 5175000000
+    },
+    {
+     "counterpartyType": "pd",
+     "amtAccepted": 0
+    }
+   ]
+  },
+  {
+   "operationId": "RP 092719 1",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-27",
+   "settlementDate": "2019-09-27",
+   "maturityDate": "2019-10-11",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 14,
+   "term": "Term",
+   "closeTime": "08:15",
+   "note": "See announcement from <a href=\"https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements/repurchase-agreement-operational-details\"> Sept 26, 2019</a>.",
+   "lastUpdated": "2019-09-27 08:16:12",
+   "totalAmtSubmitted": 49000000000,
+   "totalAmtAccepted": 49000000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 34550000000,
+     "amtAccepted": 34550000000,
+     "percentHighRate": 1.95,
+     "percentLowRate": 1.85,
+     "percentStopOutRate": 1.85,
+     "percentWeightedAverageRate": 1.873
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 0,
+     "amtAccepted": 0
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 14450000000,
+     "amtAccepted": 14450000000,
+     "percentHighRate": 1.98,
+     "percentLowRate": 1.85,
+     "percentStopOutRate": 1.85,
+     "percentWeightedAverageRate": 1.895
+    }
+   ]
+  },
+  {
+   "operationId": "RP 092719 2",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-27",
+   "settlementDate": "2019-09-27",
+   "maturityDate": "2019-09-30",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 3,
+   "term": "Overnight",
+   "closeTime": "08:45",
+   "note": "See announcement from <a href=\"https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements/repurchase-agreement-operational-details\"> Sept 26, 2019</a>.",
+   "lastUpdated": "2019-09-27 08:45:33",
+   "totalAmtSubmitted": 22700000000,
+   "totalAmtAccepted": 22700000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 14450000000,
+     "amtAccepted": 14450000000,
+     "percentHighRate": 1.81,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.801
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 0,
+     "amtAccepted": 0
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 8250000000,
+     "amtAccepted": 8250000000,
+     "percentHighRate": 1.82,
+     "percentLowRate": 1.81,
+     "percentStopOutRate": 1.81,
+     "percentWeightedAverageRate": 1.812
+    }
+   ]
+  },
+  {
+   "operationId": "RP 092719 3",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-27",
+   "settlementDate": "2019-09-27",
+   "maturityDate": "2019-09-30",
+   "operationType": "Reverse Repo",
+   "operationMethod": "Fixed Rate",
+   "settlementType": "Same Day",
+   "termCalenderDays": 3,
+   "term": "Overnight",
+   "closeTime": "13:15",
+   "note": "",
+   "lastUpdated": "2019-09-27 13:15:28",
+   "participatingCpty": 4,
+   "acceptedCpty": 4,
+   "totalAmtSubmitted": 5330000000,
+   "totalAmtAccepted": 5330000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 5330000000,
+     "amtAccepted": 5330000000,
+     "percentAwardRate": 1.7
+    }
+   ],
+   "propositions": [
+    {
+     "counterpartyType": "bank",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "gse",
+     "amtAccepted": 10000000
+    },
+    {
+     "counterpartyType": "mmf",
+     "amtAccepted": 5320000000
+    },
+    {
+     "counterpartyType": "pd",
+     "amtAccepted": 0
+    }
+   ]
+  },
+  {
+   "operationId": "RP 093019 1",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-30",
+   "settlementDate": "2019-09-30",
+   "maturityDate": "2019-10-01",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "08:00",
+   "note": "See announcement from <a href=\"https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements/repurchase-agreement-operational-details\"> Sept 27, 2019</a>.",
+   "lastUpdated": "2019-09-30 08:01:24",
+   "totalAmtSubmitted": 63500000000,
+   "totalAmtAccepted": 63500000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 49750000000,
+     "amtAccepted": 49750000000,
+     "percentHighRate": 2.25,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.896
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 0,
+     "amtAccepted": 0
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 13750000000,
+     "amtAccepted": 13750000000,
+     "percentHighRate": 2.21,
+     "percentLowRate": 1.84,
+     "percentStopOutRate": 1.84,
+     "percentWeightedAverageRate": 1.896
+    }
+   ]
+  },
+  {
+   "operationId": "RP 093019 2",
+   "auctionStatus": "Results",
+   "operationDate": "2019-09-30",
+   "settlementDate": "2019-09-30",
+   "maturityDate": "2019-10-01",
+   "operationType": "Reverse Repo",
+   "operationMethod": "Fixed Rate",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "13:15",
+   "note": "",
+   "lastUpdated": "2019-09-30 13:15:46",
+   "participatingCpty": 8,
+   "acceptedCpty": 8,
+   "totalAmtSubmitted": 7057000000,
+   "totalAmtAccepted": 7057000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 7057000000,
+     "amtAccepted": 7057000000,
+     "percentAwardRate": 1.7
+    }
+   ],
+   "propositions": [
+    {
+     "counterpartyType": "bank",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "gse",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "mmf",
+     "amtAccepted": 7057000000
+    },
+    {
+     "counterpartyType": "pd",
+     "amtAccepted": 0
+    }
+   ]
+  },
+  {
+   "operationId": "RP 100119 1",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-01",
+   "settlementDate": "2019-10-01",
+   "maturityDate": "2019-10-02",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "08:30",
+   "note": "See announcement from <a href=\"https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements/repurchase-agreement-operational-details\"> Sept 30, 2019</a>.",
+   "lastUpdated": "2019-10-01 08:31:00",
+   "totalAmtSubmitted": 54850000000,
+   "totalAmtAccepted": 54850000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 50000000000,
+     "amtAccepted": 50000000000,
+     "percentHighRate": 1.86,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.818
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 100000000,
+     "amtAccepted": 100000000,
+     "percentHighRate": 1.8,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.8
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 4750000000,
+     "amtAccepted": 4750000000,
+     "percentHighRate": 1.82,
+     "percentLowRate": 1.81,
+     "percentStopOutRate": 1.81,
+     "percentWeightedAverageRate": 1.811
+    }
+   ]
+  },
+  {
+   "operationId": "RP 100119 2",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-01",
+   "settlementDate": "2019-10-01",
+   "maturityDate": "2019-10-02",
+   "operationType": "Reverse Repo",
+   "operationMethod": "Fixed Rate",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "13:15",
+   "note": "",
+   "lastUpdated": "2019-10-01 13:15:43",
+   "participatingCpty": 18,
+   "acceptedCpty": 18,
+   "totalAmtSubmitted": 2706000000,
+   "totalAmtAccepted": 2706000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 2706000000,
+     "amtAccepted": 2706000000,
+     "percentAwardRate": 1.7
+    }
+   ],
+   "propositions": [
+    {
+     "counterpartyType": "bank",
+     "amtAccepted": 1000000
+    },
+    {
+     "counterpartyType": "gse",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "mmf",
+     "amtAccepted": 2705000000
+    },
+    {
+     "counterpartyType": "pd",
+     "amtAccepted": 0
+    }
+   ]
+  },
+  {
+   "operationId": "RP 100219 1",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-02",
+   "settlementDate": "2019-10-02",
+   "maturityDate": "2019-10-03",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "08:30",
+   "note": "See announcement in the <a href=\"https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements/repurchase-agreement-operational-details\"> Repurchase Agreement Operational Details Page</a>.",
+   "lastUpdated": "2019-10-02 08:31:35",
+   "totalAmtSubmitted": 42050000000,
+   "totalAmtAccepted": 42050000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 35000000000,
+     "amtAccepted": 35000000000,
+     "percentHighRate": 1.83,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.808
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 0,
+     "amtAccepted": 0
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 7050000000,
+     "amtAccepted": 7050000000,
+     "percentHighRate": 1.82,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.806
+    }
+   ]
+  },
+  {
+   "operationId": "RP 100219 2",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-02",
+   "settlementDate": "2019-10-02",
+   "maturityDate": "2019-10-03",
+   "operationType": "Reverse Repo",
+   "operationMethod": "Fixed Rate",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "13:15",
+   "note": "",
+   "lastUpdated": "2019-10-02 13:15:50",
+   "participatingCpty": 6,
+   "acceptedCpty": 6,
+   "totalAmtSubmitted": 3054000000,
+   "totalAmtAccepted": 3054000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 3054000000,
+     "amtAccepted": 3054000000,
+     "percentAwardRate": 1.7
+    }
+   ],
+   "propositions": [
+    {
+     "counterpartyType": "bank",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "gse",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "mmf",
+     "amtAccepted": 3054000000
+    },
+    {
+     "counterpartyType": "pd",
+     "amtAccepted": 0
+    }
+   ]
+  },
+  {
+   "operationId": "RP 100319 1",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-03",
+   "settlementDate": "2019-10-03",
+   "maturityDate": "2019-10-04",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "08:30",
+   "note": "See announcement in the <a href=\"https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements/repurchase-agreement-operational-details\"> Repurchase Agreement Operational Details Page</a>.",
+   "lastUpdated": "2019-10-03 08:31:09",
+   "totalAmtSubmitted": 33550000000,
+   "totalAmtAccepted": 33550000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 28000000000,
+     "amtAccepted": 28000000000,
+     "percentHighRate": 1.82,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.806
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 0,
+     "amtAccepted": 0
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 5550000000,
+     "amtAccepted": 5550000000,
+     "percentHighRate": 1.81,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.805
+    }
+   ]
+  },
+  {
+   "operationId": "RP 100319 2",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-03",
+   "settlementDate": "2019-10-03",
+   "maturityDate": "2019-10-04",
+   "operationType": "Reverse Repo",
+   "operationMethod": "Fixed Rate",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "13:15",
+   "note": "",
+   "lastUpdated": "2019-10-03 13:15:45",
+   "participatingCpty": 22,
+   "acceptedCpty": 22,
+   "totalAmtSubmitted": 3297000000,
+   "totalAmtAccepted": 3297000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 3297000000,
+     "amtAccepted": 3297000000,
+     "percentAwardRate": 1.7
+    }
+   ],
+   "propositions": [
+    {
+     "counterpartyType": "bank",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "gse",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "mmf",
+     "amtAccepted": 3297000000
+    },
+    {
+     "counterpartyType": "pd",
+     "amtAccepted": 0
+    }
+   ]
+  },
+  {
+   "operationId": "RP 100419 1",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-04",
+   "settlementDate": "2019-10-04",
+   "maturityDate": "2019-10-07",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 3,
+   "term": "Overnight",
+   "closeTime": "08:30",
+   "note": "See announcement in the <a href=\"https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements/repurchase-agreement-operational-details\"> Repurchase Agreement Operational Details Page</a>.",
+   "lastUpdated": "2019-10-04 08:31:39",
+   "totalAmtSubmitted": 38550000000,
+   "totalAmtAccepted": 38550000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 29500000000,
+     "amtAccepted": 29500000000,
+     "percentHighRate": 1.81,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.802
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 0,
+     "amtAccepted": 0
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 9050000000,
+     "amtAccepted": 9050000000,
+     "percentHighRate": 1.81,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.802
+    }
+   ]
+  },
+  {
+   "operationId": "RP 100419 2",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-04",
+   "settlementDate": "2019-10-04",
+   "maturityDate": "2019-10-07",
+   "operationType": "Reverse Repo",
+   "operationMethod": "Fixed Rate",
+   "settlementType": "Same Day",
+   "termCalenderDays": 3,
+   "term": "Overnight",
+   "closeTime": "13:15",
+   "note": "",
+   "lastUpdated": "2019-10-04 13:15:55",
+   "participatingCpty": 2,
+   "acceptedCpty": 2,
+   "totalAmtSubmitted": 5325000000,
+   "totalAmtAccepted": 5325000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 5325000000,
+     "amtAccepted": 5325000000,
+     "percentAwardRate": 1.7
+    }
+   ],
+   "propositions": [
+    {
+     "counterpartyType": "bank",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "gse",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "mmf",
+     "amtAccepted": 5325000000
+    },
+    {
+     "counterpartyType": "pd",
+     "amtAccepted": 0
+    }
+   ]
+  },
+  {
+   "operationId": "RP 100719 1",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-07",
+   "settlementDate": "2019-10-07",
+   "maturityDate": "2019-10-08",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "08:30",
+   "note": "See announcement in the <a href=\"https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements/repurchase-agreement-operational-details\"> Repurchase Agreement Operational Details Page</a>.",
+   "lastUpdated": "2019-10-07 08:31:05",
+   "totalAmtSubmitted": 47050000000,
+   "totalAmtAccepted": 47050000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 36000000000,
+     "amtAccepted": 36000000000,
+     "percentHighRate": 1.81,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.803
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 0,
+     "amtAccepted": 0
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 11050000000,
+     "amtAccepted": 11050000000,
+     "percentHighRate": 1.82,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.805
+    }
+   ]
+  },
+  {
+   "operationId": "RP 100719 2",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-07",
+   "settlementDate": "2019-10-07",
+   "maturityDate": "2019-10-08",
+   "operationType": "Reverse Repo",
+   "operationMethod": "Fixed Rate",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "13:15",
+   "note": "",
+   "lastUpdated": "2019-10-07 13:15:38",
+   "participatingCpty": 2,
+   "acceptedCpty": 2,
+   "totalAmtSubmitted": 5650000000,
+   "totalAmtAccepted": 5650000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 5650000000,
+     "amtAccepted": 5650000000,
+     "percentAwardRate": 1.7
+    }
+   ],
+   "propositions": [
+    {
+     "counterpartyType": "bank",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "gse",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "mmf",
+     "amtAccepted": 5650000000
+    },
+    {
+     "counterpartyType": "pd",
+     "amtAccepted": 0
+    }
+   ]
+  },
+  {
+   "operationId": "RP 100819 1",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-08",
+   "settlementDate": "2019-10-08",
+   "maturityDate": "2019-10-22",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 14,
+   "term": "Term",
+   "closeTime": "08:15",
+   "note": "See announcement in the <a href=\"https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements/repurchase-agreement-operational-details\"> Repurchase Agreement Operational Details Page</a>.",
+   "lastUpdated": "2019-10-08 08:15:48",
+   "totalAmtSubmitted": 38850000000,
+   "totalAmtAccepted": 38850000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 29300000000,
+     "amtAccepted": 29300000000,
+     "percentHighRate": 1.87,
+     "percentLowRate": 1.84,
+     "percentStopOutRate": 1.84,
+     "percentWeightedAverageRate": 1.851
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 0,
+     "amtAccepted": 0
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 9550000000,
+     "amtAccepted": 9550000000,
+     "percentHighRate": 1.88,
+     "percentLowRate": 1.84,
+     "percentStopOutRate": 1.84,
+     "percentWeightedAverageRate": 1.856
+    }
+   ]
+  },
+  {
+   "operationId": "RP 100819 2",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-08",
+   "settlementDate": "2019-10-08",
+   "maturityDate": "2019-10-09",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "08:45",
+   "note": "See announcement in the <a href=\"https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements/repurchase-agreement-operational-details\"> Repurchase Agreement Operational Details Page</a>.",
+   "lastUpdated": "2019-10-08 08:45:44",
+   "totalAmtSubmitted": 37500000000,
+   "totalAmtAccepted": 37500000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 31750000000,
+     "amtAccepted": 31750000000,
+     "percentHighRate": 1.81,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.801
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 0,
+     "amtAccepted": 0
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 5750000000,
+     "amtAccepted": 5750000000,
+     "percentHighRate": 1.81,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.802
+    }
+   ]
+  },
+  {
+   "operationId": "RP 100819 3",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-08",
+   "settlementDate": "2019-10-08",
+   "maturityDate": "2019-10-09",
+   "operationType": "Reverse Repo",
+   "operationMethod": "Fixed Rate",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "13:15",
+   "note": "",
+   "lastUpdated": "2019-10-08 13:15:26",
+   "participatingCpty": 3,
+   "acceptedCpty": 3,
+   "totalAmtSubmitted": 3976000000,
+   "totalAmtAccepted": 3976000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 3976000000,
+     "amtAccepted": 3976000000,
+     "percentAwardRate": 1.7
+    }
+   ],
+   "propositions": [
+    {
+     "counterpartyType": "bank",
+     "amtAccepted": 1000000
+    },
+    {
+     "counterpartyType": "gse",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "mmf",
+     "amtAccepted": 3975000000
+    },
+    {
+     "counterpartyType": "pd",
+     "amtAccepted": 0
+    }
+   ]
+  },
+  {
+   "operationId": "RP 100919 1",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-09",
+   "settlementDate": "2019-10-09",
+   "maturityDate": "2019-10-10",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "08:30",
+   "note": "See announcement in the <a href=\"https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements/repurchase-agreement-operational-details\"> Repurchase Agreement Operational Details Page</a>.",
+   "lastUpdated": "2019-10-09 08:31:50",
+   "totalAmtSubmitted": 30800000000,
+   "totalAmtAccepted": 30800000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 26250000000,
+     "amtAccepted": 26250000000,
+     "percentHighRate": 1.82,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.801
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 0,
+     "amtAccepted": 0
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 4550000000,
+     "amtAccepted": 4550000000,
+     "percentHighRate": 1.81,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.801
+    }
+   ]
+  },
+  {
+   "operationId": "RP 100919 2",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-09",
+   "settlementDate": "2019-10-09",
+   "maturityDate": "2019-10-10",
+   "operationType": "Reverse Repo",
+   "operationMethod": "Fixed Rate",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "13:15",
+   "note": "",
+   "lastUpdated": "2019-10-09 13:15:32",
+   "participatingCpty": 17,
+   "acceptedCpty": 17,
+   "totalAmtSubmitted": 1469000000,
+   "totalAmtAccepted": 1469000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 1469000000,
+     "amtAccepted": 1469000000,
+     "percentAwardRate": 1.7
+    }
+   ],
+   "propositions": [
+    {
+     "counterpartyType": "bank",
+     "amtAccepted": 2000000
+    },
+    {
+     "counterpartyType": "gse",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "mmf",
+     "amtAccepted": 1467000000
+    },
+    {
+     "counterpartyType": "pd",
+     "amtAccepted": 0
+    }
+   ]
+  },
+  {
+   "operationId": "RP 101019 1",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-10",
+   "settlementDate": "2019-10-10",
+   "maturityDate": "2019-10-24",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 14,
+   "term": "Term",
+   "closeTime": "08:15",
+   "note": "See announcement in the <a href=\"https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements/repurchase-agreement-operational-details\"> Repurchase Agreement Operational Details Page</a>.",
+   "lastUpdated": "2019-10-10 08:15:57",
+   "totalAmtSubmitted": 42600000000,
+   "totalAmtAccepted": 42600000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 30700000000,
+     "amtAccepted": 30700000000,
+     "percentHighRate": 1.86,
+     "percentLowRate": 1.84,
+     "percentStopOutRate": 1.84,
+     "percentWeightedAverageRate": 1.849
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 0,
+     "amtAccepted": 0
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 11900000000,
+     "amtAccepted": 11900000000,
+     "percentHighRate": 1.88,
+     "percentLowRate": 1.84,
+     "percentStopOutRate": 1.84,
+     "percentWeightedAverageRate": 1.848
+    }
+   ]
+  },
+  {
+   "operationId": "RP 101019 2",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-10",
+   "settlementDate": "2019-10-10",
+   "maturityDate": "2019-10-11",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "08:45",
+   "note": "See announcement in the <a href=\"https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements/repurchase-agreement-operational-details\"> Repurchase Agreement Operational Details Page</a>.",
+   "lastUpdated": "2019-10-10 08:45:52",
+   "totalAmtSubmitted": 45500000000,
+   "totalAmtAccepted": 45500000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 37600000000,
+     "amtAccepted": 37600000000,
+     "percentHighRate": 1.82,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.802
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 500000000,
+     "amtAccepted": 500000000,
+     "percentHighRate": 1.8,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.8
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 7400000000,
+     "amtAccepted": 7400000000,
+     "percentHighRate": 1.81,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.8
+    }
+   ]
+  },
+  {
+   "operationId": "RP 101019 3",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-10",
+   "settlementDate": "2019-10-10",
+   "maturityDate": "2019-10-11",
+   "operationType": "Reverse Repo",
+   "operationMethod": "Fixed Rate",
+   "settlementType": "Same Day",
+   "termCalenderDays": 1,
+   "term": "Overnight",
+   "closeTime": "13:15",
+   "note": "",
+   "lastUpdated": "2019-10-10 13:15:27",
+   "participatingCpty": 2,
+   "acceptedCpty": 2,
+   "totalAmtSubmitted": 1100000000,
+   "totalAmtAccepted": 1100000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 1100000000,
+     "amtAccepted": 1100000000,
+     "percentAwardRate": 1.7
+    }
+   ],
+   "propositions": [
+    {
+     "counterpartyType": "bank",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "gse",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "mmf",
+     "amtAccepted": 1100000000
+    },
+    {
+     "counterpartyType": "pd",
+     "amtAccepted": 0
+    }
+   ]
+  },
+  {
+   "operationId": "RP 101119 1",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-11",
+   "settlementDate": "2019-10-11",
+   "maturityDate": "2019-10-17",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 6,
+   "term": "Term",
+   "closeTime": "08:15",
+   "note": "See announcement in the <a href=\"https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements/repurchase-agreement-operational-details\"> Repurchase Agreement Operational Details Page</a>.",
+   "lastUpdated": "2019-10-11 08:15:42",
+   "totalAmtSubmitted": 21150000000,
+   "totalAmtAccepted": 21150000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 13150000000,
+     "amtAccepted": 13150000000,
+     "percentHighRate": 1.88,
+     "percentLowRate": 1.85,
+     "percentStopOutRate": 1.85,
+     "percentWeightedAverageRate": 1.861
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 0,
+     "amtAccepted": 0
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 8000000000,
+     "amtAccepted": 8000000000,
+     "percentHighRate": 1.89,
+     "percentLowRate": 1.85,
+     "percentStopOutRate": 1.85,
+     "percentWeightedAverageRate": 1.862
+    }
+   ]
+  },
+  {
+   "operationId": "RP 101119 2",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-11",
+   "settlementDate": "2019-10-11",
+   "maturityDate": "2019-10-15",
+   "operationType": "Repo",
+   "operationMethod": "Multiple Price",
+   "settlementType": "Same Day",
+   "termCalenderDays": 4,
+   "term": "Overnight",
+   "closeTime": "08:45",
+   "note": "See announcement in the <a href=\"https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements/repurchase-agreement-operational-details\"> Repurchase Agreement Operational Details Page</a>.",
+   "lastUpdated": "2019-10-11 08:45:46",
+   "totalAmtSubmitted": 61550000000,
+   "totalAmtAccepted": 61550000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 58350000000,
+     "amtAccepted": 58350000000,
+     "percentHighRate": 1.82,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.803
+    },
+    {
+     "securityType": "Agency",
+     "amtSubmitted": 0,
+     "amtAccepted": 0
+    },
+    {
+     "securityType": "Mortgage-Backed",
+     "amtSubmitted": 3200000000,
+     "amtAccepted": 3200000000,
+     "percentHighRate": 1.81,
+     "percentLowRate": 1.8,
+     "percentStopOutRate": 1.8,
+     "percentWeightedAverageRate": 1.802
+    }
+   ]
+  },
+  {
+   "operationId": "RP 101119 3",
+   "auctionStatus": "Results",
+   "operationDate": "2019-10-11",
+   "settlementDate": "2019-10-11",
+   "maturityDate": "2019-10-15",
+   "operationType": "Reverse Repo",
+   "operationMethod": "Fixed Rate",
+   "settlementType": "Same Day",
+   "termCalenderDays": 4,
+   "term": "Overnight",
+   "closeTime": "13:15",
+   "note": "",
+   "lastUpdated": "2019-10-11 13:15:42",
+   "participatingCpty": 3,
+   "acceptedCpty": 3,
+   "totalAmtSubmitted": 2950000000,
+   "totalAmtAccepted": 2950000000,
+   "details": [
+    {
+     "securityType": "Treasury",
+     "amtSubmitted": 2950000000,
+     "amtAccepted": 2950000000,
+     "percentAwardRate": 1.7
+    }
+   ],
+   "propositions": [
+    {
+     "counterpartyType": "bank",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "gse",
+     "amtAccepted": 0
+    },
+    {
+     "counterpartyType": "mmf",
+     "amtAccepted": 2950000000
+    },
+    {
+     "counterpartyType": "pd",
+     "amtAccepted": 0
+    }
+   ]
+  }
+ ]
+}
