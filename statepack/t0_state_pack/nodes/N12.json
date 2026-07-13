@@ -1,0 +1,852 @@
+{
+ "schema_version": "sept2019-v1",
+ "node_id": "N12",
+ "node_name": "Foreign Banking Organizations (US Branches and Agencies)",
+ "asof_target": "2019-09-13",
+ "ledger": [
+  {
+   "field": "cash_assets_foreign_related_institutions_sa",
+   "value": 545.9028,
+   "units": "USD_bn",
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/CASFRIW027SBOG"
+   ],
+   "notes": "H.8 'Cash assets' line for foreign-related institutions (FBO branches/agencies + Edge Act/agreement corps), seasonally adjusted, Wed level. Per node mission this line is 'mostly Fed balances' (see FFIEC triangulation below: ~93-94% of this line is reserve balances at the Fed). Pulled directly from FRED CSV (fredgraph.csv?id=CASFRIW027SBOG), not from HTML-page summarization -- see conflicts log for a discrepant HTML-derived read of the same underlying H.8 release."
+  },
+  {
+   "field": "cash_assets_foreign_related_institutions_sa",
+   "value": 561.7522,
+   "units": "USD_bn",
+   "asof": "2019-09-18",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/CASFRIW027SBOG"
+   ],
+   "notes": "Wed level during the stress week itself (SOFR/EFFR spike 9/16-9/18, Fed's first emergency repo operations 9/17-9/18). Rise vs 9/11 ($545.9bn -> $561.8bn) is consistent with the Fed's reserve-adding repo operations flowing partly through FBO branches, which are large repo counterparties."
+  },
+  {
+   "field": "cash_assets_foreign_related_institutions_nsa",
+   "value": 534.912,
+   "units": "USD_bn",
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/CASFRIW027NBOG"
+   ],
+   "notes": "Not-seasonally-adjusted counterpart of the SA series above. Provided for triangulation since NSA is closer to the literal balance-sheet snapshot for a single institution class in a short crisis window."
+  },
+  {
+   "field": "cash_assets_foreign_related_institutions_nsa",
+   "value": 548.636,
+   "units": "USD_bn",
+   "asof": "2019-09-18",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/CASFRIW027NBOG"
+   ],
+   "notes": "NSA counterpart for the stress-week Wednesday."
+  },
+  {
+   "field": "total_assets_us_branches_agencies_all_states",
+   "value": 2456.722,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/data/assetliab/assetsliab20190930.htm"
+   ],
+   "notes": "FFIEC 002 aggregate ('Table 4.30' structure release), all U.S. states. Published on/around 2019-09-27, i.e. within-window, but report date is the prior quarter-end (~1 quarter publication lag is standard for this release). Nearest quarter-end balance-sheet anchor available before t0."
+  },
+  {
+   "field": "total_assets_us_branches_agencies_all_states",
+   "value": 2444.633,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.federalreserve.gov/data/assetliab/assetsliab20191231.htm"
+   ],
+   "notes": "Same FFIEC 002 aggregate for the quarter-end that falls inside our simulation window (2019-09-30). NOT knowable until publication ~2019-12-31 (retrospective=True) -- flagging the ~3-month publication lag explicitly per vintage discipline, even though the report DATE is in-window."
+  },
+  {
+   "field": "cash_and_balances_due_from_depository_institutions_all_states",
+   "value": 553.632,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/data/assetliab/assetsliab20190930.htm"
+   ],
+   "notes": "FFIEC 002 'cash and balances due from depository institutions' line, all states. Used to triangulate the H.8 'cash assets' approximation."
+  },
+  {
+   "field": "cash_and_balances_due_from_depository_institutions_all_states",
+   "value": 536.58,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.federalreserve.gov/data/assetliab/assetsliab20191231.htm"
+   ],
+   "notes": "Publication lag ~3 months (available ~2019-12-31); report date is in-window quarter-end."
+  },
+  {
+   "field": "reserve_balances_with_federal_reserve_banks_all_states",
+   "value": 517.648,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/data/assetliab/assetsliab20190930.htm"
+   ],
+   "notes": "Exact 'balances maintained with Federal Reserve Banks' line item (FFIEC 002). Ratio to cash assets = 517.648/553.632 = 93.5%, supporting the mission's stated approximation that the H.8 cash-assets line for foreign-related institutions is 'mostly Fed balances.'"
+  },
+  {
+   "field": "reserve_balances_with_federal_reserve_banks_all_states",
+   "value": 501.241,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.federalreserve.gov/data/assetliab/assetsliab20191231.htm"
+   ],
+   "notes": "Ratio to cash assets = 501.241/536.580 = 93.4%, consistent with the June ratio. QoQ change vs 2019-06-30 is -3.17% (-$16.4bn), much smaller than the ~20% multi-year average quarter-end reserve contraction reported in the literature (see dist/conflicts) -- plausibly because the Fed's emergency reserve-adding repo operations (from 9/17 onward, extended through quarter-end) were actively offsetting the usual FBO quarter-end pull-back at this exact snapshot date. Publication lag: available ~2019-12-31 only (retrospective=True)."
+  },
+  {
+   "field": "net_due_to_related_depository_institutions_all_states",
+   "value": 456.278,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/data/assetliab/assetsliab20190930.htm"
+   ],
+   "notes": "Net amount branches/agencies owe to head office and other related foreign offices -- the internal parent-funding channel that competes with/complements fed-funds-market borrowing as a dollar-funding source."
+  },
+  {
+   "field": "net_due_to_related_depository_institutions_all_states",
+   "value": 465.472,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.federalreserve.gov/data/assetliab/assetsliab20191231.htm"
+   ],
+   "notes": "Rose modestly QoQ even as Fed-balances fell, consistent with parents leaning somewhat more on internal head-office funding vs external fed-funds borrowing into the stressed quarter-end. Retrospective (publication lag)."
+  },
+  {
+   "field": "effr_effective_fed_funds_rate",
+   "value": 2.14,
+   "units": "percent",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/EFFR"
+   ],
+   "notes": "t0 (Friday). EFFR-IOER spread = +4bp, consistent with the +2 to +6bp regime that had prevailed since spring 2019 (vs -12bp average 2009-2018, ~0bp Oct2018-Apr2019). Ordinary pre-stress trading day."
+  },
+  {
+   "field": "ioer_interest_on_excess_reserves",
+   "value": 2.1,
+   "units": "percent",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/IOER"
+   ],
+   "notes": "IOER as administered by the Fed; the rate FBOs earn on reserve balances, i.e. the arbitrage's revenue leg."
+  },
+  {
+   "field": "effr_minus_ioer_spread",
+   "value": 0.04,
+   "units": "percent",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/EFFR",
+    "https://fred.stlouisfed.org/series/IOER"
+   ],
+   "notes": "Computed spread (EFFR - IOER). This is the AGGREGATE volume-weighted-median spread across the whole heterogeneous fed-funds market, not the specific FHLB->FBO leg rate (see E05 edge notes -- the arbitrage-specific leg is believed to price below IOER even when the aggregate EFFR median prints above it)."
+  },
+  {
+   "field": "fed_funds_market_daily_volume",
+   "value": 53,
+   "units": "USD_bn",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/EFFRVOL"
+   ],
+   "notes": "Total FR2420-based daily fed funds volume underlying the EFFR calculation (all borrower/lender types, not FBO-only)."
+  },
+  {
+   "field": "effr_effective_fed_funds_rate",
+   "value": 2.25,
+   "units": "percent",
+   "asof": "2019-09-16",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://fred.stlouisfed.org/series/EFFR"
+   ],
+   "notes": "First stress day; EFFR jumped 11bp to the top of the 2.00-2.25% target range same day repo (SOFR) stress emerged. Spread to IOER widened to +15bp. Volume was actually the LOW of the week ($46bn) -- the stress shows up in RATE, not volume, consistent with an inelastic-supply / IOER-arbitrage-capacity-constraint story rather than a simple demand surge."
+  },
+  {
+   "field": "ioer_interest_on_excess_reserves",
+   "value": 2.1,
+   "units": "percent",
+   "asof": "2019-09-16",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://fred.stlouisfed.org/series/IOER"
+   ],
+   "notes": "IOER as administered by the Fed; the rate FBOs earn on reserve balances, i.e. the arbitrage's revenue leg."
+  },
+  {
+   "field": "effr_minus_ioer_spread",
+   "value": 0.15,
+   "units": "percent",
+   "asof": "2019-09-16",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://fred.stlouisfed.org/series/EFFR",
+    "https://fred.stlouisfed.org/series/IOER"
+   ],
+   "notes": "Computed spread (EFFR - IOER). This is the AGGREGATE volume-weighted-median spread across the whole heterogeneous fed-funds market, not the specific FHLB->FBO leg rate (see E05 edge notes -- the arbitrage-specific leg is believed to price below IOER even when the aggregate EFFR median prints above it)."
+  },
+  {
+   "field": "fed_funds_market_daily_volume",
+   "value": 46,
+   "units": "USD_bn",
+   "asof": "2019-09-16",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://fred.stlouisfed.org/series/EFFRVOL"
+   ],
+   "notes": "Total FR2420-based daily fed funds volume underlying the EFFR calculation (all borrower/lender types, not FBO-only)."
+  },
+  {
+   "field": "effr_effective_fed_funds_rate",
+   "value": 2.3,
+   "units": "percent",
+   "asof": "2019-09-17",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://fred.stlouisfed.org/series/EFFR"
+   ],
+   "notes": "Peak stress day. EFFR breached the top of the target range (2.30% vs 2.25% ceiling). NY Fed conducted its first overnight repo operation ($75bn) this morning."
+  },
+  {
+   "field": "ioer_interest_on_excess_reserves",
+   "value": 2.1,
+   "units": "percent",
+   "asof": "2019-09-17",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://fred.stlouisfed.org/series/IOER"
+   ],
+   "notes": "IOER as administered by the Fed; the rate FBOs earn on reserve balances, i.e. the arbitrage's revenue leg."
+  },
+  {
+   "field": "effr_minus_ioer_spread",
+   "value": 0.2,
+   "units": "percent",
+   "asof": "2019-09-17",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://fred.stlouisfed.org/series/EFFR",
+    "https://fred.stlouisfed.org/series/IOER"
+   ],
+   "notes": "Computed spread (EFFR - IOER). This is the AGGREGATE volume-weighted-median spread across the whole heterogeneous fed-funds market, not the specific FHLB->FBO leg rate (see E05 edge notes -- the arbitrage-specific leg is believed to price below IOER even when the aggregate EFFR median prints above it)."
+  },
+  {
+   "field": "fed_funds_market_daily_volume",
+   "value": 61,
+   "units": "USD_bn",
+   "asof": "2019-09-17",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://fred.stlouisfed.org/series/EFFRVOL"
+   ],
+   "notes": "Total FR2420-based daily fed funds volume underlying the EFFR calculation (all borrower/lender types, not FBO-only)."
+  },
+  {
+   "field": "effr_effective_fed_funds_rate",
+   "value": 1.9,
+   "units": "percent",
+   "asof": "2019-09-19",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://fred.stlouisfed.org/series/EFFR"
+   ],
+   "notes": "Day after FOMC (9/17-18 meeting): target range cut to 1.75-2.00%, and IOER cut by MORE than the 25bp target-range cut -- to 1.80%, i.e. 20bp below the new ceiling (vs 5bp below the old ceiling) -- an explicit technical recalibration intended to pull EFFR back away from the top of the range."
+  },
+  {
+   "field": "ioer_interest_on_excess_reserves",
+   "value": 1.8,
+   "units": "percent",
+   "asof": "2019-09-19",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://fred.stlouisfed.org/series/IOER"
+   ],
+   "notes": "IOER as administered by the Fed; the rate FBOs earn on reserve balances, i.e. the arbitrage's revenue leg."
+  },
+  {
+   "field": "effr_minus_ioer_spread",
+   "value": 0.1,
+   "units": "percent",
+   "asof": "2019-09-19",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://fred.stlouisfed.org/series/EFFR",
+    "https://fred.stlouisfed.org/series/IOER"
+   ],
+   "notes": "Computed spread (EFFR - IOER). This is the AGGREGATE volume-weighted-median spread across the whole heterogeneous fed-funds market, not the specific FHLB->FBO leg rate (see E05 edge notes -- the arbitrage-specific leg is believed to price below IOER even when the aggregate EFFR median prints above it)."
+  },
+  {
+   "field": "fed_funds_market_daily_volume",
+   "value": 59,
+   "units": "USD_bn",
+   "asof": "2019-09-19",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://fred.stlouisfed.org/series/EFFRVOL"
+   ],
+   "notes": "Total FR2420-based daily fed funds volume underlying the EFFR calculation (all borrower/lender types, not FBO-only)."
+  },
+  {
+   "field": "effr_effective_fed_funds_rate",
+   "value": 1.9,
+   "units": "percent",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://fred.stlouisfed.org/series/EFFR"
+   ],
+   "notes": "Quarter-end (and Japanese-bank fiscal-half-year-end). EFFR sits mid-range; volume $59bn is unremarkable, i.e. no obvious fed-funds-market volume collapse is visible in the aggregate EFFRVOL series on this date -- though this aggregate blends FBO borrowing with other segments, so it does not rule out an FBO-specific contraction netted against other flows (or against ongoing Fed term/overnight repo support)."
+  },
+  {
+   "field": "ioer_interest_on_excess_reserves",
+   "value": 1.8,
+   "units": "percent",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://fred.stlouisfed.org/series/IOER"
+   ],
+   "notes": "IOER as administered by the Fed; the rate FBOs earn on reserve balances, i.e. the arbitrage's revenue leg."
+  },
+  {
+   "field": "effr_minus_ioer_spread",
+   "value": 0.1,
+   "units": "percent",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://fred.stlouisfed.org/series/EFFR",
+    "https://fred.stlouisfed.org/series/IOER"
+   ],
+   "notes": "Computed spread (EFFR - IOER). This is the AGGREGATE volume-weighted-median spread across the whole heterogeneous fed-funds market, not the specific FHLB->FBO leg rate (see E05 edge notes -- the arbitrage-specific leg is believed to price below IOER even when the aggregate EFFR median prints above it)."
+  },
+  {
+   "field": "fed_funds_market_daily_volume",
+   "value": 59,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://fred.stlouisfed.org/series/EFFRVOL"
+   ],
+   "notes": "Total FR2420-based daily fed funds volume underlying the EFFR calculation (all borrower/lender types, not FBO-only)."
+  },
+  {
+   "field": "fbo_share_of_daily_fed_funds_borrowing_volume",
+   "value": null,
+   "units": "percent",
+   "asof": "2018-2019 (multi-year characterization, not a single-day point estimate)",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://libertystreeteconomics.newyorkfed.org/2023/10/whos-borrowing-and-lending-in-the-fed-funds-market-today/"
+   ],
+   "notes": "Literature range: FBO branches/agencies have borrowed ~$45-110bn/day since 2016, representing 65-95% of total daily fed-funds volume; the 2018-2019 sub-period sits at the higher end, roughly 85-95%. No single-day point value for 2019-09-13 specifically was found (open question). Value left null at the field level because it is a range/regime characterization, not a point estimate -- see notes and dist section for the quantified range."
+  },
+  {
+   "field": "implied_fbo_fed_funds_borrowing_volume_2019_09_13",
+   "value": 47.0,
+   "units": "USD_bn",
+   "asof": "2019-09-13",
+   "tier": 3,
+   "retrospective": true,
+   "sources": [
+    "https://fred.stlouisfed.org/series/EFFRVOL",
+    "https://libertystreeteconomics.newyorkfed.org/2023/10/whos-borrowing-and-lending-in-the-fed-funds-market-today/"
+   ],
+   "notes": "DERIVED, not directly observed: total EFFRVOL on 9/13 ($53bn, tier 1) x assumed FBO share for the 2018-2019 period (85-95%, tier 2 literature) = ~$45-50bn; midpoint reported. Falls within the mission's stated $40-60bn/day E05 range."
+  },
+  {
+   "field": "fbo_share_of_total_system_reserves",
+   "value": 38.0,
+   "units": "percent",
+   "asof": "2013-2025 average (not 2019-specific point value)",
+   "tier": 3,
+   "retrospective": true,
+   "sources": [
+    "https://libertystreeteconomics.newyorkfed.org/2025/06/reserves-and-where-to-find-them/"
+   ],
+   "notes": "'Branches of FBOs hold 38 percent of reserves on average since 2013' (vs. 57% for U.S. banks, <5% credit unions), per Liberty Street Economics (2025), which does not break this out for the single week of Sept 2019. Treated as an order-of-magnitude anchor for N12's share of E02 reserves, not a precise 2019-09-13 point estimate (open question)."
+  },
+  {
+   "field": "fbo_reserve_contraction_at_quarter_end_pct",
+   "value": 20.0,
+   "units": "percent",
+   "asof": "2013-2025 average pattern (not Sept-2019-specific)",
+   "tier": 3,
+   "retrospective": true,
+   "sources": [
+    "https://libertystreeteconomics.newyorkfed.org/2025/06/reserves-and-where-to-find-them/"
+   ],
+   "notes": "KEY BEHAVIORAL PARAMETER. 'Reserve levels at branches of FBOs are 20 percent lower at quarter end than their average level on all other days' (Liberty Street Economics, 2025), describing a multi-year pattern, not a Sept-2019-specific figure. This is the best available quantification of the 'quarter-end contraction propensity' called for in the node mission. Tension: the actual FFIEC data comparing 2019-06-30 to 2019-09-30 (see above) shows only a ~3.2% reserve decline, well below this 20% norm -- most plausibly because Fed reserve-injecting repo operations were active precisely at the 2019-09-30 snapshot, netting against the usual FBO pull-back (see conflicts). Model calibration should treat 20% as the UNCONSTRAINED contraction propensity absent offsetting central-bank liquidity injection, and treat Sept-2019 as a case where that propensity was likely present but partially masked in aggregate data."
+  },
+  {
+   "field": "us_branch_agency_lcr_requirement",
+   "value": null,
+   "units": "boolean/regulatory_status",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/supervisionreg/regional-and-small-foreign-banks.htm",
+    "https://www.federalreserve.gov/pubs/ifdp/2012/1064/revision/ifdp1064r.htm"
+   ],
+   "notes": "U.S. branches/agencies of FBOs are NOT subject to the standalone U.S. LCR rule (12 CFR 249) -- that rule binds bank holding companies / Intermediate Holding Companies (IHCs) of large FBOs (required since 2016 for FBOs with >=$50bn US non-branch assets) and their subsidiary depository institutions, not the uninsured branches/agencies themselves, which book the fed-funds/IOER arbitrage. This is a structural reason the arbitrage is available to branches at all. Value left null (qualitative/regulatory-status field, not numeric)."
+  },
+  {
+   "field": "geographic_concentration_ny_share_of_branch_agency_assets",
+   "value": 89.4,
+   "units": "percent",
+   "asof": "2019-06-30",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/data/assetliab/assetsliab20190930.htm"
+   ],
+   "notes": "Computed from FFIEC 002 aggregate: NY total assets $2,198,455mn / all-states total assets $2,456,722mn = 89.5%. (CA ~1.9%, IL ~3.6%, other states ~5% residual.) Branch/agency footprint is structurally very NY-concentrated and stable quarter to quarter, so this June-30 figure is used as a reasonable proxy for the 2019-09-13 asof."
+  }
+ ],
+ "dist": [
+  {
+   "dimension": "geographic_concentration_by_state",
+   "partitions": [
+    {
+     "partition": "New York",
+     "share_pct": 89.5
+    },
+    {
+     "partition": "Illinois",
+     "share_pct": 3.6
+    },
+    {
+     "partition": "California",
+     "share_pct": 1.9
+    },
+    {
+     "partition": "Other states",
+     "share_pct": 5.0
+    }
+   ],
+   "tier": 2,
+   "sources": [
+    "https://www.federalreserve.gov/data/assetliab/assetsliab20190930.htm"
+   ],
+   "notes": "FFIEC 002 aggregate, 2019-06-30 (180 filed reports: 117 offices in NY, 32 in CA, 8 in IL, remainder elsewhere). Structurally stable across quarters; used as proxy for asof_target."
+  },
+  {
+   "dimension": "parent_nationality_region_of_ff_arbitrage_activity",
+   "partitions": [
+    {
+     "partition": "Japan",
+     "share_pct": null,
+     "qualitative_rank": "large / dominant among individual jurisdictions"
+    },
+    {
+     "partition": "Europe (incl. UK, Eurozone, Switzerland)",
+     "share_pct": null,
+     "qualitative_rank": "large, collectively significant, esp. under SLR-driven quarter-end effects"
+    },
+    {
+     "partition": "Canada",
+     "share_pct": null,
+     "qualitative_rank": "meaningful, historically flagged in literature"
+    },
+    {
+     "partition": "Other (incl. Asia ex-Japan, other)",
+     "share_pct": null,
+     "qualitative_rank": "smaller residual"
+    }
+   ],
+   "tier": 4,
+   "sources": [
+    "https://libertystreeteconomics.newyorkfed.org/2013/12/whos-borrowing-in-the-fed-funds-market/"
+   ],
+   "notes": "Qualitative ranking only (JUDGMENT, tier 4): the foundational 2013 Liberty Street piece identifies European, Asian (notably Japanese), and Canadian banks as the historically dominant FBO borrower nationalities, but no source found gives a precise 2019 percentage breakdown by parent country. Precise 2019 split is an OPEN QUESTION. Japan is called out separately given the coincident Sept-30 fiscal-half-year-end overlay."
+  },
+  {
+   "dimension": "reserve_balance_level_mid_quarter_vs_quarter_end",
+   "partitions": [
+    {
+     "partition": "Mid-quarter (average of all non-quarter-end days)",
+     "index": 100.0
+    },
+    {
+     "partition": "Quarter-end snapshot",
+     "index": 80.0
+    }
+   ],
+   "tier": 3,
+   "sources": [
+    "https://libertystreeteconomics.newyorkfed.org/2025/06/reserves-and-where-to-find-them/"
+   ],
+   "notes": "Derived index from the '20 percent lower at quarter end' multi-year finding. This is the single most important distributional fact for simulating N12's elastic/contractionary behavior around 9/30. See ledger field fbo_reserve_contraction_at_quarter_end_pct and the calibration tension logged in conflicts."
+  }
+ ],
+ "edges": [
+  {
+   "edge_family": "E02",
+   "segment": null,
+   "from_class": "Foreign Banking Organizations (US branches/agencies)",
+   "to_class": "Federal Reserve (reserve accounts / IOER)",
+   "stock_value": 534.912,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": 2.1,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/CASFRIW027NBOG",
+    "https://www.federalreserve.gov/data/assetliab/assetsliab20190930.htm"
+   ],
+   "notes": "Proxied by H.8 'cash assets, foreign-related institutions' (NSA), which FFIEC 002 triangulation shows is ~93-94% actual reserve balances at the Fed (rest is vault cash / due-from-banks). rate_pct = IOER (the rate earned on this stock). tenor 'ON' reflects that IOER accrues on a daily/overnight balance-accrual convention rather than a discrete-maturity instrument. Companion 2019-09-18 value: $548.636bn (NSA) / $561.752bn (SA) -- see ledger.",
+   "from_class_canonical": "N12_fbo",
+   "to_class_canonical": "N10_fed"
+  },
+  {
+   "edge_family": "E02",
+   "segment": null,
+   "from_class": "Foreign Banking Organizations (US branches/agencies)",
+   "to_class": "Federal Reserve (reserve accounts / IOER)",
+   "stock_value": 548.636,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": 2.1,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-18",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://fred.stlouisfed.org/series/CASFRIW027NBOG"
+   ],
+   "notes": "Stress-week Wednesday value (post first Fed repo operations 9/17-9/18). Rate remained 2.10% through 9/18 (IOER cut to 1.80% did not take effect until 9/19). Marked retrospective because interpreting this print as 'the crisis response' requires hindsight; the raw number itself was of course observable in real time via bank internal treasury systems (only the H.8 public release lagged to 9/27).",
+   "from_class_canonical": "N12_fbo",
+   "to_class_canonical": "N10_fed"
+  },
+  {
+   "edge_family": "E05",
+   "segment": "fed_funds",
+   "from_class": "Federal Home Loan Banks (FHLB System)",
+   "to_class": "Foreign Banking Organizations (US branches/agencies)",
+   "stock_value": 47.0,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": 2.08,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-13",
+   "tier": 3,
+   "retrospective": true,
+   "sources": [
+    "https://fred.stlouisfed.org/series/EFFRVOL",
+    "https://libertystreeteconomics.newyorkfed.org/2023/10/whos-borrowing-and-lending-in-the-fed-funds-market-today/",
+    "https://libertystreeteconomics.newyorkfed.org/2013/12/whos-borrowing-in-the-fed-funds-market/"
+   ],
+   "notes": "stock_value is DERIVED (tier 3): total fed funds market volume on 9/13 was $53bn (EFFRVOL, tier 1); FBOs are documented as 85-95% of borrowing volume in the 2018-2019 period (tier 2 literature), implying ~$45-50bn (midpoint $47bn) of FHLB->FBO-type borrowing. rate_pct 2.08 is a JUDGMENT estimate ('IOER minus a few bp', per mission and per mechanism literature: FHLBs are not IOER-eligible and are price-insensitive marginal suppliers, so the FHLB->FBO leg is believed to clear slightly BELOW IOER (2.10%) even on days -- like 9/13 -- when the aggregate volume-weighted EFFR median printed slightly ABOVE IOER (2.14%) due to other, non-arbitrage segments of the heterogeneous fed-funds market. No source directly observed/reported the FHLB-FBO-specific rate for this date; flagged as an open question.",
+   "from_class_canonical": "N11_banks",
+   "to_class_canonical": "N12_fbo"
+  },
+  {
+   "edge_family": "E05",
+   "segment": "fed_funds",
+   "from_class": "Federal Home Loan Banks (FHLB System)",
+   "to_class": "Foreign Banking Organizations (US branches/agencies)",
+   "stock_value": null,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 4,
+   "retrospective": true,
+   "sources": [
+    "https://www.federalreserve.gov/econres/notes/feds-notes/what-happens-on-quarter-ends-in-the-repo-market-20250606.html"
+   ],
+   "notes": "Quarter-end value intentionally left null: no direct FBO-specific fed-funds borrowing figure for 2019-09-30 was found. Literature (Fed FEDS Note 2025) indicates repo/FF-adjacent borrowing by 'a few large foreign dealers' is the main driver of quarter-end contractions generally, and that rate/quantity dislocations at quarter-ends 'grew noticeably larger in late 2018 through September 2019 before diminishing as the Federal Reserve injected reserves' -- but gives no 2019-09-30-specific number. Apply the fbo_reserve_contraction_at_quarter_end_pct (~20%, tier 3) ledger parameter as the best available behavioral proxy, net against the offsetting effect of active Fed repo operations at this exact date (see conflicts).",
+   "from_class_canonical": "N11_banks",
+   "to_class_canonical": "N12_fbo"
+  }
+ ],
+ "charter_md": "# N12 Charter -- Foreign Banking Organizations (US Branches and Agencies)\n\n## Who they are\n\nU.S. branches and agencies of foreign banking organizations (FBOs) are uninsured, non-separately-capitalized U.S. offices of foreign parent banks, operating under the International Banking Act and Federal Reserve Regulation K. Aggregate branch/agency activity is overwhelmingly concentrated in New York (~89-90% of total assets per FFIEC 002 filings), with small secondary clusters in California and Illinois. Critically, the branches/agencies themselves -- as distinct from the Intermediate Holding Companies (IHCs) that large FBOs have been required to form since 2016 -- are NOT subject to the standalone U.S. Liquidity Coverage Ratio rule, and the large majority are not FDIC members, so they pay no deposit-insurance assessment. Both facts are structurally load-bearing for the arbitrage described below.\n\n## The arbitrage economics\n\nN12 is, at its core, a pure spread player. The mechanic: borrow unsecured overnight fed funds, predominantly from Federal Home Loan Banks (FHLBs), which are not IOER/IORB-eligible and therefore act as price-insensitive marginal cash suppliers willing to lend at rates that can sit below the rate paid on reserves; then redeposit the proceeds as excess reserves at the Federal Reserve, earning IOER (2.10% as of 2019-09-13). Because branches carry none of the FDIC assessment drag that a domestic insured bank must overcome before the same trade is profitable, FBOs remain profitable arbitrageurs at tighter EFFR-IOER spreads than domestic banks can tolerate -- which is precisely why FBO branches/agencies have come to dominate fed-funds BORROWING (literature: ~65-95% of daily volume since 2016, clustering at the high end, ~85-95%, in 2018-2019), while remaining a comparatively low share of fed-funds LENDING. The trade is essentially riskless and balance-sheet-light (overnight asset funded by overnight liability, both against/with the Fed system), so the binding constraint is not risk capital but balance-sheet/leverage-ratio \"footprint,\" which is exactly what gets managed around reporting dates.\n\n## Elasticity and quarter-end contraction\n\nThe arbitrage is elastic in two distinct senses. First, spread elasticity: volumes should expand or contract with the EFFR-IOER spread (wider spread => more attractive => more borrowing, up to the limits of FHLB supply and branch balance-sheet headroom); Liberty Street Economics research finds a strong negative correlation between FBO reserve levels and the EFFR-IOER spread. Second, and more important for this simulation, reporting-date elasticity: many FBO parents (especially European banks) compute their home-country Basel III leverage ratio (SLR-equivalent) on a PERIOD-END snapshot rather than the period-AVERAGE convention used by U.S. banks. This asymmetry gives European-parented branches a strong incentive to shrink their U.S. balance sheet -- including unwinding fed-funds arbitrage positions and reserve balances -- right at quarter-end, then rebuild immediately after. Japanese banks carry an additional, coincident incentive: 2019-09-30 is also their fiscal half-year-end, layering a second, home-country balance-sheet-cosmetics motive onto the same calendar date. The best available quantification of this behavioral parameter is Liberty Street Economics' finding that FBO reserve levels run ~20% lower at quarter-end than their average level on all other days (multi-year pattern, not Sept-2019-specific).\n\n## Calibration notes\n\n- H.8/FRED cash assets (proxy for reserves): $534.9bn (9/11, NSA) -> $548.6bn (9/18, NSA), i.e. reserves at FBOs actually ROSE into the stress week, consistent with the Fed's emergency repo operations (from 9/17) flowing partly through this sector, not a stress-driven pullback.\n- FFIEC 002 exact reserve-balance line confirms cash-assets-is-mostly-reserves: 93.4-93.5% ratio at both 2019-06-30 and 2019-09-30.\n- IMPORTANT TENSION: FFIEC data shows only a ~3.2% QoQ reserve decline from 2019-06-30 to 2019-09-30, far below the ~20% \"typical\" quarter-end contraction. Read this as two forces netting against each other at this specific quarter-end -- the usual FBO window-dressing pull-back, versus the Fed's active reserve-injecting repo program that happened to span exactly this quarter-end -- rather than evidence the 20% parameter is wrong. A simulation should model these as separate additive forces, not a single collapsed coefficient.\n- The FHLB->FBO leg rate (E05) is believed to run a few bp below IOER even on days the aggregate EFFR prints above IOER (as on 9/13: EFFR 2.14% vs IOER 2.10%), because EFFR is a volume-weighted median across a much more heterogeneous market than the pure arbitrage leg. No source was found directly observing the FHLB-FBO-specific rate; this is carried as a tier-3 judgment estimate (~2.08%).\n- FBO share of total system reserves (~38% average since 2013) and of daily fed-funds borrowing (~85-95% in 2018-2019) are both multi-year averages, not 2019-09-13 point estimates; treat as order-of-magnitude anchors.\n",
+ "outlook_md": "# N12 Outlook -- as of 2019-09-13 (Friday close), forward-looking only\n\nThis outlook reflects only what a well-informed money-market participant could know or reasonably anticipate at the close of business Friday, 2019-09-13. It does NOT reflect the mid-September stress episode, the Fed's emergency repo operations, or the 2019-09-19 IOER recalibration, none of which had occurred yet.\n\n## Policy backdrop known as of 9/13\n- The FOMC cut the target range to 2.00-2.25% on 2019-07-31 and set IOER at 2.10% (5bp below the top of the range) at that meeting -- both are current, known settings.\n- A regularly scheduled FOMC meeting is on the calendar for 2019-09-17 to 2019-09-18, with market pricing implying a further 25bp cut is likely. Any such cut, and any accompanying technical adjustment to IOER, is anticipated in direction but not yet realized.\n- The EFFR-IOER spread has been running consistently positive (roughly +2 to +6bp) since spring 2019, a reversal from the near-zero/negative spreads that prevailed for most of the post-crisis decade. This is a live topic of market and Fed commentary: a positive spread narrows the arbitrage's per-dollar profitability versus the near-zero-spread years, but FBO borrowing volumes have if anything stayed elevated, suggesting FHLB supply and balance-sheet capacity, not spread economics alone, may be the binding constraint.\n\n## Calendar-driven pressure points already on every money-desk's calendar\n- Mid-September combines a corporate quarterly estimated-tax due date with a mid-month Treasury coupon settlement -- a combination well understood in advance by dealers and the Fed as a seasonally high reserve-and-liquidity-draining window (funds move from bank reserve accounts into the Treasury General Account). This is calendar-driven and fully anticipated as of 9/13, though the exact magnitude of any rate response on the day is not.\n- 2019-09-30 is the calendar quarter-end. Quarter-end fed-funds/repo-market contraction by foreign dealers and banks -- driven by European-style period-end (vs. U.S. period-average) leverage-ratio reporting -- is an established, pre-existing pattern in the literature and market practice predating this window; it is reasonable to expect some contraction into 9/30 \"as usual.\" For Japanese-parented branches specifically, 9/30 is also their fiscal half-year-end, an additional, independently-calendared reporting date layered on top of the regulatory quarter-end.\n- Aggregate reserve levels in the banking system have been on a multi-year declining trend following balance-sheet normalization; this has been a background topic of Fed and market discussion (concern about where the \"ample reserves\" floor sits) for some time, independent of any September-specific event.\n\n## N12-specific expectations as of 9/13\n- Absent new information, the base case is \"business as usual\": FBO branches continue borrowing fed funds from FHLBs and parking the proceeds at IOER at close to current volumes, subject to the ordinary spread economics described above.\n- The known 9/30 quarter-end (and, for Japanese banks, fiscal half-year-end) should be expected to produce the ordinary seasonal pull-back in FBO balance-sheet footprint as that date approaches, consistent with well-established prior-year patterns, with an unwind/rebuild shortly after.\n- No acute funding stress, EFFR breach of the target range, or emergency central-bank operation is anticipated as of Friday close; money markets are trading in an orderly fashion.\n",
+ "relationship_memos": [
+  {
+   "counterparty": "Federal Home Loan Banks (FHLB System)",
+   "memo_md": "FHLBs are N12's dominant fed-funds counterparty on the LENDING side and the counterparty that makes the arbitrage possible in the first place: as GSEs, they are not eligible to earn IOER/IORB on balances at the Fed, so they have a structural incentive to lend surplus overnight cash into the fed-funds market rather than hold it idle, even at rates that sit below IOER. This price-insensitivity is what lets FBO branches borrow at a rate cheap enough (believed to be a few bp below IOER) to profit net of zero credit/duration risk. FHLBs are also the single largest source of dollar advances/liquidity to member banks and a major secured (repo) cash lender; in the September 2019 episode, FHLB behavior on the LENDING side of both fed funds and repo (e.g., delays in re-deploying cash following large wire outflows to Treasury around the tax date) is flagged in post-mortems as a contributing supply-side friction. The E05 edge (FHLB -> FBO, fed funds) is the core relationship for this node's charter."
+  },
+  {
+   "counterparty": "Federal Reserve (System Open Market Account / Reserve Accounts, IOER-IORB)",
+   "memo_md": "The Fed is N12's counterparty on the asset side of the arbitrage (E02: reserve balances) and the administrator of the rate that makes the trade profitable (IOER, 2.10% as of 2019-09-13). The Fed is also, mechanically, the ultimate source of the reserves that flow to N12 during the stress response: emergency overnight repo operations beginning 2019-09-17 (initially $75bn) injected reserves into primary dealers, some of which is intermediated onward and shows up partly in FBO branch cash-asset/reserve balances (H.8 data shows a rise from $534.9bn on 9/11 to $548.6bn on 9/18, NSA). On 2019-09-19 the Fed cut IOER to 1.80% -- a 30bp cut versus the prior level, MORE than the accompanying 25bp target-range cut -- specifically to widen the gap between IOER and the top of the new target range and reduce the risk of EFFR pressing the ceiling again. This is a direct, mechanical lever on N12's arbitrage revenue."
+  },
+  {
+   "counterparty": "Parent bank / foreign head office",
+   "memo_md": "The branch/agency's 'net due to related depository institutions' balance (~$456-465bn, FFIEC 002, mid/late-2019) represents the internal parent-funding channel -- an alternative or complement to external fed-funds borrowing as a dollar-funding source for the U.S. office. More importantly for this node's charter, the parent's home-country prudential regulator sets the reporting-date incentives that drive N12's quarter-end behavior: for European-parented branches in particular, the parent computes its Basel III (SLR-equivalent) leverage ratio on a PERIOD-END snapshot, giving group treasury a direct incentive to instruct the U.S. branch treasury desk to shrink its balance sheet (including unwinding fed-funds/reserve positions) right at quarter-end. For Japanese-parented branches, the parent's fiscal half-year-end (also 2019-09-30) layers on an additional, separately-motivated balance-sheet-cosmetics incentive on the same date."
+  },
+  {
+   "counterparty": "U.S. host supervisors (Federal Reserve / OCC under the IBA / Regulation K)",
+   "memo_md": "Branches and agencies operate under a lighter-touch U.S. liquidity-regulation regime than domestically chartered banks or FBOs' mandatory Intermediate Holding Companies: they are not bound by the standalone U.S. LCR rule, and (being uninsured in the large majority of cases) pay no FDIC assessment. This asymmetric regulatory treatment relative to domestic banks is a structural, not incidental, reason FBO branches are the marginal profitable borrower in the fed-funds/IOER arbitrage. Host supervision is real (safety-and-soundness, Reg K reporting) but does not impose the same liquidity-buffer or deposit-insurance cost drag that shapes domestic banks' economics in this market."
+  }
+ ],
+ "intraday_clock": [
+  {
+   "time_et": "07:00",
+   "event": "Overnight/Asia-Europe parent head-office funding updates received; branch treasury reconciles overnight book and reviews reserve balance vs. internal target ahead of the U.S. trading day."
+  },
+  {
+   "time_et": "08:00",
+   "event": "Fed funds market opens for active trading; FBO branch desks begin bidding for FHLB and other price-insensitive lenders' overnight cash."
+  },
+  {
+   "time_et": "09:00",
+   "event": "NY Fed publishes prior business day's EFFR (volume-weighted median) and EFFRVOL (total volume) based on FR2420 submissions."
+  },
+  {
+   "time_et": "09:00-11:00",
+   "event": "Heaviest window for FHLB -> FBO fed-funds trading as GSE cash managers place large overnight balances; this is the core window in which the IOER arbitrage trade is put on for the day."
+  },
+  {
+   "time_et": "11:00-14:00",
+   "event": "Continued fed-funds and repo trading; SOMA/Desk operations (including, from 9/17 onward, emergency overnight and term repo operations) are conducted and settled in this window."
+  },
+  {
+   "time_et": "15:00",
+   "event": "Fed funds trading activity thins out as most desks finalize overnight funding needs; end-of-day reserve position management begins."
+  },
+  {
+   "time_et": "16:00-18:00",
+   "event": "Branch treasury finalizes end-of-day reserve balance, which is the balance on which IOER/IORB is credited; positions vs. internal/parent balance-sheet targets are squared."
+  },
+  {
+   "time_et": "18:30",
+   "event": "Fedwire Funds Service standard close (subject to extension during acute stress, as was discussed/occurred during the 9/16-9/20 stress window)."
+  },
+  {
+   "time_et": "T-3 to T-1 before quarter-end",
+   "event": "FBO branches (esp. European-parented) begin drawing down fed-funds borrowing and reserve balances to present a leaner period-end snapshot for parent Basel III (SLR-equivalent) leverage-ratio reporting; Japanese-parented branches have an additional, coincident fiscal-half-year-end incentive on 9/30 specifically."
+  },
+  {
+   "time_et": "T+1 to T+3 after quarter-end",
+   "event": "Positions typically rebuilt back toward normal run-rate as the reporting-date incentive passes, per the literature's 'unwind and rebuild' characterization of window-dressing behavior."
+  }
+ ],
+ "validation_anchors": [
+  {
+   "metric": "FBO (foreign-related institutions) cash assets, H.8",
+   "expected": "several hundred USD_bn, ~$500-700bn zone in 2019",
+   "date": "2019-09-18",
+   "sources": [
+    "https://fred.stlouisfed.org/series/CASFRIW027SBOG",
+    "https://fred.stlouisfed.org/series/CASFRIW027NBOG"
+   ]
+  },
+  {
+   "metric": "Total fed funds market daily volume",
+   "expected": "~$60-80bn/day, FBOs the dominant borrowers",
+   "date": "2019-09-13",
+   "sources": [
+    "https://fred.stlouisfed.org/series/EFFRVOL",
+    "https://libertystreeteconomics.newyorkfed.org/2023/10/whos-borrowing-and-lending-in-the-fed-funds-market-today/"
+   ]
+  },
+  {
+   "metric": "FBO share of daily fed funds borrowing volume",
+   "expected": "65-95% since 2016; cluster 85-95% in 2018-2019",
+   "date": "2019 (period characterization)",
+   "sources": [
+    "https://libertystreeteconomics.newyorkfed.org/2023/10/whos-borrowing-and-lending-in-the-fed-funds-market-today/"
+   ]
+  }
+ ],
+ "open_questions": [
+  "Precise nationality/parent-country breakdown (Japan vs. Europe vs. Canada vs. other) of FBO fed-funds arbitrage borrowing specifically in Sept 2019 -- only qualitative rankings were found, no percentage split.",
+  "Directly observed FHLB->FBO fed-funds rate (as opposed to the aggregate volume-weighted EFFR) for 2019-09-13 or nearby dates -- not found; the E05 edge rate (~2.08%) is a tier-3 judgment estimate inferred from mechanism literature, not a direct observation.",
+  "A 2019-09-30-specific (rather than multi-year-average) quantification of FBO quarter-end fed-funds/reserve contraction -- not found. The FFIEC June-30-vs-Sept-30 comparison is confounded by the Fed's simultaneous emergency repo operations (see conflicts).",
+  "A single-week point estimate (rather than a 2013-2025 average) of FBO share of total system reserves as of Sept 2019.",
+  "Any source directly quantifying the Sept 30, 2019 Japanese fiscal-half-year-end effect specifically (as distinct from the general, undated literature on Japanese banks' dollar funding reliance).",
+  "Independent verification of the BIS/CGFS-style window-dressing figures ($35bn to >$145bn year-end euro-area repo contraction growth since 2015; ~12.5% pre-quarter-end repo volume decline) -- sourced only from a search-result snippet; direct PDF fetch of the underlying Basel Committee working paper (wp42.pdf) failed to yield legible text for independent confirmation."
+ ],
+ "conflicts": [
+  "H.8 cash-assets figures for foreign-related institutions obtained via WebFetch summarization of the HTML release page (federalreserve.gov/releases/h8/20190927/default.htm) -- $545.4bn for week-ending 9/18/2019 and $525.4bn for week-ending 9/11/2019 -- DISAGREE with the authoritative FRED CSV pull of the same underlying H.8 series (CASFRIW027SBOG, seasonally adjusted: $545.9bn for 9/11, $561.8bn for 9/18; CASFRIW027NBOG, not seasonally adjusted: $534.9bn for 9/11, $548.6bn for 9/18). The FRED CSV values are treated as authoritative in this state pack (direct machine-parsed numeric series vs. small-model HTML-table summarization, which is prone to row/column misalignment -- note the HTML-derived 9/18 figure, $545.4bn, is suspiciously close to FRED's 9/11 SA figure, $545.9bn, suggesting a probable one-week misread). The HTML-page-derived numbers were NOT used in the ledger.",
+  "FFIEC 002 aggregate shows only a ~3.2% QoQ decline in 'balances with Federal Reserve Banks' from 2019-06-30 ($517.6bn) to 2019-09-30 ($501.2bn) for U.S. branches/agencies of foreign banks, substantially smaller than the ~20% multi-year-average quarter-end contraction reported by Liberty Street Economics (2025). This is logged as a calibration tension, not a data error: the Fed's emergency reserve-adding repo operations were active precisely across the 2019-09-30 snapshot (operations announced 9/20 to span the quarter-end, continuing into October), plausibly offsetting/masking the 'usual' FBO quarter-end pull-back at this specific date. The simulation should likely model the ~20% contraction propensity and the Fed's liquidity-injection response as two separate, netting forces rather than expecting the net FFIEC figure to reveal the 'pure' contraction propensity."
+ ],
+ "sources_master": [
+  {
+   "title": "Cash Assets, Foreign-Related Institutions (CASFRIW027SBOG), seasonally adjusted",
+   "url": "https://fred.stlouisfed.org/series/CASFRIW027SBOG",
+   "publisher": "FRED / Federal Reserve Board (H.8 release)",
+   "used_for": "Primary cash-assets (reserves proxy) time series, SA, 9/11 and 9/18/2019."
+  },
+  {
+   "title": "Cash Assets, Foreign-Related Institutions (CASFRIW027NBOG), not seasonally adjusted",
+   "url": "https://fred.stlouisfed.org/series/CASFRIW027NBOG",
+   "publisher": "FRED / Federal Reserve Board (H.8 release)",
+   "used_for": "Cash-assets time series, NSA, used as primary E02 stock value."
+  },
+  {
+   "title": "Assets and Liabilities of Commercial Banks in the United States - H.8, Sept 27 2019 release",
+   "url": "https://www.federalreserve.gov/releases/h8/20190927/default.htm",
+   "publisher": "Federal Reserve Board",
+   "used_for": "Underlying H.8 release; HTML-summarized figures found to conflict with FRED CSV pull -- see conflicts log."
+  },
+  {
+   "title": "Effective Federal Funds Rate (EFFR)",
+   "url": "https://fred.stlouisfed.org/series/EFFR",
+   "publisher": "FRED / Federal Reserve Bank of New York",
+   "used_for": "Daily EFFR levels, Sept-Oct 2019, incl. 9/13 baseline and 9/16-9/17 spike."
+  },
+  {
+   "title": "Interest Rate on Excess Reserves (IOER Rate)",
+   "url": "https://fred.stlouisfed.org/series/IOER",
+   "publisher": "FRED / Federal Reserve Board",
+   "used_for": "Daily IOER levels; confirms 2.10% as of 9/13/2019 and cut to 1.80% on 9/19/2019."
+  },
+  {
+   "title": "Effective Federal Funds Volume (EFFRVOL)",
+   "url": "https://fred.stlouisfed.org/series/EFFRVOL",
+   "publisher": "FRED / Federal Reserve Bank of New York (FR2420-based)",
+   "used_for": "Total daily fed funds market volume, used to derive implied FBO borrowing volume."
+  },
+  {
+   "title": "Assets and Liabilities of U.S. Branches and Agencies of Foreign Banks (report date 2019-06-30)",
+   "url": "https://www.federalreserve.gov/data/assetliab/assetsliab20190930.htm",
+   "publisher": "Federal Reserve Board (FFIEC 002 aggregate)",
+   "used_for": "Exact reserve balances, total assets, net-due-to-head-office, and NY/CA/IL geographic concentration for the quarter before t0."
+  },
+  {
+   "title": "Assets and Liabilities of U.S. Branches and Agencies of Foreign Banks (report date 2019-09-30)",
+   "url": "https://www.federalreserve.gov/data/assetliab/assetsliab20191231.htm",
+   "publisher": "Federal Reserve Board (FFIEC 002 aggregate)",
+   "used_for": "Quarter-end (2019-09-30) reserve balances and total assets, for QoQ quarter-end-contraction comparison; publication lag makes this retrospective."
+  },
+  {
+   "title": "What Happened in Money Markets in September 2019?",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
+   "publisher": "Federal Reserve Board, FEDS Notes",
+   "used_for": "Corroboration of EFFR path and IOER cut narrative around 9/16-9/19."
+  },
+  {
+   "title": "September stress in dollar repo markets: passing or structural?",
+   "url": "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
+   "publisher": "Bank for International Settlements, BIS Quarterly Review Dec 2019",
+   "used_for": "Structural background (TGA drain, big-four-bank marginal-lender dynamics); did not directly address FBO/IOER arbitrage."
+  },
+  {
+   "title": "Who's Borrowing in the Fed Funds Market?",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2013/12/whos-borrowing-in-the-fed-funds-market/",
+   "publisher": "Federal Reserve Bank of New York, Liberty Street Economics",
+   "used_for": "Foundational mechanism: FHLBs as price-insensitive lenders, FBOs (European/Asian/Canadian) as dominant borrowers; predates the window so treated as non-retrospective background."
+  },
+  {
+   "title": "Who's Borrowing and Lending in the Fed Funds Market Today?",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2023/10/whos-borrowing-and-lending-in-the-fed-funds-market-today/",
+   "publisher": "Federal Reserve Bank of New York, Liberty Street Economics",
+   "used_for": "FBO share of daily FF borrowing volume ($45-110bn/day, 65-95%, higher in 2018-2019); FDIC-assessment and leverage-ratio mechanism explanation."
+  },
+  {
+   "title": "Foreign Banking Organizations in the United States and the Price of Dollar Liquidity",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2023/01/foreign-banking-organizations-in-the-united-states-and-the-price-of-dollar-liquidity/",
+   "publisher": "Federal Reserve Bank of New York, Liberty Street Economics",
+   "used_for": "FBOs 'under-drained' reserves by ~$20bn on 9/16/2019; negative correlation between FBO reserves and EFFR-IOER spread."
+  },
+  {
+   "title": "Reserves and Where to Find Them",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2025/06/reserves-and-where-to-find-them/",
+   "publisher": "Federal Reserve Bank of New York, Liberty Street Economics",
+   "used_for": "FBO share of total system reserves (~38% average since 2013); the key '20% lower at quarter-end' quantification."
+  },
+  {
+   "title": "What Happens on Quarter-Ends in the Repo Market",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/what-happens-on-quarter-ends-in-the-repo-market-20250606.html",
+   "publisher": "Federal Reserve Board, FEDS Notes",
+   "used_for": "European period-end vs. U.S. period-average SLR/leverage-ratio mechanism; confirmation that quarter-end rate jumps grew larger through Sept 2019 before Fed reserve injections diminished them."
+  },
+  {
+   "title": "September 2019 events in the U.S. repo market",
+   "url": "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market",
+   "publisher": "Wikipedia",
+   "used_for": "Tier-4 cross-check only, general timeline/SOFR magnitude background."
+  },
+  {
+   "title": "Regional Banks and Foreign Banks with U.S. Assets < $100 Billion / Foreign Banks in the U.S.: A Primer",
+   "url": "https://www.federalreserve.gov/pubs/ifdp/2012/1064/revision/ifdp1064r.htm",
+   "publisher": "Federal Reserve Board",
+   "used_for": "Regulatory-status background: IHC threshold, LCR applicability distinction between IHCs and branches/agencies."
+  },
+  {
+   "title": "Banks' window-dressing (BCBS Working Paper 42)",
+   "url": "https://www.bis.org/bcbs/publ/wp42.pdf",
+   "publisher": "Basel Committee on Banking Supervision, BIS",
+   "used_for": "Attempted verification of euro-area year-end repo contraction figures ($35bn->$145bn+); PDF extraction failed to yield legible text -- figures carried only via search-snippet, flagged tier 3 / open question."
+  }
+ ]
+}

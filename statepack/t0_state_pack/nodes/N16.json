@@ -1,0 +1,633 @@
+{
+ "schema_version": "sept2019-v1",
+ "node_id": "N16",
+ "node_name": "GSE morning cash pools (Fannie Mae / Freddie Mac P&I float)",
+ "asof_target": "2019-09-13",
+ "ledger": [
+  {
+   "field": "fnma_cash_and_cash_equivalents",
+   "value": 30.791,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000254/fanniemaeq20630201910q.htm"
+   ],
+   "notes": "Fannie Mae Condensed Consolidated Balance Sheet, Q2 2019 10-Q, line 'Cash and cash equivalents'. Read directly off the primary filing (downloaded and parsed locally)."
+  },
+  {
+   "field": "fnma_cash_and_cash_equivalents",
+   "value": 22.592,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000385/fanniemaeq30930201910q.htm"
+   ],
+   "notes": "Fannie Mae Condensed Consolidated Balance Sheet, Q3 2019 10-Q, line 'Cash and cash equivalents'. Filed ~Nov 2019, so this is a retrospective (post-t0) data point bracketing the other side of t0."
+  },
+  {
+   "field": "fnma_restricted_cash",
+   "value": 30.179,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000254/fanniemaeq20630201910q.htm"
+   ],
+   "notes": "Fannie Mae balance sheet 'Restricted cash' line; parenthetical discloses $24.765bn of the $30.179bn is 'related to consolidated trusts' -- i.e. principal-and-interest cash collected from servicers on behalf of MBS certificateholders, held pending remittance. This IS the P&I float this node is chartered to manage; the remaining ~$5.4bn is other restricted cash (not trust P&I). Only ~18% of Fannie's 'restricted cash' caption is free/available cash; the rest is beneficially owned by MBS investors and not part of Fannie's own investable liquidity."
+  },
+  {
+   "field": "fnma_restricted_cash",
+   "value": 41.906,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000385/fanniemaeq30930201910q.htm"
+   ],
+   "notes": "Q3 2019 10-Q; $35.496bn of the $41.906bn is trust-related P&I float (up from $24.765bn at 6/30/2019 -- a ~43% increase quarter over quarter). Retrospective relative to t0."
+  },
+  {
+   "field": "fnma_fedfunds_sold_and_resale_agreements",
+   "value": 19.562,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000254/fanniemaeq20630201910q.htm"
+   ],
+   "notes": "Fannie Mae balance sheet line 'Federal funds sold and securities purchased under agreements to resell or similar arrangements' -- the THE money-market cash-placement line named in the node brief. Note: this single caption commingles unsecured fed funds sold and secured resale agreements; the 10-Q does not disclose the split (see open_questions/conflicts). Per Liberty Street Economics (2013), Fannie Mae exited direct fed-funds-market lending by ~2011-2012, so the economically dominant component of this line by 2019 is almost certainly secured resale agreements (repo), not fed funds -- the caption wording appears to be legacy boilerplate."
+  },
+  {
+   "field": "fnma_fedfunds_sold_and_resale_agreements",
+   "value": 23.176,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000385/fanniemaeq30930201910q.htm"
+   ],
+   "notes": "Q3 2019 10-Q; up from $19.562bn at 6/30/2019. Retrospective relative to t0."
+  },
+  {
+   "field": "fmcc_cash_and_cash_equivalents",
+   "value": 3.427,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000054/a20192q10q.htm"
+   ],
+   "notes": "Freddie Mac Condensed Consolidated Balance Sheet, Q2 2019 10-Q. Unlike Fannie, Freddie does NOT break out a separate 'restricted cash' line; the parenthetical discloses $0.655bn of this $3.427bn total is restricted cash and cash equivalents (a much smaller share than Fannie's structure implies, though not directly comparable -- Freddie's P&I trust float may sit elsewhere on its balance sheet / be structured differently). Freddie's free-standing cash balance is far smaller than Fannie's; Freddie relies much more heavily on the resale-agreements line for its cash-management/short-term-investment capacity (see next field)."
+  },
+  {
+   "field": "fmcc_cash_and_cash_equivalents",
+   "value": 8.708,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000078/a20193q10q.htm"
+   ],
+   "notes": "Q3 2019 10-Q; up from $3.427bn at 6/30/2019 ($3.560bn of the $8.708bn is restricted, up from $0.655bn). Retrospective relative to t0."
+  },
+  {
+   "field": "fmcc_securities_purchased_under_agreements_to_resell",
+   "value": 52.698,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000054/a20192q10q.htm"
+   ],
+   "notes": "Freddie Mac balance sheet line 'Securities purchased under agreements to resell' -- Freddie's caption (unlike Fannie's) does not mention 'federal funds sold' at all, consistent with Freddie having no material direct fed-funds lending activity by 2019. This is Freddie's dominant money-market cash-placement vehicle, roughly 15x its cash-and-equivalents balance."
+  },
+  {
+   "field": "fmcc_securities_purchased_under_agreements_to_resell",
+   "value": 51.187,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000078/a20193q10q.htm"
+   ],
+   "notes": "Q3 2019 10-Q; essentially flat vs Q2 ($52.698bn -> $51.187bn, -2.9%). Retrospective relative to t0."
+  },
+  {
+   "field": "combined_cash_and_cash_equivalents_fannie_plus_freddie",
+   "value": 34.218,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000254/fanniemaeq20630201910q.htm",
+    "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000054/a20192q10q.htm"
+   ],
+   "notes": "Derived: FNMA (30.791) + FMCC (3.427). Caution: not a clean like-for-like sum -- Fannie's figure excludes its (separately reported) restricted cash, while Freddie's figure already INCLUDES its restricted cash. See conflicts."
+  },
+  {
+   "field": "combined_cash_and_cash_equivalents_fannie_plus_freddie",
+   "value": 31.3,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000385/fanniemaeq30930201910q.htm",
+    "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000078/a20193q10q.htm"
+   ],
+   "notes": "Derived: FNMA (22.592) + FMCC (8.708). Same caution as the 6/30 figure re: restricted-cash treatment."
+  },
+  {
+   "field": "combined_money_market_placement_fedfunds_resale_repo",
+   "value": 72.26,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000254/fanniemaeq20630201910q.htm",
+    "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000054/a20192q10q.htm"
+   ],
+   "notes": "Derived: FNMA fed-funds-sold-and-resale-agreements (19.562) + FMCC securities-purchased-under-agreements-to-resell (52.698). This is the combined GSE money-market cash-placement stock -- the number most directly relevant to this node's E06 edge into the repo hub. Matches the validation-anchor expectation of 'tens of USD_bn' (specifically, low-70s billions)."
+  },
+  {
+   "field": "combined_money_market_placement_fedfunds_resale_repo",
+   "value": 74.363,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000385/fanniemaeq30930201910q.htm",
+    "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000078/a20193q10q.htm"
+   ],
+   "notes": "Derived: FNMA (23.176) + FMCC (51.187). Up modestly (+2.9%) from the 6/30 combined figure."
+  },
+  {
+   "field": "combined_money_market_placement_interpolated_at_t0",
+   "value": 73.97,
+   "units": "USD_bn",
+   "asof": "2019-09-13",
+   "tier": 3,
+   "retrospective": true,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000254/fanniemaeq20630201910q.htm",
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000385/fanniemaeq30930201910q.htm",
+    "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000054/a20192q10q.htm",
+    "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000078/a20193q10q.htm"
+   ],
+   "notes": "JUDGMENT INTERPOLATION, not a measured value: simple linear interpolation between the 6/30/2019 (72.260bn) and 9/30/2019 (74.363bn) combined placement stocks, weighted by elapsed days (75/92 of the quarter elapsed by 9/13). Flagged explicitly per the task's bracket-and-interpolate instruction. This is almost certainly a weak approximation of the true 9/13 value: per OFR WP 23-04 and Anderson & Huther (2016), GSE cash placement is mechanically tied to a monthly P&I remittance cycle (build-up ~5 days pre-payment-date, drawdown at/after the payment date around the 15th-25th), which is a sawtooth, not a smooth linear path, across the quarter. No public daily/intra-month series exists to pin down the true 9/13 level -- see open_questions."
+  },
+  {
+   "field": "umbs_payment_date_day_of_month",
+   "value": "25th (or next business day)",
+   "units": "text",
+   "asof": "2019-06-03",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://www.fhfa.gov/sites/default/files/documents/Single-Security-Initiative-Market-Adoption-Playbook.pdf"
+   ],
+   "notes": "Under the Single Security Initiative (launched June 3, 2019), Uniform MBS (UMBS) for both Fannie Mae and Freddie Mac carry a 55-day payment delay with a remittance/payment date of the 25th of the month (next business day if the 25th falls on a weekend/holiday). This is the modern, post-Single-Security convention in force by Sept 2019."
+  },
+  {
+   "field": "umbs_payment_delay_days",
+   "value": 55,
+   "units": "count",
+   "asof": "2019-06-03",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://www.fhfa.gov/sites/default/files/documents/Single-Security-Initiative-Market-Adoption-Playbook.pdf"
+   ],
+   "notes": "55-day payment delay for UMBS (both Fannie and newly-issued Freddie UMBS), carried over from Fannie Mae's legacy MBS convention."
+  },
+  {
+   "field": "legacy_freddie_pc_remittance_day_of_month_pre_umbs",
+   "value": "~15th of month (legacy, non-exchanged PCs)",
+   "units": "text",
+   "asof": "2019-09-16",
+   "tier": 3,
+   "retrospective": true,
+   "sources": [
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+   ],
+   "notes": "Per OFR Working Paper 23-04 (Kahn, McCormick, Nguyen, Paddrik & Young, 2023), citing Anderson & Huther (2016): 'Prior to the introduction of the uniform MBS, Freddie Mac and Fannie Mae would pay principal and interest on MBS securities on the 15th and 25th of the month, respectively.' The paper characterizes September 16, 2019 specifically as 'the Freddie Mac payment date.' NOTE: this is in tension with UMBS having already unified new issuance onto the 25th/55-day schedule as of June 3, 2019 (3 months earlier) -- see conflicts. Most likely explanation: a stock of legacy (pre-UMBS, 45-day-delay) Freddie Mac PCs not yet exchanged into UMBS continued remitting on the old ~15th-of-month schedule through September 2019, and the OFR paper's framing reflects that residual legacy book."
+  },
+  {
+   "field": "legacy_freddie_pc_payment_delay_days",
+   "value": 45,
+   "units": "count",
+   "asof": "2019-09-16",
+   "tier": 3,
+   "retrospective": true,
+   "sources": [
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+   ],
+   "notes": "Legacy (pre-UMBS) Freddie Mac Participation Certificate payment delay, per OFR WP 23-04 citing Anderson & Huther (2016)."
+  },
+  {
+   "field": "gse_cash_float_buildup_window_days",
+   "value": 5,
+   "units": "count",
+   "asof": "2019-09-13",
+   "tier": 3,
+   "retrospective": true,
+   "sources": [
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+   ],
+   "notes": "Per OFR WP 23-04: 'During periods of approximately 5 days leading up to these payment dates, the GSEs hold cash reserves used for payments at the Federal Reserve, or they invest in repos.' This is the mechanical driver of the mid-month cash build described in this node's mission; the paper further notes Sept 16, 2019 fell 'before Fannie Mae would have begun building up cash reserves' (for its own 25th payment date), implying a brief window where GSE-source cash supply into repo markets was at a local trough -- 'leading to a likely net outflow of cash from repo markets relative to the prior week.'"
+  },
+  {
+   "field": "fannie_freddie_direct_fedfunds_market_exit_period",
+   "value": "~2011-2012",
+   "units": "text",
+   "asof": "2019-09-13",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://libertystreeteconomics.newyorkfed.org/2013/12/whos-lending-in-the-fed-funds-market/"
+   ],
+   "notes": "Per Liberty Street Economics (Federal Reserve Bank of New York, Dec 2013), 'Who's Lending in the Fed Funds Market?': Fannie Mae and Freddie Mac (historically active fed-funds lenders alongside FHLBs) had largely exited direct fed-funds-market lending by 2011-2012; FHLBs (node N15) became the dominant GSE fed-funds lender thereafter (>90% share by the 2010s). Cross-checked against a sibling node's (N15/MH-FF) population output in this same run, which independently cites this source. Implication for N16: this node's cash placement by Sept 2019 should be modeled as flowing overwhelmingly through the REPO channel (resale agreements / GCF / tri-party), not the fed-funds market, notwithstanding Fannie Mae's balance-sheet caption still nominally referencing 'federal funds sold.'"
+  },
+  {
+   "field": "pspa_mortgage_asset_portfolio_cap",
+   "value": 250,
+   "units": "USD_bn",
+   "asof": "2018-12-31",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://home.treasury.gov/news/press-releases/sm1236"
+   ],
+   "notes": "Senior Preferred Stock Purchase Agreement (PSPA) cap on each GSE's retained mortgage-asset portfolio reached its scheduled floor of $250bn as of Dec 31, 2018 (declining from a $650bn ceiling under the 2012 Third Amendment's 15%/year step-down), and remained the operative statutory-agreement cap through the Sept 2019 window. A further reduction to $225bn is referenced in later (2021-vintage) Treasury/FHFA materials -- the exact effective date of that further step relative to Sept 2019 was not conclusively pinned down in sources reviewed; treat the $225bn figure as NOT confirmed to be binding as of t0 (see conflicts/open_questions)."
+  },
+  {
+   "field": "pspa_capital_reserve_cap_fannie",
+   "value": 25,
+   "units": "USD_bn",
+   "asof": "2019-09-27",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://home.treasury.gov/news/press-releases/sm1236"
+   ],
+   "notes": "Letter agreement between Treasury and FHFA (as conservator), dated Sept 27, 2019, raised the permissible capital reserve Fannie Mae may retain from $3bn to up to $25bn, effective for dividend periods beginning July 1, 2019. This postdates t0 (2019-09-13) by two weeks and falls inside the simulation window (through 2019-10-11); included here as directly relevant conservatorship/charter context but flagged retrospective relative to t0 -- do not surface in outlook_md."
+  },
+  {
+   "field": "pspa_capital_reserve_cap_freddie",
+   "value": 20,
+   "units": "USD_bn",
+   "asof": "2019-09-27",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://home.treasury.gov/news/press-releases/sm1236"
+   ],
+   "notes": "Same Sept 27, 2019 letter agreement; Freddie Mac's permissible capital reserve raised to up to $20bn, effective for dividend periods beginning July 1, 2019. Retrospective relative to t0."
+  }
+ ],
+ "dist": [
+  {
+   "dimension": "gse",
+   "partitions": [
+    {
+     "name": "fannie",
+     "value": 30.791,
+     "units": "USD_bn",
+     "notes": "Cash and cash equivalents, asof 2019-06-30 (excludes Fannie's separately-reported restricted cash of 30.179bn)."
+    },
+    {
+     "name": "freddie",
+     "value": 3.427,
+     "units": "USD_bn",
+     "notes": "Cash and cash equivalents, asof 2019-06-30 (INCLUDES 0.655bn restricted cash and cash equivalents per Freddie's balance sheet convention)."
+    }
+   ],
+   "tier": 1,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000254/fanniemaeq20630201910q.htm",
+    "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000054/a20192q10q.htm"
+   ],
+   "notes_asof": "2019-06-30"
+  },
+  {
+   "dimension": "gse",
+   "partitions": [
+    {
+     "name": "fannie",
+     "value": 22.592,
+     "units": "USD_bn",
+     "notes": "Cash and cash equivalents, asof 2019-09-30 (excludes restricted cash of 41.906bn)."
+    },
+    {
+     "name": "freddie",
+     "value": 8.708,
+     "units": "USD_bn",
+     "notes": "Cash and cash equivalents, asof 2019-09-30 (includes 3.560bn restricted cash and cash equivalents)."
+    }
+   ],
+   "tier": 1,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000385/fanniemaeq30930201910q.htm",
+    "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000078/a20193q10q.htm"
+   ],
+   "notes_asof": "2019-09-30 (retrospective relative to t0)"
+  },
+  {
+   "dimension": "gse",
+   "partitions": [
+    {
+     "name": "fannie",
+     "value": 19.562,
+     "units": "USD_bn",
+     "notes": "Federal funds sold and securities purchased under agreements to resell or similar arrangements, asof 2019-06-30. This is Fannie's THE money-market placement line."
+    },
+    {
+     "name": "freddie",
+     "value": 52.698,
+     "units": "USD_bn",
+     "notes": "Securities purchased under agreements to resell, asof 2019-06-30. Freddie's money-market placement book is ~2.7x the size of Fannie's at this date, and ~15x Freddie's own cash-and-equivalents balance -- Freddie relies overwhelmingly on this line, not on-balance-sheet cash, for liquid capacity."
+    }
+   ],
+   "tier": 1,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000254/fanniemaeq20630201910q.htm",
+    "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000054/a20192q10q.htm"
+   ],
+   "notes_asof": "2019-06-30 -- this is the dimension most relevant to E06 (morning cash placed to dealers/banks)"
+  },
+  {
+   "dimension": "gse",
+   "partitions": [
+    {
+     "name": "fannie",
+     "value": 23.176,
+     "units": "USD_bn",
+     "notes": "Federal funds sold and securities purchased under agreements to resell or similar arrangements, asof 2019-09-30."
+    },
+    {
+     "name": "freddie",
+     "value": 51.187,
+     "units": "USD_bn",
+     "notes": "Securities purchased under agreements to resell, asof 2019-09-30."
+    }
+   ],
+   "tier": 1,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000385/fanniemaeq30930201910q.htm",
+    "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000078/a20193q10q.htm"
+   ],
+   "notes_asof": "2019-09-30 (retrospective relative to t0) -- this is the dimension most relevant to E06 (morning cash placed to dealers/banks)"
+  }
+ ],
+ "edges": [
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N16",
+   "to_class": "MH-REPO",
+   "stock_value": 72.26,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": 2.2,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-06-30",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000254/fanniemaeq20630201910q.htm",
+    "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000054/a20192q10q.htm",
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+   ],
+   "notes": "Combined FNMA + FMCC 'fed funds sold / securities purchased under agreements to resell' balance-sheet stock (tier 1 for the underlying number), reinterpreted here as the cash-placement edge into the repo hub (tier 2 for that interpretive step, since the 10-Qs report a quarter-end STOCK, not a flow, and do not disclose venue). Routed to MH-REPO (triparty segment) rather than MH-FF because (a) per Liberty Street Economics 2013 (cross-checked against sibling node N15/MH-FF), Fannie/Freddie exited direct fed-funds lending by ~2011-2012, and (b) OFR WP 23-04 explicitly places 'government-sponsored enterprises (GSEs)' as GCF-segment participants alongside 'dealers, banks' -- GCF is handled within MH-REPO per the master spec. rate_pct of 2.20 is an illustrative pre-stress GC repo/SOFR-adjacent level for a normal week in Sept 2019 (order-of-magnitude, not a GSE-specific quoted rate); haircut not documented for GSE reverse-repo placement in sources reviewed -- left null.",
+   "from_class_canonical": "N16_gse",
+   "to_class_canonical": "MHREPO_hub"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N16",
+   "to_class": "MH-REPO",
+   "stock_value": 74.363,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000385/fanniemaeq30930201910q.htm",
+    "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000078/a20193q10q.htm",
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+   ],
+   "notes": "Same construction as the 6/30 edge, using Q3 2019 10-Q balance-sheet stocks. Rate left null: by quarter-end (9/30/2019, the quarter-end 'echo' stress date noted in the task brief), repo rates were again elevated and a single representative rate is not meaningful without intraday granularity this node cannot supply -- see MH-REPO for the rate tape.",
+   "from_class_canonical": "N16_gse",
+   "to_class_canonical": "MHREPO_hub"
+  },
+  {
+   "edge_family": "E05",
+   "segment": "fed_funds",
+   "from_class": "N16",
+   "to_class": "MH-FF",
+   "stock_value": null,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-13",
+   "tier": 4,
+   "retrospective": true,
+   "sources": [
+    "https://libertystreeteconomics.newyorkfed.org/2013/12/whos-lending-in-the-fed-funds-market/"
+   ],
+   "notes": "Deliberately left null rather than invented. The task brief frames this node's placement as 'E06/E05 ... dealers/banks,' but the best evidence found (Liberty Street Economics 2013, cross-checked against sibling node N15/MH-FF's independent citation of the same source) is that Fannie Mae and Freddie Mac exited DIRECT fed-funds-market lending by ~2011-2012 and are not a material E05 counterparty by Sept 2019 -- FHLBs (N15) are the dominant GSE fed-funds lender instead. Fannie's balance-sheet caption still nominally reads 'federal funds sold AND securities purchased under agreements to resell,' so a small residual fed-funds component cannot be ruled out, but no source quantifies it. Recommend the reconciliation step (statepack/build.py) treat this edge as immaterial/near-zero unless better data surface -- see open_questions.",
+   "from_class_canonical": "N16_gse",
+   "to_class_canonical": "MHFF_hub"
+  }
+ ],
+ "charter_md": "# N16 -- GSE Morning Cash Pools (Fannie Mae / Freddie Mac): Charter\n\n## Identity\nThis node represents the combined short-term cash-management operations of the two large\nmortgage government-sponsored enterprises, Fannie Mae (Federal National Mortgage\nAssociation) and Freddie Mac (Federal Home Loan Mortgage Corporation), both federally\nchartered corporations operating under FHFA conservatorship since September 6, 2008.\nUnlike the Federal Home Loan Banks (node N15), which remain large, active fed-funds-market\nlenders, Fannie Mae and Freddie Mac exited direct fed-funds lending by roughly 2011-2012\n(Liberty Street Economics, 2013); their money-market footprint today runs almost entirely\nthrough secured repo placement (securities purchased under agreements to resell), reported\ncombined at roughly $72-74bn as of the Q2/Q3 2019 10-Qs.\n\n## Mandate and mechanism\nThe GSEs' core statutory business -- guaranteeing and securitizing single-family and\nmultifamily mortgages into MBS -- generates a mechanical by-product: mortgage servicers\nremit collected principal-and-interest (P&I) payments to the GSEs on a monthly cycle,\nahead of the GSEs' own scheduled remittance to MBS certificateholders (the 25th of the\nmonth under the post-June-2019 Uniform MBS/Single Security convention, 55-day delay;\na residual book of legacy, non-exchanged Freddie Mac Participation Certificates continued\non an older ~15th-of-month, 45-day-delay schedule into Sept 2019). For roughly five days\nbefore each payment date, collected P&I cash builds up (\"float\") and must be invested\novernight, at very short tenor, pending remittance -- this is the float the node's mission\nrefers to. Some restricted cash on Fannie's balance sheet is explicitly trust-related P&I\nawaiting remittance (not free corporate cash); Freddie's balance-sheet structure does not\ndisclose this split as cleanly.\n\n## Hard constraints (conservatorship)\nAs conservatorship entities, both GSEs operate under FHFA direction and Treasury Senior\nPreferred Stock Purchase Agreement (PSPA) restrictions: a retained mortgage-asset\nportfolio cap (reached its scheduled $250bn floor per GSE as of Dec 31, 2018) and,\nfrom a Sept 27, 2019 letter agreement, permission to retain capital reserves up to\n$25bn (Fannie) / $20bn (Freddie). These restrictions exist precisely to prevent the GSEs\nfrom running large proprietary investment books or reaching for yield; cash management\nis a liquidity-support function for the guaranty/securitization business, not a profit\ncenter. The FHFA conservatorship mandate is safety and soundness first.\n\n## Behavioral priors\n1. Capital preservation over yield: same-day principal safety and operational certainty\n   dominate any incremental basis points of return -- consistent with \"no yield-chasing.\"\n2. Same-day liquidity priority: cash must be available/recoverable same-day, favoring\n   short-tenor secured placements (overnight repo) over term investments.\n3. Timing-criticality: because the GSEs must invest transient P&I float before their own\n   remittance obligations fall due, and because their treasury operations are mechanical\n   and highly time-sensitive relative to the broader market's own price-discovery process,\n   GSE cash management desks are structurally early movers each morning -- placing cash\n   before money market funds strike their own overnight allocations. This makes the GSEs\n   price-takers on the morning's opening rate rather than price-setters, a structurally\n   important feature for any model of morning repo-rate formation.\n4. Low elasticity to episodic stress: the float's size and timing is calendar-driven, not\n   discretionary, so it does not flexibly withdraw from the market the way a risk-averse\n   discretionary lender might -- but it can be a source of unlucky timing (a float trough\n   coinciding with a broader cash drain, as arguably occurred around Sept 16, 2019).\n",
+ "outlook_md": "# N16 Outlook -- as of Friday, September 13, 2019\n\nAs of this date, Fannie Mae's and Freddie Mac's most recently published financial\nstatements are their Q2 2019 10-Qs (period ended June 30, 2019), showing combined cash\nand cash equivalents of roughly $34bn and a combined \"federal funds sold / securities\npurchased under agreements to resell\" money-market placement book of roughly $72bn.\nNo new public financial disclosure is due before the stress week begins; the GSEs'\ntreasury desks are operating on internal, real-time knowledge of their own cash\npositions, which this outlook cannot access -- only the last published quarter-end\nsnapshot is a matter of public record as of t0.\n\nWhat GSE treasury/cash-management desks would reasonably know or expect heading into\nthe week of September 16, 2019, based only on information available by September 13:\n\n1. Their own remittance calendar is entirely mechanical and known in advance: P&I cash\n   collected from servicers has been building for the past several days ahead of\n   mid-month obligations (a legacy Freddie Mac Participation Certificate cohort remits\n   around the 15th-16th; the main Uniform MBS cohort remits around the 25th). This is\n   routine and recurs every month -- nothing about it, by itself, signals anything\n   unusual for September.\n2. Monday, September 16 is a widely known, calendar-fixed confluence of two events that\n   money-market desks across the system track every quarter: the deadline for quarterly\n   corporate estimated tax payments, and a mid-month Treasury note/bond settlement date.\n   Both events are known to draw down bank deposits/money-fund balances into the Treasury\n   General Account and to increase dealer financing needs, respectively, and both have\n   historically produced a mild, temporary firming in repo rates around mid-month. A\n   desk operating on September 13 would reasonably expect *some* rate firming around\n   September 16, consistent with prior years' patterns -- not the specific magnitude of\n   what followed.\n3. Background conditions are somewhat tighter than in prior years: bank reserves have\n   been declining through 2019 as the Federal Reserve's balance-sheet runoff continued\n   (ending only in August 2019) and as the Treasury rebuilt its cash balance following\n   the resolution of the debt-ceiling episode in early August 2019. Repo rates had\n   already been trading persistently firmer relative to IOER for several months. This\n   was visible, discussable market context as of September 13 -- but the Federal Reserve\n   itself, and market commentary generally, characterized the scale of what followed as\n   unanticipated; there is no basis in information available on this date to expect an\n   emergency Federal Reserve intervention, a doubling of SOFR, or the effective federal\n   funds rate breaching its target ceiling.\n4. The FOMC is scheduled to meet September 17-18, 2019, with market participants broadly\n   expecting a further 25bp reduction in the federal funds target range (from 2.00-2.25%)\n   following the July 2019 cut -- a scheduled, anticipated event, not a stress response.\n\nNet: a GSE cash-management desk on September 13, 2019 would plan for routine mid-month\nplacement of P&I float, a plausible modest firming in repo rates around September 16\nconsistent with historical tax-date/settlement patterns, and no reason to deviate from\nits standard practice of placing cash early each morning at whatever rate the market is\nthen offering.\n",
+ "relationship_memos": [
+  {
+   "counterparty": "Primary dealers / GCF and tri-party repo counterparties (via MH-REPO)",
+   "memo_md": "The dominant modern counterparty relationship for GSE cash placement. Per OFR WP 23-04, the GCF segment 'largely consists of transactions between large financial institutions like dealers, banks, and government-sponsored enterprises (GSEs)' -- GSEs are named participants in this specific, FICC-cleared, blind-brokered segment, distinct from relationship-based tri-party. Placement is secured (against Treasury/agency collateral), same-day, and governed by approved-counterparty credit limits consistent with the conservatorship's capital-preservation mandate -- GSEs are not searching for the highest bidder, they are placing with a limited roster of approved, high-quality counterparties at prevailing GC rates. Precise counterparty identities and the tri-party-vs-GCF-vs-bilateral split were not found in any source reviewed (see open_questions)."
+  },
+  {
+   "counterparty": "Banks (residual/legacy fed-funds and bilateral placement)",
+   "memo_md": "Historically a meaningful outlet (Fannie Mae and Freddie Mac were active fed-funds lenders through the 2000s), but per Liberty Street Economics (2013) this activity was largely wound down by 2011-2012 as FHLBs (N15) took over as the dominant GSE fed-funds supplier. By September 2019 this relationship is best modeled as minor/legacy; Fannie Mae's balance-sheet caption still nominally references 'federal funds sold' alongside resale agreements, but no source found quantifies a material fed-funds-specific balance. Treat any E05 edge from this node as an open question rather than a confirmed material flow."
+  },
+  {
+   "counterparty": "Mortgage servicers (upstream P&I remittance flow)",
+   "memo_md": "Not a money-market counterparty in the traditional sense, but the source of the cash this node manages: servicers collect scheduled principal and interest from mortgage borrowers and remit it to the GSEs (or directly into MBS trust accounts) ahead of the GSEs' own remittance obligations to certificateholders. The predictability and calendar-fixed nature of this upstream flow is what makes the resulting cash float mechanical rather than discretionary -- the GSE treasury desk does not choose when the float arrives, only how to invest it overnight until it must be paid out."
+  },
+  {
+   "counterparty": "FHFA (conservator)",
+   "memo_md": "Not a market counterparty but the binding governance relationship: FHFA, as conservator since September 2008, and the Treasury PSPAs jointly constrain the GSEs' investment portfolios (mortgage-asset caps, capital-reserve limits) and enforce a safety-and-soundness-first, non-speculative cash-management posture. Any change in GSE cash-management behavior (e.g., willingness to extend tenor or accept lower-quality collateral for yield) would require reference back to this constraint; nothing in sources reviewed suggests the GSEs deviated from short-tenor, high-quality-collateral placement during the September 2019 stress episode."
+  }
+ ],
+ "intraday_clock": [
+  {
+   "time_et": "07:00",
+   "event": "GSE treasury desks (Fannie Mae, Freddie Mac) begin placing overnight cash into the repo market (predominantly securities purchased under agreements to resell / GCF), ahead of money market fund allocation windows. This specific slot timing is the master architecture spec's own tick design for this node (see inputs/HANDOFF.md, S1 '~07:00 GSE money + early tri-party') -- it is a modeling parameter/design decision, not a directly-cited external market-clock fact; no primary source found documents a GSE-specific placement time to the minute. Tier 4 judgment for the exact clock time; tier 2-3 for the general 'early mover' characterization (see charter_md)."
+  },
+  {
+   "time_et": "08:00",
+   "event": "Prior day's official rate prints (SOFR, EFFR, BGCR, TGCR) publish (~8am ET convention per MH-FF/MH-REPO node population); broader repo and fed-funds market sessions intensify. Per OFR WP 23-04 (Figure 4), GCF and FICC-DVP repo segments historically see concentrated trading activity somewhat earlier in the morning than the tri-party segment -- consistent with GSEs (GCF participants) transacting ahead of the broader tri-party unwind/rewind cycle."
+  },
+  {
+   "time_et": "09:00",
+   "event": "[2019-09-17 specific] Federal Reserve Bank of New York announces its intention to conduct an overnight repo operation, per OFR WP 23-04's intraday analysis of that day's tri-party rate chart. Tier 1-2, retrospective (post-event analysis published 2023)."
+  },
+  {
+   "time_et": "09:30",
+   "event": "[2019-09-17 specific] NY Fed implements its liquidity injection (the first emergency overnight repo operation since the financial crisis, $75bn offered). Following this, per OFR WP 23-04, interdealer (DVP) repo rates declined substantially, though tri-party remained elevated. Tier 1-2, retrospective."
+  },
+  {
+   "time_et": "12:00-15:00",
+   "event": "[2019-09-16 specific] Per OFR WP 23-04: 'rates did not increase until the afternoon of September 16 and began increasing in the interdealer market' -- i.e., the morning session (when GSE cash placement per this node's mission would already have occurred) traded at pre-stress levels; the repricing was an afternoon phenomenon on the first stress day. This is consistent with, though not GSE-specific confirmation of, the node brief's framing that early morning cash placed at prevailing (low, pre-stress) rates would not have captured the intraday repricing. Tier 2-3, retrospective."
+  },
+  {
+   "time_et": "~09:00-11:00 (mid-month, calendar-driven)",
+   "event": "Approx. window in which legacy (pre-UMBS) Freddie Mac P&I remittance/payment obligations around the 15th-16th of the month fall due; per OFR WP 23-04, Sept 16, 2019 specifically was characterized as 'the Freddie Mac payment date,' occurring just before Fannie Mae's own (25th-cycle) cash build would begin -- a brief window of relatively lower GSE-source cash availability for the repo market, coinciding with the tax-date/coupon-settlement drain. Tier 2-3, retrospective."
+  }
+ ],
+ "validation_anchors": [
+  {
+   "metric": "Combined GSE (Fannie + Freddie) cash and short-term investments",
+   "expected": "Tens of USD_bn (task-provided anchor). FOUND: combined cash & cash equivalents = $34.2bn (6/30/2019) / $31.3bn (9/30/2019); combined money-market placement (fed funds sold + resale agreements) = $72.3bn (6/30/2019) / $74.4bn (9/30/2019). CONFIRMED -- both measures sit within a 'tens of billions' order of magnitude, with the placement measure toward the upper end (low-70s to mid-70s billions).",
+   "date": "2019-06-30 / 2019-09-30",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000254/fanniemaeq20630201910q.htm",
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000385/fanniemaeq30930201910q.htm",
+    "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000054/a20192q10q.htm",
+    "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000078/a20193q10q.htm"
+   ]
+  },
+  {
+   "metric": "BIS Quarterly Review, December 2019 discusses GSE lending behavior on the Sept 2019 event days",
+   "expected": "Task-provided anchor asserts the BIS QR Dec 2019 piece discusses GSE lending behavior on the event days. FOUND: NOT CONFIRMED. Full-text extraction of 'September stress in dollar repo markets: passing or structural?' (Avalos, Ehlers, Eren, BIS Quarterly Review, Dec 2019) contains zero mentions of GSEs, Fannie Mae, or Freddie Mac; the piece focuses on the 'big four' US banks as marginal repo lenders, MMF exposure limits, TGA drain, and hedge-fund repo demand. Logged as a conflict -- see conflicts[]. The GSE/P&I-float-specific mechanism instead comes from a 2023 OFR/Fed/Treasury working paper (OFR WP 23-04).",
+   "date": "2019-12-08",
+   "sources": [
+    "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+   ]
+  }
+ ],
+ "open_questions": [
+  "No source found gives an exact clock time (e.g., to the minute) for GSE treasury-desk cash placement; the ~7-8am ET window is inferred from (a) the master architecture spec's own S1 ~07:00 tick-slot design for this node (inputs/HANDOFF.md), and (b) OFR WP 23-04's general finding that GCF/DVP repo segments trade slightly earlier than tri-party -- but no primary source documents a GSE-specific clock time.",
+  "No source directly confirms or refutes the node brief's implied narrative that GSEs specifically (as distinct from FHLBs, for which this narrative IS documented in the fed-funds market) 'lent early at low rates then the market repriced' on 9/16-9/17, 2019. OFR WP 23-04 documents this general dynamic for dealers broadly, not for GSE cash placement specifically.",
+  "Fannie Mae's 'federal funds sold and securities purchased under agreements to resell or similar arrangements' balance-sheet line commingles two economically distinct instruments; the 10-Q does not disclose the split between them, so any fed-funds-specific (E05) sub-estimate is unsupported by the primary source -- left null in edges rather than invented.",
+  "Only quarter-end (6/30, 9/30/2019) snapshots are available from 10-Qs; no public daily or intra-month time series of GSE cash or repo placement was located to directly verify the P&I-float build-and-drawdown cycle claimed by OFR WP 23-04 and the node brief. The interpolated 9/13 estimate in the ledger is a linear approximation, explicitly flagged as likely wrong in shape (the true path is probably a sawtooth tied to the remittance calendar, not a straight line).",
+  "Whether the specific Fannie Mae 'restricted cash ... related to consolidated trusts' figures ($24.765bn at 6/30/2019; $35.496bn at 9/30/2019) correspond precisely to 'P&I float awaiting remittance' (as opposed to other trust-related restricted-cash purposes disclosed elsewhere in the 10-Q notes) was not independently verified against the detailed footnotes in the time available.",
+  "Precise counterparty identities (which dealers, which banks) and the tri-party vs. GCF vs. bilateral channel split for GSE repo placement in Sept 2019 were not found at the transaction level in any source reviewed; OFR WP 23-04's naming of GSEs as GCF participants is the only segment-level clue available.",
+  "The exact effective date of the FHFA-directed further reduction of the PSPA mortgage-asset-portfolio cap to $225bn (referenced in 2021-vintage Treasury materials) relative to the Sept 2019 window was not conclusively pinned down; charter_md/ledger treat the $250bn (reached 12/31/2018) figure as the operative Sept 2019 cap and flag the $225bn figure as unconfirmed for this vintage.",
+  "Whether/how much Freddie Mac's P&I trust float shows up outside its headline 'cash and cash equivalents' line (e.g., within 'other assets' or a trust-specific caption) was not resolved -- Freddie's balance sheet does not mirror Fannie's explicit trust-related restricted-cash disclosure, so a like-for-like Freddie P&I-float figure could not be isolated the way it could for Fannie."
+ ],
+ "conflicts": [
+  "Task brief states 'BIS Quarterly Review Dec 2019 discusses GSE lending behavior' on the Sept 2019 event days. Full-text extraction of the specific cited piece (Avalos, Ehlers, Eren, 'September stress in dollar repo markets: passing or structural?', BIS QR Dec 2019) shows ZERO mentions of GSEs, Fannie Mae, or Freddie Mac. The GSE/P&I-float mechanism this node relies on instead comes from a 2023 OFR/Fed/Treasury working paper (Kahn, McCormick, Nguyen, Paddrik & Young, OFR WP 23-04), citing a 2016 Fed working paper (Anderson & Huther). Recommend the reconciliation step correct the source attribution.",
+  "The Federal Reserve Bank of New York's own published post-mortem ('The Market Events of Mid-September 2019,' Afonso/Cipriani/Copeland/Kovner/La Spada/Martin, FRBNY Economic Policy Review, Aug 2021 -- the citable version of Staff Report 918) likewise contains no mention of Fannie Mae, Freddie Mac, or GSE cash-timing mechanics anywhere in its full 26-page text (confirmed via full-text search of the downloaded PDF). Other widely-cited Fed pieces that DO discuss 'GSEs' prominently in the Sept 2019 context (FEDS Notes 'What Happened in Money Markets in September 2019?'; the FEDS working paper 'Are Repo Markets Fragile? Evidence from September 2019') are, on inspection, actually about Federal Home Loan Banks (a different class of GSE, node N15 in this simulation), not Fannie Mae/Freddie Mac. This node's specific mechanism is comparatively thinly documented in the public post-mortem literature relative to the FHLB fed-funds narrative.",
+  "OFR WP 23-04 characterizes September 16, 2019 as 'the Freddie Mac payment date' using a pre-UMBS 15th/25th (Freddie/Fannie) remittance convention, even though the Single Security Initiative (UMBS) had already unified new MBS issuance onto a 25th-of-month, 55-day-delay schedule as of June 3, 2019 -- three months before the stress event. Not fully reconciled with a primary Freddie servicing-guide source giving an exact 2019 remittance-date table; most likely explanation is a residual stock of legacy (non-exchanged) Freddie Mac PCs still remitting on the old schedule, but this was not independently confirmed.",
+  "Freddie Mac's balance sheet reports 'cash and cash equivalents' inclusive of restricted cash (parenthetical disclosure only), while Fannie Mae reports these as two separate line items, with Fannie's restricted cash overwhelmingly (82-85%) attributable to consolidated MBS trusts (i.e., P&I collected for certificateholders, not free corporate cash). The 'combined_cash_and_cash_equivalents_fannie_plus_freddie' ledger figures sum these without adjustment and should not be read as a clean like-for-like comparison across the two GSEs."
+ ],
+ "sources_master": [
+  {
+   "title": "Fannie Mae Form 10-Q, quarter ended June 30, 2019",
+   "url": "https://www.sec.gov/Archives/edgar/data/310522/000031052219000254/fanniemaeq20630201910q.htm",
+   "publisher": "SEC EDGAR / Fannie Mae",
+   "used_for": "Q2 2019 Condensed Consolidated Balance Sheet: cash and cash equivalents, restricted cash, federal funds sold and securities purchased under agreements to resell."
+  },
+  {
+   "title": "Fannie Mae Form 10-Q, quarter ended September 30, 2019",
+   "url": "https://www.sec.gov/Archives/edgar/data/310522/000031052219000385/fanniemaeq30930201910q.htm",
+   "publisher": "SEC EDGAR / Fannie Mae",
+   "used_for": "Q3 2019 Condensed Consolidated Balance Sheet: same line items as of 9/30/2019."
+  },
+  {
+   "title": "Freddie Mac Form 10-Q, quarter ended June 30, 2019",
+   "url": "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000054/a20192q10q.htm",
+   "publisher": "SEC EDGAR / Freddie Mac",
+   "used_for": "Q2 2019 Condensed Consolidated Balance Sheet: cash and cash equivalents, securities purchased under agreements to resell."
+  },
+  {
+   "title": "Freddie Mac Form 10-Q, quarter ended September 30, 2019",
+   "url": "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000078/a20193q10q.htm",
+   "publisher": "SEC EDGAR / Freddie Mac",
+   "used_for": "Q3 2019 Condensed Consolidated Balance Sheet: same line items as of 9/30/2019."
+  },
+  {
+   "title": "Anatomy of the Repo Rate Spikes in September 2019 (OFR Working Paper 23-04)",
+   "url": "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf",
+   "publisher": "Office of Financial Research / Federal Reserve Board / Federal Reserve Bank of Dallas / U.S. Treasury (Kahn, McCormick, Nguyen, Paddrik, Young; April 25, 2023)",
+   "used_for": "GSE 'float period' P&I remittance mechanism (15th/25th, 45-day/55-day delay pre-UMBS), GCF-segment GSE participation, intraday clock (9/16-9/18 rate paths, Fed announcement/implementation timestamps 9/17)."
+  },
+  {
+   "title": "September stress in dollar repo markets: passing or structural?",
+   "url": "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
+   "publisher": "Bank for International Settlements, BIS Quarterly Review, December 2019 (Avalos, Ehlers, Eren)",
+   "used_for": "Checked per task's priority-source list; full text contains no GSE-specific content -- logged as a conflict/validation-anchor non-confirmation."
+  },
+  {
+   "title": "The Market Events of Mid-September 2019",
+   "url": "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf",
+   "publisher": "Federal Reserve Bank of New York, Economic Policy Review v27 n2, Aug 2021 (Afonso, Cipriani, Copeland, Kovner, La Spada, Martin)",
+   "used_for": "Checked for GSE-specific content per task's 'Fed post-mortems' priority source; full 26-page text contains no mention of Fannie Mae, Freddie Mac, or GSE cash timing -- logged in conflicts."
+  },
+  {
+   "title": "What Happened in Money Markets in September 2019?",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
+   "publisher": "Board of Governors of the Federal Reserve System, FEDS Notes (Anbil, Anderson, Senyuz)",
+   "used_for": "Checked for GSE-specific content; found to focus on Federal Home Loan Banks (a different GSE class, node N15) as the dominant fed-funds lender, not Fannie Mae/Freddie Mac."
+  },
+  {
+   "title": "Are Repo Markets Fragile? Evidence from September 2019",
+   "url": "https://www.federalreserve.gov/econres/feds/files/2021028pap.pdf",
+   "publisher": "Board of Governors of the Federal Reserve System, FEDS Working Paper (Anbil, Anderson, Senyuz)",
+   "used_for": "Checked (full-text, 58 pages) for Fannie/Freddie/GSE content -- none found."
+  },
+  {
+   "title": "Who's Lending in the Fed Funds Market?",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2013/12/whos-lending-in-the-fed-funds-market/",
+   "publisher": "Liberty Street Economics (Federal Reserve Bank of New York), Dec 2013",
+   "used_for": "Fannie Mae / Freddie Mac exit from direct fed-funds-market lending by ~2011-2012, cross-checked against sibling node (N15/MH-FF) population output in this same run."
+  },
+  {
+   "title": "Single Security Initiative Market Adoption Playbook",
+   "url": "https://www.fhfa.gov/sites/default/files/documents/Single-Security-Initiative-Market-Adoption-Playbook.pdf",
+   "publisher": "Federal Housing Finance Agency",
+   "used_for": "UMBS 25th-of-month / 55-day payment-delay remittance convention, effective June 3, 2019."
+  },
+  {
+   "title": "Treasury Department and Federal Housing Finance Agency Amend Preferred Stock Purchase Agreements for Fannie Mae and Freddie Mac",
+   "url": "https://home.treasury.gov/news/press-releases/sm1236",
+   "publisher": "U.S. Department of the Treasury",
+   "used_for": "PSPA mortgage-asset-portfolio cap ($250bn floor reached 12/31/2018) and capital-reserve cap increase ($25bn Fannie / $20bn Freddie, letter agreement dated Sept 27, 2019)."
+  },
+  {
+   "title": "HANDOFF.md -- module architecture spec (this simulation's own governing document)",
+   "url": "file:///home/user/modeling/inputs/HANDOFF.md",
+   "publisher": "Internal (this simulation build)",
+   "used_for": "N16 roster definition ('GSE cash pools -- Early-morning cash, timing-critical'), S1 ~07:00 tick-slot design ('GSE money + early tri-party'), edge-family conventions (E05 fed_funds via MH-FF, E06 triparty via MH-REPO) cross-checked against sibling node N15's usage."
+  }
+ ]
+}

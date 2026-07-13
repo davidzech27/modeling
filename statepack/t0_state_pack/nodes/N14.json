@@ -1,0 +1,885 @@
+{
+ "schema_version": "sept2019-v1",
+ "node_id": "N14",
+ "node_name": "BNY Mellon (Tri-Party Repo Settlement Agent)",
+ "asof_target": "2019-09-13",
+ "ledger": [
+  {
+   "field": "tripartyrepo_platform_total_collateral_value_aug2019",
+   "value": 2465.47,
+   "units": "USD_bn",
+   "asof": "2019-08-09",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data",
+    "https://www.newyorkfed.org/research/tri-party-repo"
+   ],
+   "notes": "NY Fed Tri-Party/GCF Repo Statistics, 'volume_haircut_concentration' sheet, snapshot day 2019-08-09 (the designated 'typical business day' for August 2019, per methodology). Sum of all collateral classes = official 'Total' row. Data for a given month is posted on/after the 11th calendar day of the FOLLOWING month, so the August snapshot was public by ~2019-09-11, two days before t0 -- this is the operative pre-t0-known baseline."
+  },
+  {
+   "field": "tripartyrepo_platform_total_collateral_value_sep2019",
+   "value": 2446.12,
+   "units": "USD_bn",
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data",
+    "https://www.newyorkfed.org/research/tri-party-repo"
+   ],
+   "notes": "Same source/sheet, snapshot day 2019-09-11 (2 days before t0). IMPORTANT VINTAGE FLAG: per NY Fed methodology this September snapshot would not be publicly posted until on/after 2019-10-11 (the very end of the simulation window) -- so although the underlying date (9/11) is pre-t0, the DATA ITSELF was not knowable during virtually the whole simulated window. Included here as ground-truth/retrospective cross-check only; do not feed to any agent's pre-10/11 information set."
+  },
+  {
+   "field": "tripartyrepo_platform_monthly_avg_collateral_value_aug2019",
+   "value": 2638.57,
+   "units": "USD_bn",
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "'daily_average' sheet, row labeled 20190801 = average daily tri-party repo collateral value across all business days of August 2019, per explanatory notes ('average tri-party repo volume for each month'). Higher than the single-day snapshot ($2,465.47bn) because it averages the full month rather than one selected day."
+  },
+  {
+   "field": "tripartyrepo_platform_monthly_avg_collateral_value_sep2019",
+   "value": 2650.71,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "'daily_average' sheet, row labeled 20190901 = September 2019 full-month average. Retrospective (published well after t0/window); includes the stress days 9/16-9/20 and quarter-end 9/30, so this monthly average is itself partly a product of the crisis it would be used to model -- use with care, flagged as validation-only."
+  },
+  {
+   "field": "tripartyrepo_UST_collateral_value_aug2019",
+   "value": 1323.29,
+   "units": "USD_bn",
+   "asof": "2019-08-09",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "US Treasuries excl. strips ($1,251.95bn, 50.8% share) + US Treasury strips ($71.33bn, 2.9% share); cross-checked against the 'triparty_gcf' sheet's own 'Treasury' TPR_value line = $1,323.29bn (61.8% of the combined TPR+GCF Treasury book). Median haircut/margin on US Treasuries excl. strips = 2.0%."
+  },
+  {
+   "field": "tripartyrepo_agency_MBS_collateral_value_aug2019",
+   "value": 792.52,
+   "units": "USD_bn",
+   "asof": "2019-08-09",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "Agency MBS ($727.59bn, 29.5% share, median haircut 2.0%) + Agency CMOs ($64.93bn, 2.6% share, median haircut 4.0%); combined figure matches 'triparty_gcf' sheet 'Agency MBS' TPR_value exactly ($792.52bn, 37.0% of combined TPR+GCF agency-MBS book)."
+  },
+  {
+   "field": "tripartyrepo_agency_debt_collateral_value_aug2019",
+   "value": 27.0,
+   "units": "USD_bn",
+   "asof": "2019-08-09",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "'Agency Debentures & Strips' line (FNMA/FMAC/GNMA/FHLB/TVA/SLMA/REFCO/FICO/USPS/FFCB/FMHA/FAMC/FCFAC/FLBB debt), 1.1% share, median haircut 2.0%. Matches 'triparty_gcf' sheet 'Agency (other than MBS)' TPR_value exactly."
+  },
+  {
+   "field": "tripartyrepo_other_collateral_value_aug2019",
+   "value": 322.66,
+   "units": "USD_bn",
+   "asof": "2019-08-09",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "Official 'Total Non-Fedwire-eligible' rollup (13.1% share): equities ($131.66bn, median haircut 8.0%), corporates IG ($57.40bn, 5.0%), corporates non-IG ($31.58bn, 8.0%), ABS IG ($16.44bn) and non-IG ($26.67bn), private-label CMO IG ($10.78bn) and non-IG ($16.01bn), international securities ($6.13bn), money market ($14.47bn), municipal debt ($11.42bn). Heterogeneous haircuts (5-20%+); no single blended haircut reported to avoid inventing a composite."
+  },
+  {
+   "field": "tripartyrepo_UST_collateral_value_sep2019",
+   "value": 1273.35,
+   "units": "USD_bn",
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "US Treasuries excl. strips ($1,204.48bn, 49.2%) + strips ($68.87bn, 2.8%). Matches 'triparty_gcf' sheet Treasury TPR_value exactly. See vintage flag on the Sept-2019-snapshot ledger entry above -- not publicly known until ~2019-10-11."
+  },
+  {
+   "field": "tripartyrepo_agency_MBS_collateral_value_sep2019",
+   "value": 818.06,
+   "units": "USD_bn",
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "Agency MBS ($756.90bn, 30.9%) + Agency CMOs ($61.16bn, 2.5%)."
+  },
+  {
+   "field": "tripartyrepo_agency_debt_collateral_value_sep2019",
+   "value": 33.11,
+   "units": "USD_bn",
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "Agency Debentures & Strips, 1.4% share."
+  },
+  {
+   "field": "tripartyrepo_other_collateral_value_sep2019",
+   "value": 321.6,
+   "units": "USD_bn",
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "Official 'Total Non-Fedwire-eligible' rollup, 13.1% share."
+  },
+  {
+   "field": "gcfrepo_gross_securities_delivered_aug2019",
+   "value": 689.41,
+   "units": "USD_bn",
+   "asof": "2019-08-09",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "'gcf_repo_total' sheet. Net cash borrowed via GCF = $168.90bn; net securities delivered (collateral-switching use of GCF) = $344.70bn. GCF Repo is FICC-GSD-cleared but settles on BNYM's tri-party platform books (contemporaneous market-structure fact); detailed GCF stats are N46's ledger, reproduced here only for platform-scale context."
+  },
+  {
+   "field": "gcfrepo_gross_securities_delivered_sep2019",
+   "value": 648.8,
+   "units": "USD_bn",
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "Net cash borrowed = $179.40bn; net securities delivered = $324.40bn."
+  },
+  {
+   "field": "bnym_tripartyrepo_US_market_avg_serviced_q3_2019",
+   "value": 2600,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1390777/000139077719000104/form10-q3q19.htm"
+   ],
+   "notes": "BNY Mellon Q3-2019 10-Q (period ended Sept. 30, 2019; filed 2019-11-07, i.e. after the whole simulation window -- retrospective scale context only): 'We are a leading provider of tri-party collateral management services with an average of $3.6 trillion serviced globally including approximately $2.6 trillion of the U.S. tri-party repo market.' Figure is the company's own rounded approximation, not an exact figure. Cross-check: this is roughly in line with (in fact slightly above) the NY Fed's own aggregate-market monthly averages of $2.64-2.65T for Aug/Sept 2019 -- consistent with BNYM servicing essentially the entire reported U.S. tri-party market by Q3 2019."
+  },
+  {
+   "field": "bnym_tripartyrepo_global_avg_serviced_q3_2019",
+   "value": 3550,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1390777/000139077719000104/form10-q3q19.htm"
+   ],
+   "notes": "10-Q supplemental quarterly-trend table, 'Average tri-party collateral management balances (in billions)': Q3'19 $3,550 / Q2'19 $3,400 / Q1'19 $3,266 / Q4'18 $3,181 / Q3'18 $2,995 (+19% YoY). Narrative text rounds this to '$3.6 trillion.'"
+  },
+  {
+   "field": "bnym_secured_intraday_credit_to_dealers",
+   "value": 20.6,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1390777/000139077719000104/form10-q3q19.htm"
+   ],
+   "notes": "10-Q Note on financial instruments/credit risk: 'At Sept. 30, 2019, the secured intraday credit provided to dealers in connection with their tri-party repo activity totaled $20.6 billion... Dealers secure the outstanding intraday credit with high-quality liquid collateral having a market value in excess of the amount of the outstanding credit.' This is actual utilization, well inside the 10%-of-book cap (see intraday_credit_cap_pct_of_dealer_book below) -- consistent with the reform program's declared goal of 'practical elimination' of intraday credit rather than literal zero."
+  },
+  {
+   "field": "bnym_aucA_total",
+   "value": 35800,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1390777/000139077719000104/form10-q3q19.htm"
+   ],
+   "notes": "Assets under custody/administration, Investment Services segment, at Sept. 30, 2019 ($35.8 trillion; includes $1.4T from the CIBC Mellon joint venture). Scale context only, not tri-party-specific."
+  },
+  {
+   "field": "bnym_clearance_collateral_mgmt_revenue_q3_2019",
+   "value": 293,
+   "units": "USD_mn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1390777/000139077719000104/form10-q3q19.htm"
+   ],
+   "notes": "Clearance and Collateral Management line-of-business revenue, Q3 2019: $293mn (+11% YoY, +3% QoQ), 'primarily reflect[ing] growth in clearance volumes and collateral management balances.' Trailing 5 quarters: Q3'19 293 / Q2'19 284 / Q1'19 276 / Q4'18 278 / Q3'18 264."
+  },
+  {
+   "field": "jpmorgan_tripartyrepo_govt_securities_status_2019",
+   "value": "BNYM predominant/near-sole for government-securities tri-party; JPMC exit characterized as 'all but complete' by 2019",
+   "units": "text",
+   "asof": "2019-09-13",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.federalreserve.gov/econres/notes/feds-notes/the-dynamics-of-the-us-overnight-triparty-repo-market-20210802.html",
+    "https://www.bloomberg.com/news/articles/2016-07-21/jpmorgan-to-stop-settling-government-securities-for-dealers",
+    "https://www.fow.com/insights/3596085-fed-to-scrutinise-bny-mellons-tri-party-repo-role-after-jpm-exit"
+   ],
+   "notes": "Direction of the fact (JPM winding down government-securities tri-party/GCF settlement for most dealers) was contemporaneously public from 2016 (Bloomberg, Jul 2016: 'JPMorgan to Stop Settling Government Securities for Dealers,' targeting substantial completion by end-2017; FOW, Oct 2016, paywalled, headline states 'BNY Mellon is now the sole provider of settlement services for US government securities'). The precise Sept-2019 completeness/exclusivity is better evidenced by a 2021 Fed Board FEDS Note ('Dynamics of the U.S. Overnight Triparty Repo Market'), which states 'since 2019 BNYM became the predominant clearing bank in the triparty repo market for U.S. government securities' and describes 'JPMC's all but complete exit from triparty' by 2019, adding 'JPMC's volume was much smaller than BNYM's before 2019.' Note the hedge: 'predominant'/'all but complete', not a flat 'sole' -- see conflicts."
+  },
+  {
+   "field": "tripartyrepo_two_clearing_banks_pre_reform",
+   "value": "JPMorgan Chase and Bank of New York Mellon",
+   "units": "text",
+   "asof": "2014-10-20",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://libertystreeteconomics.newyorkfed.org/2014/10/dont-be-late-the-importance-of-timely-settlement-of-tri-party-repo-contracts/"
+   ],
+   "notes": "As of the 2014 Liberty Street Economics description of the reformed process: 'Tri-party repo contracts are settled on the books of the two clearing banks -- JPMorgan Chase and Bank of New York Mellon.' Historical baseline predating JPM's exit; contrast with the 2019 status above."
+  },
+  {
+   "field": "intraday_credit_cap_pct_of_dealer_book",
+   "value": 10,
+   "units": "percent",
+   "asof": "2012-01-01",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/banking/nyfrb_triparty_whitepaper.pdf",
+    "https://libertystreeteconomics.newyorkfed.org/2014/10/dont-be-late-the-importance-of-timely-settlement-of-tri-party-repo-contracts/"
+   ],
+   "notes": "Tri-Party Repo Infrastructure Reform Task Force Final Report (2012), Recommendation: 'Market participants should target the reduction in intraday credit to be less than 10% of a Dealer's notional tri-party book (representing the estimated portion of a Dealer's book that reaches final maturity and is not rolled on a given day).' Confirmed in LSE (2014): 'a cap of no more than 10 percent of a dealer's total tri-party repo book,' credit to be provided 'on a committed line basis.' This is a standing structural rule, known well before t0, still governing in 2019 (see bnym_secured_intraday_credit_to_dealers: actual utilization $20.6bn << notional cap)."
+  },
+  {
+   "field": "intraday_credit_pct_of_volume_pre_reform_2012",
+   "value": 100,
+   "units": "percent",
+   "asof": "2012-01-01",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://libertystreeteconomics.newyorkfed.org/2014/10/dont-be-late-the-importance-of-timely-settlement-of-tri-party-repo-contracts/"
+   ],
+   "notes": "'the amount of intraday credit extended by the clearing banks to dealers has fallen from 100 percent of tri-party repo volume to below the Task Force's recommendation of 10 percent.' 100% figure describes the pre-reform (pre-2010) baseline when all unwind-to-settlement exposure was financed on discretionary, uncommitted intraday credit."
+  },
+  {
+   "field": "jpmorgan_capped_committed_credit_transition_date",
+   "value": "2014-03",
+   "units": "date",
+   "asof": "2014-03-01",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://libertystreeteconomics.newyorkfed.org/2014/10/dont-be-late-the-importance-of-timely-settlement-of-tri-party-repo-contracts/"
+   ],
+   "notes": "'JPMorgan Chase transitioned to capped and committed credit in March 2014.' Both clearing banks targeted to run on only capped/committed intraday credit for non-GCF tri-party by end of 2014 per the same source; GCF Repo contract reforms tracked separately per a companion NY Fed staff report."
+  },
+  {
+   "field": "auto_substitution_capability_milestone",
+   "value": "auto-substitution (automated collateral substitution while a trade remains in place) committed as the key operational advancement to enable practical elimination of intraday credit; Task Force milestones cluster 2010-2011",
+   "units": "text",
+   "asof": "2010-07-15",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/banking/nyfrb_triparty_whitepaper.pdf",
+    "https://www.newyorkfed.org/banking/tpr_infr_reform.html"
+   ],
+   "notes": "Whitepaper/Task Force Final Report text: 'The key operational advancement needed to achieve this objective is auto-substitution, which will allow for the automated substitution of securities collateral supporting a tri-party repo transaction, while that transaction remains in place. Both Clearing Banks have committed to implement this functionality by [date -- cut off in source extraction].' Milestone table (partially garbled by PDF extraction) shows related items dated 15-Jul-2010 and 30-Jun-2011. A separately-sourced synthesis of the reform timeline page put automated collateral substitution live in June 2011 and three-way trade matching live in October 2011 -- tier 2 (paraphrase, not a direct quote) pending independent confirmation of exact dates."
+  },
+  {
+   "field": "unwind_time_pre_reform_et",
+   "value": "08:30",
+   "units": "text",
+   "asof": "2010-01-01",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://libertystreeteconomics.newyorkfed.org/2014/10/dont-be-late-the-importance-of-timely-settlement-of-tri-party-repo-contracts/",
+    "https://www.newyorkfed.org/banking/tpr_infr_reform.html"
+   ],
+   "notes": "SUPERSEDED, historical baseline only -- NOT the 2019 operative time (see conflicts). 'Before the recent reforms... all outstanding tri-party repo contracts were unwound at 8:30 a.m. -- with cash returning to the lender and collateral to the dealer. The end-of-day settlement process was run at approximately 6 p.m.'"
+  },
+  {
+   "field": "unwind_time_post_reform_et",
+   "value": "15:30",
+   "units": "text",
+   "asof": "2011-08-22",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://libertystreeteconomics.newyorkfed.org/2014/10/dont-be-late-the-importance-of-timely-settlement-of-tri-party-repo-contracts/",
+    "https://www.newyorkfed.org/banking/tpr_infr_reform.html"
+   ],
+   "notes": "OPERATIVE IN 2019. 'the \"unwind\" was moved to 3:30 p.m., with the end-of-day settlement process kicked off shortly thereafter.' Reform-timeline synthesis dates the change to 2011-08-22. Dealers must fund maturing obligations by 3:30pm; this is also the point after which unwound collateral becomes available for new-trade allocation. No source found documenting any further change to this time between 2014 and Sept 2019 (continuity assumed; flagged as an open question)."
+  },
+  {
+   "field": "settlement_window_completion_et",
+   "value": "17:15",
+   "units": "text",
+   "asof": "2014-10-20",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://libertystreeteconomics.newyorkfed.org/2014/10/dont-be-late-the-importance-of-timely-settlement-of-tri-party-repo-contracts/"
+   ],
+   "notes": "'a dealer... will be expected to pay back its liquidity provider upon the completion of the tri-party repo settlement window at 5:15 p.m.' This is effectively the final-allocation / new-trade-settlement-complete time. Sourced to 2014; presumed to still hold in 2019 (no contrary evidence found, but not independently re-confirmed for 2019 -- tier held at 1 for the 2014 fact, continuity to 2019 is a tier-2 judgment, see open_questions)."
+  },
+  {
+   "field": "fedwire_funds_service_close_et_2014_vintage",
+   "value": "18:00",
+   "units": "text",
+   "asof": "2014-10-20",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://libertystreeteconomics.newyorkfed.org/2014/10/dont-be-late-the-importance-of-timely-settlement-of-tri-party-repo-contracts/"
+   ],
+   "notes": "SUPERSEDED BY 2019. 'all funds must be repaid prior to the close of the Fedwire Funds Service at 6 p.m.' per the 2014 source. See fedwire_funds_service_close_et_2019 for the era-correct 2019 value."
+  },
+  {
+   "field": "fedwire_funds_service_close_et_2019",
+   "value": "18:30",
+   "units": "text",
+   "asof": "2019-05-16",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalregister.gov/documents/2019/05/16/2019-09949/potential-modifications-to-the-federal-reserve-banks-national-settlement-service-and-fedwire-funds"
+   ],
+   "notes": "Era-correct for Sept 2019. A May 16, 2019 Federal Register notice on potential further modifications describes the THEN-current Fedwire Funds Service business day as running from 9:00pm ET the preceding day to 6:30pm ET -- i.e. 6:30pm was the operative close in Sept 2019. The commonly-cited 7:00pm close did not take effect until March 19, 2021 (a later hours expansion), so 7:00pm would be an anachronism for this window -- flagged as a conflict with the task brief's suggested anchor."
+  },
+  {
+   "field": "fedwire_securities_service_business_day_et",
+   "value": "08:30-15:15",
+   "units": "text",
+   "asof": "2019-09-13",
+   "tier": 3,
+   "retrospective": false,
+   "sources": [
+    "https://www.frbservices.org/resources/financial-services/securities/operating-hours"
+   ],
+   "notes": "Current (as-fetched) Federal Reserve Financial Services page: 'The Fedwire Securities Service business day begins at 8:30 a.m. and ends at 3:15 p.m. ET, Monday through Friday.' Online participants may do reversals until 3:30pm and reposition securities among accounts until 4:30pm (for payment) / 7:00pm (free of payment). Not independently dated to 2019 (tier 3 -- presumed stable/long-standing but not confirmed unchanged since 2019 within research budget). This is a DIFFERENT system/clock than the tri-party unwind above; the 8:30am Fedwire Securities open is plausibly the source of the task brief's '~8:30am' cue, which should not be conflated with the (pre-2011, superseded) tri-party unwind time."
+  },
+  {
+   "field": "investor_cash_arrival_timing_2014",
+   "value": "13% of new-trade cash arrived before 3:30pm; ~65% arrived after 5pm (H1 2014)",
+   "units": "text",
+   "asof": "2014-06-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://libertystreeteconomics.newyorkfed.org/2014/10/dont-be-late-the-importance-of-timely-settlement-of-tri-party-repo-contracts/"
+   ],
+   "notes": "'we estimate that in the first half of 2014 only 13 percent of investors' incoming cash arrived at the clearing banks before 3:30 p.m. About 65 percent of investors' incoming cash arrived after 5 p.m.' Structural source of settlement-window/fails risk: late-arriving new-trade cash compresses the window between unwind (3:30pm) and settlement completion (5:15pm)."
+  },
+  {
+   "field": "sept17_2019_op_announced_time_et",
+   "value": "shortly after 09:00 (exact minute not independently confirmed; see open_questions re: '09:11' anchor)",
+   "units": "text",
+   "asof": "2019-09-17",
+   "tier": 3,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917",
+    "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
+   ],
+   "notes": "NY Fed's own statement page carries no publish timestamp (only the operation's scheduled/actual run windows). Afonso et al. (2021, NY Fed EPR): 'the New York Fed's Desk announced an overnight repo operation shortly after 9 a.m. on Tuesday, September 17.' Multiple secondary press accounts say the same without an exact minute. Could NOT independently verify the '9:11am' figure carried in this project's own architecture-spec brief -- logged as an open question, not asserted as confirmed."
+  },
+  {
+   "field": "sept17_2019_op_scheduled_window_et",
+   "value": "09:30-09:45",
+   "units": "text",
+   "asof": "2019-09-17",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917"
+   ],
+   "notes": "NY Fed statement, exact text: the Desk 'will conduct an overnight repurchase agreement (repo) operation from 9:30 AM ET to 9:45 AM ET today, September 17, 2019, ... for an aggregate amount of up to $75 billion.'"
+  },
+  {
+   "field": "sept17_2019_op_actual_window_et",
+   "value": "09:55-10:10",
+   "units": "text",
+   "asof": "2019-09-17",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917"
+   ],
+   "notes": "NY Fed statement, exact text: 'Due to technical difficulties, the propositions submission window ... has been rescheduled to 9:55 AM ET to 10:10 AM ET.' No further public elaboration found on the root cause of the technical difficulty (open question) -- delay was 25 minutes start-to-start, same 15-minute submission-window duration."
+  },
+  {
+   "field": "sept17_2019_op_max_offered",
+   "value": 75,
+   "units": "USD_bn",
+   "asof": "2019-09-17",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917",
+    "https://www.newyorkfed.org/markets/desk-operations/repo"
+   ],
+   "notes": "Max aggregate amount, multiple-price auction; eligible collateral Treasury/agency debt/agency MBS; max $10bn per proposition, up to 2 propositions per security type; minimum bid rate 2.10%."
+  },
+  {
+   "field": "sept17_2019_op_total_submitted_accepted",
+   "value": 53.15,
+   "units": "USD_bn",
+   "asof": "2019-09-17",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/markets/desk-operations/repo",
+    "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917"
+   ],
+   "notes": "Operation ID 'RP 091719 4' per NY Fed Markets Data results (closeTime 10:10, consistent with the rescheduled window): totalAmtSubmitted = totalAmtAccepted = $53.15bn (i.e. NOT rationed -- every submitted proposition was accepted; the operation undershot its $75bn ceiling because 'most repo trading occurs early in the morning and was already completed by the time of the announcement' per Afonso et al. 2021, not because of the ~25-minute technical delay per se). Breakdown: Treasury $40.85bn (rate range 2.10-3.25%, wtd avg 2.481%); Agency debt $0.60bn (2.10-3.50%, wtd avg 3.083%); Agency MBS $11.70bn (2.10-4.25%, wtd avg 2.802%)."
+  },
+  {
+   "field": "sept18_2019_op_announced_and_result",
+   "value": "announced 08:15-08:30 window for 9/18; $80.05bn submitted, $75.00bn accepted (fully subscribed, hit the cap)",
+   "units": "text",
+   "asof": "2019-09-18",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917a",
+    "https://www.newyorkfed.org/markets/desk-operations/repo"
+   ],
+   "notes": "The page 'operating_policy_190917a' (despite the filename) is the announcement made the AFTERNOON of 9/17 for the NEXT operation on 9/18, run 8:15-8:30am ET, $75bn max, same collateral eligibility. Op ID 'RP 091819 1', closeTime 08:30: Treasury $51.55bn, Agency $0.70bn, MBS $27.80bn submitted of which $22.75bn accepted (i.e. this time the operation WAS rationed / hit its ceiling), total accepted $75.00bn of $80.05bn submitted. Included for clock/event continuity, not as a 9/17 fact."
+  }
+ ],
+ "dist": [
+  {
+   "dimension": "collateral_class",
+   "partitions": [
+    {
+     "name": "UST",
+     "value": 1273.35,
+     "units": "USD_bn",
+     "notes": "US Treasuries (incl. strips), 52.1% of platform total. Snapshot 2019-09-11 (retrospective -- not published until ~2019-10-11; median haircut 2.0%). Aug-2019 (contemporaneously known) comparator: $1,323.29bn, 53.7% of platform total, same 2.0% median haircut."
+    },
+    {
+     "name": "agency_MBS",
+     "value": 818.06,
+     "units": "USD_bn",
+     "notes": "Agency MBS + Agency CMOs combined, 33.4% of platform total. Snapshot 2019-09-11 (retrospective). Aug-2019 comparator: $792.52bn, 32.1% of platform total. Median haircut 2.0% for the Agency-MBS sub-line, 3.9-4.0% for the smaller Agency-CMO sub-line."
+    },
+    {
+     "name": "agency_debt",
+     "value": 33.11,
+     "units": "USD_bn",
+     "notes": "Agency debentures & strips (FNMA/FMAC/GNMA/FHLB/TVA/SLMA/REFCO/FICO/USPS/FFCB/FMHA/FAMC/FCFAC/FLBB), 1.4% of platform total. Snapshot 2019-09-11 (retrospective). Aug-2019 comparator: $27.00bn, 1.1% of platform total. Median haircut 2.0%."
+    },
+    {
+     "name": "other",
+     "value": 321.6,
+     "units": "USD_bn",
+     "notes": "Official 'Total Non-Fedwire-eligible' rollup: equities, corporate IG/non-IG, ABS IG/non-IG, private-label CMO IG/non-IG, international securities, money market instruments, municipal debt. 13.1% of platform total, both months. Snapshot 2019-09-11 (retrospective). Aug-2019 comparator: $322.66bn, same 13.1% share. Haircuts heterogeneous (5%-20%+); no blended figure asserted."
+    }
+   ],
+   "tier": 1,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data",
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tripartyrepo_explanatory_notes"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "cash_investors",
+   "to_class": "dealers",
+   "stock_value": 1323.29,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": 2.0,
+    "tenor": null
+   },
+   "asof": "2019-08-09",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "Operational/platform cell, not a BNYM principal position -- BNYM is the operational intermediary (custodian/settlement agent/collateral allocator), not lender or borrower. Collateral class: UST (incl. strips). Median haircut 2.0%; predominantly overnight tenor (term/overnight split not broken out for the full TPR book in the source, only for the GCF sub-segment -- see gcf_repo_asset_classes context in notes below). Aug 2019 snapshot, the operative pre-t0 baseline.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "N31_dealers"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "cash_investors",
+   "to_class": "dealers",
+   "stock_value": 792.52,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": 2.0,
+    "tenor": null
+   },
+   "asof": "2019-08-09",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "Operational/platform cell, not principal. Collateral class: agency MBS + agency CMOs. Median haircut 2.0% (Agency MBS sub-line, ~92% of the cell by value); Agency CMO sub-line (~$65bn) carries a higher median haircut of 4.0%. Aug 2019 snapshot.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "N31_dealers"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "cash_investors",
+   "to_class": "dealers",
+   "stock_value": 27.0,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": 2.0,
+    "tenor": null
+   },
+   "asof": "2019-08-09",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "Operational/platform cell, not principal. Collateral class: agency debentures & strips. Median haircut 2.0%. Aug 2019 snapshot.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "N31_dealers"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "cash_investors",
+   "to_class": "dealers",
+   "stock_value": 322.66,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": null
+   },
+   "asof": "2019-08-09",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "Operational/platform cell, not principal. Collateral class: 'other' (equities, corporates, ABS, private-label CMO, muni, money market, international) -- official 'Total Non-Fedwire-eligible' rollup. Haircut heterogeneous by sub-class (5%-20%+); left null rather than inventing a blended figure. Aug 2019 snapshot.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "N31_dealers"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "cash_investors",
+   "to_class": "dealers",
+   "stock_value": 1273.35,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": 2.0,
+    "tenor": null
+   },
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "Supplementary/retrospective (published ~2019-10-11, not knowable earlier). Collateral class: UST (incl. strips). Same structure/caveats as the Aug-2019 UST cell.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "N31_dealers"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "cash_investors",
+   "to_class": "dealers",
+   "stock_value": 818.06,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": 2.0,
+    "tenor": null
+   },
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "Supplementary/retrospective. Collateral class: agency MBS + agency CMOs.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "N31_dealers"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "cash_investors",
+   "to_class": "dealers",
+   "stock_value": 33.11,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": 2.0,
+    "tenor": null
+   },
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "Supplementary/retrospective. Collateral class: agency debentures & strips.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "N31_dealers"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "cash_investors",
+   "to_class": "dealers",
+   "stock_value": 321.6,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": null
+   },
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "Supplementary/retrospective. Collateral class: 'other' (Total Non-Fedwire-eligible rollup).",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "N31_dealers"
+  }
+ ],
+ "charter_md": "# N14 -- BNY Mellon: Tri-Party Repo Settlement Agent\n\n## Role: utility, not principal\nBNY Mellon (BNYM) is the settlement utility underneath the U.S. tri-party repo market. It does not lend or borrow cash on its own book in this capacity. Each business day it: (1) values collateral pledged by dealers, (2) allocates that collateral against cash from investors under each dealer-investor pair's eligibility/pricing schedule, (3) runs the \"unwind\" (return of cash/collateral) of maturing trades and the \"rewind\" (re-settlement) of new/rolled trades, (4) extends a capped, committed line of intraday credit to bridge the gap between unwind and final settlement, and (5) is the platform on which the New York Fed's System Open Market Account repo operations physically settle. Everything below is operational mechanics, not a market view -- BNYM does not set repo rates.\n\n## Platform scale (NY Fed Tri-Party/GCF Repo Statistics; tier 1)\nValues are read directly from the NY Fed's own monthly statistics file (collateral value before haircut, one designated \"typical business day\" snapshot per month, plus a full-month daily average).\n\n| Snapshot | Date | Total | UST | Agency MBS (+CMO) | Agency debt | Other (non-Fedwire-eligible) |\n|---|---|---|---|---|---|---|\n| Aug 2019 (operative pre-t0 baseline) | 2019-08-09 | $2,465.47bn | $1,323.29bn (53.7%) | $792.52bn (32.1%) | $27.00bn (1.1%) | $322.66bn (13.1%) |\n| Sept 2019 (retrospective cross-check -- see vintage note) | 2019-09-11 | $2,446.12bn | $1,273.35bn (52.1%) | $818.06bn (33.4%) | $33.11bn (1.4%) | $321.60bn (13.1%) |\n| Aug 2019 full-month average | Aug 2019 | $2,638.57bn | -- | -- | -- | -- |\n| Sept 2019 full-month average (includes the stress days) | Sept 2019 | $2,650.71bn | -- | -- | -- | -- |\n\n**Vintage note (important for the hindsight firewall):** per the NY Fed's own methodology, a given month's tri-party statistics are not posted publicly until on/after the 11th calendar day of the *following* month. The August 2019 snapshot (posted ~2019-09-11) was therefore public two days before t0 and is the correct \"known\" baseline for an agent as of 2019-09-13. The September 2019 snapshot (posted ~2019-10-11) would not have been public until the very last day of the simulation window -- it is included here purely as a retrospective/validation cross-check, not as period-t0 knowledge.\n\nBNY Mellon's own Q3-2019 10-Q (period ended 2019-09-30, filed 2019-11-07 -- fully retrospective to this window) states it serviced \"an average of $3.6 trillion [in tri-party collateral management] globally including approximately $2.6 trillion of the U.S. tri-party repo market,\" with $20.6bn of secured intraday credit outstanding to dealers at quarter-end. The $2.6T figure is consistent with (slightly above, on a quarterly-average basis) the NY Fed's own aggregate monthly averages for Aug/Sept 2019 ($2.64-2.65T) -- i.e. by Q3 2019 BNYM's serviced volume tracks essentially the entire publicly-reported U.S. tri-party market.\n\n## Market structure: BNY vs. JPMorgan Chase\nTri-party repo historically settled on the books of **two** clearing banks, JPMorgan Chase and BNY Mellon (contemporaneous 2014 description). JPMorgan announced in 2016 that it would exit settling government securities (Treasury/agency) tri-party and GCF repo for most broker-dealers, with substantial completion targeted for end-2017; contemporaneous 2016 trade press already described BNYM as \"the sole provider of settlement services for US government securities\" in that (government-securities-only) scope. A 2021 Federal Reserve Board FEDS Note, written with the benefit of hindsight, is more precise about the 2019 status: \"since 2019 BNYM became the **predominant** clearing bank in the triparty repo market for U.S. government securities,\" describing JPMorgan's exit as \"**all but complete**\" by 2019 and noting \"JPMC's volume was much smaller than BNYM's before 2019.\" **Net assessment for the simulation: treat BNYM as the effectively-sole tri-party agent for government-securities (UST/agency) tri-party repo as of Sept 2019, with JPMorgan's residual role (if any, e.g. in non-government collateral) immaterial and not independently quantified in the sources found** (see open_questions).\n\n## The intraday credit cap (the reform's central mechanism)\nBefore the 2009-2012 Tri-Party Repo Infrastructure Reform Task Force process, clearing banks provided **unlimited, discretionary** intraday credit to bridge the (then 8:30am) unwind and the (then ~6pm) end-of-day settlement -- effectively financing up to 100% of tri-party repo volume intraday, a major systemic-risk channel (a clearing bank absorbing a large dealer default could itself be destabilized). The Task Force's Final Report (2012) set the target: **\"Market participants should target the reduction in intraday credit to be less than 10% of a Dealer's notional tri-party book,\"** provided on a **capped and committed** (not discretionary) basis, individually negotiated between each dealer and its clearing bank. JPMorgan transitioned to capped/committed credit in March 2014; both clearing banks targeted only capped/committed intraday credit (for non-GCF tri-party) by end-2014. By Sept 2019, BNYM's actual utilization ($20.6bn secured intraday credit to dealers, per the Q3-2019 10-Q) was far below any plausible 10%-of-book ceiling on a ~$2.6T serviced book -- consistent with the program's stated goal of \"practical elimination\" of intraday credit (a residual, small, transparent, pre-arranged amount) rather than literal zero. The complementary operational enabler was **auto-substitution**: automated substitution of collateral supporting a live repo without unwinding the trade, which both clearing banks committed to implement as part of the 2010-2011 milestone schedule (exact implementation dates only tier-2 sourced here; see ledger).\n\n## The daily clock (THE deliverable -- era-correct for Sept 2019)\n| Time (ET) | Event | Status in 2019 | Tier |\n|---|---|---|---|\n| 08:30 | Fedwire Securities Service business day opens | Contextual -- a different system; NOT the tri-party unwind (see conflict below) | 3 |\n| 08:30 | *(historical)* Pre-reform tri-party unwind of all maturing trades | SUPERSEDED since Aug 2011 -- not operative in 2019 | 1 (historical fact) |\n| 15:15 | Fedwire Securities Service standard close | Presumed stable; not independently dated to 2019 | 3 |\n| **15:30** | **Tri-party unwind of maturing trades; dealers must fund maturing obligations by this time; unwound collateral becomes available for new-trade allocation; end-of-day settlement process kicks off shortly thereafter** | **Operative since 2011-08-22, no evidence of change through 2019** | **1** |\n| 15:30+ | Cash investors expected to remit new-trade principal \"shortly after 3:30pm\" (in practice much arrives far later -- only ~13% before 3:30pm, ~65% after 5pm per a 2014 clearing-bank data sample) | Operative structural feature/risk | 1 |\n| **17:15** | **Tri-party settlement window completion -- effectively the final-allocation time; a dealer funding intraday liquidity from a non-clearing-bank third party must repay it by now** | Sourced to 2014; continuity to 2019 assumed, not independently re-confirmed | 1 (2014) / 2 (2019 continuity) |\n| 18:30 | Close of Fedwire Funds Service (era-correct 2019 value) | Operative in 2019 -- NOT 6:00pm (2014 vintage, superseded) and NOT 7:00pm (post-March-2021, anachronistic for this window) | 2 |\n\n**On the 9/17 event specifically** (see below): the Fed's own repo operation settles through this same tri-party infrastructure, but on its own operation-specific submission/award window (late-morning in this case), not the routine unwind/rewind clock above.\n\n## Collateral allocation and fails\nCollateral allocation is automated (post-reform) rather than manually negotiated trade-by-trade for existing positions (auto-substitution). The single biggest operational risk to timely settlement, per the NY Fed's own analysis, is **late-arriving new-trade cash from investors**: because the unwind (3:30pm) releases collateral and dealers need investor cash to complete new trades before the 5:15pm window closes and before they must repay any non-clearing-bank intraday liquidity by the Fedwire Funds close, a late-arriving wave of investor cash (historically the majority of it, after 5pm) compresses the safety margin in the settlement window every day, not just on stress days. No BNYM-specific fails-charge/fails-handling policy document was found within the research budget (see open_questions); the generic market convention (TMPG fails charge) sits with the dealer/investor nodes, not BNYM specifically.\n\n## The September 17, 2019 operational stumble (event parameter)\nThe New York Fed Desk announced an overnight repo operation \"shortly after 9 a.m.\" ET on Tuesday, September 17, 2019 (exact minute not independently confirmed by this research -- see open_questions on the \"9:11am\" figure), originally scheduled to run from **9:30-9:45am ET**. Per the NY Fed's own statement: **\"Due to technical difficulties, the propositions submission window... has been rescheduled to 9:55 AM ET to 10:10 AM ET\"** -- a ~25-minute delay, same 15-minute submission-window duration. No public source found explains the root cause of the technical difficulty. The operation offered up to $75bn (Treasury/agency debt/agency MBS collateral, min bid rate 2.10%); it settled through this same BNYM tri-party platform. Results (NY Fed Markets Data, operation ID \"RP 091719 4\"): **$53.15bn submitted and accepted** (not rationed -- everything submitted was awarded; the shortfall vs. the $75bn ceiling reflects that \"most repo trading occurs early in the morning and was already completed by the time of the announcement\" per the NY Fed's own 2021 retrospective, not a consequence of the technical delay itself) -- Treasury $40.85bn (wtd avg rate 2.481%), agency debt $0.60bn (wtd avg 3.083%), agency MBS $11.70bn (wtd avg 2.802%). **Treat this as an injected event parameter for 9/17 specifically (delay window + partial-relative-to-cap size), not an emergent property of the platform.** The very next operation (announced that same afternoon for 9/18, 8:15-8:30am window) was fully subscribed and rationed: $80.05bn submitted, $75.00bn accepted.\n\n## Hard constraints (summary table)\n| Constraint | Value (2019) | Source / tier |\n|---|---|---|\n| Intraday credit cap | <=10% of a dealer's notional tri-party book, committed/capped basis | Task Force Final Report 2012 / tier 1 |\n| Actual intraday credit utilization (BNYM, dealers) | $20.6bn at 2019-09-30 | BNY 10-Q / tier 1 (retrospective) |\n| Tri-party unwind (2019-operative) | 15:30 ET | LSE 2014 / tier 1 |\n| Settlement window completion | 17:15 ET | LSE 2014 / tier 1 (2019-continuity tier 2) |\n| Fedwire Funds Service close (2019) | 18:30 ET | Federal Register 2019-09949 / tier 2 |\n| Clearing banks (govt securities) | BNYM effectively sole/predominant; JPMC exit \"all but complete\" | 2021 FEDS Note / tier 2 (retrospective) |\n| Platform total collateral (Aug 2019 snapshot) | $2,465.47bn | NY Fed TPR stats / tier 1 |\n\n## Scar tissue / behavioral priors\nBNYM's operational posture is shaped by the reform program itself: the entire post-2010 design goal was to remove BNYM (and formerly JPMorgan) from being a systemic-risk amplifier via uncommitted intraday credit. Its \"scar tissue\" is institutional/regulatory (Reform Task Force oversight, ongoing Fed scrutiny of its now-larger footprint after JPM's exit) rather than a specific trading-loss memory. It has no independent balance-sheet-risk motive to restrict allocation on 9/16-9/17 the way a stressed principal lender might; its constraint is purely mechanical (collateral eligibility, capped credit lines, the fixed clock) rather than risk appetite.\n\n## Calibration notes (retrospective sources used)\nRetrospective sources (2021 vintage) were used only to: (a) confirm BNYM's 2019 market-structure dominance vis-a-vis JPMorgan's exit, (b) confirm the September-2019 collateral-composition snapshot as a validation cross-check, and (c) provide BNYM's own Q3-2019 10-Q scale figures (filed Nov 2019, after the window closes). None of this informs outlook_md, which is restricted to what was knowable by 2019-09-13.\n",
+ "outlook_md": "# N14 outlook, as of 2019-09-13\n\nBNY Mellon is an operational utility, not a rate-taking or rate-setting participant, so it has no \"market view\" in the way a dealer or fund does. As of Friday 2019-09-13, its relevant operational posture:\n\n- **Known, scheduled, recurring settlement load ahead:** Monday 2019-09-16 is both a quarterly corporate tax date and a mid-month Treasury coupon settlement date -- routine, calendar-known events that predictably elevate cash movement and collateral turnover through the tri-party platform. There is nothing in the pre-9/13 public record reviewed here suggesting BNYM (or the market) expected this combination to produce anything beyond a routine (if seasonally elevated) settlement day; the severity of the subsequent SOFR spike was, per the contemporaneous record, unanticipated by market participants generally.\n- **Elevated dealer collateral to process:** August 2019 tri-party platform totals ($2,465bn snapshot / $2,639bn monthly average) were already running above the Aug-2018 comparator (BNY Mellon's own 10-Q trend table shows global tri-party balances up ~19% YoY through Q3), consistent with publicly-known record primary-dealer UST inventories needing to be financed -- this is a volume/throughput fact, not a rate forecast, and is within BNYM's normal operating capacity as the utility, not a source of concern on its own.\n- **Quarter-end (2019-09-30) on the calendar:** routine seasonal balance-sheet compression around quarter-end is a known, recurring pattern (e.g., year-end 2018) that BNYM's operations would be staffed and provisioned for as a matter of course; nothing in the pre-9/13 record suggests BNYM anticipated anything unusual for the September 2019 quarter-end specifically.\n- **No advance signal of a settlement-system malfunction:** there is no pre-9/13 public indication of any planned system change or known vulnerability at BNYM (or at the NY Fed's own operations desk) that would have flagged the 9/17 technical difficulty in the Fed's operation submission window in advance -- that event is properly modeled as an unanticipated operational shock on the day, not a foreseeable one.\n\nIn short: BNYM's operational posture on 2019-09-13 is \"routine, if seasonally heavy, settlement week ahead,\" with no basis in the contemporaneous record for anticipating either the magnitude of the 9/16-9/17 rate spike or the Fed operation's technical stumble.\n",
+ "relationship_memos": [],
+ "intraday_clock": [
+  {
+   "time_et": "08:30",
+   "event": "Fedwire Securities Service business day opens (a separate system from the tri-party unwind clock below; tier 3, presumed stable through 2019, not independently re-dated)."
+  },
+  {
+   "time_et": "09:30-09:45",
+   "event": "[2019-09-17 EVENT, not a recurring time] Scheduled window for the NY Fed's first overnight repo operation of the crisis, per its own announcement (tier 1). Superseded that day -- see 09:55-10:10 below."
+  },
+  {
+   "time_et": "09:55-10:10",
+   "event": "[2019-09-17 EVENT] Actual/rescheduled window in which the operation ran, 'due to technical difficulties' per the NY Fed's own statement (tier 1); $53.15bn submitted and accepted of a $75bn ceiling."
+  },
+  {
+   "time_et": "15:15",
+   "event": "Fedwire Securities Service standard close for third-party/customer transfers (tier 3, current source, era-correctness for 2019 not independently confirmed)."
+  },
+  {
+   "time_et": "15:30",
+   "event": "Tri-party unwind of maturing trades; dealers must fund maturing obligations; unwound collateral becomes available for new-trade allocation; end-of-day settlement process begins shortly thereafter. Operative since 2011-08-22 (tier 1); this is the era-correct 2019 unwind time -- NOT 8:30am (that was the pre-reform, pre-2011 time, superseded -- see conflicts)."
+  },
+  {
+   "time_et": "17:15",
+   "event": "Tri-party settlement window completion / effective final allocation; dealers using non-clearing-bank intraday liquidity must repay it by now (tier 1 as of 2014; presumed, not independently re-confirmed, to still hold in 2019)."
+  },
+  {
+   "time_et": "18:30",
+   "event": "Fedwire Funds Service closes (era-correct 2019 value; tier 2). NOT 18:00 (2014-vintage, superseded) and NOT 19:00 (post-March-2021, anachronistic here) -- all outstanding intraday-liquidity repayments must clear by this time."
+  }
+ ],
+ "validation_anchors": [
+  {
+   "metric": "Tri-party platform total collateral value, Aug 2019",
+   "expected": "~$2.2-2.5T zone (task-brief anchor)",
+   "date": "2019-08-09",
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ]
+  },
+  {
+   "metric": "Tri-party UST (incl. strips) collateral value, Aug 2019",
+   "expected": "~$1.4-1.6T zone (task-brief anchor)",
+   "date": "2019-08-09",
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ]
+  },
+  {
+   "metric": "Sept 17 2019 Fed repo operation: delayed due to technical difficulty per NY Fed notice",
+   "expected": "confirmed",
+   "date": "2019-09-17",
+   "sources": [
+    "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917"
+   ]
+  },
+  {
+   "metric": "Sept 17 2019 Fed repo operation: amount accepted vs. offered",
+   "expected": "$53.15bn accepted of $75bn offered",
+   "date": "2019-09-17",
+   "sources": [
+    "https://www.newyorkfed.org/markets/desk-operations/repo",
+    "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917"
+   ]
+  },
+  {
+   "metric": "BNY Mellon sole/predominant tri-party (government securities) agent post-JPM-exit, by Sept 2019",
+   "expected": "confirmed with a hedge -- 'predominant'/'all but complete' rather than literal 100% sole",
+   "date": "2019-09-13",
+   "sources": [
+    "https://www.federalreserve.gov/econres/notes/feds-notes/the-dynamics-of-the-us-overnight-triparty-repo-market-20210802.html"
+   ]
+  }
+ ],
+ "open_questions": [
+  "Exact minute of the NY Fed's Sept 17 2019 operation announcement: this project's own architecture-spec brief asserts '9:11am,' but the NY Fed statement page carries no publish timestamp and every secondary/press source found says only 'shortly after 9am.' Wayback Machine lookups to pin the page's live time were blocked by the environment's egress policy. Unresolved -- do not treat 9:11am as independently confirmed by this research.",
+  "Root cause of the Sept 17 2019 'technical difficulties' at the NY Fed Desk: not disclosed in the NY Fed's own statement, nor addressed in the main post-mortem literature reviewed (Afonso et al. 2021 EPR; Copeland/Duffie/Yang NY Fed SR974). Possibly never publicly disclosed.",
+  "Whether JPMorgan Chase retained ANY residual, quantifiable tri-party settlement role (e.g., in non-government/non-GCF collateral such as equities or corporates) as of Sept 2019, or had exited tri-party entirely. Sources consistently hedge ('predominant', 'all but complete') rather than asserting 100% BNYM exclusivity, but no source quantifies a residual JPM share for Sept 2019 specifically.",
+  "Whether the 2014-sourced 15:30 unwind / 17:15 settlement-window-completion / clearing-bank-pair times remained literally unchanged through Sept 2019 -- no source found documenting a schedule change 2014-2019, but none found re-confirming the schedule specifically as of 2019 either. Treated as continuous absent contrary evidence.",
+  "BNYM-specific fails-handling policy/mechanics (as distinct from the general TMPG fails-charge convention that sits with dealer/investor nodes): not found within the research budget.",
+  "Precise implementation dates for auto-substitution (collateral-allocation automation) and three-way trade matching: only tier-2 sourced here (paraphrase of the reform timeline page from an earlier fetch pass); the Task Force Final Report's own milestone table extracted with column/date alignment partially garbled by PDF-to-text conversion and was not independently re-verified against a cleaner rendering."
+ ],
+ "conflicts": [
+  "Task-brief validation anchor: tri-party UST collateral '~$1.4-1.6T zone' Aug 2019. ACTUAL (NY Fed Tri-Party/GCF Repo Statistics data file, tier 1, direct source table): UST (incl. strips) = $1,323.29bn at the 2019-08-09 snapshot and $1,273.35bn at the 2019-09-11 snapshot -- both BELOW the anchor's stated zone. Keeping the directly-sourced figures; the anchor may reference a different scope (e.g., a broader definition including agency debt, or a different date) that this research did not identify.",
+  "Task-brief cue: 'morning unwind/maturity settlement (~8:30am)' for the era-correct 2019 clock. ACTUAL: 8:30am was the PRE-REFORM tri-party unwind time, superseded since 2011-08-22 when the unwind moved to 3:30pm -- a change that remained in effect through 2019 per every source found. 8:30am in 2019 is more plausibly the Fedwire Securities Service business-day OPEN (a related but distinct system) rather than the tri-party unwind. Using 15:30 as the era-correct 2019 unwind time in the clock/charter; flagging the discrepancy rather than silently overriding the brief.",
+  "Task-brief cue: 'Fedwire Securities close (~3:15pm for third-party transfers, 7:00pm funds)'. ACTUAL: 3:15pm is confirmed as the Fedwire SECURITIES Service standard close (tier 3, current source). But 7:00pm is the Fedwire FUNDS Service close only from March 19, 2021 onward (a later hours expansion); the era-correct 2019 Fedwire Funds close was 6:30pm ET per a May 2019 Federal Register notice describing then-current hours. Using 6:30pm for the 2019 window; flagging 7:00pm as anachronistic for this simulation's dates.",
+  "A WebSearch-tool-summarized (non-primary-text) snippet describing BNY Mellon's tri-party scale said 'an average of $3.3 trillion serviced globally including approximately $2.4 trillion of the U.S. tri-party repo market.' Direct extraction of the actual Q3-2019 10-Q narrative text instead reads '$3.6 trillion... $2.6 trillion of the U.S. tri-party repo market' as of Sept 30, 2019, matching the 10-Q's own supplemental trend table ($3,550bn for Q3'19). Using the directly-extracted primary-document figures ($3.6T/$2.6T); the $3.3T/$2.4T figure was likely a search-tool paraphrase artifact or drawn from a different quarter.",
+  "Vintage/hindsight-firewall flag (not a source disagreement, but worth recording as a build-time conflict-of-process): the September-2019 tri-party snapshot (collateral composition as of 2019-09-11) would not have been publicly posted by the NY Fed until on/after 2019-10-11 -- effectively the last day of the simulation window. If the engine's information-timing rules are applied strictly, this data point should not appear in any node's pre-10/11 information set even though its underlying reference date (9/11) is pre-t0; only the August 2019 snapshot (public ~9/11) is safely pre-t0 knowledge."
+ ],
+ "sources_master": [
+  {
+   "title": "Tri-Party/GCF Repo Statistics (landing page)",
+   "url": "https://www.newyorkfed.org/research/tri-party-repo",
+   "publisher": "Federal Reserve Bank of New York",
+   "used_for": "Platform overview, links to data file and explanatory notes"
+  },
+  {
+   "title": "Tri-Party/GCF Repo Statistics data file (pre-Nov-2025), Excel workbook",
+   "url": "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data",
+   "publisher": "Federal Reserve Bank of New York",
+   "used_for": "All collateral-composition ledger/dist/edges figures, Aug/Sept 2019 snapshots and monthly averages, GCF totals"
+  },
+  {
+   "title": "Explanatory Notes for the Tri-Party/GCF Repo Statistics",
+   "url": "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tripartyrepo_explanatory_notes",
+   "publisher": "Federal Reserve Bank of New York",
+   "used_for": "Methodology: snapshot-day selection, publication lag, asset-group definitions"
+  },
+  {
+   "title": "Tri-Party Repo Infrastructure Reform (program page)",
+   "url": "https://www.newyorkfed.org/banking/tpr_infr_reform.html",
+   "publisher": "Federal Reserve Bank of New York",
+   "used_for": "Reform timeline synthesis (auto-substitution, three-way matching dates)"
+  },
+  {
+   "title": "Tri-Party Repo Infrastructure Reform: A White Paper (incl. Task Force Final Report appendix)",
+   "url": "https://www.newyorkfed.org/medialibrary/media/banking/nyfrb_triparty_whitepaper.pdf",
+   "publisher": "Federal Reserve Bank of New York",
+   "used_for": "Origin and exact text of the 10% intraday credit cap recommendation; auto-substitution milestone language"
+  },
+  {
+   "title": "Don't Be Late! The Importance of Timely Settlement of Tri-Party Repo Contracts (Liberty Street Economics, Copeland & Selig, 2014-10-20)",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2014/10/dont-be-late-the-importance-of-timely-settlement-of-tri-party-repo-contracts/",
+   "publisher": "Federal Reserve Bank of New York",
+   "used_for": "THE daily clock: pre/post-reform unwind times, settlement window completion, Fedwire Funds close (2014 vintage), investor cash-arrival timing, two-clearing-banks fact, 10% cap language, JPM March-2014 transition date"
+  },
+  {
+   "title": "Statement Regarding Repurchase Operation, September 17, 2019",
+   "url": "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917",
+   "publisher": "Federal Reserve Bank of New York",
+   "used_for": "Exact text of the 9/17 announcement/delay: scheduled 9:30-9:45am, rescheduled 9:55-10:10am 'due to technical difficulties', $75bn max, collateral eligibility, minimum bid rate"
+  },
+  {
+   "title": "Statement Regarding Repurchase Operation (announcing the Sept 18, 2019 operation)",
+   "url": "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917a",
+   "publisher": "Federal Reserve Bank of New York",
+   "used_for": "9/18 operation announcement (8:15-8:30am window), for clock continuity"
+  },
+  {
+   "title": "Repo Operations (Desk operations page / Markets Data results)",
+   "url": "https://www.newyorkfed.org/markets/desk-operations/repo",
+   "publisher": "Federal Reserve Bank of New York",
+   "used_for": "Cross-check of 9/17 and 9/18 operation results (amounts, rate ranges) against the Markets Data API"
+  },
+  {
+   "title": "The Market Events of Mid-September 2019 (Economic Policy Review v.27 n.2, Aug 2021)",
+   "url": "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf",
+   "publisher": "Federal Reserve Bank of New York",
+   "used_for": "BNYM's role description ('third-party agent... asset servicing, collateral management, facilitation of settlement'), GCF-settles-on-BNYM's-books fact, why the 9/17 operation was not fully subscribed, Fedwire-Securities/TGA settlement mechanics"
+  },
+  {
+   "title": "The Dynamics of the U.S. Overnight Triparty Repo Market (FEDS Notes, 2021-08-02)",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/the-dynamics-of-the-us-overnight-triparty-repo-market-20210802.html",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "used_for": "BNYM 'predominant' / JPMC 'all but complete exit' characterization for 2019"
+  },
+  {
+   "title": "Reserves Were Not So Ample After All (NY Fed Staff Report 974)",
+   "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr974.pdf",
+   "publisher": "Federal Reserve Bank of New York",
+   "used_for": "Background on intraday reserve-payment delays around Sept 17 2019 (context only, not BNYM-specific detail)"
+  },
+  {
+   "title": "Bank of New York Mellon Corporation, Form 10-Q, quarter ended Sept 30, 2019 (filed 2019-11-07)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1390777/000139077719000104/form10-q3q19.htm",
+   "publisher": "BNY Mellon / SEC EDGAR",
+   "used_for": "Scale context: tri-party collateral management balances (global/US), secured intraday credit to dealers, AUC/A, Clearance and Collateral Management revenue -- all retrospective to the simulation window"
+  },
+  {
+   "title": "Fedwire Securities Service Schedule / operating hours",
+   "url": "https://www.frbservices.org/resources/financial-services/securities/operating-hours",
+   "publisher": "Federal Reserve Financial Services",
+   "used_for": "Fedwire Securities Service business-day hours (8:30am-3:15pm ET)"
+  },
+  {
+   "title": "Federal Register: Potential Modifications to the Federal Reserve Banks' National Settlement Service and Fedwire Funds Service... (2019-05-16 notice, 2019-09949)",
+   "url": "https://www.federalregister.gov/documents/2019/05/16/2019-09949/potential-modifications-to-the-federal-reserve-banks-national-settlement-service-and-fedwire-funds",
+   "publisher": "Federal Register / Federal Reserve",
+   "used_for": "Era-correct 2019 Fedwire Funds Service close time (6:30pm ET, prior to the March 2021 expansion to 7:00pm)"
+  },
+  {
+   "title": "JPMorgan to Stop Settling Government Securities for Dealers (2016-07-21)",
+   "url": "https://www.bloomberg.com/news/articles/2016-07-21/jpmorgan-to-stop-settling-government-securities-for-dealers",
+   "publisher": "Bloomberg",
+   "used_for": "Contemporaneous (2016) announcement of JPM's planned tri-party/GCF government-securities exit"
+  },
+  {
+   "title": "Fed to scrutinise BNY Mellon's tri-party repo role after JPM exit (2016-10-25, paywalled)",
+   "url": "https://www.fow.com/insights/3596085-fed-to-scrutinise-bny-mellons-tri-party-repo-role-after-jpm-exit",
+   "publisher": "FOW (Futures & Options World)",
+   "used_for": "Citation-only: contemporaneous 2016 characterization of BNYM as sole government-securities tri-party settlement provider"
+  }
+ ]
+}

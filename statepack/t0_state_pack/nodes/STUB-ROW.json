@@ -1,0 +1,415 @@
+{
+ "schema_version": "sept2019-v1",
+ "node_id": "STUB-ROW",
+ "node_name": "Rest-of-World stub (lite)",
+ "asof_target": "2019-09-13",
+ "ledger": [
+  {
+   "field": "foreign_repo_pool_balance_t0",
+   "value": 290.638,
+   "units": "USD_bn",
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/WLRRAFOIAL",
+    "https://www.federalreserve.gov/releases/h41/20190912/"
+   ],
+   "notes": "Fed H.4.1 memo item 'Reverse repurchase agreements -- foreign official and international accounts' (the 'foreign repo pool'): Wednesday level nearest t0 (2019-09-13 is a Friday; nearest published Wednesday reading is 9/11, released 9/12/2019). FRED WLRRAFOIAL (centrally pulled by the orchestrator; cited per instruction, not re-fetched as a series) gives $290,638mn. A direct WebFetch read of the H.4.1 release text for the same week returned $290,014mn -- a ~$0.6bn (~0.2%) discrepancy, logged in 'conflicts' and most likely a fetch/summarization transcription artifact rather than a genuine data conflict; FRED value retained as of record per the run's central-pull convention. Mechanism: a standing, passive overnight USD investment facility for foreign central banks/monetary authorities (pooled reverse repo against SOMA collateral), operated by the NY Fed since the 1970s -- NOT the FIMA Repo Facility (a different, opposite-direction lending facility created March 2020 / made standing July 2021, which did not exist at t0; see open_questions for the anachronism flag)."
+  },
+  {
+   "field": "foreign_repo_pool_balance_series_sept_oct_2019",
+   "value": null,
+   "units": "text",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/WLRRAFOIAL"
+   ],
+   "notes": "Full weekly (Wednesday-level) series spanning the window, USD_bn: 2019-09-04=301.201; 2019-09-11=290.638 (t0-nearest); 2019-09-18=306.208 (acute-stress-week reading, +15.6bn vs 9/11); 2019-09-25=290.408; 2019-10-02=285.564 (post-quarter-end reading, lowest print in window, -20.6bn vs 9/18); 2019-10-09=289.640. No daily series is published for this memo item, so the 9/16-9/20 stress days and the 9/30 quarter-end cannot be isolated at daily resolution -- see open_questions and response-function sketch 1 in charter_md."
+  },
+  {
+   "field": "foreign_official_custody_holdings_total_t0",
+   "value": 3453.061,
+   "units": "USD_bn",
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/h41/20190912/"
+   ],
+   "notes": "H.4.1 memorandum item 'Marketable securities held in custody for foreign official and international accounts,' total, week ended 2019-09-11 (released 2019-09-12), read directly from the primary release via WebFetch. Breakdown: marketable UST $3,011.694bn; federal agency debt and MBS $359.935bn; other securities $81.432bn. This is a custodial holdings STOCK (securities the NY Fed holds in custody on behalf of foreign official accounts), not a Fed liability and not a repo position; it is the context cell for E10, not a cash-market edge."
+  },
+  {
+   "field": "foreign_official_custody_holdings_total_post_t0",
+   "value": 3458.563,
+   "units": "USD_bn",
+   "asof": "2019-09-25",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/h41/20190926/"
+   ],
+   "notes": "Same memo item, week ended 2019-09-25 (released 2019-09-26), for comparison: total $3,458.563bn (UST $3,015.392bn; agency/MBS $361.171bn; other $81.999bn). Change vs the 9/11 reading is +$5.5bn (+0.16%) -- materially flat across the acute stress window, supporting response-function sketch 2 (this stock does not react to a domestic repo-rate spike at this frequency)."
+  },
+  {
+   "field": "foreign_official_ust_flow_data_availability",
+   "value": null,
+   "units": "text",
+   "asof": "2019-09-13",
+   "tier": 4,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/h41/20190912/"
+   ],
+   "notes": "TIC (Treasury International Capital) data, which would give net foreign official UST purchase/sale FLOWS (as opposed to the custody-holdings STOCK used above), publish with an approximately 6-7 week lag; the September 2019 TIC report was not released until mid-November 2019, after this module's window end (2019-10-11). No in-window flow series exists; the H.4.1 custody-holdings stock (weekly, near-real-time) is used as the best available contemporaneous proxy, and it shows no material change. See open_questions."
+  },
+  {
+   "field": "event_ecb_governing_council_package_20190912",
+   "value": "ECB Governing Council: deposit facility rate cut 10bp to -0.50% (from -0.40%); two-tier system introduced exempting part of banks' excess-liquidity holdings from the negative rate; net APP purchases restart at EUR20bn/month from 2019-11-01, open-ended ('as long as necessary... to end shortly before' rate liftoff); reinvestment of maturing APP securities to continue well past liftoff; TLTRO-III maturity extended 2yr->3yr with rate tied to the deposit facility rate for banks exceeding lending benchmarks; MRO 0.00% and marginal lending 0.25% unchanged.",
+   "units": "text",
+   "asof": "2019-09-12",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.ecb.europa.eu/press/pr/date/2019/html/ecb.mp190912~08de50b4d2.en.html"
+   ],
+   "notes": "Announced the day before t0 (Thursday 9/12); fully in-scope for outlook_md per vintage discipline. Primary ECB press release fetched directly."
+  },
+  {
+   "field": "event_aramco_attack_20190914",
+   "value": "Drone/missile attack on Saudi Aramco's Abqaiq processing facility and Khurais oil field, overnight Fri-Sat 2019-09-13/14 (weekend). Knocked out ~5.7 Mb/d of Saudi crude output (~half of Saudi production, ~5% of global supply) plus ~0.7 Mb/d of NGLs -- the largest single supply outage in oil-market history to that point. Markets reopened Monday 9/16: Brent crude jumped as much as ~19-20% intraday to ~$71.95/bbl (Bloomberg called it the biggest one-day price rise on record for the contract); WTI crude jumped as much as ~15% to ~$63.34/bbl. The spike proved short-lived: Aramco restored output faster than expected and the futures curve was back near pre-attack levels within about two weeks.",
+   "units": "text",
+   "asof": "2019-09-14",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://www.cnbc.com/2019/09/15/us-crude-oil-jumps-15percent-after-drone-strikes-disrupt-saudi-crude-production.html",
+    "https://www.npr.org/2019/09/16/761118726/oil-prices-jump-following-drone-attack-on-saudi-oil-facility",
+    "https://www.aljazeera.com/economy/2019/9/16/aramco-attack-worst-disruption-ever-sends-oil-prices-soaring"
+   ],
+   "notes": "NOT knowable at t0 (occurs the day after, over the weekend) -- excluded from outlook_md by design per vintage discipline; carried here purely as a dated tape/event-stream entry for when the simulation clock reaches 9/14-9/16. Contemporaneous press sources (within window), so retrospective=false despite postdating t0 by a day."
+  },
+  {
+   "field": "event_aramco_repo_market_impact_assessment",
+   "value": "Post-mortems reviewed (BIS Quarterly Review Dec 2019 dedicated Sept-2019-stress article; OFR working paper 2023; general secondary synthesis) attribute the Sept-16/17 repo spike to the corporate-tax deadline, the ~$54bn net Treasury coupon settlement, reserve concentration at the four largest banks, growing hedge-fund repo demand, and thinned dealer market-making -- NONE feature the Aramco attack or oil markets as a contributing factor; the BIS Dec-2019 article does not mention Aramco, oil, or foreign banks at all. A minority, speculative contemporaneous-press theory (Fortune, 2019-10-14) floated that Saudi Aramco may have withdrawn on the order of tens of billions of USD from short-term dollar funding markets after the attack (to fund reconstruction / build a buffer against further disruption), attributed to unnamed 'senior repo bankers'; this theory is NOT corroborated by any of the structural post-mortems and is carried here only as a flagged, unconfirmed minority view, not as ledger fact.",
+   "units": "text",
+   "asof": "2019-12-08",
+   "tier": 3,
+   "retrospective": true,
+   "sources": [
+    "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
+    "https://www.financialresearch.gov/the-ofr-blog/2023/04/25/ofr-identifies-factors-that-may-have-contributed-to-the-2019-spike-in-repo-rates/",
+    "https://fortune.com/2019/10/14/fed-repo-market-crisis-saudi-arabia/",
+    "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market"
+   ],
+   "notes": "Retrospective (all sources postdate the 10/11 window end, or in Fortune's case postdate t0 by a month and remain speculative/unconfirmed). Provided per the mission's explicit instruction to note that 'repo impact [is] judged minimal by post-mortems.' Must not be treated as an outlook_md belief."
+  },
+  {
+   "field": "japan_fiscal_half_year_close",
+   "value": "2019-09-30",
+   "units": "date",
+   "asof": "2019-09-30",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://www.boj.or.jp/en/about/account/kkaikei.htm",
+    "https://www.fsa.go.jp/en/regulated/bank/index.html",
+    "https://www.mufg.jp/dam/ir/fs/2025/pdf/summary2509_en.pdf"
+   ],
+   "notes": "Japan's fiscal year runs April 1-March 31; the first half closes September 30, when Japanese megabanks (MUFG, SMBC, Mizuho) and their US branches/agencies (the FBO channel modeled in N12) prepare formal half-year balance sheets and consolidated summary reports. This is a long-standing, stable institutional convention that predates and was fully knowable at t0; the specific illustrative filing cited (MUFG) is a later-year (2025) document used only to demonstrate the recurring reporting format -- the underlying fiscal-calendar fact is not year-specific. BOJ and Japan FSA pages describe the general (non-2019-dated) institutional practice; tier 2 (triangulated across official sources, general practice rather than a 2019-dated primary filing)."
+  },
+  {
+   "field": "eu_calendar_quarter_end_leverage_reporting",
+   "value": "EU banks (under the Capital Requirements Regulation, CRR) calculated and disclosed leverage ratio on a point-in-time, calendar-quarter-end basis in 2019 -- the reform requiring quarterly-average-of-daily-values disclosure (which reduces the window-dressing incentive) only took effect for EU banks at end-2021. Quarter-end snapshot reporting was therefore fully in force for European banks at the September 2019 quarter-end.",
+   "units": "text",
+   "asof": "2019-09-30",
+   "tier": 3,
+   "retrospective": true,
+   "sources": [
+    "https://www.bis.org/bcbs/publ/wp42.pdf",
+    "https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp2771~fc55bab0d6.en.pdf"
+   ],
+   "notes": "Citations are general banking-structure literature (publication dates not confirmed pre-2019-09-13; marked retrospective/tier-3 accordingly), used only to corroborate and quantify a structural regulatory fact (point-in-time quarter-end leverage-ratio reporting under Basel III/CRR since ~2015) that was itself knowable well before t0. Do not treat the specific ~12.5%/25% contraction magnitudes as Sept-2019-measured; they are a general system-wide order-of-magnitude prior (see charter_md sketch 3)."
+  }
+ ],
+ "dist": [],
+ "edges": [
+  {
+   "edge_family": "E04",
+   "segment": null,
+   "from_class": "Rest-of-World: foreign official & international monetary authorities (via NY Fed custody/pooled-investment program)",
+   "to_class": "Federal Reserve (System Open Market Account / H.4.1 reported liability)",
+   "stock_value": 290.638,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/WLRRAFOIAL",
+    "https://www.federalreserve.gov/releases/h41/20190912/"
+   ],
+   "notes": "Foreign repo pool stock, nearest published (Wednesday) level to t0. Administered overnight rate for this pre-existing pooled reverse-repo investment facility was not confirmed from primary sources within budget (rate_pct left null rather than invented) -- see open_questions. Do not confuse with the FIMA Repo Facility (established 2020-03-31, standing since 2021-07-28), a different, opposite-direction facility that did not exist at t0.",
+   "from_class_canonical": "N10_fed",
+   "to_class_canonical": "N10_fed"
+  },
+  {
+   "edge_family": "E04",
+   "segment": null,
+   "from_class": "Rest-of-World: foreign official & international monetary authorities (via NY Fed custody/pooled-investment program)",
+   "to_class": "Federal Reserve (System Open Market Account / H.4.1 reported liability)",
+   "stock_value": 306.208,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-18",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/WLRRAFOIAL"
+   ],
+   "notes": "First Wednesday reading falling inside the acute-stress week (9/16-9/20, peak 9/17): +$15.6bn vs the 9/11 reading. Weekly granularity only -- cannot attribute the move to specific days within the week; treat as suggestive, not conclusive (see charter_md response-function sketch 1).",
+   "from_class_canonical": "N10_fed",
+   "to_class_canonical": "N10_fed"
+  },
+  {
+   "edge_family": "E04",
+   "segment": null,
+   "from_class": "Rest-of-World: foreign official & international monetary authorities (via NY Fed custody/pooled-investment program)",
+   "to_class": "Federal Reserve (System Open Market Account / H.4.1 reported liability)",
+   "stock_value": 285.564,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-10-02",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/WLRRAFOIAL"
+   ],
+   "notes": "First Wednesday reading after the 9/30 quarter-end echo: the lowest print in the observed window, -$20.6bn vs the 9/18 stress-week peak. Directionally consistent with post-quarter-end normalization, but causal attribution to quarter-end specifically (vs. other factors) is not established at weekly frequency -- open question.",
+   "from_class_canonical": "N10_fed",
+   "to_class_canonical": "N10_fed"
+  },
+  {
+   "edge_family": "E10",
+   "segment": null,
+   "from_class": "Rest-of-World: foreign official & international accounts (custody holdings)",
+   "to_class": "US Treasury securities market (context stock, not a transactional cash flow)",
+   "stock_value": 3453.061,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": null
+   },
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/h41/20190912/"
+   ],
+   "notes": "H.4.1 memo item, total marketable securities held in custody for foreign official and international accounts; of which marketable UST = $3,011.694bn, federal agency debt/MBS = $359.935bn, other = $81.432bn. Context cell for E10 (demand backdrop for the UST market), not a repo/cash edge; materially unchanged through 9/25 reading (+0.16%, see ledger).",
+   "from_class_canonical": "ROW_foreign",
+   "to_class_canonical": "UNMAPPED"
+  }
+ ],
+ "charter_md": "# STUB-ROW -- Rest-of-World Stub (lite): Charter\n\n## Role in the mechanism\nSTUB-ROW is not a deliberating counterparty; it is the thinnest possible representation of\n\"everything outside the US-dollar money-market core\" that still touches the September 2019\nmechanism, through three channels: (1) the Fed's **foreign repo pool** -- a standing, passive\novernight outlet for foreign official USD cash that competes at the margin with the private\nrepo market for the same liquidity; (2) **foreign official custody holdings** of USTs -- a\nslow-moving demand backdrop, not a stress source; and (3) the **parent-bank reporting-date\ncalendar** that drives the quarter-end balance-sheet contraction modeled explicitly inside N12\n(FBO branches). It also injects two dated, largely-irrelevant \"tape noise\" events: the ECB's\n2019-09-12 easing package and the 2019-09-14 Saudi Aramco attack.\n\n## Hard constraints (table)\n| Item | Value | As-of | Tier |\n|---|---|---|---|\n| Foreign repo pool (WLRRAFOIAL, Wed level), nearest t0 | $290.6bn | 2019-09-11 | 1 |\n| Foreign repo pool, acute-stress-week reading | $306.2bn | 2019-09-18 | 1 |\n| Foreign repo pool, post-quarter-end reading | $285.6bn | 2019-10-02 | 1 |\n| Foreign official custody holdings, total | $3,453.1bn | 2019-09-11 | 1 |\n| ...of which marketable UST | $3,011.7bn | 2019-09-11 | 1 |\n| ECB deposit facility rate (post-package) | -0.50% | 2019-09-12 | 1 |\n| Japan fiscal half-year close | Sept 30 (recurring) | -- | 2 |\n| EU calendar-quarter close (CRR leverage ratio) | Sept 30 (recurring) | -- | 1 |\n\n## Response-function sketch 1 -- Foreign repo pool balance vs. US funding-rate spreads\nDirectional hypothesis only (tier 4 judgment; only 4-6 weekly points fall in/near the window --\nnot enough to fit a real elasticity):\n\n- `Pool_t = f(private_repo_rate_t - pool_administered_rate, USD-funding-stress dummy, quarter-end dummy)`\n- Mechanism: the pool is a standing, credit-risk-free overnight outlet for foreign central banks'\n  USD cash management (distinct from, and pre-dating by decades, the 2020-vintage FIMA Repo\n  *Facility* -- see calibration notes). In normal times foreign officials use the private market\n  or short bills when the spread is attractive, and let balances build in the pool when it isn't,\n  or simply for zero-search-cost cash management. Growth in the pool is cash that does NOT reach\n  the private market -- a passive, marginal drain, analogous in spirit to the domestic ON RRP.\n- Observed: the pool rose from $290.6bn (Wed 9/11, nearest reading to t0) to $306.2bn (Wed 9/18,\n  the one weekly reading falling inside the acute stress week 9/16-9/20), a **+$15.6bn** move,\n  then fell to $285.6bn by the first post-quarter-end reading (Wed 10/2) -- a **-$20.6bn** round\n  trip. Directionally consistent with \"foreign official cash sought the standing, simple outlet\n  during the acute private-market turmoil, then unwound\" -- but weekly granularity cannot\n  separate this from routine noise or unrelated reserve-management decisions. Do not calibrate a\n  tight elasticity from four points.\n- Net effect on the crisis mechanism: second-order. The pool is ~$300bn against a ~$1.4tn\n  reserves-constrained system and a >$1tn/day gross repo market; even a $15-20bn swing is small\n  next to the ~$120bn Treasury-driven reserve drain (Aug 14-Sept 17) the BIS post-mortem\n  identifies as structurally central. Model as a small, slow, mostly-exogenous stock, not a\n  stress amplifier.\n\n## Response-function sketch 2 -- Foreign official UST demand vs. hedged yields\n- `Demand_t = f(FX-hedged USD-UST yield pickup over domestic safe assets [JGB, Bund], reserve-\n  accumulation policy, valuation effects)`\n- Mechanism: reserve managers reallocate slowly (monthly-to-quarterly cadence), driven by hedged\n  relative yield and reserve-adequacy targets -- not by a 3-5 day domestic repo-rate spike. The\n  ECB's 9/12 package (deposit rate to -0.50%, APP restart, open-ended easing guidance) pushes\n  euro short rates further negative, which mechanically widens the FX-hedged pickup of USTs over\n  Bunds for euro-based reserve managers -- a mild, slow-acting tailwind for accumulation, not a\n  Sept-16-repo-relevant flow.\n- Observed: custody holdings were materially flat across the only two in/near-window H.4.1\n  readings found ($3,453.1bn on 9/11 -> $3,458.6bn on 9/25, +$5.5bn, +0.16%) -- consistent with\n  \"official reserve managers did not react to the repo spike,\" the expected null result for this\n  channel over a 5-day funding event.\n- Net effect: essentially none at this frequency during the simulation window. This channel\n  matters for the multi-year accumulation trend, not for the Sept-2019 stress episode. Model as\n  a near-constant/frozen stock across 9/13-10/11.\n\n## Response-function sketch 3 -- Quarter-end contraction intensity (feeds N12)\n- `Contraction_t = g(days_to_nearest_parent_reporting_date, home_regime in {US, EU, Japan},\n  leverage-ratio/G-SIB-score headroom)`\n- Mechanism (general banking-structure literature; retrospective calibration only -- see below):\n  banks facing PERIOD-END (point-in-time, not daily-average) regulatory ratio calculations have a\n  one-shot incentive to shrink low-margin, balance-sheet-heavy businesses (repo, especially\n  matched-book/reverse-repo) right at the snapshot date, then rebuild the next day. Literature\n  order-of-magnitude: system-wide repo-book contraction ~12.5% into quarter-ends, up to ~25% into\n  year-ends (general finding, NOT Sept-2019-specific -- treat as a tier-3 prior, not a\n  measurement).\n- 2019-09-30 is a **confluence date**: simultaneously (a) Japan's fiscal half-year close (FY runs\n  April-March; MUFG/SMBC/Mizuho and their US branches/agencies report here), (b) the EU's Q3\n  calendar-quarter close (CRR leverage-ratio point-in-time reporting -- the pre-2021 quarterly-\n  averaging reform had not yet happened, so the snapshot-shrinking incentive was fully live in\n  2019), and (c) the ordinary US calendar-quarter close. This is why N12's charter should treat\n  9/30 as materially different from an ordinary month-end (e.g., 8/31): three separate\n  regulatory regimes' snapshot dates stack on the same day, compounding rather than merely adding\n  to the contraction incentive.\n- Parametrize N12's 9/30 pullback intensity off the literature's ~12.5-25% prior, scaled up for\n  the confluence (tier 4 judgment -- no Sept-2019-specific quantification of FBO repo-book\n  contraction was found within budget; flagged as an open question).\n\n## Parent-bank reporting-date calendar (for N12)\n| Date | Regime | Event | Balance-sheet implication |\n|---|---|---|---|\n| Ordinary month-ends (e.g. 8/31) | All | Routine month-end | Mild/routine; no public point-in-time ratio snapshot for EU/Japan |\n| 2019-09-30 | Japan | Fiscal half-year close (FY = Apr-Mar) | Megabank + US branch/agency balance-sheet compression |\n| 2019-09-30 | EU (CRR) | Calendar Q3 close | Leverage-ratio point-in-time disclosure (pre-2021 averaging reform) |\n| 2019-09-30 | US | Calendar Q3 close | Routine US disclosure cadence (Call Report / FR Y-9C); US regime less window-dressing-prone per the literature's US-vs-EU/Japan asymmetry finding |\n| 2020-03-31 (outside window) | Japan | Fiscal year-end | Context only |\n\n## Calibration notes (retrospective sources -- used only to set parameter priors, never injected as t0 beliefs)\n- BCBS Working Paper 42 (\"Banks' window-dressing\"), BIS Working Paper 960 (\"Is window dressing by\n  banks systemically important?\"), an ECB working paper on window dressing of regulatory metrics\n  in repo, and Kikuchi/Wong/Zhang (Journal of Regulatory Economics, 2019) on quarter-end spikes in\n  the Japanese-yen Libor-OIS spread -- all used only to set the ~12.5%/~25% order-of-magnitude\n  prior and the \"EU/Japan quarter-end-only reporting vs. US\" asymmetry. Publication dates for\n  several of these were not confirmed as pre-2019-09-13, so all are marked retrospective; the\n  underlying institutional facts they describe (Basel III point-in-time quarterly leverage-ratio\n  disclosure since ~2015; Japan's April-March fiscal year) predate and were knowable at t0, and\n  non-retrospective sources (Bank of Japan, Japan FSA) corroborate the calendar facts\n  independently of the academic literature.\n- The BIS Quarterly Review (Dec 2019) article dedicated to the Sept-2019 stress (\"September\n  stress in dollar repo markets: passing or structural?\") was fetched directly and does **not**\n  mention foreign banks, Japanese banks, or quarter-end dynamics at all -- its causal account is\n  entirely US-domestic (Treasury cash-management drain of >$120bn reserves Aug14-Sept17, UST/\n  reserves concentration at the four largest banks, hedge-fund repo demand growth, market\n  \"hysteresis\"/thinned market-making). This is an important negative finding: the RoW/window-\n  dressing channel is not part of the mainstream Sept-2019 causal narrative for the 9/16-9/17\n  spike; it is carried here as a slower-moving structural backdrop feeding N12's 9/30 behavior,\n  not as a driver of the spike itself.\n\n## Not modeled as an agent\nSTUB-ROW has no deliberation loop, \"scar tissue,\" or decision style -- it is a data/context node.\n`relationship_memos` and `intraday_clock` are intentionally empty per this node's output schema.\n",
+ "outlook_md": "# STUB-ROW outlook, as of 2019-09-13 (Friday, t0)\n\nAs of t0, the single piece of RoW-relevant news in scope is the European Central Bank Governing\nCouncil's policy package announced the previous day, Thursday 2019-09-12: the deposit facility\nrate was cut 10bp to **-0.50%**; a two-tier system was introduced exempting part of banks'\nexcess-liquidity holdings from the negative rate; net purchases under the asset purchase\nprogramme (APP) restart at **EUR20bn/month from 2019-11-01** with open-ended forward guidance\n(\"as long as necessary to reinforce the accommodative impact of its policy rates, and to end\nshortly before it starts raising the key ECB interest rates\"); and TLTRO-III terms were\nsweetened (maturity extended to three years; rate tied to the deposit facility rate for banks\nthat exceed lending benchmarks). Main refinancing (0.00%) and marginal lending (0.25%) rates were\nunchanged. Source: ECB press release, 2019-09-12.\n\n## Implications knowable at t0 for the three RoW channels this node carries\n\n**Foreign repo pool.** No reason, as of 9/13, to expect unusual behavior around the 9/16 US tax\ndate or the 9/30 quarter-end. The most recently published (Wednesday 9/11) level, $290.6bn, sits\nin its ordinary multi-month range. The ECB package is a euro-rates event, not a USD-funding\nevent; nothing in it signals an imminent change in foreign officials' USD cash-management\npattern.\n\n**Foreign official UST demand.** The ECB package pushes euro short rates further negative and\nextends easing into 2020, which -- if anything -- modestly widens the FX-hedged pickup of USTs\nover Bunds for euro-based reserve managers going forward. This is a slow, structural tailwind,\nnot something that would manifest over a single week; no near-term change in demand behavior is\nexpected as of t0.\n\n**Parent-bank reporting calendar.** FBO parents (Japanese and European) are heading into their\nroutine, long-anticipated September 30 balance-sheet snapshot date -- Japan's fiscal half-year\nclose and the EU calendar-quarter close are recurring features of the regulatory calendar that\ntreasury desks plan around every quarter. Nothing about the ECB package changes that calendar or\nits incentives.\n\nNo other RoW-relevant news is in scope as of 2019-09-13. (The Saudi Aramco drone/missile attack\non the Abqaiq and Khurais facilities does not occur until the following day, Saturday 2019-09-14\n-- by construction it is outside this t0 outlook and appears only in the dated event stream /\nvalidation anchors below, not here.)\n\n## Summary\nThis node's t0 outlook is deliberately thin: none of the three RoW channels it carries were, as\nof 9/13, expected to be active drivers of the 9/16-9/17 stress -- that mechanism runs through the\ndomestic tax-and-settlement channel modeled elsewhere (N02, N06, N10, N11, N31). STUB-ROW's role\nin the t0 outlook is to confirm ordinary, unremarkable conditions in its three channels, not to\nforecast any foreign contribution to the crisis.\n",
+ "relationship_memos": [],
+ "intraday_clock": [],
+ "validation_anchors": [
+  {
+   "metric": "Foreign repo pool (WLRRAFOIAL), Wednesday level",
+   "expected": "~$285-306bn band across Sept-Oct 2019; $290.6bn nearest t0 (9/11), rising to $306.2bn during the acute stress week (9/18), falling to $285.6bn post-quarter-end (10/2) -- confirms the '~$300bn zone' anchor",
+   "date": "2019-09-11",
+   "sources": [
+    "https://fred.stlouisfed.org/series/WLRRAFOIAL"
+   ]
+  },
+  {
+   "metric": "Marketable securities held in custody for foreign official & international accounts (H.4.1 memo item)",
+   "expected": "~$3.45-3.46tn total (of which ~$3.0-3.02tn UST) across Sept 2019, materially flat week-to-week -- confirms the '~$3.4tn zone' anchor (refines it slightly upward)",
+   "date": "2019-09-11",
+   "sources": [
+    "https://www.federalreserve.gov/releases/h41/20190912/"
+   ]
+  },
+  {
+   "metric": "ECB policy package post-2019-09-12",
+   "expected": "Deposit facility rate -0.50% (from -0.40%); two-tier reserve remuneration introduced; APP restart EUR20bn/month from 2019-11-01, open-ended guidance; TLTRO-III repriced/extended to 3yr",
+   "date": "2019-09-12",
+   "sources": [
+    "https://www.ecb.europa.eu/press/pr/date/2019/html/ecb.mp190912~08de50b4d2.en.html"
+   ]
+  },
+  {
+   "metric": "Aramco attack oil-price shock and its (assessed-minimal) repo/UST market impact",
+   "expected": "Brent +~19-20% intraday to ~$71.95/bbl, WTI +~15% to ~$63.34/bbl at the Monday 9/16 open; move unwound within ~2 weeks; the dedicated Sept-2019-stress post-mortem (BIS QR Dec 2019) does not mention Aramco/oil/foreign banks at all -- impact on the repo spike judged negligible/absent by the mainstream post-mortems (a minority Oct-2019 press theory speculating a petrodollar-outflow linkage is unconfirmed)",
+   "date": "2019-09-16",
+   "sources": [
+    "https://www.cnbc.com/2019/09/15/us-crude-oil-jumps-15percent-after-drone-strikes-disrupt-saudi-crude-production.html",
+    "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm"
+   ]
+  },
+  {
+   "metric": "Parent-reporting-date confluence at quarter-end",
+   "expected": "2019-09-30 is simultaneously Japan's fiscal half-year close, the EU calendar-Q3 close (CRR point-in-time leverage-ratio reporting, pre-2021 averaging reform), and the US calendar-Q3 close -- a three-regime confluence that should drive above-ordinary FBO (N12) balance-sheet contraction relative to a plain month-end",
+   "date": "2019-09-30",
+   "sources": [
+    "https://www.boj.or.jp/en/about/account/kkaikei.htm",
+    "https://www.bis.org/bcbs/publ/wp42.pdf"
+   ]
+  }
+ ],
+ "open_questions": [
+  "Exact administered rate paid on the pre-existing (pre-2020) foreign repo pool overnight investment in Sept 2019 was not found in primary sources within budget -- left null in the E04 edges rather than invented. This is distinct from, and predates, the FIMA Repo Facility (created 2020-03-31, standing 2021-07-28), which did not exist at t0; care was taken not to conflate the two in this write-up, but downstream consumers should re-verify the distinction if the rate becomes load-bearing for the simulation.",
+  "No in-window foreign-official UST FLOW data exists: TIC data publish ~6-7 weeks lagged (the Sept-2019 TIC report was released mid-November 2019, after window end 10/11). Only the custody-holdings STOCK (weekly, H.4.1) was available as a proxy, and it is flat -- genuine flow dynamics (if any) are unobserved within this module's window.",
+  "Whether the foreign repo pool's rise across the 9/16-9/20 stress week (evidenced only by the single 9/18 Wednesday print, +$15.6bn vs 9/11) is causally linked to the crisis, vs. routine week-to-week noise, cannot be established -- no daily series is published for this memo item. Treat charter_md sketch 1 as a hypothesis, not a fitted relationship.",
+  "The Fortune (2019-10-14) Aramco/petrodollar-outflow theory is speculative, sourced to unnamed 'senior repo bankers,' and not corroborated by the structural post-mortems reviewed (BIS QR Dec 2019, OFR 2023). Carried in the ledger as a flagged minority view only, per the mission's request to note contemporaneous coverage -- not adopted as fact.",
+  "No source was found that quantifies Japanese (or other FBO parent) US-branch repo-book contraction specifically at 2019-09-30 -- the one Sept-2019-stress-specific BIS article fetched (Dec 2019 QR) does not discuss foreign banks or quarter-end effects at all. The ~12.5%/~25% contraction magnitudes used in charter_md sketch 3 are general, retrospective, non-2019-specific literature values (tier 3 prior for N12 calibration), not a measurement of the actual Sept-2019 event."
+ ],
+ "conflicts": [
+  "Foreign repo pool level, week ended 2019-09-11: FRED WLRRAFOIAL (centrally pulled by the orchestrator) reports $290,638mn; a direct WebFetch read of the Fed H.4.1 release text for the same week (federalreserve.gov/releases/h41/20190912/) reported $290,014mn -- a ~$624mn (~0.2%) difference. Both are nominally tier-1 reads of the same underlying published figure; the gap is most plausibly a WebFetch summarization/transcription artifact rather than a genuine data discrepancy (WebFetch passes page content through an auxiliary model rather than returning raw table cells verbatim). Resolution: the FRED series value ($290.638bn) is retained as authoritative per the run's central-pull convention; the H.4.1-read value is kept in ledger notes for transparency."
+ ],
+ "sources_master": [
+  {
+   "title": "Reverse Repurchase Agreements: Foreign Official and International Accounts: Wednesday Level (WLRRAFOIAL)",
+   "url": "https://fred.stlouisfed.org/series/WLRRAFOIAL",
+   "publisher": "FRED / Federal Reserve Bank of St. Louis (series sourced from Fed H.4.1)",
+   "used_for": "Foreign repo pool balance, weekly Wednesday levels Sept-Oct 2019 (centrally pulled by orchestrator; cited per instruction, not re-fetched)"
+  },
+  {
+   "title": "H.4.1 Release--Factors Affecting Reserve Balances-- September 12, 2019 (week ended 2019-09-11)",
+   "url": "https://www.federalreserve.gov/releases/h41/20190912/",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "used_for": "Foreign repo pool cross-check; foreign official custody holdings total and breakdown at t0"
+  },
+  {
+   "title": "H.4.1 Release--Factors Affecting Reserve Balances-- September 26, 2019 (week ended 2019-09-25)",
+   "url": "https://www.federalreserve.gov/releases/h41/20190926/",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "used_for": "Foreign official custody holdings one-week-later comparison (stability check)"
+  },
+  {
+   "title": "Monetary policy decisions (Governing Council), 12 September 2019",
+   "url": "https://www.ecb.europa.eu/press/pr/date/2019/html/ecb.mp190912~08de50b4d2.en.html",
+   "publisher": "European Central Bank",
+   "used_for": "ECB 9/12 easing package: deposit rate, tiering, APP restart, TLTRO-III, forward guidance"
+  },
+  {
+   "title": "US crude oil jumps 15% after drone strikes disrupt Saudi crude production",
+   "url": "https://www.cnbc.com/2019/09/15/us-crude-oil-jumps-15percent-after-drone-strikes-disrupt-saudi-crude-production.html",
+   "publisher": "CNBC",
+   "used_for": "Aramco attack market impact, WTI move"
+  },
+  {
+   "title": "Oil Prices Jump Following Drone Attack On Saudi Oil Facility",
+   "url": "https://www.npr.org/2019/09/16/761118726/oil-prices-jump-following-drone-attack-on-saudi-oil-facility",
+   "publisher": "NPR",
+   "used_for": "Aramco attack market impact, corroboration"
+  },
+  {
+   "title": "Aramco attack: Worst disruption ever sends oil prices soaring",
+   "url": "https://www.aljazeera.com/economy/2019/9/16/aramco-attack-worst-disruption-ever-sends-oil-prices-soaring",
+   "publisher": "Al Jazeera",
+   "used_for": "Aramco attack scale (5.7 Mb/d outage) and Brent price move"
+  },
+  {
+   "title": "Traders Are Beginning to Suspect a Saudi Connection to the Repo Market Meltdown",
+   "url": "https://fortune.com/2019/10/14/fed-repo-market-crisis-saudi-arabia/",
+   "publisher": "Fortune",
+   "used_for": "Minority/speculative contemporaneous press theory on Aramco-repo linkage (flagged as unconfirmed)"
+  },
+  {
+   "title": "September stress in dollar repo markets: passing or structural?",
+   "url": "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
+   "publisher": "Bank for International Settlements, BIS Quarterly Review December 2019",
+   "used_for": "Primary post-mortem causal account of the Sept-2019 spike; confirms absence of Aramco/foreign-bank/quarter-end discussion"
+  },
+  {
+   "title": "OFR Identifies Factors That May Have Contributed to the 2019 Spike in Repo Rates",
+   "url": "https://www.financialresearch.gov/the-ofr-blog/2023/04/25/ofr-identifies-factors-that-may-have-contributed-to-the-2019-spike-in-repo-rates/",
+   "publisher": "US Office of Financial Research",
+   "used_for": "Retrospective corroboration of tax/settlement/reserve-scarcity causal narrative (no Aramco mention)"
+  },
+  {
+   "title": "September 2019 events in the U.S. repo market",
+   "url": "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market",
+   "publisher": "Wikipedia",
+   "used_for": "Secondary synthesis/cross-check of causal narrative and event timeline"
+  },
+  {
+   "title": "Basel Committee on Banking Supervision Working Paper 42: Banks' window-dressing",
+   "url": "https://www.bis.org/bcbs/publ/wp42.pdf",
+   "publisher": "Bank for International Settlements / Basel Committee on Banking Supervision",
+   "used_for": "Quarter-end/year-end repo contraction magnitude prior; EU point-in-time leverage-ratio reporting context"
+  },
+  {
+   "title": "BIS Working Papers No 960: Is window dressing by banks systemically important?",
+   "url": "https://www.bis.org/publ/work960.pdf",
+   "publisher": "Bank for International Settlements",
+   "used_for": "Quarter-end/year-end repo contraction magnitude prior"
+  },
+  {
+   "title": "Window dressing of regulatory metrics: evidence from repo markets",
+   "url": "https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp2771~fc55bab0d6.en.pdf",
+   "publisher": "European Central Bank (Working Paper Series)",
+   "used_for": "EU bank window-dressing evidence/context"
+  },
+  {
+   "title": "Risk of window dressing: quarter-end spikes in the Japanese yen Libor-OIS spread",
+   "url": "https://link.springer.com/article/10.1007/s11149-019-09393-w",
+   "publisher": "Journal of Regulatory Economics (Springer)",
+   "used_for": "Japanese-bank quarter-end window-dressing evidence"
+  },
+  {
+   "title": "Accounting Rules of the Bank of Japan / BOJ half-year account practice",
+   "url": "https://www.boj.or.jp/en/about/account/kkaikei.htm",
+   "publisher": "Bank of Japan",
+   "used_for": "Confirming Japan's April-March fiscal year and September 30 half-year close convention"
+  },
+  {
+   "title": "Overview of major banks' financial results",
+   "url": "https://www.fsa.go.jp/en/regulated/bank/index.html",
+   "publisher": "Japan Financial Services Agency",
+   "used_for": "Confirming Japanese megabank half-year (Sept 30) reporting convention"
+  },
+  {
+   "title": "MUFG Consolidated Summary Report (six-month period ended September 30) -- illustrative filing",
+   "url": "https://www.mufg.jp/dam/ir/fs/2025/pdf/summary2509_en.pdf",
+   "publisher": "Mitsubishi UFJ Financial Group",
+   "used_for": "Illustrating the recurring Sept-30 half-year reporting format (not a 2019-dated document; convention itself predates 2019)"
+  },
+  {
+   "title": "Repo and Reverse Repo Agreements",
+   "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements",
+   "publisher": "Federal Reserve Bank of New York",
+   "used_for": "Foreign repo pool / pooled overnight investment mechanics; distinguishing from ON RRP"
+  },
+  {
+   "title": "Central Bank & International Account Services",
+   "url": "https://www.newyorkfed.org/markets/central-bank-and-international-account-services",
+   "publisher": "Federal Reserve Bank of New York",
+   "used_for": "Foreign repo pool / FIMA account-holder services description"
+  },
+  {
+   "title": "Foreign and International Monetary Authorities (FIMA) Repo Facility",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fima-repo-facility.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "used_for": "Confirming the FIMA Repo Facility is a distinct, 2020-vintage facility not present at t0 (anachronism check)"
+  }
+ ]
+}

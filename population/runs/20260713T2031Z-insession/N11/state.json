@@ -1,0 +1,1222 @@
+{
+  "schema_version": "sept2019-v1",
+  "node_id": "N11",
+  "node_name": "US Commercial Banks \u2014 Tier A Reserve-Rich G-SIBs (JPM/BAC/C/WFC) vs. Tier B (Rest): the Inelastic Marginal Reserve Supplier",
+  "asof_target": "2019-09-13",
+  "ledger": [
+    {
+      "field": "Total reserve balances, system aggregate (pre-drain, ~t0)",
+      "value": 1500.0,
+      "units": "USD_bn",
+      "asof": "2019-09-13",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
+        "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
+      ],
+      "notes": "Triangulated: Afonso et al. state reserves 'dipped below $1.4tn' on Mon 9/16 after declining ~$65bn that day; FEDS note says reserves fell ~$120bn over two business days (9/16-9/17). Back-solving implies pre-drain (Fri 9/13) level of roughly $1.45-1.55tn. Published weekly via H.4.1 (central pull, not re-fetched); treat as order-of-magnitude bracket, not a precise daily figure."
+    },
+    {
+      "field": "Total reserve balances, system aggregate, trough",
+      "value": 1390.0,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": true,
+      "sources": [
+        "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf",
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
+      ],
+      "notes": "Afonso et al.: 'the supply of reserves dipped below $1.4tn, its lowest point since 2011' on Monday Sept 16, 2019; partially reversed Sept 17 but remained below early-September levels through the rest of the month."
+    },
+    {
+      "field": "Two-day reserve decline (tax date + coupon settlement), Sept 16-17 2019",
+      "value": 120.0,
+      "units": "USD_bn",
+      "asof": "2019-09-17",
+      "tier": 1,
+      "retrospective": true,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
+      ],
+      "notes": "Fed FEDS Note (Anbil, Anderson, Senyuz, Feb 2020): 'reserves in the banking system declined by about $120 billion over two business days' due to corporate tax payments and $54bn UST settlement."
+    },
+    {
+      "field": "Net coupon (long-term UST) settlement, Sept 16 2019",
+      "value": 54.0,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": true,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
+      ],
+      "notes": "Given in task context and confirmed by FEDS note: '$54 billion of long-term Treasury debt settled on September 16', raising primary dealer UST holdings financed via repo."
+    },
+    {
+      "field": "Corporate quarterly estimated tax payment outflow, ~Sept 16 2019",
+      "value": 100.0,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market",
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
+      ],
+      "notes": "Multiple sources describe >$100bn withdrawn from bank/MMF accounts to Treasury's Fed account for the mid-September corporate tax date; precise figure varies slightly by source (task context states this jointly with the coupon settlement as the proximate drain)."
+    },
+    {
+      "field": "SFOS Feb 2019 survey \u2014 aggregate 'lowest comfortable level of reserves'",
+      "value": 700.0,
+      "units": "USD_bn",
+      "asof": "2019-02-21",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.regreport.info/2019/05/24/large-banks-would-be-comfortable-with-40-less-reserve-balances-survey-finds/",
+        "https://www.federalreserve.gov/data/sfos/sfos.htm"
+      ],
+      "notes": "NY Fed Senior Financial Officer Survey, Feb 7-21 2019, 75 banks holding ~75% of system reserves: aggregate lowest-comfortable-level 'was a bit over $700 billion' vs. $1.2tn average reserves held in Jan 2019 (banks said they could tolerate ~40% less). This was PUBLIC by ~May 2019, i.e., knowable pre-9/13 \u2014 used in outlook_md."
+    },
+    {
+      "field": "SFOS Aug 2019 survey \u2014 aggregate 'lowest comfortable level of reserves' (per later Feb-2020 SFOS retrospective mention)",
+      "value": 650.0,
+      "units": "USD_bn",
+      "asof": "2019-08-31",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.federalreserve.gov/data/sfos/sfos.htm"
+      ],
+      "notes": "Search-derived: Feb 2020 SFOS reported aggregate lowest-comfortable-reserves ~$650bn, described as 'roughly unchanged from the previous survey' (Aug 2019). We could not independently fetch the Aug 2019 SFOS PDF directly this session (see open_questions) \u2014 logged as tier 2 via this retrospective cross-reference."
+    },
+    {
+      "field": "SOFR, 2019-09-13 (pre-crisis)",
+      "value": 2.43,
+      "units": "percent",
+      "asof": "2019-09-13",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
+        "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market"
+      ],
+      "notes": "Given in task context / NY Fed rate tables (central pull). Confirmed consistent across FEDS note and Wikipedia summary."
+    },
+    {
+      "field": "SOFR, 2019-09-17 (peak)",
+      "value": 5.25,
+      "units": "percent",
+      "asof": "2019-09-17",
+      "tier": 1,
+      "retrospective": true,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
+        "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market"
+      ],
+      "notes": "Published rate; intraday trades reportedly as high as 10% per BIS QR Dec 2019. Task context and NY Fed rate tables (central pull)."
+    },
+    {
+      "field": "EFFR, 2019-09-17 (ceiling breach)",
+      "value": 2.3,
+      "units": "percent",
+      "asof": "2019-09-17",
+      "tier": 1,
+      "retrospective": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market",
+        "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
+      ],
+      "notes": "EFFR broke the top of the 2.00-2.25% FOMC target range on Sept 17, 2019 \u2014 explicit focus of the Afonso et al. NY Fed staff report title/abstract."
+    },
+    {
+      "field": "IOER, pre-cut level (~2019-09-13)",
+      "value": 2.1,
+      "units": "percent",
+      "asof": "2019-09-13",
+      "tier": 3,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+      ],
+      "notes": "Recalled from general FOMC-calendar knowledge (25bp cut to IOER 2.10% at July 31 2019 FOMC); NOT independently re-verified via fetch this session \u2014 flagged as tier 3 pending confirmation. Included because IOER-SOFR/EFFR spread is central to the mechanism."
+    },
+    {
+      "field": "IOER cut alongside Sept 18-19 2019 FOMC (technical adjustment)",
+      "value": 1.8,
+      "units": "percent",
+      "asof": "2019-09-19",
+      "tier": 3,
+      "retrospective": true,
+      "sources": [
+        "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+      ],
+      "notes": "Recalled: FOMC cut fed funds target 25bp (to 1.75-2.00%) on Sept 18, 2019 but cut IOER 30bp (to 1.80%) \u2014 a larger, technical cut aimed at pulling EFFR back inside the range. Not independently re-verified via fetch this session; tier 3 pending confirmation."
+    },
+    {
+      "field": "JPM \u2014 Interest-bearing deposits in banks & other financial institutions (10-Q proxy)",
+      "value": 256.469,
+      "units": "USD_bn",
+      "asof": "2018-12-31",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/19617/000001961719000067/corpq12019.htm",
+        "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/InterestBearingDepositsInBanks.json"
+      ],
+      "notes": "SEC XBRL tag us-gaap:InterestBearingDepositsInBanks, per JPM 10-Q comparative balance sheet (filed 2019-05-02, pre-t0). SEC's own tag definition: 'For banks...(including Federal Reserve Banks, if applicable)' \u2014 broader than pure Fed reserves; includes correspondent/foreign-central-bank placements."
+    },
+    {
+      "field": "JPM \u2014 Interest-bearing deposits in banks & other financial institutions (10-Q proxy)",
+      "value": 244.874,
+      "units": "USD_bn",
+      "asof": "2019-06-30",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/19617/000001961719000127/corpq22019.htm",
+        "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/InterestBearingDepositsInBanks.json"
+      ],
+      "notes": "Filed 2019-08-06 (pre-t0, contemporaneously public). Same caveat as above re: proxy breadth."
+    },
+    {
+      "field": "JPM \u2014 Interest-bearing deposits in banks & other financial institutions (10-Q proxy)",
+      "value": 235.382,
+      "units": "USD_bn",
+      "asof": "2019-09-30",
+      "tier": 1,
+      "retrospective": true,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/19617/000001961719000232/corpq32019.htm",
+        "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/InterestBearingDepositsInBanks.json"
+      ],
+      "notes": "Filed 2019-11-04 (post-t0, retrospective bracket point). Same proxy-breadth caveat."
+    },
+    {
+      "field": "JPM \u2014 Cash and due from banks (10-Q)",
+      "value": 23.164,
+      "units": "USD_bn",
+      "asof": "2019-06-30",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/19617/000001961719000127/corpq22019.htm"
+      ],
+      "notes": "SEC XBRL tag us-gaap:CashAndDueFromBanks."
+    },
+    {
+      "field": "JPM \u2014 Cash and due from banks (10-Q)",
+      "value": 21.215,
+      "units": "USD_bn",
+      "asof": "2019-09-30",
+      "tier": 1,
+      "retrospective": true,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/19617/000001961719000232/corpq32019.htm"
+      ],
+      "notes": "SEC XBRL tag us-gaap:CashAndDueFromBanks."
+    },
+    {
+      "field": "JPM \u2014 Fed master account balance, typical day (Dimon disclosure)",
+      "value": 120.0,
+      "units": "USD_bn",
+      "asof": "2019-10-15",
+      "tier": 1,
+      "retrospective": true,
+      "sources": [
+        "https://www.fool.com/earnings/call-transcripts/2019/10/16/jpmorgan-chase-jpm-q3-2019-earnings-call-transcrip.aspx",
+        "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
+      ],
+      "notes": "Q3-2019 earnings call (Oct 15 2019): Dimon described JPM's 'checking account at the Fed' as running ~$120bn in the morning, draining to ~$60bn intraday as payments flow out, and rebuilding to ~$120bn by end of day. Cited verbatim/footnoted by Afonso et al. NY Fed staff report. THIS IS THE VALIDATION-ANCHOR NUMBER (~$120bn JPM plateau) \u2014 directly confirmed at tier 1, ~4 weeks retrospective, used per task instructions for charter calibration."
+    },
+    {
+      "field": "JPM \u2014 total liquidity resources (cash + T-bills + repo + Fed deposits)",
+      "value": 450.0,
+      "units": "USD_bn",
+      "asof": "2019-10-15",
+      "tier": 1,
+      "retrospective": true,
+      "sources": [
+        "https://www.fool.com/earnings/call-transcripts/2019/10/16/jpmorgan-chase-jpm-q3-2019-earnings-call-transcrip.aspx"
+      ],
+      "notes": "Dimon, same call: JPM held ~$450bn combined across cash, Treasury bills, reverse repo, and Fed deposits \u2014 the broader liquid-asset stack behind the ~$120bn reserve component specifically."
+    },
+    {
+      "field": "JPM \u2014 cash at Fed, secondary-source trajectory 2018-09-30",
+      "value": 344.66,
+      "units": "USD_bn",
+      "asof": "2018-09-30",
+      "tier": 3,
+      "retrospective": true,
+      "sources": [
+        "https://wallstreetonparade.com/2019/11/jpmorgan-has-radically-changed-its-balance-sheet-shrinking-its-cash-at-the-fed-by-145-billion/"
+      ],
+      "notes": "Wall Street on Parade (citing JPM 10-Q data). CONFLICTS with SEC XBRL series above (different date, 9/30/18 vs 12/31/18 comparatives we pulled) \u2014 flagged in conflicts[]. Treat as secondary/unverified-derivation tier 3."
+    },
+    {
+      "field": "JPM \u2014 cash at Fed, secondary-source trajectory 2019-09-30",
+      "value": 199.8,
+      "units": "USD_bn",
+      "asof": "2019-09-30",
+      "tier": 3,
+      "retrospective": true,
+      "sources": [
+        "https://wallstreetonparade.com/2019/11/jpmorgan-has-radically-changed-its-balance-sheet-shrinking-its-cash-at-the-fed-by-145-billion/"
+      ],
+      "notes": "Wall Street on Parade figure of $199.8bn at 9/30/19 does NOT match our directly-pulled SEC XBRL InterestBearingDepositsInBanks figure of $235.382bn for the same date \u2014 logged as an explicit conflict; exact derivation of the WSOP figure unconfirmed (possibly a narrower/adjusted cash-only cut)."
+    },
+    {
+      "field": "JPM \u2014 full-year 2019 decline in cash-at-Fed (secondary source)",
+      "value": 145.0,
+      "units": "USD_bn",
+      "asof": "2019-09-30",
+      "tier": 3,
+      "retrospective": true,
+      "sources": [
+        "https://wallstreetonparade.com/2019/11/jpmorgan-has-radically-changed-its-balance-sheet-shrinking-its-cash-at-the-fed-by-145-billion/"
+      ],
+      "notes": "WSOP: JPM's Fed cash fell ~$145bn (42%) from 9/30/18 to 9/30/19, offset by a ~$147bn increase in securities holdings \u2014 i.e., JPM substituted USTs for reserves within its LCR/HQLA stack. Directionally consistent with task's stated '~$100-150bn shed during 2019' even though the absolute levels conflict with our SEC-sourced series (see conflicts[])."
+    },
+    {
+      "field": "JPM \u2014 HQLA composition: securities share, ~2019 vs. pre-2017",
+      "value": 63.0,
+      "units": "percent",
+      "asof": "2019-09-30",
+      "tier": 3,
+      "retrospective": true,
+      "sources": [
+        "https://wallstreetonparade.com/2019/11/jpmorgan-has-radically-changed-its-balance-sheet-shrinking-its-cash-at-the-fed-by-145-billion/"
+      ],
+      "notes": "WSOP (citing JPM 10-Q disclosures): securities = 63% of HQLA by 2019, versus 'predominantly cash reserves' through Q3 2017 \u2014 evidence of a deliberate multi-year treasury-management shift, relevant to charter behavioral priors and the 'record dealer UST inventories' mechanism."
+    },
+    {
+      "field": "BAC \u2014 Interest-bearing deposits in banks & other financial institutions (10-Q proxy)",
+      "value": 148.341,
+      "units": "USD_bn",
+      "asof": "2018-12-31",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/70858/000007085819000042/bac-630201910xq.htm"
+      ],
+      "notes": "SEC XBRL tag, comparative in Q2-19 10-Q (filed pre-t0)."
+    },
+    {
+      "field": "BAC \u2014 Interest-bearing deposits in banks & other financial institutions (10-Q proxy)",
+      "value": 141.985,
+      "units": "USD_bn",
+      "asof": "2019-06-30",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/70858/000007085819000042/bac-630201910xq.htm"
+      ],
+      "notes": "Filed 2019-07-29, pre-t0/contemporaneous."
+    },
+    {
+      "field": "BAC \u2014 Interest-bearing deposits in banks & other financial institutions (10-Q proxy)",
+      "value": 130.155,
+      "units": "USD_bn",
+      "asof": "2019-09-30",
+      "tier": 1,
+      "retrospective": true,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/70858/000007085819000057/bac-930201910xq.htm"
+      ],
+      "notes": "Filed 2019-10-28, post-t0/retrospective bracket point."
+    },
+    {
+      "field": "BAC \u2014 Cash and due from banks (10-Q)",
+      "value": 29.409,
+      "units": "USD_bn",
+      "asof": "2019-06-30",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/70858/000007085819000042/bac-630201910xq.htm"
+      ],
+      "notes": "SEC XBRL tag us-gaap:CashAndDueFromBanks."
+    },
+    {
+      "field": "BAC \u2014 Cash and due from banks (10-Q)",
+      "value": 26.939,
+      "units": "USD_bn",
+      "asof": "2019-09-30",
+      "tier": 1,
+      "retrospective": true,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/70858/000007085819000057/bac-930201910xq.htm"
+      ],
+      "notes": "SEC XBRL tag us-gaap:CashAndDueFromBanks."
+    },
+    {
+      "field": "C \u2014 Interest-bearing deposits in banks & other financial institutions (10-Q proxy)",
+      "value": 164.46,
+      "units": "USD_bn",
+      "asof": "2018-12-31",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/831001/000083100119000073/c-6302019x10q.htm"
+      ],
+      "notes": "SEC XBRL tag, comparative in Q2-19 10-Q (filed pre-t0)."
+    },
+    {
+      "field": "C \u2014 Interest-bearing deposits in banks & other financial institutions (10-Q proxy)",
+      "value": 178.246,
+      "units": "USD_bn",
+      "asof": "2019-06-30",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/831001/000083100119000073/c-6302019x10q.htm"
+      ],
+      "notes": "Filed 2019-08-01, pre-t0/contemporaneous. NOTE: Citi is the only Tier-A bank whose proxy INCREASED through 2019 rather than declined."
+    },
+    {
+      "field": "C \u2014 Interest-bearing deposits in banks & other financial institutions (10-Q proxy)",
+      "value": 196.357,
+      "units": "USD_bn",
+      "asof": "2019-09-30",
+      "tier": 1,
+      "retrospective": true,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/831001/000083100119000105/c-9302019x10q.htm"
+      ],
+      "notes": "Filed 2019-11-01, post-t0/retrospective bracket point."
+    },
+    {
+      "field": "C \u2014 Cash and due from banks (10-Q)",
+      "value": 24.997,
+      "units": "USD_bn",
+      "asof": "2019-06-30",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/831001/000083100119000073/c-6302019x10q.htm"
+      ],
+      "notes": "SEC XBRL tag us-gaap:CashAndDueFromBanks."
+    },
+    {
+      "field": "C \u2014 Cash and due from banks (10-Q)",
+      "value": 24.086,
+      "units": "USD_bn",
+      "asof": "2019-09-30",
+      "tier": 1,
+      "retrospective": true,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/831001/000083100119000105/c-9302019x10q.htm"
+      ],
+      "notes": "SEC XBRL tag us-gaap:CashAndDueFromBanks."
+    },
+    {
+      "field": "C \u2014 Liquidity Coverage Ratio",
+      "value": 119.0,
+      "units": "percent",
+      "asof": "2019-03-31",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/831001/000083100119000073/c-6302019x10q.htm"
+      ],
+      "notes": "Search-derived from Citi 10-Q disclosures; Q1 2019 LCR ~119%."
+    },
+    {
+      "field": "C \u2014 Liquidity Coverage Ratio",
+      "value": 115.0,
+      "units": "percent",
+      "asof": "2019-06-30",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/831001/000083100119000073/c-6302019x10q.htm"
+      ],
+      "notes": "Q2 2019 LCR ~115%; pre-t0/contemporaneous."
+    },
+    {
+      "field": "C \u2014 Liquidity Coverage Ratio",
+      "value": 113.0,
+      "units": "percent",
+      "asof": "2019-09-30",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/831001/000083100119000105/c-9302019x10q.htm"
+      ],
+      "notes": "Q3 2019 LCR ~113%; post-t0. Confirms task's stated ~110-120% band for Tier A."
+    },
+    {
+      "field": "WFC \u2014 Interest-bearing deposits in banks & other financial institutions (10-Q proxy)",
+      "value": 149.736,
+      "units": "USD_bn",
+      "asof": "2018-12-31",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/72971/000007297119000331/wfc-06302019x10q.htm"
+      ],
+      "notes": "SEC XBRL tag, comparative in Q2-19 10-Q (filed pre-t0)."
+    },
+    {
+      "field": "WFC \u2014 Interest-bearing deposits in banks & other financial institutions (10-Q proxy)",
+      "value": 143.547,
+      "units": "USD_bn",
+      "asof": "2019-06-30",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/72971/000007297119000331/wfc-06302019x10q.htm"
+      ],
+      "notes": "Filed 2019-08-02, pre-t0/contemporaneous."
+    },
+    {
+      "field": "WFC \u2014 Interest-bearing deposits in banks & other financial institutions (10-Q proxy)",
+      "value": 126.33,
+      "units": "USD_bn",
+      "asof": "2019-09-30",
+      "tier": 1,
+      "retrospective": true,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/72971/000007297119000406/wfc-09302019x10q.htm"
+      ],
+      "notes": "Filed 2019-11-01, post-t0/retrospective bracket point."
+    },
+    {
+      "field": "WFC \u2014 Cash and due from banks (10-Q)",
+      "value": 20.88,
+      "units": "USD_bn",
+      "asof": "2019-06-30",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/72971/000007297119000331/wfc-06302019x10q.htm"
+      ],
+      "notes": "SEC XBRL tag us-gaap:CashAndDueFromBanks."
+    },
+    {
+      "field": "WFC \u2014 Cash and due from banks (10-Q)",
+      "value": 22.401,
+      "units": "USD_bn",
+      "asof": "2019-09-30",
+      "tier": 1,
+      "retrospective": true,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/72971/000007297119000406/wfc-09302019x10q.htm"
+      ],
+      "notes": "SEC XBRL tag us-gaap:CashAndDueFromBanks."
+    },
+    {
+      "field": "Tier A combined (JPM+BAC+C+WFC) \u2014 10-Q 'deposits with banks' proxy",
+      "value": 708.652,
+      "units": "USD_bn",
+      "asof": "2019-06-30",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/19617/000001961719000127/corpq22019.htm",
+        "https://www.sec.gov/Archives/edgar/data/70858/000007085819000042/bac-630201910xq.htm",
+        "https://www.sec.gov/Archives/edgar/data/831001/000083100119000073/c-6302019x10q.htm",
+        "https://www.sec.gov/Archives/edgar/data/72971/000007297119000331/wfc-06302019x10q.htm"
+      ],
+      "notes": "Sum of InterestBearingDepositsInBanks across the 4 banks. THIS IS A BROAD PROXY, NOT true Fed-reserve-only \u2014 see dist[] triangulation and conflicts[] for the gap vs. the ~$377bn / 25%-of-system-reserves estimate."
+    },
+    {
+      "field": "Tier A combined (JPM+BAC+C+WFC) \u2014 10-Q 'deposits with banks' proxy",
+      "value": 688.224,
+      "units": "USD_bn",
+      "asof": "2019-09-30",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/19617/000001961719000232/corpq32019.htm",
+        "https://www.sec.gov/Archives/edgar/data/70858/000007085819000057/bac-930201910xq.htm",
+        "https://www.sec.gov/Archives/edgar/data/831001/000083100119000105/c-9302019x10q.htm",
+        "https://www.sec.gov/Archives/edgar/data/72971/000007297119000406/wfc-09302019x10q.htm"
+      ],
+      "notes": "Same proxy caveat as above. Notably fell only modestly (~-3%) between 6/30 and 9/30 in proxy terms, driven by JPM/BAC/WFC declines partly offset by Citi's increase."
+    },
+    {
+      "field": "Big-4 banks' share of total system reserves (BIS)",
+      "value": 25.0,
+      "units": "percent",
+      "asof": "2019-06-30",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm"
+      ],
+      "notes": "BIS Quarterly Review Dec 2019 (Avalos, Ehlers, Eren): big four banks held only ~25% of total reserves as of ~mid-2019 \u2014 this is the primary anchor for our true-Fed-reserve triangulation (see dist[])."
+    },
+    {
+      "field": "Big-4 banks' net repo lending position (BIS)",
+      "value": 300.0,
+      "units": "USD_bn",
+      "asof": "2019-06-30",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm"
+      ],
+      "notes": "BIS QR Dec 2019: 'big four banks appear to have turned into the marginal lender' with a net lending position of ~$300bn by end-June 2019, replacing MMFs as marginal cash suppliers to repo."
+    },
+    {
+      "field": "Big-4 banks' share of bank-sector UST holdings (BIS)",
+      "value": 50.0,
+      "units": "percent",
+      "asof": "2019-06-30",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm"
+      ],
+      "notes": "BIS QR Dec 2019: big four banks account for >50% of Treasury securities held by all US banks; largest 30 banks hold ~90% of banking-sector Treasuries \u2014 evidence for 'record dealer/bank UST inventories' mechanism and rate-inelastic basis-trade financing demand."
+    },
+    {
+      "field": "Copeland-Duffie-Yang finding: repo-rate/reserve-decline relationship",
+      "value": "Repo rates rose above efficient-market levels as aggregate reserves held by the largest repo-active BHCs declined; repo-rate spikes strongly associated with delayed intraday payments of reserves to those BHCs.",
+      "units": "text",
+      "asof": "2019-09-17",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.nber.org/papers/w29090",
+        "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr974.pdf"
+      ],
+      "notes": "Copeland, Duffie & Yang, 'Reserves Were Not So Ample After All' (NY Fed SR974 / NBER w29090 / QJE 2025). Could not fetch full-text this session (PDF extraction failed); finding captured from abstract/search synthesis only \u2014 treat granular claims as tier 3 pending full-text confirmation."
+    },
+    {
+      "field": "Discount window usage during Sept 16-20 2019 stress",
+      "value": "No material/confirmed usage; stigma-driven avoidance despite availability and eligible collateral",
+      "units": "text",
+      "asof": "2019-09-20",
+      "tier": 3,
+      "retrospective": true,
+      "sources": [
+        "https://www.richmondfed.org/publications/research/economic_brief/2020/eb_20-04",
+        "https://libertystreeteconomics.newyorkfed.org/2025/01/discount-window-stigma-after-the-global-financial-crisis/"
+      ],
+      "notes": "General/well-documented post-crisis finding that DW stigma persisted through and beyond 2019; no bank-level primary disclosure of Sept-2019-specific DW draws was located this session \u2014 tier 3, qualitative judgment consistent with broad literature."
+    },
+    {
+      "field": "G-SIB surcharge, Wells Fargo, applicable 2019",
+      "value": 2.0,
+      "units": "percent",
+      "asof": "2019-01-01",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/how-do-us-global-systemically-important-banks-lower-their-capital-surcharges-20200131.html"
+      ],
+      "notes": "Search-derived (Method II, based on year-end-2017 data per Fed's annual G-SIB list methodology)."
+    },
+    {
+      "field": "G-SIB surcharge, Goldman Sachs, applicable 2019",
+      "value": 2.5,
+      "units": "percent",
+      "asof": "2019-01-01",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/how-do-us-global-systemically-important-banks-lower-their-capital-surcharges-20200131.html"
+      ],
+      "notes": "Search-derived; included for cross-reference even though GS is a DIST nuance case (broker-dealer-centric BHC), not core Tier A."
+    },
+    {
+      "field": "G-SIB surcharge, JPM/BAC/C, applicable 2019 \u2014 precise figures",
+      "value": null,
+      "units": "percent",
+      "asof": "2019-01-01",
+      "tier": 4,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/how-do-us-global-systemically-important-banks-lower-their-capital-surcharges-20200131.html"
+      ],
+      "notes": "NOT independently confirmed via primary source this session despite search attempts. General market knowledge suggests JPM carried the highest US G-SIB surcharge (~3.5%) with Citi and BAC lower (~2.0-3.0%), but we decline to assert precise figures without a verified citation \u2014 logged as open_question. Do not treat as invented fact; null pending better sourcing."
+    },
+    {
+      "field": "FHLB advances \u2014 propensity to increase borrowing after a reserve shock (SFOS Feb 2019)",
+      "value": 75.0,
+      "units": "percent",
+      "asof": "2019-02-21",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.regreport.info/2019/05/24/large-banks-would-be-comfortable-with-40-less-reserve-balances-survey-finds/"
+      ],
+      "notes": "~75% of domestic bank SFOS respondents indicated they would likely increase FHLB advances to replenish reserves after a shock \u2014 qualitative/behavioral input to E08, not a stock figure. Pre-t0/contemporaneous."
+    },
+    {
+      "field": "FHLB advances outstanding, system aggregate, 2019",
+      "value": null,
+      "units": "USD_bn",
+      "asof": "2019-09-30",
+      "tier": 4,
+      "retrospective": true,
+      "sources": [
+        "https://www.fhlb-of.com/ofweb_userWeb/resources/"
+      ],
+      "notes": "Could not locate a verified system-wide FHLB-advances aggregate for Sept 2019 this session (individual small-bank 10-Ks surfaced instead of system totals) \u2014 logged as open_question/null rather than invented. Qualitatively, FHLBs are known (Afonso et al.) to have shifted lending from fed funds toward repo on 9/16-9/17, and Tier B banks are understood to be proportionally more FHLB-advance-dependent than Tier A G-SIBs."
+    }
+  ],
+  "dist": [
+    {
+      "dimension": "bank_tier and per_bank_tierA \u2014 10-Q 'interest-bearing deposits with banks' proxy, 2019-06-30",
+      "partitions": [
+        {
+          "name": "JPM",
+          "value": 244.874,
+          "units": "USD_bn",
+          "notes": "Filed pre-t0 (2019-08-06). Broad proxy incl. non-Fed placements (foreign central banks, correspondents)."
+        },
+        {
+          "name": "BAC",
+          "value": 141.985,
+          "units": "USD_bn",
+          "notes": "Filed pre-t0 (2019-07-29)."
+        },
+        {
+          "name": "C",
+          "value": 178.246,
+          "units": "USD_bn",
+          "notes": "Filed pre-t0 (2019-08-01). Citi's proxy rose through 2019 (only Tier-A bank to increase)."
+        },
+        {
+          "name": "WFC",
+          "value": 143.547,
+          "units": "USD_bn",
+          "notes": "Filed pre-t0 (2019-08-02). Most domestically-focused of the 4 \u2014 proxy likely closest to true Fed-reserve figure (least foreign-central-bank/correspondent placement noise)."
+        },
+        {
+          "name": "Tier A combined",
+          "value": 708.652,
+          "units": "USD_bn",
+          "notes": "Simple sum of the 4 banks' proxy figures. DO NOT read as true Fed reserves \u2014 see dist row 'per_bank_tierA_true_fed_reserve_triangulation' below for the adjusted estimate."
+        }
+      ],
+      "tier": 2,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/19617/000001961719000127/corpq22019.htm",
+        "https://www.sec.gov/Archives/edgar/data/70858/000007085819000042/bac-630201910xq.htm",
+        "https://www.sec.gov/Archives/edgar/data/831001/000083100119000073/c-6302019x10q.htm",
+        "https://www.sec.gov/Archives/edgar/data/72971/000007297119000331/wfc-06302019x10q.htm"
+      ]
+    },
+    {
+      "dimension": "bank_tier and per_bank_tierA \u2014 10-Q 'interest-bearing deposits with banks' proxy, 2019-09-30",
+      "partitions": [
+        {
+          "name": "JPM",
+          "value": 235.382,
+          "units": "USD_bn",
+          "notes": "Filed post-t0 (2019-11-04), retrospective bracket point."
+        },
+        {
+          "name": "BAC",
+          "value": 130.155,
+          "units": "USD_bn",
+          "notes": "Filed post-t0 (2019-10-28)."
+        },
+        {
+          "name": "C",
+          "value": 196.357,
+          "units": "USD_bn",
+          "notes": "Filed post-t0 (2019-11-01). Continued to rise despite the crisis."
+        },
+        {
+          "name": "WFC",
+          "value": 126.33,
+          "units": "USD_bn",
+          "notes": "Filed post-t0 (2019-11-01)."
+        },
+        {
+          "name": "Tier A combined",
+          "value": 688.224,
+          "units": "USD_bn",
+          "notes": "Sum fell only ~3% vs 6/30/19 in proxy terms despite the Sept crisis \u2014 consistent with the view that the crisis was about the SPEED/inelasticity of reserve redistribution intraday, not a collapse in the 4 banks' aggregate balance-sheet cash position over the quarter."
+        }
+      ],
+      "tier": 2,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/19617/000001961719000232/corpq32019.htm",
+        "https://www.sec.gov/Archives/edgar/data/70858/000007085819000057/bac-930201910xq.htm",
+        "https://www.sec.gov/Archives/edgar/data/831001/000083100119000105/c-9302019x10q.htm",
+        "https://www.sec.gov/Archives/edgar/data/72971/000007297119000406/wfc-09302019x10q.htm"
+      ]
+    },
+    {
+      "dimension": "per_bank_tierA_true_fed_reserve_triangulation (judgment-adjusted floor estimate, ~mid-Sept 2019)",
+      "partitions": [
+        {
+          "name": "JPM",
+          "value": 120.0,
+          "units": "USD_bn",
+          "notes": "PRIMARY: Dimon Oct-15-2019 disclosure \u2014 AM level ~$120bn, intraday trough ~$60bn, EOD back to ~$120bn. CROSS-CHECK: proportional allocation of the $377bn BIS-anchored Tier-A total using each bank's share of the $708.65bn 6/30/19 10-Q proxy (JPM=34.6% share) implies ~$130bn \u2014 within ~8% of Dimon's own figure. High confidence (effectively tier 1-2) for JPM specifically; this is the node's key validation-anchor match."
+        },
+        {
+          "name": "BAC",
+          "value": 76.0,
+          "units": "USD_bn",
+          "notes": "Mechanical proportional allocation only (BAC = 20.0% of the 6/30/19 proxy sum, applied to the $377bn anchor). No BAC-specific CEO/CFO disclosure of actual Fed balance found this session. Tier 4 pure judgment \u2014 treat as order-of-magnitude."
+        },
+        {
+          "name": "C",
+          "value": 95.0,
+          "units": "USD_bn",
+          "notes": "Mechanical proportional allocation (C = 25.2% of 6/30/19 proxy sum). Citi's proxy INCREASED over 2019 unlike peers, which may mean its true reserve floor compressed less than JPM/BAC/WFC \u2014 if so this figure may understate Citi's true reserves. Tier 4 judgment."
+        },
+        {
+          "name": "WFC",
+          "value": 76.0,
+          "units": "USD_bn",
+          "notes": "Mechanical proportional allocation (WFC = 20.3% of 6/30/19 proxy sum) gives ~$76bn, but WFC is the most domestically-focused of the 4 (least foreign-central-bank/correspondent-bank placement), so its 10-Q proxy is likely CLOSER to its true Fed-reserve figure than JPM/BAC/C's proxies are to theirs. Qualitative adjustment suggests WFC's true figure could plausibly sit higher, in a $90-115bn range, with the difference coming disproportionately off JPM/BAC/C's implied shares. We report the mechanical $76bn as the tier-4 baseline and flag this adjustment explicitly rather than silently re-weighting arithmetic, per 'tier honesty over false precision'."
+        },
+        {
+          "name": "Tier A combined (true Fed-reserve estimate)",
+          "value": 377.0,
+          "units": "USD_bn",
+          "notes": "Anchor value: (a) BIS QR Dec 2019 states big-4 banks held ~25% of total system reserves (~25% x $1.45-1.5tn system total = ~$362-375bn); (b) an independently search-surfaced figure states JPM+BAC+C+WFC held '$377bn in cash reserves at the end of Q2 2019' (exact primary source unconfirmed \u2014 likely derived from Y-9C/Call Report 'balances due from Federal Reserve Banks', consistent with RepoWatch.org's bank-concentration framing). The two triangulate closely. This ~$350-400bn range is BELOW the task's validation-anchor floor of $400bn in places \u2014 logged as a conflict, not resolved by inventing a higher number."
+        }
+      ],
+      "tier": 2,
+      "sources": [
+        "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
+        "https://repowatch.org/jp-morgan/",
+        "https://www.fool.com/earnings/call-transcripts/2019/10/16/jpmorgan-chase-jpm-q3-2019-earnings-call-transcrip.aspx"
+      ]
+    },
+    {
+      "dimension": "bank_tier_share_of_system_reserves (Tier A vs Tier B, BIS-sourced)",
+      "partitions": [
+        {
+          "name": "Tier A (JPM+BAC+C+WFC)",
+          "value": 25.0,
+          "units": "percent",
+          "notes": "BIS QR Dec 2019. In dollar terms \u2248 $362-375bn given ~$1.45-1.5tn system total pre-drain."
+        },
+        {
+          "name": "Tier B (all other US commercial banks/BHCs)",
+          "value": 75.0,
+          "units": "percent",
+          "notes": "Residual. In dollar terms \u2248 $1.08-1.13tn \u2014 dispersed across ~4,700 other US commercial banks/BHCs, individually far below any internal floor concern, but collectively unable to redistribute reserves to Tier A/each other fast enough intraday (per Copeland-Duffie-Yang 'delayed intraday payments' finding) to prevent the rate spike."
+        }
+      ],
+      "tier": 2,
+      "sources": [
+        "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm"
+      ]
+    },
+    {
+      "dimension": "DIST nuance \u2014 GSIB reserve-richness beyond the core 4 (GS/BK/STT)",
+      "partitions": [
+        {
+          "name": "Goldman Sachs (GS)",
+          "value": null,
+          "units": "USD_bn",
+          "notes": "Excluded from core Tier A: GS's BHC balance sheet is broker-dealer-centric (much smaller traditional deposit base), so its Fed reserve balance, while nonzero, is not considered a 'marginal reserve supplier' on the same scale \u2014 GS is more a repo BORROWER/intermediary via its dealer than a cash-rich lender. Not separately quantified this session (open question)."
+        },
+        {
+          "name": "Bank of New York Mellon (BK)",
+          "value": null,
+          "units": "USD_bn",
+          "notes": "Custody bank \u2014 holds large Fed balances as an operational/custodial pass-through (client cash sweep balances), not 'excess' liquidity in the same behavioral sense as JPM/BAC/C/WFC. Directionally reserve-rich but different mandate; excluded from core Tier A per task framing ('+/- GS/BK/STT nuance'). Not separately quantified this session (open question)."
+        },
+        {
+          "name": "State Street (STT)",
+          "value": null,
+          "units": "USD_bn",
+          "notes": "Same custody-bank logic as BNY Mellon. Not separately quantified this session (open question)."
+        }
+      ],
+      "tier": 4,
+      "sources": [
+        "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "edge_family": "E02",
+      "segment": "reserves_held_TierA",
+      "from_class": "Federal Reserve System (System Open Market Account / Reserve Master Accounts)",
+      "to_class": "N11-TierA (JPM, BAC, C, WFC)",
+      "stock_value": 377.0,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": 2.1,
+        "haircut_pct": null,
+        "tenor": null
+      },
+      "asof": "2019-06-30",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
+        "https://www.fool.com/earnings/call-transcripts/2019/10/16/jpmorgan-chase-jpm-q3-2019-earnings-call-transcrip.aspx"
+      ],
+      "notes": "Judgment-triangulated true Fed-reserve stock per dist[] above (BIS 25%-of-system anchor + JPM Dimon disclosure cross-check). rate_pct = IOER (recalled, tier 3, not independently re-verified \u2014 see ledger). Reserves are on-demand balances, not term claims, so 'tenor' is left null rather than forcing an ON/term label."
+    },
+    {
+      "edge_family": "E02",
+      "segment": "reserves_held_TierB",
+      "from_class": "Federal Reserve System (System Open Market Account / Reserve Master Accounts)",
+      "to_class": "N11-TierB (all other ~4,700 US commercial banks/BHCs)",
+      "stock_value": 1075.0,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": 2.1,
+        "haircut_pct": null,
+        "tenor": null
+      },
+      "asof": "2019-06-30",
+      "tier": 3,
+      "retrospective": true,
+      "sources": [
+        "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm"
+      ],
+      "notes": "Residual = system total (~$1.45-1.5tn pre-drain, tier-2 estimate) minus Tier A true-reserve estimate (~$377bn). NOT computed by subtracting the raw 10-Q proxy (which would be methodologically wrong \u2014 see dist[] notes on proxy vs. true-reserve gap)."
+    },
+    {
+      "edge_family": "E06",
+      "segment": "repo_lending_capacity_via_affiliated_dealers",
+      "from_class": "N11-TierA (JPM, BAC, C, WFC) \u2014 bank entity",
+      "to_class": "Primary dealers / tri-party & GCF repo market (incl. own affiliated broker-dealer)",
+      "stock_value": 300.0,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": 2.0,
+        "tenor": "ON"
+      },
+      "asof": "2019-06-30",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
+        "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
+      ],
+      "notes": "BIS QR Dec 2019: big-4 net repo lending position ~$300bn by end-June 2019, replacing MMFs as marginal cash suppliers ('turned into the marginal lender'). rate_pct left null because it is the variable/spiking rate itself (GC repo ranged ~2% pre-crisis to 10% intraday peak on 9/17 \u2014 see ledger SOFR entries); haircut_pct = typical ~2% for UST general collateral. Afonso et al. corroborate: GSIBs 'stepped in' to replace MMF sponsored-repo withdrawal, notably on 9/16-9/17, at rising intermediation cost since MMF-vacated capacity could not be netted the way affiliate flows could."
+    },
+    {
+      "edge_family": "E08",
+      "segment": "FHLB_advances_borrowed",
+      "from_class": "Federal Home Loan Bank System",
+      "to_class": "N11 (US commercial banks; concentrated in Tier B)",
+      "stock_value": null,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": "term"
+      },
+      "asof": "2019-09-30",
+      "tier": 4,
+      "retrospective": true,
+      "sources": [
+        "https://www.regreport.info/2019/05/24/large-banks-would-be-comfortable-with-40-less-reserve-balances-survey-finds/",
+        "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
+      ],
+      "notes": "No verified system-wide FHLB-advances aggregate located this session (open question) \u2014 stock_value left null rather than invented. Qualitative behavior well-sourced: (1) SFOS Feb-2019 found ~75% of domestic bank respondents would likely increase FHLB borrowing to replenish reserves after a shock; (2) Afonso et al. document FHLBs shifting from fed-funds lending toward repo lending on 9/16-9/17, reducing fed-funds supply and contributing to the EFFR ceiling breach. Tier B banks are understood to be proportionally more FHLB-advance-dependent than Tier A (Tier A has direct capital-markets/Fed access), consistent with FHLBs' traditional role as 'lender of next-to-last resort' for regional/community banks."
+    },
+    {
+      "edge_family": "E04",
+      "segment": "discount_window_capacity",
+      "from_class": "Federal Reserve Discount Window (primary credit)",
+      "to_class": "N11 (US commercial banks, both tiers)",
+      "stock_value": null,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": 3.0,
+        "haircut_pct": null,
+        "tenor": "ON"
+      },
+      "asof": "2019-09-17",
+      "tier": 4,
+      "retrospective": true,
+      "sources": [
+        "https://www.richmondfed.org/publications/research/economic_brief/2020/eb_20-04",
+        "https://libertystreeteconomics.newyorkfed.org/2025/01/discount-window-stigma-after-the-global-financial-crisis/"
+      ],
+      "notes": "Aggregate pre-positioned/pledged collateral capacity at the DW is not publicly disclosed at bank-level granularity; no figure located this session \u2014 logged as open_question, stock_value null rather than invented. Primary credit rate recalled as ~3.00% (50bp above top of 2.00-2.25% target range per standard Fed formula) \u2014 tier 4, not independently re-verified. Behaviorally the DW was essentially UNUSED during the Sept 16-20 stress despite the rate spike vastly exceeding the DW rate, because of stigma (signaling risk to supervisors/counterparties/markets/rating agencies) \u2014 a core charter behavioral prior for this node."
+    }
+  ],
+  "charter_md": "# N11 Charter \u2014 US Commercial Banks: Tier A Reserve-Rich G-SIBs vs. Tier B\n\n## Identity\nNode N11 represents the US commercial banking sector as a single agent-class with two behavioral tiers. **Tier A** is a handful of reserve-rich global systemically important banks \u2014 JPMorgan Chase, Bank of America, Citigroup, and Wells Fargo form the core (a \"big four\" repeatedly identified in BIS and NY Fed research as the marginal cash lenders to the repo market); Goldman Sachs, BNY Mellon, and State Street are noted with nuance (GS is broker-dealer-centric with a thinner deposit-funded balance sheet; BK/STT are custody banks whose large Fed balances are substantially client-operational pass-throughs rather than discretionary \"excess\" liquidity). **Tier B** is the residual ~4,700 other US commercial banks and bank holding companies, individually reserve-comfortable but collectively unable to redistribute liquidity to Tier A fast enough intraday to matter.\n\n## Mandate\nTier A's institutional mandate is deposit-taking, lending, and capital-markets intermediation \u2014 repo-market liquidity provision is a byproduct role performed reluctantly through affiliated broker-dealers, not a chosen function. Post-2008 regulation effectively deputized these four banks as the residual buyer/lender of last resort in repo once money-market funds pulled back, without commensurate relaxation of the internal constraints that make them slow and reluctant to act.\n\n## Hard Constraints\n| Constraint | Level (Tier A, ~2019) | Bindingness |\n|---|---|---|\n| LCR | ~110-120% (Citigroup disclosed 119%/115%/113% for Q1-Q3 2019) | Formally well above the 100% regulatory minimum, but banks manage to an internal buffer, not the minimum \u2014 LCR \"slack\" is not available for discretionary repo lending |\n| LCLoR (internal liquidity floor) | JPM \u2248 $120bn plateau (Dimon, Oct 2019); others judgment-triangulated $76-95bn | The proximate, actually-binding constraint \u2014 set by Treasury/ALM committees informed by the Fed's own Senior Financial Officer Survey (aggregate industry floor ~$650-700bn in 2019) |\n| Intraday liquidity buffer | Fed master account must not go negative \"even under extreme stress\" (Dimon) | Hard constraint \u2014 daylight overdraft avoidance is treated as inviolable, not a risk-adjusted tradeoff |\n| Resolution/RLAP prepositioning | Legal-entity-level HQLA locked for living-will purposes | Binding and structural \u2014 cash \"required under resolution and recovery and liquidity stress testing... could not be redeployed into the repo market\" (Dimon, verbatim) |\n| G-SIB surcharge (Method I/II) | WFC 2.0%, GS 2.5% (confirmed); JPM/BAC/C not confirmed this session (highest, ~3-3.5%, unverified) | Binding on strategic (quarterly/annual) balance-sheet sizing, drove JPM's multi-year shift from cash to USTs |\n| SLR headroom | Reserves/UST/repo all consume leverage-ratio denominator | Soft-binding; sharpest at quarter/year-end |\n\n## Behavioral Priors\nTier A treats reserves as categorically non-substitutable for intraday purposes even though LCR formally treats reserves and Treasuries as equally good HQLA \u2014 a post-crisis institutional habit, not a regulatory literalism. It will not arbitrage a 5-10% repo spike against a ~2% funding cost because the marginal reserve dollar is \"spoken for\" by internal risk limits and resolution prepositioning, not available for profit-seeking redeployment. The discount window is viewed as a last-resort tool essentially never used, due to stigma \u2014 fear of signaling weakness to supervisors, counterparties, and markets \u2014 even when its posted rate is far below the market rate on offer. JPM specifically spent 2019 deliberately substituting Treasury securities for cash reserves within its HQLA stack (securities reaching ~63% of HQLA vs. \"predominantly cash\" through Q3 2017) for balance-sheet-optimization reasons (NIM, G-SIB score) unrelated to any anticipation of the September stress \u2014 a decision made by the CFO/Treasury function, not a trading desk.\n\n## Scar Tissue\nThe defining scar is the 2008-09 financial crisis, which produced the entire post-crisis liquidity-supervision apparatus (LCR, NSFR, resolution planning, internal liquidity stress testing) this node now operates under. A closer, smaller precursor is year-end 2018, when G-SIB-surcharge-driven balance-sheet shrinkage produced a milder repo-rate/funding squeeze \u2014 a dry run that reinforced (rather than corrected) the instinct to hoard reserves ahead of any known stress date. The overriding professional lesson internalized by Treasury/ALM committees: being caught liquidity-short is a career/franchise risk; failing to earn a few extra basis points lending into a repo spike is not.\n\n## Decision Style\nLiquidity buffers are set by formal, infrequently-revisited internal models (recalibrated via periodic stress tests and SFOS submissions), not daily discretion. Intraday behavior is largely mechanical \u2014 systems flag proximity to the firm-specific floor and automatically curtail further lending \u2014 rather than a trading desk pursuing an independent, rate-driven arbitrage. Genuine discretion exists only in the narrow band between the internal floor and the (much higher) regulatory minimum.\n\n## Calibration Notes (retrospective-informed floor estimates)\nJPM's ~$120bn floor is directly disclosed (Dimon, Oct 15 2019 earnings call, ~4 weeks retrospective per task vintage rules) and independently cross-checked by proportionally allocating a BIS-anchored $377bn Tier-A aggregate (\u224825% of system reserves) using each bank's share of the 10-Q \"interest-bearing deposits with banks\" proxy \u2014 the two methods agree within ~8% for JPM (~$120bn vs. ~$130bn), which is the strongest single triangulation in this node. BAC/C/WFC floors are NOT independently disclosed anywhere located this session; their $76bn/$95bn/$76bn figures are mechanical proportional allocations of the same $377bn anchor and should be read as tier-4 order-of-magnitude judgment, not fact. We further flag a qualitative adjustment: WFC's more domestic balance sheet (less foreign-central-bank/correspondent placement) likely means its 10-Q proxy is closer to its true Fed-reserve figure than JPM/BAC/C's proxies are to theirs \u2014 plausibly nudging WFC's true floor above $76bn (perhaps $90-115bn) with the difference coming off the other three's implied shares. We report the mechanical split rather than silently re-weighting it, consistent with tier-honesty-over-false-precision.",
+  "outlook_md": "# N11 Outlook \u2014 as of Friday, September 13, 2019\n\n## The known calendar collision\nBank Treasury desks and dealer economists head into the weekend aware that Monday, September 16 brings a well-understood collision of two calendar events: the mid-September corporate quarterly estimated-tax payment date (one of four such dates each year \u2014 mid-March, mid-June, mid-September, mid-December) and settlement of $54bn in newly auctioned long-term Treasury debt. Both effects are individually routine and well-precedented; their coincidence on the same day is the specific reason desks expect this particular tax date to be tighter than an average one.\n\n## Signals already visible in the market\nAs of today (9/13), the spread between SOFR and IOER is already the highest it has been on the business day immediately preceding a tax date since the Fed began policy normalization in late 2015. This tells desks that SOME pre-positioning for tightness is occurring \u2014 term repo and dealer financing books are already pricing in a bumpier Monday/Tuesday than usual \u2014 but it is one data point among many past tax dates that have produced a one-to-two-day bump without incident, not a signal of anything resembling a multi-point rate dislocation.\n\n## Reserve-supply backdrop\nAggregate reserves have been grinding lower all year as the Fed's balance-sheet runoff continues, and the February 2019 Senior Financial Officer Survey \u2014 public since roughly May \u2014 revealed that banks' own self-reported \"lowest comfortable level\" of reserves in aggregate is a bit over $700bn, well below the ~$1.2-1.5tn level reserves have recently occupied. This is read internally as reassuring headroom, not an imminent constraint: the survey shows the system could, in principle, absorb a \"40% lower\" reserve environment before hitting a floor. Nobody at year-2019-Q3 board/ALM-committee level is treating the September tax date itself as a test of that floor.\n\n## What Tier A is and isn't planning to do\nTier A Treasury/ALM desks are not planning to relax internal liquidity floors or lend materially more into repo over the tax date \u2014 the internal floor is a standing policy, not something reconsidered for a known, precedented calendar event. If anything, at least one Tier A bank (JPM) is mid-way through a yearlong, unrelated strategic shift of substituting Treasury securities for cash reserves in its HQLA stack, a decision driven by balance-sheet/G-SIB-surcharge optimization rather than any tax-date consideration \u2014 this modestly reduces the cash actually available to redeploy on the day, but this is not how anyone is framing the decision internally.\n\n## Base case\nThe base case articulated by dealer strategists and bank Treasury desks alike is a modest, self-correcting bump in repo and funding rates on Monday and possibly Tuesday \u2014 in the spirit of (if somewhat larger in degree than) prior mid-quarter tax dates \u2014 followed by a quick reversion. No one is forecasting SOFR anywhere near 5%, EFFR breaching the top of its target range, or a need for the Fed to intervene with outright repo operations (which have not been used in a decade). The prevailing mood is \"manageable, watch it, nothing to change plans over\" \u2014 not alarm.",
+  "relationship_memos": [
+    {
+      "counterparty": "Federal Reserve System (Reserve Master Accounts / Discount Window / SOMA Desk)",
+      "memo_md": "The Fed is simultaneously N11's custodian (reserve master accounts), regulator (LCR/RLAP/G-SIB/SFOS), and \u2014 from Sept 17 onward \u2014 active repo counterparty via the NY Fed Desk's overnight/term operations. Through Sept 13, the relationship is passive/administrative on the reserves side. From 9/17, the Desk becomes a direct lender to primary dealers (including Tier A's own affiliates), effectively substituting for Tier A's reluctance to expand lending itself. The Fed also holds ~$700bn+ of 'headroom' knowledge via its own SFOS survey that N11's floors are, in the Fed's own contemporaneous view, comfortably above the point of real scarcity \u2014 a view revised hard after 9/17."
+    },
+    {
+      "counterparty": "Money Market Funds (Government & Prime)",
+      "memo_md": "MMFs are the traditional marginal repo cash lender that N11 (Tier A) backstops when they pull back. Through Aug-Sept 2019, government/prime MMF AUM grew (+$264bn Apr-Aug) but MMF repo lending via the FICC-sponsored program fell as funds rotated into bills ahead of expected Fed easing \u2014 cumulative repo-lending decline of ~$60bn between Aug 20 and Sept 17, the largest since early 2018. This MMF retrenchment is precisely the gap Tier A GSIBs stepped in to fill on 9/16-9/17, but at a HIGHER intermediation cost than MMF-vacated capacity would have carried, because bank-affiliate cash lent this way cannot net against FICC-cleared interdealer positions the way sponsored-repo flows could."
+    },
+    {
+      "counterparty": "Federal Home Loan Banks (FHLBs)",
+      "memo_md": "FHLBs are N11's most important funding-side counterparty for Tier B specifically (advances as a marginal wholesale funding/reserve-replenishment tool) and are also, structurally, the dominant cash supplier in the fed-funds market. On 9/16-9/17 FHLBs appear to have shifted some lending capacity from fed funds toward the more attractive repo market and/or delayed fed-funds lending while assessing conditions \u2014 a behavior that helped transmit repo stress into the fed-funds market and contributed to the EFFR ceiling breach on 9/17. Per the Feb-2019 SFOS, ~75% of domestic banks expect to lean on FHLB advances specifically to replenish reserves after a shock."
+    },
+    {
+      "counterparty": "Own affiliated broker-dealer (e.g., J.P. Morgan Securities, BofA Securities, Citigroup Global Markets, Wells Fargo Securities)",
+      "memo_md": "This is the internal counterparty relationship that makes N11's 'reluctance' structural rather than discretionary: reserves sitting at the bank legal entity cannot simply be lent into tri-party/GCF repo by the dealer affiliate on demand. Intercompany transfers are constrained by Reg 23A/23B-style affiliate-transaction limits, by RLAP/resolution prepositioning that treats bank-entity liquidity as trapped for a legal-entity-level stress scenario, and by the dealer's own separate capital/leverage constraints. Dimon's own framing ('we could not redeploy it into repo market, which we would've been happy to do') describes exactly this friction \u2014 willingness at the parent-company level does not translate into legal ability to move cash to where the market needs it, especially pre-9AM when most repo trading occurs."
+    }
+  ],
+  "intraday_clock": [
+    {
+      "time_et": "00:00",
+      "event": "JPM's Fed master account begins the day near its ~$120bn 'resting' plateau level (Dimon's description of a typical day around this period)."
+    },
+    {
+      "time_et": "07:30",
+      "event": "Prior day's overnight tri-party repo begins unwinding; cash returns to lenders, collateral returns to borrowers, setting up the new day's financing needs."
+    },
+    {
+      "time_et": "08:00",
+      "event": "NY Fed publishes prior business day's SOFR, EFFR, and other reference rates (next-morning publication convention) \u2014 this is how the market learns, on the morning of 9/17, just how extreme 9/16's rates and 9/17's early prints were."
+    },
+    {
+      "time_et": "08:00-09:00",
+      "event": "Bulk of new repo-market trading occurs (Afonso et al.: 'most repo trading occurs early in the morning, typically before 9 AM') \u2014 this is the window in which the day's rate spike is effectively set, largely before any Fed response can be announced."
+    },
+    {
+      "time_et": "09:00",
+      "event": "Tuesday Sept 17 only: NY Fed Desk announces its first overnight repo operation in over a decade (up to $75bn against Treasury/Agency/Agency MBS collateral), responding to the prior afternoon's upward pressure \u2014 but most of the day's repo trading has already occurred, so the operation is not fully subscribed ($53bn taken)."
+    },
+    {
+      "time_et": "intraday (variable)",
+      "event": "Per Dimon: JPM's Fed account balance drains from ~$120bn toward an intraday trough near ~$60bn as the day's payment activity flows out, before rebuilding toward ~$120bn by end of day \u2014 the 'must not go below zero even under stress' constraint governs this whole path."
+    },
+    {
+      "time_et": "14:00",
+      "event": "FOMC decision (Sept 18 specifically): 25bp cut to fed funds target (to 1.75-2.00%) alongside a technical, larger IOER cut aimed at pulling EFFR back inside the range (recalled, tier 3 \u2014 see ledger)."
+    },
+    {
+      "time_et": "16:00-18:30",
+      "event": "Fedwire Funds Service settles the day's remaining large-value payments; end-of-day reserve balances (and the ~$120bn JPM plateau) are effectively locked in for the day."
+    },
+    {
+      "time_et": "18:30",
+      "event": "Fedwire Funds Service closes for the day."
+    },
+    {
+      "time_et": "08:15 (following days)",
+      "event": "From Sept 18 onward, NY Fed pre-announces the coming day's repo operation size/timing (learning from 9/17's late, partly-ineffective announcement) \u2014 operations of $75bn (later increased to $100bn overnight / $60bn term) are fully subscribed on subsequent days."
+    }
+  ],
+  "validation_anchors": [
+    {
+      "metric": "Tier-A (JPM+BAC+C+WFC) combined true Fed-reserve holdings",
+      "expected": "Task anchor: order $400-600bn. This research triangulates to ~$350-400bn (BIS: big-4 = ~25% of ~$1.45-1.5tn system reserves \u2248 $362-375bn; independent search-surfaced figure of '$377bn at end-Q2-2019' corroborates). Our estimate sits AT OR BELOW the low end of the task's anchor range \u2014 logged as a conflict rather than forced to fit. The much larger $688-709bn figure from summing 10-Q 'interest-bearing deposits with banks' is a broader proxy (includes non-Fed placements) and should not be mistaken for the anchor quantity.",
+      "date": "2019-06-30 / 2019-09-30",
+      "sources": [
+        "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
+        "https://repowatch.org/jp-morgan/"
+      ]
+    },
+    {
+      "metric": "JPM reserve/cash-at-Fed plateau",
+      "expected": "Task anchor: ~$120bn. CONFIRMED directly and precisely: Dimon (Oct 15, 2019 earnings call) described JPM's Fed checking account as running ~$120bn in the morning, draining to ~$60bn intraday, and rebuilding to ~$120bn by day's end. Exact match to the anchor.",
+      "date": "2019-10-15 (disclosure date; describes conditions in the weeks around the Sept 2019 event)",
+      "sources": [
+        "https://www.fool.com/earnings/call-transcripts/2019/10/16/jpmorgan-chase-jpm-q3-2019-earnings-call-transcrip.aspx",
+        "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
+      ]
+    },
+    {
+      "metric": "System-wide lowest-comfortable-reserves (retrospective/survey-based)",
+      "expected": "Task anchor: $700-900bn (retrospective). This research finds the Feb-2019 SFOS aggregate at 'a bit over $700bn' (matches low end of anchor) and an Aug-2019-referenced figure (via the Feb-2020 SFOS) of ~$650bn (slightly BELOW the anchor's stated floor) \u2014 logged as a mild conflict/variability-across-survey-waves rather than resolved.",
+      "date": "2019-02-21 (SFOS date); 2019-08 (referenced)",
+      "sources": [
+        "https://www.regreport.info/2019/05/24/large-banks-would-be-comfortable-with-40-less-reserve-balances-survey-finds/",
+        "https://www.federalreserve.gov/data/sfos/sfos.htm"
+      ]
+    }
+  ],
+  "open_questions": [
+    "Could not directly access FFIEC CDR Call Report / FR Y-9C 'balances due from Federal Reserve Banks' (the task's explicitly preferred primary field) via FFIEC/NIC this session \u2014 substituted SEC EDGAR XBRL 10-Q 'interest-bearing deposits in banks and other financial institutions' as the best available proxy, which is confirmed broader (includes non-Fed placements). A follow-up pull of NIC/FFIEC BHC Performance Reports for JPM/BAC/C/WFC (RSSD IDs known) would let us replace judgment-tier DIST triangulation with tier-1 data.",
+    "Exact 2019 G-SIB surcharge percentages for JPM, BAC, and Citigroup specifically were not confirmed via a primary source this session (only WFC=2.0% and GS=2.5% were confirmed). Left as null/open in ledger rather than asserting recalled-but-unverified figures.",
+    "No system-wide FHLB advances aggregate for Sept 2019 was located (searches surfaced individual small-bank 10-Ks, not system totals) \u2014 E08 stock_value left null. FHLB Office of Finance combined financial reports would resolve this.",
+    "Could not obtain full text of Copeland-Duffie-Yang 'Reserves Were Not So Ample After All' (PDF fetch failed/returned non-extractable binary); relied on abstract-level search synthesis only. This paper likely contains the most granular per-bank reserve/payment-timing data relevant to this node's DIST centerpiece and would be the highest-value single follow-up fetch.",
+    "The exact primary source and derivation of the frequently-cited '$377bn Tier-A combined reserves at end-Q2-2019' figure could not be pinned to a specific article/filing despite a dedicated search attempt \u2014 used as a corroborating (not sole) anchor alongside the independently-sourced BIS ~25%-of-system-reserves figure.",
+    "Reconciliation gap for JPM between (a) SEC XBRL 10-Q 'interest-bearing deposits with banks' ($235.4bn at 9/30/19), (b) Dimon's disclosed Fed-specific checking-account level (~$120bn), and (c) a secondary source's $199.8bn figure for the same date \u2014 the precise split between true Fed reserves vs. other central-bank/correspondent placements within JPM's consolidated balance-sheet line is not disclosed at that granularity in any source found this session.",
+    "No bank-level figure for aggregate pre-positioned/pledged discount-window collateral capacity was located (E04) \u2014 likely not public at this granularity; flagged rather than estimated.",
+    "IOER levels (2.10% pre-Sept-FOMC, cut disproportionately to 1.80% alongside the Sept 18-19 FOMC action) are included from general recall but were NOT independently re-verified via a fetch this session \u2014 worth a quick confirmatory check against the Fed's H.15 release or FOMC statement text if precision matters downstream."
+  ],
+  "conflicts": [
+    "JPM cash-at-Fed trajectory: Wall Street on Parade cites $344.66bn (9/30/18) -> $199.8bn (9/30/19), a $145bn/42% decline. Our directly-pulled SEC XBRL 'InterestBearingDepositsInBanks' series shows $256.469bn (12/31/18, different date) -> $235.382bn (9/30/19) -> only a ~$21bn decline over that window, and does not match $199.8bn for 9/30/19 at all. Likely explanation: WSOP may be using a narrower or differently-adjusted cut of 'cash at the Fed' specifically (vs. our broader 'deposits with banks' XBRL tag which includes non-Fed placements) or a different comparative date (9/30/18 vs 12/31/18) \u2014 but we could not confirm WSOP's exact derivation. We treat the SEC-XBRL series as tier-1 authoritative and the WSOP figures as tier-3/directional-only.",
+    "Tier-A combined reserve estimate: our triangulated ~$350-400bn (BIS ~25%-of-system-reserves + corroborating $377bn secondary figure) sits at or slightly BELOW the task's validation-anchor floor of $400bn, rather than comfortably inside the $400-600bn range. We did not adjust our estimate upward to fit the anchor \u2014 reported as found, with the gap flagged for the anchor's own possible upward bias (retrospective anchors may reflect a different point-in-time or a broader bank set) or our own methodology's possible downward bias (proportional-allocation cross-check assumes the 10-Q proxy's cross-bank RELATIVE shares are informative even though its ABSOLUTE level is not).",
+    "Pre-crisis anticipation: Wikipedia's summary frames the Sept 2019 spike as 'sudden and unexpected' with the WSJ calling it a 'mystery', while the NY Fed's own research (via search synthesis) notes the SOFR-IOER spread on 9/13 was already the highest of any pre-tax-date business day since late-2015 normalization began \u2014 i.e., SOME anticipation of tightness existed among dealers, even though the eventual magnitude (SOFR to 5.25%, intraday prints to 10%) surprised everyone. Our outlook_md adopts the more precise middle position ('tax-date tightness expected but manageable') per the task's own framing, rather than either extreme.",
+    "SFOS aggregate 'lowest comfortable reserves' varies by survey wave: Feb 2019 ~'a bit over $700bn' vs. an Aug-2019 figure of ~$650bn (referenced only indirectly via the Feb-2020 SFOS's 'roughly unchanged' comment) \u2014 a ~$50bn wave-to-wave difference we did not attempt to resolve, logging both.",
+    "Task's validation-anchor phrasing implies Tier-A dist and the JPM-plateau anchor should both be roughly consistent with a single coherent picture; we found that reconciling them REQUIRES treating the 10-Q balance-sheet 'deposits with banks' line as a materially different (broader) quantity than 'reserves at the Fed' \u2014 a distinction the task's own field description ('cash-at-Fed / reserve proxies... Call Report/Y-9C balances due from FRB or 10-Q deposits with banks proxies') anticipates but does not fully resolve. We resolved it by presenting both quantities side by side (dist rows 1-2 vs. dist row 3) rather than collapsing them."
+  ],
+  "sources_master": [
+    {
+      "title": "The Market Events of Mid-September 2019 (NY Fed Staff Report No. 918)",
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "Primary triangulation source: reserve scarcity thesis, aggregate reserve decline figures, MMF/FICC sponsored-repo retrenchment, GSIB marginal-lender behavior, Dimon quote footnote, Fed response timeline."
+    },
+    {
+      "title": "The Market Events of Mid-September 2019 (landing page / EPR version)",
+      "url": "https://www.newyorkfed.org/research/staff_reports/sr918.html",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "Alternate/companion citation for the same staff report."
+    },
+    {
+      "title": "What Happened in Money Markets in September 2019? (FEDS Notes)",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "used_for": "Aggregate $120bn two-day reserve decline figure; tax payment + $54bn coupon settlement mechanism."
+    },
+    {
+      "title": "September stress in dollar repo markets: passing or structural? (BIS Quarterly Review, Dec 2019)",
+      "url": "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
+      "publisher": "Bank for International Settlements",
+      "used_for": "Big-four-as-marginal-lender framing; ~25% of system reserves held by big 4; ~$300bn net repo lending position; >50% of bank-sector UST holdings; structural/regulatory analysis of bank reluctance to arbitrage repo spikes."
+    },
+    {
+      "title": "Reserves Were Not So Ample After All (NBER Working Paper w29090)",
+      "url": "https://www.nber.org/papers/w29090",
+      "publisher": "NBER / Copeland, Duffie, Yang",
+      "used_for": "Headline finding: repo rate spikes associated with reserve decline at largest repo-active BHCs and delayed intraday payments \u2014 cited at abstract level only (full text fetch failed)."
+    },
+    {
+      "title": "Reserves Were Not So Ample After All (NY Fed Staff Report SR974)",
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr974.pdf",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "Same as above, alternate hosting."
+    },
+    {
+      "title": "September 2019 events in the U.S. repo market",
+      "url": "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market",
+      "publisher": "Wikipedia",
+      "used_for": "General cross-check/triangulation of rate levels, Fed operation sizes, timeline; also a source of the 'sudden and unexpected' framing flagged in conflicts."
+    },
+    {
+      "title": "JPMorgan Chase (JPM) Q3 2019 Earnings Call Transcript",
+      "url": "https://www.fool.com/earnings/call-transcripts/2019/10/16/jpmorgan-chase-jpm-q3-2019-earnings-call-transcrip.aspx",
+      "publisher": "The Motley Fool",
+      "used_for": "PRIMARY tier-1 source for JPM's ~$120bn Fed account plateau, $60bn intraday trough, ~$450bn total liquidity stack, and Dimon's explicit LCR/RLAP/resolution constraint framing."
+    },
+    {
+      "title": "JPMorgan Has Radically Changed Its Balance Sheet, Shrinking Its Cash at the Fed by $145 Billion",
+      "url": "https://wallstreetonparade.com/2019/11/jpmorgan-has-radically-changed-its-balance-sheet-shrinking-its-cash-at-the-fed-by-145-billion/",
+      "publisher": "Wall Street on Parade",
+      "used_for": "JPM full-year-2019 reserve-decline narrative and HQLA cash-to-securities substitution; flagged in conflicts[] for numeric inconsistency with our SEC-XBRL pull."
+    },
+    {
+      "title": "Stressed Outflows and the Supply of Central Bank Reserves",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2019/02/stressed-outflows-and-the-supply-of-central-bank-reserves/",
+      "publisher": "Liberty Street Economics (NY Fed)",
+      "used_for": "Pre-crisis (Feb 2019) framing of stressed-outflow-driven reserve demand, LCR/internal-stress-test drivers, order-of-magnitude reserve-supply figures \u2014 used for charter_md and outlook context."
+    },
+    {
+      "title": "How Do Large Banks Manage Their Cash?",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2019/07/how-do-large-banks-manage-their-cash/",
+      "publisher": "Liberty Street Economics (NY Fed)",
+      "used_for": "Pre-crisis (July 2019) framing of bank cash-management models, LCR net-outflow reporting, 6-7 day reversion to desired cash level, IOER/T-bill rate sensitivity."
+    },
+    {
+      "title": "Large Bank Cash Balances and Liquidity Regulations",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2019/07/large-bank-cash-balances-and-liquidity-regulations/",
+      "publisher": "Liberty Street Economics (NY Fed)",
+      "used_for": "Found via search (title/topic only, not deep-fetched this session) \u2014 companion piece to LSE_CASH, listed for completeness/follow-up."
+    },
+    {
+      "title": "Large banks would be 'comfortable' with 40% less reserve balances, survey finds",
+      "url": "https://www.regreport.info/2019/05/24/large-banks-would-be-comfortable-with-40-less-reserve-balances-survey-finds/",
+      "publisher": "RegReport.info (summarizing Fed SFOS)",
+      "used_for": "Feb 2019 SFOS results: ~$700bn aggregate lowest-comfortable-reserve level, intraday-payments as top driver, ~75% expecting to lean on FHLB advances."
+    },
+    {
+      "title": "Senior Financial Officer Survey",
+      "url": "https://www.federalreserve.gov/data/sfos/sfos.htm",
+      "publisher": "Board of Governors of the Federal Reserve System",
+      "used_for": "SFOS program landing page; source for the Feb-2020-survey retrospective mention of the Aug-2019 ~$650bn figure."
+    },
+    {
+      "title": "JP Morgan \u2014 RepoWatch",
+      "url": "https://repowatch.org/jp-morgan/",
+      "publisher": "RepoWatch.org",
+      "used_for": "Secondary corroboration of Tier-A bank-concentration framing and the ~$377bn combined-reserves figure (exact primary derivation unconfirmed \u2014 see open_questions)."
+    },
+    {
+      "title": "How Do U.S. Global Systemically Important Banks Lower Their Capital Surcharges?",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/how-do-us-global-systemically-important-banks-lower-their-capital-surcharges-20200131.html",
+      "publisher": "Board of Governors of the Federal Reserve System (FEDS Notes)",
+      "used_for": "G-SIB surcharge confirmation for WFC (2.0%) and GS (2.5%) in 2019; JPM/BAC/C precise figures not confirmed (open question)."
+    },
+    {
+      "title": "JPMorgan Chase & Co. 10-Q, Q3 2019 (period ended 2019-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961719000232/corpq32019.htm",
+      "publisher": "SEC EDGAR",
+      "used_for": "Balance-sheet figures (cross-validated via XBRL API); filing date 2019-11-04, retrospective bracket point."
+    },
+    {
+      "title": "JPMorgan Chase & Co. 10-Q, Q2 2019 (period ended 2019-06-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961719000127/corpq22019.htm",
+      "publisher": "SEC EDGAR",
+      "used_for": "Balance-sheet figures; filing date 2019-08-06, pre-t0 contemporaneous."
+    },
+    {
+      "title": "JPMorgan Chase & Co. 10-Q, Q1 2019 (comparative 2018-12-31 balances)",
+      "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961719000067/corpq12019.htm",
+      "publisher": "SEC EDGAR",
+      "used_for": "12/31/2018 comparative balance-sheet figures."
+    },
+    {
+      "title": "SEC XBRL companyconcept/companyfacts API (data.sec.gov)",
+      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/InterestBearingDepositsInBanks.json",
+      "publisher": "U.S. Securities and Exchange Commission",
+      "used_for": "Structured, tier-1 extraction of 'CashAndDueFromBanks' and 'InterestBearingDepositsInBanks' us-gaap tags for JPM, BAC, C, and WFC across Q1-Q3 2019 10-Qs \u2014 the core data-gathering method for this node's ledger/dist."
+    },
+    {
+      "title": "Bank of America Corp 10-Q, Q3 2019",
+      "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085819000057/bac-930201910xq.htm",
+      "publisher": "SEC EDGAR",
+      "used_for": "BAC balance-sheet figures, 9/30/2019, retrospective bracket point."
+    },
+    {
+      "title": "Bank of America Corp 10-Q, Q2 2019",
+      "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085819000042/bac-630201910xq.htm",
+      "publisher": "SEC EDGAR",
+      "used_for": "BAC balance-sheet figures, 6/30/2019, pre-t0 contemporaneous."
+    },
+    {
+      "title": "Citigroup Inc. 10-Q, Q3 2019",
+      "url": "https://www.sec.gov/Archives/edgar/data/831001/000083100119000105/c-9302019x10q.htm",
+      "publisher": "SEC EDGAR",
+      "used_for": "Citi balance-sheet and LCR figures, 9/30/2019, retrospective bracket point."
+    },
+    {
+      "title": "Citigroup Inc. 10-Q, Q2 2019",
+      "url": "https://www.sec.gov/Archives/edgar/data/831001/000083100119000073/c-6302019x10q.htm",
+      "publisher": "SEC EDGAR",
+      "used_for": "Citi balance-sheet and LCR figures, 6/30/2019, pre-t0 contemporaneous."
+    },
+    {
+      "title": "Wells Fargo & Company 10-Q, Q3 2019",
+      "url": "https://www.sec.gov/Archives/edgar/data/72971/000007297119000406/wfc-09302019x10q.htm",
+      "publisher": "SEC EDGAR",
+      "used_for": "WFC balance-sheet figures, 9/30/2019, retrospective bracket point."
+    },
+    {
+      "title": "Wells Fargo & Company 10-Q, Q2 2019",
+      "url": "https://www.sec.gov/Archives/edgar/data/72971/000007297119000331/wfc-06302019x10q.htm",
+      "publisher": "SEC EDGAR",
+      "used_for": "WFC balance-sheet figures, 6/30/2019, pre-t0 contemporaneous."
+    },
+    {
+      "title": "Discount Window Stigma After the Global Financial Crisis",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2025/01/discount-window-stigma-after-the-global-financial-crisis/",
+      "publisher": "Liberty Street Economics (NY Fed)",
+      "used_for": "General confirmation of persistent discount-window stigma spanning the 2019 period, for E04/charter behavioral priors."
+    },
+    {
+      "title": "Understanding Discount Window Stigma",
+      "url": "https://www.richmondfed.org/publications/research/economic_brief/2020/eb_20-04",
+      "publisher": "Federal Reserve Bank of Richmond",
+      "used_for": "Same purpose as above, alternate source."
+    }
+  ]
+}

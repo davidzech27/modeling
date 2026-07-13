@@ -1,0 +1,962 @@
+{
+  "schema_version": "sept2019-v1",
+  "node_id": "N31",
+  "node_name": "Primary Dealers (~24-firm class agent)",
+  "asof_target": "2019-09-13",
+  "ledger": [
+    {
+      "field": "primary_dealer_count",
+      "value": 24,
+      "units": "count",
+      "asof": "2019-09-13",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/markets/primarydealers.html",
+        "https://www.prnewswire.com/news-releases/amherst-pierpont-securities-designated-as-a-primary-dealer-by-the-federal-reserve-bank-of-new-york-300844651.html",
+        "https://www.mufgamericas.com/mufg-securities-americas-inc-designated-primary-dealer-federal-reserve-bank-new-york"
+      ],
+      "notes": "24 primary dealers as of Sept 2019. Reconstructed by cross-referencing the current (2026) NY Fed roster against verified addition/removal/rename events: Amherst Pierpont Securities LLC added as the 24th dealer effective May 6, 2019 (bringing count to 24, no further changes found through year-end); RBS Securities Inc. renamed NatWest Markets Securities Inc. effective April 30, 2018 (so already 'NatWest' by Sept 2019); MUFG Securities Americas was NOT yet a primary dealer in 2019 (designated January 15, 2026 per MUFG press release) so is excluded; Santander US Capital Markets LLC, SMBC Nikko Securities America, and ASL Capital Markets Inc. are current-roster entries added after 2019 and excluded; Credit Suisse Securities (USA) LLC was on the 2019 list and is added back (removed from current roster only after the 2023 UBS acquisition). No single dated primary-source snapshot of the exact Sept 13 2019 list was retrieved directly (NY Fed's own archive page only showed changes through 2011 in the fetched excerpt) -- hence tier 2, not tier 1."
+    },
+    {
+      "field": "net_ust_position_total_2019_08_28",
+      "value": 228.314,
+      "units": "USD_bn",
+      "asof": "2019-08-28",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/PDPOSGST-TOT.json",
+        "https://www.newyorkfed.org/markets/counterparties/primary-dealers-statistics"
+      ],
+      "notes": "FR2004A weekly (Wed) net U.S. Treasury securities position (excl. TIPS), all primary dealers, long minus short. NY Fed Markets Data API key PDPOSGST-TOT. Pre-window context value (week before the required 09-04..09-25 window)."
+    },
+    {
+      "field": "net_ust_position_total_2019_09_04",
+      "value": 224.45,
+      "units": "USD_bn",
+      "asof": "2019-09-04",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/PDPOSGST-TOT.json",
+        "https://www.newyorkfed.org/markets/counterparties/primary-dealers-statistics"
+      ],
+      "notes": "FR2004A weekly net UST position (excl. TIPS), all primary dealers combined. Near the 2019 record zone."
+    },
+    {
+      "field": "net_ust_position_total_2019_09_11",
+      "value": 219.252,
+      "units": "USD_bn",
+      "asof": "2019-09-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/PDPOSGST-TOT.json",
+        "https://www.newyorkfed.org/markets/counterparties/primary-dealers-statistics"
+      ],
+      "notes": "FR2004A weekly net UST position (excl. TIPS). Last print before the Sept 16 settlement/tax-date stress. Matches validation-anchor record zone ($200-220bn)."
+    },
+    {
+      "field": "net_ust_position_total_2019_09_18",
+      "value": 205.539,
+      "units": "USD_bn",
+      "asof": "2019-09-18",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/PDPOSGST-TOT.json",
+        "https://www.newyorkfed.org/markets/counterparties/primary-dealers-statistics"
+      ],
+      "notes": "FR2004A weekly net UST position (excl. TIPS), first print after the Sept 16 auction settlement and the peak stress day (Sept 17). Level declined week-over-week despite ~$24.3bn of new-issue dealer takedown settling Sept 16 -- consistent with rapid distribution of new supply to end-investors and/or defensive de-risking amid the funding squeeze."
+    },
+    {
+      "field": "net_ust_position_total_2019_09_25",
+      "value": 206.061,
+      "units": "USD_bn",
+      "asof": "2019-09-25",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/PDPOSGST-TOT.json",
+        "https://www.newyorkfed.org/markets/counterparties/primary-dealers-statistics"
+      ],
+      "notes": "FR2004A weekly net UST position (excl. TIPS). Roughly flat vs prior week; quarter-end (9/30) still ahead."
+    },
+    {
+      "field": "net_ust_position_total_2019_10_02",
+      "value": 189.953,
+      "units": "USD_bn",
+      "asof": "2019-10-02",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/PDPOSGST-TOT.json",
+        "https://www.newyorkfed.org/markets/counterparties/primary-dealers-statistics"
+      ],
+      "notes": "First post-quarter-end print; lowest of the surrounding weeks, consistent with quarter-end balance-sheet discipline (dealers shed inventory into 9/30) then partial rebuild afterward (10/09 print rebounded to $227.4bn, 10/16 to $240.7bn -- outside requested window, provided for context only)."
+    },
+    {
+      "field": "gross_repo_securities_out_all_collateral_2019_09_04",
+      "value": 2586.75,
+      "units": "USD_bn",
+      "asof": "2019-09-04",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/*TOT.json (9 collateral-type series summed)",
+        "https://www.newyorkfed.org/markets/counterparties/primary-dealers-statistics"
+      ],
+      "notes": "Sum of FR2004C 'Total' repurchase-agreement (securities-out / dealer cash-financing) series across all 9 published collateral types (ABS, corporate debt, equities, agency/GSE CMBS, agency/GSE residential MBS, agency/GSE ex-MBS, other, UST TIPS, UST ex-TIPS). Series keys: PDSORA-ABSTOT, PDSORA-CDTOT, PDSORA-ETOT, PDSORA-FGCMTOT, PDSORA-FGMTOT, PDSORA-FGEMTOT, PDSORA-OTOT, PDSORA-UTSTTOT, PDSORA-UTSETTOT. This is dealers' gross cash borrowing (repo) across triparty+GCF+bilateral combined -- segment-level split not available for this vintage (see open_questions)."
+    },
+    {
+      "field": "gross_repo_securities_out_all_collateral_2019_09_11",
+      "value": 2636.37,
+      "units": "USD_bn",
+      "asof": "2019-09-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/*TOT.json (9 collateral-type series summed)",
+        "https://www.newyorkfed.org/markets/counterparties/primary-dealers-statistics"
+      ],
+      "notes": "Same construction as 09-04 entry. Local peak of the four weeks -- dealers' gross repo borrowing was near its widest just before the stress hit."
+    },
+    {
+      "field": "gross_repo_securities_out_all_collateral_2019_09_18",
+      "value": 2617.44,
+      "units": "USD_bn",
+      "asof": "2019-09-18",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/*TOT.json (9 collateral-type series summed)",
+        "https://www.newyorkfed.org/markets/counterparties/primary-dealers-statistics"
+      ],
+      "notes": "Same construction. Only modestly down from 09-11 despite the funding squeeze -- gross financing volumes did not collapse even as rates spiked."
+    },
+    {
+      "field": "gross_repo_securities_out_all_collateral_2019_09_25",
+      "value": 2541.83,
+      "units": "USD_bn",
+      "asof": "2019-09-25",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/*TOT.json (9 collateral-type series summed)",
+        "https://www.newyorkfed.org/markets/counterparties/primary-dealers-statistics"
+      ],
+      "notes": "Same construction."
+    },
+    {
+      "field": "gross_reverse_repo_securities_in_all_collateral_2019_09_04",
+      "value": 2010.44,
+      "units": "USD_bn",
+      "asof": "2019-09-04",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/*TOT.json (9 collateral-type series summed)",
+        "https://www.newyorkfed.org/markets/counterparties/primary-dealers-statistics"
+      ],
+      "notes": "Sum of FR2004C 'Total' reverse-repurchase-agreement (securities-in / dealer cash-lending, e.g. to hedge funds) series across the same 9 collateral types. Series keys: PDSIRRA-ABSTOT, PDSIRRA-CDTOT, PDSIRRA-ETOT, PDSIRRA-FGCMTOT, PDSIRRA-FGMTOT, PDSIRRA-FGEMTOT, PDSIRRA-OTOT, PDSIRRA-UTSTTOT, PDSIRRA-UTSETTOT. Note: NY Fed's own published label for PDSIRRA-CDTOT is a copy-paste error (mislabeled as an MBS series) -- key ID pattern trusted over label text; does not affect this aggregate sum."
+    },
+    {
+      "field": "gross_reverse_repo_securities_in_all_collateral_2019_09_11",
+      "value": 2016.27,
+      "units": "USD_bn",
+      "asof": "2019-09-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/*TOT.json (9 collateral-type series summed)",
+        "https://www.newyorkfed.org/markets/counterparties/primary-dealers-statistics"
+      ],
+      "notes": "Same construction as 09-04 entry."
+    },
+    {
+      "field": "gross_reverse_repo_securities_in_all_collateral_2019_09_18",
+      "value": 1993.61,
+      "units": "USD_bn",
+      "asof": "2019-09-18",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/*TOT.json (9 collateral-type series summed)",
+        "https://www.newyorkfed.org/markets/counterparties/primary-dealers-statistics"
+      ],
+      "notes": "Same construction. Modest decline in dealers' cash-lending book during the peak-stress week, consistent with dealers pulling back on lending to hedge funds/nonprimary dealers while their own funding costs spiked."
+    },
+    {
+      "field": "gross_reverse_repo_securities_in_all_collateral_2019_09_25",
+      "value": 2008.95,
+      "units": "USD_bn",
+      "asof": "2019-09-25",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/*TOT.json (9 collateral-type series summed)",
+        "https://www.newyorkfed.org/markets/counterparties/primary-dealers-statistics"
+      ],
+      "notes": "Same construction. Recovered close to pre-stress level."
+    },
+    {
+      "field": "ust_only_repo_securities_out_2019_09_04",
+      "value": 1810.86,
+      "units": "USD_bn",
+      "asof": "2019-09-04",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/PDSORA-UTSETTOT.json"
+      ],
+      "notes": "UST (ex-TIPS) collateral only, all financing segments combined (triparty+GCF+bilateral). This is the single largest collateral-type sub-component of total gross repo above (~70% of the all-collateral total)."
+    },
+    {
+      "field": "ust_only_repo_securities_out_2019_09_11",
+      "value": 1788.07,
+      "units": "USD_bn",
+      "asof": "2019-09-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/PDSORA-UTSETTOT.json"
+      ],
+      "notes": "UST (ex-TIPS) collateral only, securities-out (dealer cash borrowing)."
+    },
+    {
+      "field": "ust_only_repo_securities_out_2019_09_18",
+      "value": 1767.55,
+      "units": "USD_bn",
+      "asof": "2019-09-18",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/PDSORA-UTSETTOT.json"
+      ],
+      "notes": "UST (ex-TIPS) collateral only, securities-out (dealer cash borrowing)."
+    },
+    {
+      "field": "ust_only_repo_securities_out_2019_09_25",
+      "value": 1736.01,
+      "units": "USD_bn",
+      "asof": "2019-09-25",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/PDSORA-UTSETTOT.json"
+      ],
+      "notes": "UST (ex-TIPS) collateral only, securities-out (dealer cash borrowing)."
+    },
+    {
+      "field": "ust_only_reverse_repo_securities_in_2019_09_04",
+      "value": 1548.85,
+      "units": "USD_bn",
+      "asof": "2019-09-04",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/PDSIRRA-UTSETTOT.json"
+      ],
+      "notes": "UST (ex-TIPS) collateral only, securities-in (dealer cash lending, e.g. matched-book lending to hedge funds)."
+    },
+    {
+      "field": "ust_only_reverse_repo_securities_in_2019_09_11",
+      "value": 1552.6,
+      "units": "USD_bn",
+      "asof": "2019-09-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/PDSIRRA-UTSETTOT.json"
+      ],
+      "notes": "UST (ex-TIPS) collateral only, securities-in (dealer cash lending)."
+    },
+    {
+      "field": "ust_only_reverse_repo_securities_in_2019_09_18",
+      "value": 1531.7,
+      "units": "USD_bn",
+      "asof": "2019-09-18",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/PDSIRRA-UTSETTOT.json"
+      ],
+      "notes": "UST (ex-TIPS) collateral only, securities-in (dealer cash lending)."
+    },
+    {
+      "field": "ust_only_reverse_repo_securities_in_2019_09_25",
+      "value": 1539.27,
+      "units": "USD_bn",
+      "asof": "2019-09-25",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/PDSIRRA-UTSETTOT.json"
+      ],
+      "notes": "UST (ex-TIPS) collateral only, securities-in (dealer cash lending)."
+    },
+    {
+      "field": "sept16_settlement_auction_takedown_dealer_total",
+      "value": 24.259,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search?cusip=912828YF1",
+        "https://www.treasurydirect.gov/TA_WS/securities/search?cusip=912828YB0",
+        "https://www.treasurydirect.gov/TA_WS/securities/search?cusip=912810SJ8"
+      ],
+      "notes": "Primary-dealer competitive-award total across the three coupon auctions settling 2019-09-16: 3-Year Note (CUSIP 912828YF1, auctioned 09-10) $14.123bn of $38.000bn total accepted; 10-Year Note reopening (CUSIP 912828YB0, 'Note 9-Year 11-Month', auctioned 09-11) $5.920bn of $24.000bn; 30-Year Bond reopening (CUSIP 912810SJ8, 'Bond 29-Year 11-Month', auctioned 09-12) $4.216bn of $16.000bn. Combined total accepted across all three = $78.000bn; PD share = 31.1%. This is GROSS new-issue supply dealers had to warehouse/finance/distribute starting settlement day, separate from (larger than) the commonly cited ~$54bn NET Treasury settlement figure (gross new issuance net of same-day maturing redemptions across the full coupon+TIPS+bill calendar)."
+    },
+    {
+      "field": "sept16_net_treasury_settlement_aggregate",
+      "value": 54,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
+      ],
+      "notes": "'$54 billion of long-term Treasury debt settled on September 16' per Anbil-Anderson-Senyuz FEDS note -- this is the market-wide net settlement figure (central-pull scope per orchestrator); the dealer-specific $24.26bn takedown figure above is what N31 specifically had to absorb from the 3 coupon auctions."
+    },
+    {
+      "field": "sept16_3y_note_pd_takedown_share",
+      "value": 37.17,
+      "units": "percent",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search?cusip=912828YF1"
+      ],
+      "notes": "Primary dealer share of total competitive+noncompetitive accepted amount, 3-Year Note auctioned 2019-09-10, CUSIP 912828YF1, settled 2019-09-16. PD tendered $62.236bn, accepted $14.123bn; direct bidder accepted $6.281bn; indirect bidder accepted $17.512bn; high yield 1.573%; bid-to-cover 2.42."
+    },
+    {
+      "field": "sept16_10y_note_pd_takedown_share",
+      "value": 24.67,
+      "units": "percent",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search?cusip=912828YB0"
+      ],
+      "notes": "Primary dealer share of total accepted, 10-Year Note reopening auctioned 2019-09-11, CUSIP 912828YB0, settled 2019-09-16. PD tendered $36.484bn, accepted $5.920bn; direct accepted $3.052bn; indirect accepted $15.026bn (62.6% -- unusually high indirect/foreign-official-and-fund share); high yield 1.739%; bid-to-cover 2.46."
+    },
+    {
+      "field": "sept16_30y_bond_pd_takedown_share",
+      "value": 26.35,
+      "units": "percent",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search?cusip=912810SJ8"
+      ],
+      "notes": "Primary dealer share of total accepted, 30-Year Bond reopening auctioned 2019-09-12, CUSIP 912810SJ8, settled 2019-09-16. PD tendered $22.812bn, accepted $4.216bn; direct accepted $2.127bn; indirect accepted $9.639bn (60.2%); high yield 2.270%; bid-to-cover 2.22."
+    },
+    {
+      "field": "fed_repo_op_offer_size_2019_09_17",
+      "value": 75,
+      "units": "USD_bn",
+      "asof": "2019-09-17",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917a",
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
+      ],
+      "notes": "Maximum aggregate amount authorized for the first overnight repo operation (announced evening of 9/17 for same-day/next-day conduct), open to primary-dealer counterparties only, minimum bid rate 2.10% (=IOER at the time), vs Treasury/agency/agency-MBS collateral, $10bn cap per proposition, 2 propositions per collateral type."
+    },
+    {
+      "field": "fed_repo_op_takeup_2019_09_17",
+      "value": 53.15,
+      "units": "USD_bn",
+      "asof": "2019-09-17",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
+        "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market"
+      ],
+      "notes": "First operation take-up. FEDS note rounds to '$53 billion'; contemporaneous market reporting cited $53.15bn precisely; matches orchestrator's validation anchor. Per-dealer/named-dealer breakdown of this take-up is not publicly available -- confirmed via the 2021 FEDS note 'Use of the Federal Reserve's repo operations and changes in dealer balance sheets,' which works from confidential FR2052a data and states only that 'the dealers who used the operations most heavily remained largely stable and tended to be the dealers with the largest holdings of Treasuries,' without naming firms or giving concentration shares for Sept 2019 specifically (its granular analysis window is Sept 2019-Feb 2020 in aggregate, and March 2020 in detail). Central-pull item per task scope; not independently re-verified via full daily series."
+    },
+    {
+      "field": "fed_repo_ops_sept17_20_fully_subscribed",
+      "value": "true",
+      "units": "text",
+      "asof": "2019-09-20",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
+      ],
+      "notes": "All three subsequent daily $75bn overnight operations (9/18, 9/19, 9/20) were fully subscribed (i.e. take-up = offer size = $75bn each), per FEDS note. Central-pull item; not independently re-verified via full daily series."
+    },
+    {
+      "field": "fed_quarter_end_ops_announced_2019_09_20",
+      "value": "3x two-week term repo operations spanning quarter-end + daily $75bn overnight operations through Oct 10",
+      "units": "text",
+      "asof": "2019-09-20",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
+      ],
+      "notes": "Desk announcement on the morning of Sept 20 of a schedule of repo operations explicitly designed to span the Sept 30 quarter-end, in addition to continuing daily overnight operations of $75bn through Oct 10. This is the operational bridge N31 relied on through the quarter-end echo date in the simulation window."
+    },
+    {
+      "field": "tmpg_fails_charge_formula",
+      "value": "C = (1/360) * 0.01 * max(3 - R, 0) * P  [Treasury/agency-debt fails; R = TMPG reference rate = FOMC fed funds target rate or lower bound of target range, at 5:00pm ET preceding business day; P = trade proceeds]",
+      "units": "text",
+      "asof": "2019-09-13",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/medialibrary/microsites/tmpg/files/04_01_2013_Fails_charges_FAQ.pdf"
+      ],
+      "notes": "Directly from NY Fed/TMPG 'Frequently Asked Questions: TMPG Fails Charges' (rev. April 1, 2013), still the effective practice as of Sept 2019. Agency MBS fails use B=2 instead of B=3 (not relevant to N31's UST-centric book). Cap: if R>=3%, no charge."
+    },
+    {
+      "field": "tmpg_fails_charge_rate_effective_sept13_2019",
+      "value": 1.0,
+      "units": "percent",
+      "asof": "2019-09-13",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/medialibrary/microsites/tmpg/files/04_01_2013_Fails_charges_FAQ.pdf"
+      ],
+      "notes": "= max(3% - 2.00%, 0), using R = 2.00% (lower bound of the 2.00-2.25% fed funds target range in effect through 9/18/2019, the FOMC's Sept meeting date). This 1.00% figure is the theoretical 'soft ceiling' logic referenced in the mission brief: in principle a cash borrower facing a repo rate materially above ~1% could choose to let a trade fail and pay the capped 1.00% charge instead. On 9/17 SOFR printed 5.25% (intraday ~10%), i.e. several multiples above this fails-charge-implied ceiling -- the mechanism did not visibly bind. NOTE: post the Sept 18 FOMC 25bp cut (range to 1.75-2.00%), R falls to 1.75% and the fails charge rises to 1.25%; both figures postdate/bracket the Sept 16-17 spike itself."
+    },
+    {
+      "field": "reserves_aggregate_mid_sept_2019",
+      "value": 1400,
+      "units": "USD_bn",
+      "asof": "2019-09-13",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
+      ],
+      "notes": "'Aggregate reserves fell to a multi-year low of less than $1.4 trillion in mid-September' -- system-wide context (not N31-specific) retained here because it is the binding backdrop constraint referenced throughout N31's charter. Central-pull item (FRED H.4.1) per task scope; cited from FEDS note text rather than independently re-pulled."
+    },
+    {
+      "field": "corporate_tax_drain_estimate",
+      "value": 100,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market",
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
+      ],
+      "notes": "'>$100 billion withdrawn from banking system and MMFs to pay Q3 corporate taxes over a few days' -- system-wide context, central-pull adjacent (DTS daily); cited for completeness."
+    },
+    {
+      "field": "mmf_aum_decline_sept13_16_2019",
+      "value": 34,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": true,
+      "sources": [
+        "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
+      ],
+      "notes": "'On September 13 and 16, MMF AUM decreased cumulatively by $34 billion, mainly coming from institutional funds whose investors were affected by the corporate tax day' (Afonso et al., NY Fed EPR 2021, retrospective). Directly relevant to N31 because MMFs are dealers' primary triparty repo cash-lending counterparty (E06 inbound leg); the OFR working paper independently cites a very similar ~$35bn figure for the same window."
+    },
+    {
+      "field": "hedge_fund_sponsored_repo_borrowing_change_sept16_2019",
+      "value": 8,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+      ],
+      "notes": "OFR working paper (Paddrik, Young, Kahn, McCormick, Nguyen, 'Anatomy of the Repo Rate Spikes in September 2019'): 'hedge funds increased their sponsored repo borrowing by about $8 billion [net, on 9/16], but this amount is quite small compared to the overall changes in lending and borrowing... suggests a limited role for hedge funds' sponsored activity in the repo spike.' Directly bears on the mission's hypothesis that 'rate-inelastic hedge-fund basis rolls' drove the spike -- this retrospective, data-driven source finds the hedge-fund-demand channel was a minor contributor versus the MMF-supply-withdrawal and dealer-balance-sheet channels."
+    },
+    {
+      "field": "ficc_only_dealer_funding_cost_premium_sept16_17_2019",
+      "value": 1.0,
+      "units": "percent",
+      "asof": "2019-09-17",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
+      ],
+      "notes": "Afonso et al. (2021), citing Anbil, Anderson and Senyuz (2020b, 'Are Repo Markets Fragile? Evidence from September 2019'): on Sept 16-17, smaller dealers without tri-party market access (i.e. confined to the FICC-cleared segment) faced funding costs 'almost 1 percentage point higher' than other FICC participants. This is the empirical, retrospective anchor for the DIST 'order schedule' split between bank-affiliated/large dealers (tri-party + discount-window-adjacent access) and independent/smaller dealers (FICC-only access)."
+    },
+    {
+      "field": "sponsored_repo_program_expansion_april_2019",
+      "value": "Broker-dealers made eligible as FICC sponsors for the first time (previously only custodial banks with >=$5bn equity capital could sponsor)",
+      "units": "text",
+      "asof": "2019-04-01",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
+      ],
+      "notes": "Relevant to the 'sponsored-repo sponsorship capacity' charter constraint: the sponsor pool had just been widened five months before the crisis, meaning sponsorship capacity was still ramping and concentrated among a subset of eligible large-balance-sheet institutions as of Sept 2019."
+    },
+    {
+      "field": "fed_funds_target_range_sept13_2019",
+      "value": "2.00-2.25 percent (lower bound 2.00%); cut to 1.75-2.00% effective 2019-09-19 following the Sept 17-18 FOMC meeting",
+      "units": "text",
+      "asof": "2019-09-13",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
+      ],
+      "notes": "The FOMC meeting (Sept 17-18) fell squarely inside the stress window -- N31 was pricing repo/funding stress simultaneously with a live, broadly-expected 25bp cut decision, complicating the read-through from elevated repo rates to the funds-rate path."
+    }
+  ],
+  "dist": [
+    {
+      "dimension": "primary_dealer_roster_by_parent_type_sept_2019",
+      "partitions": [
+        {
+          "name": "Bank-affiliated (US G-SIB parent w/ insured depository + discount window access)",
+          "value": 6,
+          "units": "count",
+          "notes": "J.P. Morgan Securities LLC; Goldman Sachs & Co. LLC; Citigroup Global Markets Inc.; BofA Securities, Inc.; Morgan Stanley & Co. LLC; Wells Fargo Securities, LLC. Outside option = parent bank's balance sheet + discount window at (in Sept 2019) 2.75% primary credit rate, subject to stigma."
+        },
+        {
+          "name": "Independent / foreign-parent (no reliable US discount-window access via parent)",
+          "value": 18,
+          "units": "count",
+          "notes": "Amherst Pierpont Securities LLC; Bank of Nova Scotia NY Agency; Barclays Capital Inc.; BMO Capital Markets Corp.; BNP Paribas Securities Corp.; Cantor Fitzgerald & Co.; Credit Suisse Securities (USA) LLC; Daiwa Capital Markets America Inc.; Deutsche Bank Securities Inc.; HSBC Securities (USA) Inc.; Jefferies LLC; Mizuho Securities USA LLC; NatWest Markets Securities Inc.; Nomura Securities International, Inc.; RBC Capital Markets, LLC; Societe Generale NY Branch; TD Securities (USA) LLC; UBS Securities LLC. Several of these (Barclays, BNP, SocGen, HSBC, BMO, TD, Scotiabank) have large global-bank parents with SOME US insured-depository or branch/agency presence, but that presence is a legally and operationally distinct entity from the primary-dealer broker-dealer and was not a reliable liquidity backstop for the dealer desk during the Sept 2019 squeeze -- consistent with the task brief's own bucketing of these names as 'independent/foreign-parent.'"
+        }
+      ],
+      "tier": 2,
+      "sources": [
+        "https://www.newyorkfed.org/markets/primarydealers.html",
+        "https://www.prnewswire.com/news-releases/amherst-pierpont-securities-designated-as-a-primary-dealer-by-the-federal-reserve-bank-of-new-york-300844651.html",
+        "https://www.newyorkfed.org/newsevents/news/markets/2018/an180430p",
+        "https://www.mufgamericas.com/mufg-securities-americas-inc-designated-primary-dealer-federal-reserve-bank-new-york"
+      ],
+      "notes": "Roster itself (which 24 firms) is tier 1-2 (reconstructed, see primary_dealer_count ledger note); the bank-affiliated/independent bucketing and the 'window access' inference is a tier-2 judgment call following the task brief's explicit examples, not a regulatory classification NY Fed publishes."
+    },
+    {
+      "dimension": "funding_cost_differential_by_market_access_sept16_17_2019",
+      "partitions": [
+        {
+          "name": "Dealers with tri-party market access (predominantly the larger/bank-affiliated dealers)",
+          "value": 0,
+          "units": "percentage_points_relative",
+          "notes": "Baseline. Tri-party access requires established custodial/credit relationships that smaller and some independent dealers lack."
+        },
+        {
+          "name": "Dealers confined to the FICC-cleared segment only (smaller/some independent dealers)",
+          "value": 1.0,
+          "units": "percentage_points_relative",
+          "notes": "Paid funding costs 'almost 1 percentage point higher' on Sept 16-17 than other FICC participants, per Anbil-Anderson-Senyuz (2020b) as cited in Afonso et al. (2021)."
+        }
+      ],
+      "tier": 2,
+      "sources": [
+        "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
+      ],
+      "notes": "Retrospective, empirical (not knowable ex-ante on 9/13, included here as calibration data for the ledger/DIST, flagged for outlook_md exclusion per vintage discipline)."
+    }
+  ],
+  "edges": [
+    {
+      "edge_family": "E06",
+      "segment": null,
+      "from_class": "MMF/GSE/bank cash lenders (ambient market)",
+      "to_class": "N31 Primary Dealers",
+      "stock_value": 2636.37,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": "ON"
+      },
+      "asof": "2019-09-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/*TOT.json (9 collateral-type series summed)"
+      ],
+      "notes": "Repo borrowed by primary dealers (securities-out / cash financing), ALL collateral types, ALL segments combined (triparty+GCF+bilateral). Segment-level split (triparty/GCF/FICC_DVP) requested by the mission brief is NOT available from FR2004 for this vintage -- the NY Fed only began publishing dealer financing broken out by clearing segment (GCF vs Triparty-General vs Triparty-Sponsored vs Cleared-Bilateral-General/Specified/Sponsored) starting with the January 2022 schema revision (verified empirically: all such segment-specific series keys, e.g. PDSORA-GCFUTSET, PDSORA-TRIGUTSET, PDSORA-CBSPUTSET, return no data before 2022-01-05, several not before 2024-07-03). UST-only subset of this same aggregate = $1,788.07bn (see ust_only_repo_securities_out_2019_09_11 ledger entry)."
+    },
+    {
+      "edge_family": "E06",
+      "segment": null,
+      "from_class": "MMF/GSE/bank cash lenders (ambient market)",
+      "to_class": "N31 Primary Dealers",
+      "stock_value": 2617.44,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": "ON"
+      },
+      "asof": "2019-09-18",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/*TOT.json (9 collateral-type series summed)"
+      ],
+      "notes": "Same construction as the 09-11 E06 entry, first post-stress-peak Wednesday print. UST-only subset = $1,767.55bn."
+    },
+    {
+      "edge_family": "E06",
+      "segment": "uncleared_bilateral",
+      "from_class": "N31 Primary Dealers",
+      "to_class": "Hedge funds",
+      "stock_value": 2016.27,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": "ON"
+      },
+      "asof": "2019-09-11",
+      "tier": 3,
+      "retrospective": false,
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/*TOT.json (9 collateral-type series summed)",
+        "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+      ],
+      "notes": "Reverse repo lent by primary dealers (securities-in / cash lending), ALL collateral, ALL counterparties (hedge funds, nonprimary dealers, asset managers, etc. combined -- FR2004 does not break out counterparty type; only NY Fed's confidential supervisory data, e.g. FR2052a underlying the OFR paper's Figure 8, does that, and only in aggregate change-from-prior-week chart form, not levels). Segment tagged 'uncleared_bilateral' as the best single-label approximation per mission framing (OFR paper: 'the noncentrally cleared bilateral repo market... is also the primary venue for repo lending by primary dealers' to end-borrowers such as hedge funds), but the stock_value here is the FULL reverse-repo book (bilateral+sponsored+any triparty-sponsored lending combined), not bilateral alone -- hence tier 3 (order-of-magnitude / residual, not a clean read of a bilateral-only series). UST-only subset of the full book = $1,552.60bn."
+    },
+    {
+      "edge_family": "E06",
+      "segment": "sponsored",
+      "from_class": "N31 Primary Dealers",
+      "to_class": "Hedge funds (sponsored via FICC DVP)",
+      "stock_value": 8,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": "ON"
+      },
+      "asof": "2019-09-16",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+      ],
+      "notes": "NOT a stock level -- this is the estimated NET CHANGE (increase) in hedge funds' sponsored-repo borrowing on 9/16 specifically, the only sponsored-segment, HF-specific number found in the literature ('quite minor... limited role for hedge funds' sponsored activity in the repo spike,' OFR working paper). No public source gives the outstanding STOCK of dealer-to-hedge-fund sponsored repo lending for Sept 2019; flagged in open_questions."
+    },
+    {
+      "edge_family": "E10",
+      "segment": null,
+      "from_class": "US Treasury (auction issuance)",
+      "to_class": "N31 Primary Dealers",
+      "stock_value": 24.259,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": null
+      },
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search?cusip=912828YF1",
+        "https://www.treasurydirect.gov/TA_WS/securities/search?cusip=912828YB0",
+        "https://www.treasurydirect.gov/TA_WS/securities/search?cusip=912810SJ8"
+      ],
+      "notes": "Primary-dealer competitive takedown of the 3 coupon auctions (3Y/10Y/30Y) settling 2019-09-16, i.e. new UST inventory primary dealers had to fund/warehouse starting settlement day, compounding with the corporate-tax drain on the same date. Blended PD share of total accepted = 31.1% ($24.259bn of $78.000bn); indirect bidders (largely foreign official + funds) took the much larger share (55-63% across the three tenors), a historically high indirect share that itself reduced (relative to prior years) how much dealers had to absorb, even as the dollar amount remained a meaningful one-day financing need."
+    },
+    {
+      "edge_family": "E04",
+      "segment": "triparty",
+      "from_class": "Federal Reserve (Open Market Trading Desk)",
+      "to_class": "N31 Primary Dealers",
+      "stock_value": 53.15,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": 2.1,
+        "haircut_pct": null,
+        "tenor": "ON"
+      },
+      "asof": "2019-09-17",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917a",
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
+      ],
+      "notes": "First ad hoc Fed overnight repo operation, $75bn offered / $53.15bn taken, minimum bid rate 2.10% (=IOER), vs Treasury/agency/agency-MBS collateral. Settles on BNYM's tri-party system (per 'Open Market Operations During 2019' report: 'Desk repo operations were conducted over FedTrade with primary dealer counterparties, and settled on the Bank of New York Mellon's tri-party system') -- primary dealers are the Fed's ONLY eligible counterparty, consistent with N31's mission role as 'the only pipe for the Fed's ops.' Per-dealer take-up breakdown is not publicly available even in the 2021-2022 retrospective FEDS note that used confidential FR2052a data (see fed_repo_op_takeup_2019_09_17 ledger note) -- flagged in open_questions."
+    },
+    {
+      "edge_family": "E33",
+      "segment": null,
+      "from_class": "N31 Primary Dealers",
+      "to_class": "FICC (clearing fund / margin)",
+      "stock_value": null,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": null
+      },
+      "asof": "2019-09-13",
+      "tier": 4,
+      "retrospective": false,
+      "sources": [],
+      "notes": "FICC clearing-fund (margin) contribution by primary dealers not found within the research budget -- FICC/DTCC do not publish member-level or aggregate primary-dealer-specific clearing fund contributions in the sources reviewed (NY Fed PD statistics, TreasuryDirect, BIS QR, FEDS notes, OFR working paper, GCF Repo primer, DTCC GCF Index fact sheet). DTCC's own annual/financial disclosures might contain aggregate GSD clearing fund size but were not located in-budget. Value left null per instructions; logged in open_questions."
+    }
+  ],
+  "charter_md": "# N31 -- Primary Dealers: Charter\n\n## Identity\n\nN31 represents the ~24 primary dealers recognized by the Federal Reserve Bank of New York as of September 2019 -- the firms that are counterparties to the NY Fed's Open Market Trading Desk and that are obligated to participate meaningfully in every U.S. Treasury auction. As of Sept 13, 2019, the roster (reconstructed, tier 2) is:\n\n**Bank-affiliated (6):** J.P. Morgan Securities LLC; Goldman Sachs & Co. LLC; Citigroup Global Markets Inc.; BofA Securities, Inc.; Morgan Stanley & Co. LLC; Wells Fargo Securities, LLC.\n\n**Independent / foreign-parent (18):** Amherst Pierpont Securities LLC; Bank of Nova Scotia NY Agency; Barclays Capital Inc.; BMO Capital Markets Corp.; BNP Paribas Securities Corp.; Cantor Fitzgerald & Co.; Credit Suisse Securities (USA) LLC; Daiwa Capital Markets America Inc.; Deutsche Bank Securities Inc.; HSBC Securities (USA) Inc.; Jefferies LLC; Mizuho Securities USA LLC; NatWest Markets Securities Inc.; Nomura Securities International, Inc.; RBC Capital Markets, LLC; Societe Generale NY Branch; TD Securities (USA) LLC; UBS Securities LLC.\n\nAs of Sept 11, 2019 (last FR2004 print before the stress), the class held a combined net U.S. Treasury position (excl. TIPS) of $219.3bn, within the record zone the class had occupied through most of 2019, built up on the back of the post-debt-ceiling issuance wave following the August 2019 Bipartisan Budget Act suspension. Gross repo financing (securities-out, all collateral, all segments) stood at ~$2.6 trillion; reverse repo lending (securities-in) at ~$2.0 trillion -- i.e. the class runs a large, levered, only partially netted matched book, borrowing more than it lends by several hundred billion dollars, with the gap funding its own record UST inventory.\n\n## Mandate\n\n- Bid at every Treasury bill/note/bond auction and absorb whatever supply direct and indirect bidders do not take, regardless of that week's funding conditions.\n- Make reasonably continuous two-way secondary markets in Treasuries.\n- Serve as the Fed's *exclusive* eligible counterparty for open market operations (outright purchases, repo, reverse repo) -- N31 is the only pipe through which System liquidity actions reach the market.\n- Provide the Desk with market intelligence (Survey of Primary Dealers, informal color).\n- Intermediate cash between ultimate lenders (MMFs, GSEs, banks with surplus reserves) and ultimate borrowers (hedge funds running leveraged strategies, smaller nonprimary dealers, other asset managers) via a matched book across tri-party, GCF, and FICC DVP (including sponsored) repo.\n\n## Hard constraints\n\n| Constraint | Description |\n|---|---|\n| Auction takedown obligation | Must accept the residual of every auction regardless of same-day funding stress; creates a mechanical, price-inelastic demand for repo financing on settlement days. |\n| SLR (bank-affiliated dealers' parent BHCs) | Supplementary Leverage Ratio counts gross balance sheet (incl. UST inventory and repo/reverse-repo assets) in the denominator at full value in Sept 2019 -- the temporary pandemic-era exclusion of Treasuries/reserves from the SLR denominator did not exist yet (that came in April 2020). This makes gross intermediation volume itself costly for the 6 bank-affiliated dealers' parents, independent of credit risk. |\n| Quarter-end balance-sheet discipline | Dealers subject to regulatory ratio reporting (leverage ratio, GSIB surcharge inputs, etc.) mechanically retreat from repo intermediation around quarter-end snapshot dates (9/30, 12/31...), which the Sept 20 Fed announcement of term operations spanning quarter-end was explicitly designed to offset. |\n| Internal repo-desk risk limits | Independent of regulatory capital rules, each dealer's treasury/repo desk operates under internally set limits on matched-book size, counterparty concentration, and net UST inventory -- not directly observable, tier-4 judgment parameter in downstream modeling. |\n| Discount window access asymmetry | Only the 6 bank-affiliated dealers sit inside a BHC with an insured depository subsidiary that can access the discount window (primary credit rate 2.75% as of Sept 2019); even then, stigma discourages use. The 18 independent/foreign-parent dealers have no analogous US central-bank liquidity backstop of their own. |\n| FICC sponsorship capacity | Only entities with sufficient balance sheet and FICC membership can sponsor other participants (e.g. MMFs, hedge funds) into the DVP-cleared market; eligibility was only expanded beyond custodial banks (>=$5bn equity) to include broker-dealers as of April 2019 -- capacity was still ramping, concentrated, and thin five months later. |\n| TMPG fails-charge \"soft ceiling\" | The Treasury/agency-debt fails charge is capped at 3% per annum minus the fed funds target (or its lower bound); at the Sept 2019 target floor of 2.00% this equals 1.00% -- in principle bounding how much a cash borrower need pay before preferring to fail. |\n\n## Behavioral priors (knowable by Sept 13, 2019)\n\n- Bank-affiliated dealers' willingness to intermediate is elastic to their parent's regulatory balance-sheet cost (SLR, GSIB surcharge), and that cost is known to bite hardest at quarter-end -- the desks and their counterparties both expect some seasonal quarter-end repo firmness.\n- Independent/foreign-parent dealers are closer to rate-takers: lacking a captive liquidity backstop, they must pay up in the market or fail on settlement obligations; they are more exposed, and historically pay a premium, when the FICC-cleared segment tightens relative to tri-party.\n- All dealers charge a spread to on-lend cash further downstream (the matched-book spread) -- this spread widens mechanically when the dealer's own marginal cost of cash rises, and can widen further due to line-limit/redistribution friction (a dealer receiving cash from the Fed does not necessarily re-lend it dollar-for-dollar to the next link in the chain at a proportionate rate).\n- Order schedules at auction and in the repo market are essentially mechanical/rules-based (takedown obligations, matched-book conventions) rather than actively discretionary day to day -- which is precisely why the class can generate a sharp price tail: it cannot simply decline to intermediate when squeezed, it can only reprice.\n\n## Scar tissue\n\n- 2008: tri-party repo run risk and the collapse of Bear Stearns/Lehman drove the 2012-2014 tri-party repo infrastructure reforms (narrowing the intraday unwind, reducing dealer reliance on intraday credit from clearing banks) -- the current tri-party structure is a direct descendant of that trauma.\n- Post-2008 regulatory buildout (SLR, GSIB surcharge, liquidity coverage ratio) is understood by bank-affiliated dealers as a permanent tax on balance-sheet-intensive matched-book activity, reinforcing a standing preference to shrink gross intermediation at reporting dates even when doing so is privately costly to clients.\n- Elevated, if much smaller, repo-rate firmness at prior 2019 mid-month/quarter-end dates and at 2018 year-end is recent, salient memory reinforcing an expectation that some settlement-day/tax-date/quarter-end friction is normal and self-correcting within a day or two.\n\n## Decision style\n\nRules-bound and auction-mechanical on the asset side (takedown obligations cannot be discretionarily avoided); spread-setting and relationship-based on the financing side (matched-book pricing reflects the dealer's own marginal funding cost plus a relationship/line-limit-dependent markup to each downstream borrower). The class does not act as a single coordinated agent -- the bank-affiliated/independent split is the first-order heterogeneity, but even within each bucket, dealer-specific inventory, balance-sheet headroom, and client mix differ (carried in DIST, not sub-agents).\n\n### Calibration notes (retrospective; not knowable on 2019-09-13)\n\n- The TMPG fails-charge \"soft ceiling\" of 1.00% did not visibly bind on Sept 17 -- SOFR printed 5.25% (intraday ~10%), several multiples above the level at which failing should theoretically have become the cheaper option. This suggests failing was not, in practice, a frictionless substitute for paying up (operational/back-office cost, counterparty-relationship cost, and specific-collateral fails procedures likely all raised the effective threshold well above the formula's nominal 1%).\n- Retrospective, data-driven research (OFR working paper; Afonso et al. 2021) finds hedge funds' net increase in sponsored-repo borrowing on 9/16 was only ~$8bn -- \"quite minor\" -- meaning the popular ex-post narrative that hedge-fund basis-trade demand was the proximate driver is not well supported; the better-supported drivers are (i) MMFs' ~$34bn AUM/lending withdrawal around the corporate tax date reducing sponsored-repo cash supply into FICC, forcing bank-affiliated GSIBs to step in at higher marginal cost given SLR-driven netting constraints, and (ii) record dealer UST inventory colliding with the settlement/tax-date reserve drain under a scarce-reserves regime.\n- Smaller/FICC-only dealers paid ~100bp more than tri-party-access participants on 9/16-17 (Anbil-Anderson-Senyuz 2020b) -- ex-post confirmation of the ex-ante-plausible bank-affiliated/independent split modeled in DIST.",
+  "outlook_md": "# N31 -- Primary Dealers: Outlook as of 2019-09-13 (Friday)\n\n*Strictly ex-ante. No information below reflects anything that happened after this date.*\n\n## What the desk knows heading into the weekend\n\n- Net UST inventory across the class is at or near record levels for the year (roughly $200-220bn on the last published FR2004 print, Sept 11), built up through 2019 as issuance stepped up sharply following the August 2 Bipartisan Budget Act's suspension of the debt ceiling and the associated rebuild of the Treasury General Account and bill/coupon calendar.\n- Three coupon auctions this week (3-Year on 9/10, 10-Year reopening on 9/11, 30-Year reopening on 9/12) all settle Monday, September 16 -- dealers already know their approximate competitive takedown from each auction's results and are aware this settlement adds meaningfully to balance-sheet needs on that specific day.\n- September 16 is also a quarterly corporate estimated-tax payment date. Treasury cash-management and money-market desks are well aware, as a matter of routine calendar-watching, that corporate tax dates pull deposits and MMF balances toward the Treasury General Account, temporarily draining private-sector cash balances. The coincidence of a large tax date with a large settlement date on the same Monday is known in advance and has been flagged by market commentary as a date worth watching for some repo firmness.\n- Aggregate bank reserves have been trending down through 2019 and sit near the lower end of the range seen since the financial crisis, a by-product of the FOMC's balance-sheet normalization program (redemption caps only lifted August 1, 2019). The system is understood to be operating with less reserve cushion than a year prior, though still nominally within the range the Desk and FOMC have characterized as consistent with an efficient, ample-reserves regime.\n- The FOMC meets September 17-18 this week, with a 25bp cut to 1.75-2.00% widely expected by markets. Rate-setting attention this week is arguably more focused on the FOMC decision and post-meeting press conference than on repo-market plumbing.\n- There is no standing repo facility. The Fed's tools for addressing any funding firmness are ad hoc: discretionary Desk operations (not scheduled or pre-announced for this week as of Friday 9/13) or adjustments to the pace of reserve-supplying purchases. IOER (2.10%) and the ON RRP facility are relied upon as the primary anchors keeping the effective fed funds rate inside its target band.\n- Some repo-rate firmness around mid-month settlement dates and quarter-ends has been a recurring, generally short-lived feature of 2019 (echoing, to a lesser degree, the year-end 2018 episode); the base case within the dealer community is that Monday and Tuesday may see modestly elevated repo rates that normalize within a session or two, consistent with past experience, not a disorderly dislocation.\n\n## Base case going into the week\n\nExpect some firming in overnight Treasury repo rates around the September 16 settlement/tax-date confluence, most likely concentrated in the tri-party and GCF markets on Monday and possibly bleeding into Tuesday, given the scale of the cash draw and the coincident new-issue settlement. Historical experience suggests this normalizes quickly without requiring any extraordinary official-sector response. The FOMC's expected rate cut this week is, if anything, expected to make funding modestly easier, not harder, over the following weeks. Quarter-end (September 30) is on the radar as a second, separate date where the usual balance-sheet-driven repo firmness and dealer intermediation pull-back can be expected, as in prior quarters.\n\n## Watch items flagged internally (as of 9/13, without foreknowledge of outcome)\n\n- Size of the Monday cash draw relative to available dealer and bank-affiliate balance-sheet headroom.\n- Whether GC repo rates trade meaningfully through IOER/ON RRP, which would be a signal of tightness beyond the ordinary settlement-date pattern.\n- FOMC statement language on the reserve/balance-sheet framework, which could affect the market's read on how much slack the Desk believes remains in reserve supply.\n- Quarter-end positioning discussions with bank-affiliated counterparties' balance-sheet/treasury functions, as is routine ahead of every quarter-end.",
+  "relationship_memos": [
+    {
+      "counterparty": "Money market funds (MMFs)",
+      "memo_md": "**Role:** Primary cash-lending counterparty in the tri-party repo market and (via sponsored access) the FICC-cleared market; the largest single source of the cash N31 borrows to finance its UST inventory. **Known as of 9/13:** MMF balances are themselves subject to corporate-tax-date drawdowns as institutional shareholders redeem to fund tax payments -- a well-understood seasonal pattern. MMFs prefer tri-party relationships with established dealers over newer/relationship-light sponsored-repo access, but both channels have grown as MMF AUM has grown post-2016 money-fund reform. **Retrospective (flagged, not in outlook):** MMF AUM fell ~$34bn cumulatively Sept 13 & 16, concentrated in institutional funds, and this reduction fell disproportionately on sponsored-repo lending rather than tri-party lending -- squeezing the netting benefit bank-affiliated dealers rely on in the FICC-cleared segment (Afonso et al. 2021)."
+    },
+    {
+      "counterparty": "Hedge funds",
+      "memo_md": "**Role:** Primary cash-borrowing counterparty via uncleared bilateral repo and (increasingly since the 2017/April-2019 expansions) sponsored FICC DVP repo, largely to finance leveraged Treasury cash-futures basis trades. **Known as of 9/13:** Basis-trade financing demand has been a growing share of dealer matched-book activity as UST issuance and futures open interest have both grown through 2019; this demand is understood to be relatively rate-inelastic over short horizons (positions are typically rolled, not unwound, in response to a one- or two-day repo rate spike, since unwinding a basis trade quickly is itself costly/illiquid). **Retrospective (flagged, not in outlook):** the actual net increase in HF sponsored-repo borrowing on 9/16 was only ~$8bn -- small relative to the MMF withdrawal and to the scale of the rate move -- suggesting the ex-ante concern about hedge-fund basis-trade demand as a driver of stress was, in the event, of secondary importance versus supply-side (MMF, dealer-balance-sheet) factors."
+    },
+    {
+      "counterparty": "Federal Reserve Bank of New York (Open Market Trading Desk)",
+      "memo_md": "**Role:** N31 is the Desk's sole eligible counterparty for repo, reverse repo, and outright operations; also the recipient of routine Desk surveys and consultations (Survey of Primary Dealers). **Known as of 9/13:** No repo operations are scheduled or pre-announced for the week of 9/16; the Desk's standing tools are ON RRP (counterparties beyond just primary dealers) and its balance-sheet purchase program (redemption caps lifted Aug 1, 2019; organic balance-sheet growth resumed). There is no standing repo facility -- any intervention beyond routine purchases would be a discretionary, ad hoc decision the market has not been told to expect this week."
+    },
+    {
+      "counterparty": "FICC / DTCC (GSD, GCF Repo, DVP, sponsored service)",
+      "memo_md": "**Role:** Central counterparty for the interdealer GCF Repo market and the bilateral/sponsored DVP market; provides balance-sheet netting benefits to dealers running matched books, which is particularly valuable to bank-affiliated dealers facing SLR/leverage-ratio constraints. **Known as of 9/13:** The sponsored-repo program (started 2005, expanded 2017 to allow sponsored entities to borrow as well as lend, expanded again April 2019 to admit broker-dealers as sponsors alongside custodial banks) is a relatively new and still-growing channel; a handful of large banks and custodians dominate sponsorship capacity. FICC clearing-fund/margin mechanics are a hard, day-to-day constraint on dealer activity in this segment but the specific contribution amounts by N31 as a class were not available in this research pass (see open_questions)."
+    },
+    {
+      "counterparty": "Nonprimary/smaller dealers",
+      "memo_md": "**Role:** Downstream borrowers in the interdealer/FICC DVP market; smaller dealers typically borrow from the larger primary dealers in GCF/interdealer markets and re-lend to their own bilateral repo clients. **Known as of 9/13:** These firms are confined to the FICC-cleared segment (no tri-party access), making them structurally more exposed to any FICC-segment-specific tightening and a natural transmission channel by which stress in the interdealer market reaches smaller end-clients."
+    }
+  ],
+  "intraday_clock": [
+    {
+      "time_et": "07:30",
+      "event": "Tri-party repo unwind and overnight funding book reset begins; overnight rate discovery in GC repo starts."
+    },
+    {
+      "time_et": "08:00",
+      "event": "NY Fed publishes prior business day's SOFR, EFFR, BGCR, and TGCR reference rates (with percentiles) -- the day's first hard read on how the previous session's funding stress settled."
+    },
+    {
+      "time_et": "08:15",
+      "event": "(From 9/17 onward only, not pre-announced as of 9/13) Fed overnight repo operation submission window opens for primary-dealer counterparties, vs Treasury/agency/agency-MBS collateral."
+    },
+    {
+      "time_et": "08:30",
+      "event": "(From 9/17 onward) Fed operation submission window closes; results (offer size, take-up, stop-out rate) announced shortly after."
+    },
+    {
+      "time_et": "09:00",
+      "event": "Peak trading activity begins across tri-party, GCF, and FICC DVP segments; MMFs place the bulk of their overnight cash in the first half of the morning."
+    },
+    {
+      "time_et": "09:30",
+      "event": "Full NY trading session opens for cash UST market and Treasury futures."
+    },
+    {
+      "time_et": "11:00",
+      "event": "GCF and DVP interdealer clearing cycles largely complete for the morning; afternoon activity is comparatively thin."
+    },
+    {
+      "time_et": "13:00",
+      "event": "TreasuryDirect competitive-bid auction close (on auction days -- e.g. this was the window for the 9/10, 9/11, 9/12 coupon auctions financing the 9/16 settlement)."
+    },
+    {
+      "time_et": "15:00",
+      "event": "Fedwire Securities Service settlement cutoff for same-day new-issue settlement / maturities (the $78bn gross 3Y/10Y/30Y settlement hit dealer balance sheets against this cutoff on 9/16); also the practical cutoff for same-day tri-party repo unwind/re-investment adjustments."
+    },
+    {
+      "time_et": "17:00",
+      "event": "TMPG reference rate (fed funds target/floor) snapshot taken for next day's fails-charge calculation."
+    },
+    {
+      "time_et": "18:30",
+      "event": "Fedwire Securities Service closes for the day."
+    }
+  ],
+  "validation_anchors": [
+    {
+      "metric": "Primary dealer net UST position (record zone)",
+      "expected": "~$200-220bn",
+      "date": "2019-09-11",
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/PDPOSGST-TOT.json"
+      ]
+    },
+    {
+      "metric": "Primary dealer gross repo (securities-out, all collateral)",
+      "expected": "~$2.2-2.4tn (orchestrator anchor); N31-sourced FR2004 figure is higher, ~$2.54-2.64tn across the 4 weekly prints -- see conflicts",
+      "date": "2019-09-11",
+      "sources": [
+        "https://markets.newyorkfed.org/api/pd/get/*TOT.json (9 collateral-type series summed)"
+      ]
+    },
+    {
+      "metric": "Fed ad hoc repo operation take-up, first operation",
+      "expected": "$53.15bn of $75bn offered",
+      "date": "2019-09-17",
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
+        "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917a"
+      ]
+    },
+    {
+      "metric": "TMPG Treasury/agency-debt fails charge",
+      "expected": "3.00% minus fed funds target floor (=1.00% at the Sept 2019 2.00% floor)",
+      "date": "2019-09-13",
+      "sources": [
+        "https://www.newyorkfed.org/medialibrary/microsites/tmpg/files/04_01_2013_Fails_charges_FAQ.pdf"
+      ]
+    }
+  ],
+  "open_questions": [
+    "Per-dealer (named-firm) breakdown of the Sept 17-20 Fed repo operation take-up is not publicly available. Even the 2021-2022 retrospective FEDS note using confidential FR2052a supervisory data ('Use of the Federal Reserve's repo operations and changes in dealer balance sheets') gives only the qualitative statement that heavy users 'tended to be the dealers with the largest holdings of Treasuries,' without naming firms or giving Sept-2019-specific concentration shares.",
+    "FR2004's segment-level repo/reverse-repo breakdown (GCF vs. Triparty-General vs. Triparty-Sponsored vs. FICC-Cleared-Bilateral-General/Specified/Sponsored) is NOT available for Sept 2019 -- confirmed empirically that all such series return no data before the January 2022 schema revision (several, e.g. pure Triparty-General for UST, not before July 2024). The E06 edges here are therefore reported at the all-segment aggregate level, with qualitative segment color drawn from Afonso et al. (2021) and the OFR working paper rather than a clean quantitative split.",
+    "Finer Treasury tenor-bucket net-position data (e.g., <=2yr, 2-3yr, 3-6yr, 6-7yr, 7-11yr, 11+yr, bills-only, TIPS-only) was not obtained within budget. The NY Fed markets API's 'PDPOSGST-TOTC' series is labeled 'BILLS... position' in NY Fed's own published metadata but was empirically verified (18 consecutive weekly observations) to equal the week-over-week CHANGE in the total net position series (PDPOSGST-TOT), not a bills-specific level -- an apparent metadata/labeling error on NY Fed's side. Rather than report a possibly-mislabeled 'bills position' figure, it was excluded; flagged here so downstream users of the same API do not repeat the mistake.",
+    "Per-dealer net UST inventory concentration (how much of the ~$205-220bn class-wide position sits with the largest few dealers) is not publicly disclosed -- FR2004 publishes only the sum across all reporting dealers, never individual-dealer breakdowns, either contemporaneously or retrospectively.",
+    "E33 (FICC clearing-fund contribution by primary dealers) could not be found within the research budget; no aggregate or per-dealer clearing-fund figures for Sept 2019 were located in NY Fed, TreasuryDirect, BIS, FEDS, OFR, or DTCC sources reviewed.",
+    "The exact Sept 13, 2019 primary dealer roster (24 firms) was reconstructed via cross-referencing the current roster against verified name-change/addition dates rather than read directly off a single dated primary-source snapshot; small residual risk of an undetected roster change in the May-Sept 2019 window (tier 2, not tier 1).",
+    "No FICC DVP or sponsored-repo STOCK (level) data specific to primary dealers' hedge-fund counterparty exposure for Sept 2019 was found -- only the ~$8bn net CHANGE figure for 9/16 (OFR working paper). The outstanding stock of dealer-to-hedge-fund repo lending (bilateral + sponsored combined) can only be bounded by the all-counterparty reverse-repo aggregate (~$2.0tn all-collateral / ~$1.55tn UST-only), which includes non-hedge-fund counterparties too."
+  ],
+  "conflicts": [
+    "Gross dealer repo (securities-out, all collateral, all segments): orchestrator validation anchor says ~$2.2-2.4tn; this node's own FR2004-sourced figures (summing all 9 published collateral-type 'Total' series) are $2,586.75bn (9/4), $2,636.37bn (9/11), $2,617.44bn (9/18), $2,541.83bn (9/25) -- i.e. running $150-350bn ABOVE the anchor's upper bound. Plausible explanation: the ~$2.2-2.4tn figure commonly cited in Fed/BIS commentary may refer to a narrower measure (e.g. triparty-only market-wide volume, which is a different universe -- all triparty participants, not just primary-dealer FR2004-reported financing -- and excludes GCF/bilateral), whereas this node's figure is the full FR2004C aggregate across triparty+GCF+bilateral and across ALL collateral types, not UST alone. The UST-only subset ($1,736-1,811bn across the same weeks) is closer to, but still somewhat above, commonly-cited UST-specific repo figures. Per instructions, this node's directly-sourced FR2004 number is retained in the ledger; the discrepancy is logged here rather than silently reconciled.",
+    "NY Fed's own published series-list metadata mislabels 'PDSIRRA-CDTOT' (which by key-ID pattern should be 'Reverse Repurchase Agreements: Corporate Debt') with the label text of a different series ('...Federal Agency and GSE Residential MBS'). Did not affect this report's aggregate sums (which rely on key IDs, not label text) but is flagged as a data-quality issue in the underlying source.",
+    "Similarly, 'PDPOSGST-TOTC' is labeled by NY Fed as a Treasury-BILLS position series but was empirically verified to equal the week-over-week CHANGE in the total (all-maturity) net position series instead -- see open_questions. This node did not use the field as a 'bills position' ledger entry as a result.",
+    "Fed repo operation take-up on 9/17 is cited as both '$53.15 billion' (contemporaneous market/news reporting, and the orchestrator's own validation anchor) and '$53 billion' (rounded, in the Anbil-Anderson-Senyuz FEDS note) -- treated as the same figure at different rounding precision, not a substantive conflict."
+  ],
+  "sources_master": [
+    {
+      "title": "Primary Dealer Statistics (data tool landing page)",
+      "url": "https://www.newyorkfed.org/markets/counterparties/primary-dealers-statistics",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "Entry point for FR2004 data; identified the markets.newyorkfed.org/api/pd/ API used for all net-position and repo/reverse-repo financing ledger entries."
+    },
+    {
+      "title": "Markets Data APIs (technical reference)",
+      "url": "https://markets.newyorkfed.org/static/docs/markets-api.html",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "Attempted API endpoint documentation (page did not render usable detail via fetch; endpoint structure instead reverse-engineered empirically via direct API calls)."
+    },
+    {
+      "title": "NY Fed Markets Data API -- Primary Dealer Statistics series (list, seriesbreaks, get)",
+      "url": "https://markets.newyorkfed.org/api/pd/",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "All FR2004 net UST position and gross repo/reverse-repo financing figures (tier 1). Endpoints used: /api/pd/list/timeseries.csv, /api/pd/list/seriesbreaks.json, /api/pd/get/{key}.json for PDPOSGST-TOT, PDPOSGST-TOTC, and 18 PDSORA-*/PDSIRRA-* collateral-type totals plus 36 UST segment-specific series (the latter confirmed empty pre-2022)."
+    },
+    {
+      "title": "Primary Dealers (current roster)",
+      "url": "https://www.newyorkfed.org/markets/primarydealers.html",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "Current (2026) roster, cross-referenced against name-change/addition/removal dates to reconstruct the Sept 2019 list."
+    },
+    {
+      "title": "Primary Dealers List Archive",
+      "url": "https://www.newyorkfed.org/markets/pridealers_listing.html",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "Attempted historical roster lookup; fetched excerpt only covered changes through 2011."
+    },
+    {
+      "title": "Amherst Pierpont Securities Designated as a Primary Dealer by the Federal Reserve Bank of New York",
+      "url": "https://www.prnewswire.com/news-releases/amherst-pierpont-securities-designated-as-a-primary-dealer-by-the-federal-reserve-bank-of-new-york-300844651.html",
+      "publisher": "PR Newswire / Amherst Pierpont",
+      "used_for": "Confirms Amherst Pierpont added May 6, 2019, bringing the roster to 24."
+    },
+    {
+      "title": "RBS Securities Inc. changed its name to NatWest Markets Securities Inc.",
+      "url": "https://www.newyorkfed.org/newsevents/news/markets/2018/an180430p",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "Confirms NatWest Markets Securities Inc. naming was already in effect by Sept 2019 (renamed April 30, 2018)."
+    },
+    {
+      "title": "MUFG Securities Americas, Inc. designated Primary Dealer by the Federal Reserve Bank of New York",
+      "url": "https://www.mufgamericas.com/mufg-securities-americas-inc-designated-primary-dealer-federal-reserve-bank-new-york",
+      "publisher": "MUFG Americas",
+      "used_for": "Confirms MUFG was NOT yet a primary dealer in Sept 2019 (designated January 15, 2026), excluding it from the reconstructed 24-firm roster."
+    },
+    {
+      "title": "What Happened in Money Markets in September 2019?",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
+      "publisher": "Board of Governors of the Federal Reserve System (FEDS Notes), Anbil/Anderson/Senyuz",
+      "used_for": "SOFR/EFFR levels, reserve levels, corporate tax drain, $54bn settlement figure, Fed repo operation sizes/take-up 9/17-9/20."
+    },
+    {
+      "title": "The Market Events of Mid-September 2019 (Economic Policy Review, Aug 2021)",
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf",
+      "publisher": "Federal Reserve Bank of New York, Afonso/Cipriani/Copeland/Kovner/La Spada/Martin",
+      "used_for": "Repo market structure (tri-party/GCF/FICC DVP/sponsored), MMF AUM decline, sponsored-repo mechanics and April 2019 expansion, FICC-only dealer funding-cost premium, Sept 20 quarter-end operations announcement, fed funds target range detail."
+    },
+    {
+      "title": "The Market Events of Mid-September 2019 (Staff Report 918, March 2020 preliminary version)",
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "Cross-check against the 2021 published EPR version of the same paper."
+    },
+    {
+      "title": "Anatomy of the Repo Rate Spikes in September 2019 (OFR Working Paper 23-04)",
+      "url": "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf",
+      "publisher": "Office of Financial Research, Paddrik/Young/Kahn/McCormick/Nguyen",
+      "used_for": "Repo market segment definitions, hedge-fund sponsored-repo borrowing change (~$8bn), record dealer inventory narrative, dealer absorb-and-distribute auction role."
+    },
+    {
+      "title": "September stress in dollar repo markets: passing or structural? (BIS Quarterly Review, Dec 2019)",
+      "url": "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
+      "publisher": "Bank for International Settlements, Avalos/Ehlers/Eren",
+      "used_for": "Bank Treasury-holdings concentration context; limited additional dealer-specific detail obtained."
+    },
+    {
+      "title": "September 2019 events in the U.S. repo market",
+      "url": "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market",
+      "publisher": "Wikipedia",
+      "used_for": "Aggregation/triangulation of SOFR/EFFR levels, reserve levels, corporate tax drain estimate."
+    },
+    {
+      "title": "Frequently Asked Questions: TMPG Fails Charges",
+      "url": "https://www.newyorkfed.org/medialibrary/microsites/tmpg/files/04_01_2013_Fails_charges_FAQ.pdf",
+      "publisher": "Treasury Market Practices Group / Federal Reserve Bank of New York",
+      "used_for": "Exact TMPG fails charge formula and rate as of Sept 2019 (tier 1)."
+    },
+    {
+      "title": "Statement Regarding Repurchase Operation (Sept 17, 2019)",
+      "url": "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917a",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "First ad hoc repo operation terms: $75bn max, 2.10% minimum bid rate, collateral eligibility, submission mechanics."
+    },
+    {
+      "title": "TreasuryDirect Auction Query API (securities/search)",
+      "url": "https://www.treasurydirect.gov/TA_WS/securities/search",
+      "publisher": "U.S. Department of the Treasury / TreasuryDirect",
+      "used_for": "Exact auction results (primary dealer / direct / indirect accepted amounts, high yield, bid-to-cover) for the 3-Year Note (CUSIP 912828YF1), 10-Year Note reopening (912828YB0), and 30-Year Bond reopening (912810SJ8) settling 2019-09-16."
+    },
+    {
+      "title": "Open Market Operations During 2019 (Annual Report to the FOMC, May 2020)",
+      "url": "https://www.newyorkfed.org/medialibrary/media/markets/omo/omo2019-pdf.pdf",
+      "publisher": "Federal Reserve Bank of New York, Markets Group",
+      "used_for": "Confirms Fed repo operations settle on BNYM's tri-party system and are conducted exclusively with primary-dealer counterparties; aggregate average daily repo take-up context for the broader Sept-Dec 2019 period."
+    },
+    {
+      "title": "Use of the Federal Reserve's repo operations and changes in dealer balance sheets",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/use-of-the-federal-reserves-repo-operations-and-changes-in-dealer-balance-sheets-20210806.html",
+      "publisher": "Board of Governors of the Federal Reserve System (FEDS Notes)",
+      "used_for": "Confirms no publicly available per-dealer/named-firm breakdown of repo operation take-up exists even in retrospective supervisory-data-based research."
+    },
+    {
+      "title": "A Primer on the GCF Repo Service",
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr671.pdf",
+      "publisher": "Federal Reserve Bank of New York Staff Reports",
+      "used_for": "Background on GCF repo mechanics (used for charter/edge context, no Sept-2019-specific figures)."
+    },
+    {
+      "title": "DTCC GCF Repo Index Fact Sheet",
+      "url": "https://www.dtcc.com/-/media/Files/Downloads/Clearing-Services/FICC/GCF-Repo-Index-Fact-Sheet.pdf",
+      "publisher": "DTCC",
+      "used_for": "Background on GCF Repo Index construction and eligible collateral CUSIPs; no Sept-2019 volume figures found."
+    }
+  ]
+}

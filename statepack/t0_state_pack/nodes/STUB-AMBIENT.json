@@ -1,0 +1,489 @@
+{
+ "schema_version": "sept2019-v1",
+ "node_id": "STUB-AMBIENT",
+ "node_name": "Ambient Cash Stub — Securities-Lending Reinvestment, Municipal/Corporate Direct Repo & Other Non-MMF Funds",
+ "asof_target": "2019-09-13",
+ "ledger": [
+  {
+   "field": "munis_lgips_direct_repo_q3_2019",
+   "value": 144.1,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
+   ],
+   "notes": "Z.1 Table L.207 (Federal Funds and Security Repurchase Agreements), 'State and Local Governments' sector, security-RP ASSET (cash-lender) side, Q3 2019, from the Dec-12-2019 release vintage. This is the closest full-quarter reading bracketing t0 (2019-09-13 falls in Q3). Represents municipal treasuries / LGIP-type direct repo investment of idle operating and bond-proceeds cash."
+  },
+  {
+   "field": "munis_lgips_direct_repo_q2_2019_dec_vintage",
+   "value": 145.1,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
+   ],
+   "notes": "Same series, Q2 2019, Dec-2019-release vintage. Included for the time series and to expose the cross-vintage conflict below."
+  },
+  {
+   "field": "munis_lgips_direct_repo_q2_2019_sept_vintage",
+   "value": 131.4,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20190920/html/l207.htm"
+   ],
+   "notes": "Same series (state & local governments RP assets), same quarter (Q2 2019), but read from the earlier Sept-20-2019 Z.1 release vintage. CONFLICTS with the Dec-2019-vintage reading of the identical quarter ($145.1bn) by ~$13.7bn (~10%). Likely a benchmark/data revision between Z.1 vintages, though a table-extraction error by the automated fetch cannot be fully excluded since both reads were produced via automated HTML-table summarization rather than direct human tabulation. Logged in conflicts; the Dec-2019 vintage is used as primary since it is closer to 'final' and covers Q3 as well."
+  },
+  {
+   "field": "munis_lgips_direct_repo_q1_2019_sept_vintage",
+   "value": 132.9,
+   "units": "USD_bn",
+   "asof": "2019-03-31",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20190920/html/l207.htm"
+   ],
+   "notes": "State & local governments RP assets, Q1 2019, Sept-2019 Z.1 release vintage. Context/time-series only."
+  },
+  {
+   "field": "corporates_direct_repo_q3_2019",
+   "value": 11.0,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/SRPSABSNNCB"
+   ],
+   "notes": "FRED series SRPSABSNNCB = 'Nonfinancial Corporate Business; Security Repurchase Agreements; Asset, Level' (Z.1-sourced, NSA), Q3 2019 = $11.012bn (machine-parsed CSV pull, dated by FRED convention to 2019-07-01 i.e. start of Q3, representing the Q3/Sept-quarter-end stock). Full 2019 quarterly path: Q1 $12.880bn, Q2 $12.132bn, Q3 $11.012bn, Q4 $13.384bn — small and fairly flat; nonfinancial corporates hold only a sliver of their cash directly in repo (most corporate cash management runs through bank deposit sweeps or MMFs instead)."
+  },
+  {
+   "field": "corporates_direct_repo_l207_crosscheck_q3_2019",
+   "value": 9.7,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
+   ],
+   "notes": "Cross-check reading of the same nominal series ('Nonfinancial Corporate Business' RP-asset line) directly off Z.1 Table L.207, Dec-2019 vintage, Q3 2019. Differs from the FRED CSV pull ($11.0bn) by ~$1.3bn — minor variance, most likely rounding/extraction noise from automated table-reading rather than a substantive data conflict. The FRED CSV-sourced figure is treated as primary (machine-parsed, unambiguous series ID); this row is the corroborating cross-check."
+  },
+  {
+   "field": "other_funds_mutual_funds_repo_q3_2019",
+   "value": 100.9,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
+   ],
+   "notes": "Z.1 Table L.207, 'Mutual Funds' sector, RP-asset (cash-lender) side, Q3 2019. Explicitly EXCLUDES money market funds, which Z.1 reports as a separate sector ($1,172.5bn Q3 2019 RP assets) and which this stub's mission statement excludes (MMFs are handled by a dedicated node elsewhere in this simulation). This 'mutual funds' line captures non-MMF registered funds (e.g., ultra-short bond funds and similar vehicles) that hold repo directly as a cash-management tool."
+  },
+  {
+   "field": "other_funds_private_pension_repo_q2_2019",
+   "value": 3.1,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 3,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
+   ],
+   "notes": "Z.1 L.207 'Private pension funds' RP-asset line, Q2 2019 (Q3 2019 reading not separately captured within this session's fetch budget; Q2 value carried forward as a same-order-of-magnitude proxy, hence tier 3 rather than 1 for the Q3 target date). Small and historically stable."
+  },
+  {
+   "field": "other_funds_life_insurance_repo_q3_2019",
+   "value": 2.6,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
+   ],
+   "notes": "Z.1 L.207 'Life insurance companies' RP-asset line, Q3 2019. Small direct holding — most insurer securities-lending cash reinvestment is believed to flow through custodian/agent-lender conduits rather than appear as insurers' own direct RP-asset line (see seclending row and open_questions)."
+  },
+  {
+   "field": "other_funds_subtotal_q3_2019",
+   "value": 106.6,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
+   ],
+   "notes": "ARITHMETIC: mutual funds $100.9bn + private pension funds $3.1bn (Q2 proxy) + life insurance companies $2.6bn = $106.6bn. This is the 'asset managers/other funds outside MMF wrappers' decomposition row."
+  },
+  {
+   "field": "seclending_cash_collateralized_outstanding_q2_2019",
+   "value": 649.0,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/publications/2019-november-financial-stability-report-funding.htm"
+   ],
+   "notes": "Federal Reserve Board Financial Stability Report (Nov 2019), Funding-risk chapter, Table 4: total U.S. securities lending outstanding COLLATERALIZED BY CASH ONLY (the FSR text explicitly notes 'Securities lending includes only lending collateralized by cash'), as of Q2 2019 = $649bn. This is the best available primary anchor for the gross pool from which cash-collateral repo reinvestment is drawn, but it is NOT itself the amount reinvested specifically in repo (a securities borrower's cash collateral can also be reinvested in agency debt, CP/CDs, time deposits, direct paper, or government MMF shares) — see the derived estimate below."
+  },
+  {
+   "field": "seclending_reinvest_repo_attributable_estimate",
+   "value": 85.0,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 3,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/publications/2019-november-financial-stability-report-funding.htm",
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-2015-17_Reference-Guide-to-U.S.-Repo-and-Securities-Lending-Markets.pdf",
+    "https://www.financialresearch.gov/from-the-director/2015/09/09/demystifying-u-s-repo-and-securities-lending-markets/"
+   ],
+   "notes": "ORDER-OF-MAGNITUDE / RESIDUAL ESTIMATE — FULL ARITHMETIC SHOWN. Base: $649bn total USD cash-collateralized securities lending outstanding (Q2 2019, Fed FSR, tier 1). STEP 1 (tier 4 judgment): apply an estimated 50-65% share reinvested specifically in repo instruments as opposed to other short-term paper (agency/GSE debt, CP, CDs, time deposits, direct paper) or government MMF shares — OFR's general repo/sec-lending literature (Reference Guide, OFRwp-2015-17; 'Demystifying' director's note) describes repo as a primary, but not exclusive, cash-collateral reinvestment channel; a precise 2019-specific percentage was not recoverable this session because the OFR working-paper PDF would not render through the fetch tool (binary/corrupted extraction both times attempted — see open_questions). This step alone implies $325-420bn of GROSS securities-lending-driven repo reinvestment. STEP 2 (tier 4 judgment): of that gross amount, an estimated 70-85% is booked on the balance sheet of the bank-affiliated custodian/agent-lender (State Street, BNY Mellon, JPMorgan, Northern Trust, etc.) running the cash-reinvestment vehicle, and so is already captured within OTHER nodes of this simulation covering banks/dealers/depository institutions — not within this 'ambient, non-bank-node' stub. Applying 15-30% attributable-to-this-stub to the Step-1 range gives a band of approximately $50-125bn. POINT ESTIMATE USED: $85bn (near the middle of the band). THIS IS THE WEAKEST-SOURCED, MOST JUDGMENT-HEAVY ROW IN THE DECOMPOSITION; flagged tier 3 (order-of-magnitude/residual per the task's own tier framework) rather than tier 1/2, and logged as an open question for follow-up with a properly-rendered copy of OFR wp-2015-17, OFR's Pilot Survey of Agent Securities Lending Activity (OFRwp-2016-08), or the FSB Global Securities Financing Data Collection."
+  },
+  {
+   "field": "ambient_total_decomposition_q3_2019",
+   "value": 346.7,
+   "units": "USD_bn",
+   "asof": "2019-09-13",
+   "tier": 3,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm",
+    "https://fred.stlouisfed.org/series/SRPSABSNNCB",
+    "https://www.federalreserve.gov/publications/2019-november-financial-stability-report-funding.htm"
+   ],
+   "notes": "SUM: municipalities/LGIPs $144.1bn + nonfinancial corporates $11.0bn + other funds (mutual funds + private pension + life insurance) $106.6bn + securities-lending-attributable estimate $85.0bn = $346.7bn. Lands within the task brief's stated $300-400bn prior zone. SENSITIVITY CHECK: holding the three tier-1/tier-2 rows fixed ($261.7bn total) and sweeping only the tier-3 sec-lending estimate across its full $50-125bn uncertainty band gives a total range of $311.7bn-$386.7bn — i.e., the total stays inside (or very close to) the $300-400bn prior across nearly the entire plausible range of the weakest input row. This is offered as the independent decomposition for cross-checking the orchestrator's own residual/conservation closure (per mission: 'provide your independent decomposition so the residual can be cross-checked against it')."
+  },
+  {
+   "field": "mmf_repo_assets_q3_2019_excluded_context",
+   "value": 1172.5,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
+   ],
+   "notes": "Context only — money market funds' own RP-asset holdings, Z.1 L.207 Q3 2019. MMFs are EXPLICITLY EXCLUDED from this ambient stub per the mission definition ('everything lending in repo that isn't MMFs, GSEs, or the Fed') and are handled by a separate node in this simulation. Shown here purely for scale: the ambient stub (~$347bn) is roughly 30% the size of the MMF repo book."
+  },
+  {
+   "field": "gse_repo_assets_q3_2019_excluded_context",
+   "value": 187.1,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
+   ],
+   "notes": "Context only — government-sponsored enterprises' RP-asset holdings (chiefly FHLBs), Z.1 L.207 Q3 2019. Excluded from this stub (separate GSE node)."
+  },
+  {
+   "field": "row_repo_assets_q3_2019_excluded_context",
+   "value": 781.6,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
+   ],
+   "notes": "Context only — Rest-of-World sector RP-asset holdings, Z.1 L.207 Q3 2019. Excluded from this stub; presumed handled by the STUB-ROW node visible elsewhere in this simulation run's directory."
+  },
+  {
+   "field": "dealer_repo_liabilities_q3_2019_context",
+   "value": 1873.7,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
+   ],
+   "notes": "Context for the E06 edge — security brokers' and dealers' aggregate RP LIABILITIES (i.e., total cash borrowed in repo from all lender types combined), Z.1 L.207 Q3 2019. This stub's ~$347bn is one lender-side slice feeding into this larger dealer borrowing total; the rest comes from MMFs, GSEs, RoW, and the Fed (all handled elsewhere)."
+  },
+  {
+   "field": "fed_onrrp_liabilities_q3_2019_context",
+   "value": 313.4,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
+   ],
+   "notes": "Context only — 'Monetary authority' RP liabilities (i.e., the Fed's ON RRP facility take-up: MMFs/GSEs/banks lending TO the Fed), Z.1 L.207 Q3 2019. Excluded from this stub (Fed handled by a separate node); shown to make clear this stub's cash flows toward dealers, not toward the Fed's own facility."
+  },
+  {
+   "field": "total_repo_market_size_q2_2019_context",
+   "value": 3902.0,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/publications/2019-november-financial-stability-report-funding.htm"
+   ],
+   "notes": "Context only — Fed FSR Nov 2019 Table 4 aggregate repurchase-agreement figure ('Repurchase Agreements' line), Q2 2019, +21.6% y/y growth noted in the same table. Broad market-size backdrop; not itself a component of this stub's own decomposition (exact sector scope of this particular FSR aggregate line was not independently re-verified against Z.1 sector totals this session)."
+  },
+  {
+   "field": "why_no_fast_inflow_feds_notes_finding",
+   "value": null,
+   "units": "text",
+   "asof": "2019-09-17",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
+   ],
+   "notes": "Federal Reserve Board FEDS Notes (published 2020-02-27, retrospective analysis of the Sept 2019 episode) states directly: 'Many other institutional lenders such as MMFs and pension funds, which are not subject to these types of regulation, also appeared reluctant to increase their lending despite attractive rates in the mid-September episode,' and 'Lenders did not appear to step into the market to take advantage of higher rates, perhaps given the uncertainty about their outflows and general liquidity conditions in the market.' This is the single clearest documented Fed-source statement of the 'why didn't outside cash flood in at 5%' puzzle as it applies to non-bank, non-dealer cash (i.e., squarely this stub's population) — the core charter deliverable."
+  },
+  {
+   "field": "why_no_fast_inflow_ofr_information_friction_finding",
+   "value": null,
+   "units": "text",
+   "asof": "2019-09-16",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.financialresearch.gov/the-ofr-blog/2023/04/25/ofr-identifies-factors-that-may-have-contributed-to-the-2019-spike-in-repo-rates/"
+   ],
+   "notes": "OFR blog post (2023-04-25, retrospective, summarizing OFR working paper 'Anatomy of the Repo Rate Spikes in September 2019'): 'Although a few market participants started to learn that cash supplies were scarce on September 16, others did not realize it or were unable to lend in response to increased tightness.' Supports an information-friction / real-time-awareness explanation layered on top of the mandate/process frictions captured in the Fed Notes finding above. Note: the underlying OFR PDF itself could not be rendered by the fetch tool this session (returned corrupted/binary text on two attempts); this finding is sourced from the blog's own prose plus a search-engine snippet paraphrase of the working paper, not from a direct read of the working paper's full text — flagged tier 2 rather than tier 1 for that reason."
+  },
+  {
+   "field": "triparty_bank_lender_share_sept_2019",
+   "value": 5.0,
+   "units": "percent",
+   "asof": "2019-09-17",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
+   ],
+   "notes": "Fed Board FEDS Notes: banks accounted for 'approximately 5 percent of lending on average in the triparty market' as of mid-September 2019. Context showing how small a role balance-sheet-constrained BANKS played as triparty cash lenders — which by arithmetic necessity means MMFs and this stub's ambient non-bank cash pools made up the overwhelming majority of triparty lending capacity, and their collective failure to expand that lending is the crux of the 'why no fast inflow' puzzle."
+  },
+  {
+   "field": "bank_reserve_treasury_concentration_structural_context",
+   "value": null,
+   "units": "text",
+   "asof": "2019-12-08",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm"
+   ],
+   "notes": "BIS Quarterly Review (Dec 2019, Avalos/Ehlers/Eren, retrospective analysis): the four largest US banks held roughly 25% of total banking-sector reserves but over 50% of banking-sector Treasury securities holdings as of 2019 — an asset-composition mismatch. Combined with a preference (under LCR treatment, where reserves and Treasuries are nominally equivalent HQLA) for banks to hold reserves for 'superior availability' rather than swap into overnight repo lending, this created hysteresis-like structural rigidity on the DEALER/BANK side of the market. This is not itself part of this stub's lender population, but is included as structural context reinforcing why the marginal cash needed on 9/17 did not appear from ANY quarter — bank or non-bank — despite the price signal."
+  }
+ ],
+ "dist": [
+  {
+   "dimension": "lender_type",
+   "partitions": [
+    {
+     "name": "seclending_reinvest",
+     "value": 85.0,
+     "units": "USD_bn",
+     "notes": "Securities-lending cash-collateral reinvested in repo, ATTRIBUTABLE TO THIS STUB (i.e., net of the portion already booked within bank/dealer-node balance sheets). Tier 3 order-of-magnitude/residual estimate; band $50-125bn. Derived from $649bn total USD cash-collateralized securities lending (Fed FSR Nov 2019, Q2 2019) via a two-step reasoned share (see ledger row 'seclending_reinvest_repo_attributable_estimate' for full arithmetic). tier=3."
+    },
+    {
+     "name": "munis_lgips",
+     "value": 144.1,
+     "units": "USD_bn",
+     "notes": "Municipalities / state & local government investment pools (LGIPs), direct repo investment of idle operating and bond-proceeds cash. Z.1 Table L.207 'State and Local Governments' RP-asset line, Q3 2019 (Dec-2019 release vintage). tier=1."
+    },
+    {
+     "name": "corporates_direct",
+     "value": 11.0,
+     "units": "USD_bn",
+     "notes": "Nonfinancial corporate treasuries, direct repo investment of excess operating cash. FRED series SRPSABSNNCB (Z.1-sourced), Q3 2019. Small and stable ($9.7-13.4bn range across 2019 quarters) — direct repo is a minor share of corporate cash management relative to bank sweeps / MMFs. tier=1."
+    },
+    {
+     "name": "other_funds",
+     "value": 106.6,
+     "units": "USD_bn",
+     "notes": "Asset managers / other funds' repo lending outside MMF wrappers: non-MMF mutual funds ($100.9bn) + private pension funds ($3.1bn, Q2 proxy) + life insurance companies ($2.6bn), all Z.1 L.207 RP-asset lines, ~Q3 2019. tier=1 (blended; pension sub-row is tier 3)."
+    }
+   ],
+   "tier": 3,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm",
+    "https://fred.stlouisfed.org/series/SRPSABSNNCB",
+    "https://www.federalreserve.gov/publications/2019-november-financial-stability-report-funding.htm",
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-2015-17_Reference-Guide-to-U.S.-Repo-and-Securities-Lending-Markets.pdf"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "ambient_cash",
+   "to_class": "dealers",
+   "stock_value": 346.7,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-13",
+   "tier": 3,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm",
+    "https://fred.stlouisfed.org/series/SRPSABSNNCB",
+    "https://www.federalreserve.gov/publications/2019-november-financial-stability-report-funding.htm"
+   ],
+   "notes": "AGGREGATE STOCK, RESIDUAL ARITHMETIC: munis/LGIPs $144.1bn (Z.1 L.207 Q3-2019, tier 1) + nonfinancial corporates $11.0bn (FRED SRPSABSNNCB Q3-2019, tier 1) + other funds ex-MMF $106.6bn (mutual funds $100.9bn + private pension $3.1bn + life insurance $2.6bn, Z.1 L.207 ~Q3-2019, tier 1) + securities-lending-cash-collateral-attributable estimate $85.0bn (tier 3 residual off the $649bn Fed-FSR Q2-2019 cash-collateralized sec-lending base; see ledger for the two-step share arithmetic) = $346.7bn total. Segment marked 'triparty' as a tier-4 judgment call: buy-side cash lenders of this type (municipalities, corporate treasuries, fund managers, sec-lending agents) overwhelmingly access dealer repo via triparty (BNY Mellon platform) rather than bilateral, per general market-structure knowledge; not independently confirmed against a 2019-specific segment breakdown this session. rate_pct intentionally left null: this stub is framed as a CONSTANT-ELASTICITY QUANTITY SUPPLIER responding to a rate set exogenously by the dealer-side clearing mechanism elsewhere in the simulation, not a price-setter; imputing a specific O/N GC repo print for 2019-09-13 was not re-verified against a primary source within this session's search/fetch budget (the task's own context block already carries the 9/16-9/17 SOFR path centrally). PROVIDED FOR CROSS-CHECK: this is this node's independent bottom-up decomposition; the orchestrator's own conservation-closing residual for 'everything else' should be compared against this $346.7bn figure (and its $311.7-386.7bn sensitivity band) rather than assumed to match exactly.",
+   "from_class_canonical": "AMBIENT_cash",
+   "to_class_canonical": "N31_dealers"
+  }
+ ],
+ "charter_md": "## Mission\n\nThis node is a **constant-elasticity background lender** that closes cash conservation in the simulation: it represents everything lending cash into the U.S. dollar repo market as of September 2019 that is **not** a money market fund, **not** a GSE, and **not** the Federal Reserve. Concretely, per this research pass's independent decomposition, that population is dominated by four groups:\n\n1. **Municipalities and state/local government investment pools (LGIPs)** — e.g., state-run pools like Texas's TexPool, California's LAIF, Ohio's STAR Ohio, and similar PFM-managed or treasurer-run vehicles, plus individual city/county/school-district treasuries. Z.1 shows this group holding **$144.1bn** in direct repo assets as of Q3 2019 — by far the largest single directly-observable line in this decomposition.\n2. **Nonfinancial corporate treasuries** — companies investing excess operating cash directly in repo rather than through a bank deposit sweep or an MMF. This is small and stable: **$11.0bn** as of Q3 2019 (Z.1/FRED), consistent with direct repo being a minor, niche cash-management channel for corporates relative to bank sweeps and government MMFs.\n3. **Asset managers / other funds outside MMF wrappers** — non-money-market mutual funds, plus small direct holdings by private pension funds and life insurers: **$106.6bn** combined as of Q3 2019 (Z.1 L.207).\n4. **Securities-lending cash-collateral reinvestment** — cash received by securities lenders (pension funds, insurers, mutual funds, endowments, sovereign wealth funds) as collateral against loaned securities, reinvested by custodial agent-lenders (State Street, BNY Mellon, JPMorgan, Northern Trust, and others) largely into short-term instruments including repo. The gross USD cash-collateralized securities-lending pool was **$649bn** as of Q2 2019 (Fed FSR, Nov 2019); the portion of that pool's repo reinvestment attributable to THIS stub (net of the share already booked on bank/dealer-node balance sheets) is estimated at roughly **$85bn** (tier-3 residual, band $50-125bn — see ledger for full arithmetic).\n\n**Total: ~$346.7bn**, inside the task brief's ~$300-400bn prior zone, and inside that zone across nearly the full plausible range of the weakest (sec-lending) input.\n\n## Who These Lenders Are, and Their Cutoffs\n\n| Lender type | Who runs the decision | Decision cadence | Governance constraint |\n|---|---|---|---|\n| Municipal/LGIP treasuries | State/local treasurer's office or a pool administrator (often outsourced to PFM, Public Trust Advisors, etc.) | Once daily (morning cash-position sweep against a rolling forecast) | State-statute-constrained investment policy statement; named approved instruments and a board/council-approved counterparty list; per-counterparty and per-instrument exposure caps that require formal action to change |\n| Corporate treasury | A small in-house treasury team (often 1-5 people even at large companies), sometimes advised by relationship banks | Daily or weekly, tied to the company's cash-flow forecast | Board-approved investment policy; conservative capital-preservation mandate; treasury is not staffed as a trading desk |\n| Non-MMF fund managers (mutual funds, etc.) | Portfolio manager within the fund's normal cash-management sleeve | Varies by fund, typically daily NAV-cycle driven | Fund prospectus / SAI investment restrictions; board oversight; repo counterparty limits set at the adviser level |\n| Securities-lending cash reinvestment | Custodian/agent-lender's collateral reinvestment desk (State Street, BNY Mellon, JPMorgan, Northern Trust, etc.), acting on behalf of many underlying beneficial owners in a commingled vehicle | Investment-committee-set guidelines revisited periodically (weekly/monthly), not per-trade | Client-negotiated investment guidelines (WAM/WAL limits, credit-quality floors, approved counterparty lists); indemnification agreements between agent and beneficial owner constrain how much discretion the agent has to deviate opportunistically |\n\n## Why This Cash Is Slow — The Charter Mechanics\n\nNone of these lenders operate anything resembling a repo trading desk that watches an intraday rate screen and reallocates opportunistically the way a dealer's own repo desk, or an active MMF portfolio manager, would. Five compounding mechanisms:\n\n1. **No intraday re-allocation process.** Municipal treasurers and corporate cash managers make ONE allocation decision per day (sometimes per week), executed against a pre-built cash-flow forecast. There is no institutional mechanism to revisit that decision at 11am when repo suddenly trades at 5-10% instead of ~2%. By the time the next day's cycle runs, the acute stress may already be easing (as it was by design once the Fed intervened on 9/17).\n2. **Custodial/agency reinvestment structure for sec-lending cash.** Securities-lending cash collateral is not managed trade-by-trade by the beneficial owner; it sits in a commingled vehicle run by a custodian bank under standing investment guidelines. Redirecting more of that cash into overnight repo at an unusually attractive rate requires either (a) waiting for the normal maturity ladder to roll enough of the book into cash, since a meaningful share is already committed to term trades, or (b) a guideline change, which is a governance event, not a phone call.\n3. **Board-approved, statute-constrained counterparty lists.** LGIPs in particular operate under state statute and a board-approved investment policy naming eligible instruments and counterparties, each with an exposure cap. Even if a treasurer wanted to lend more to a cash-hungry dealer at 5%, doing so beyond the pre-approved cap, or to a new counterparty, is not something that can happen same-day.\n4. **Capital-preservation mandate, not yield-chasing.** A sudden multi-point spike in overnight repo reads, to a risk-averse buy-side cash manager, as a signal of dislocation or counterparty stress — not a clean arbitrage to be seized. The Federal Reserve's own contemporaneous account (FEDS Notes, Feb 2020) states plainly that MMFs and pension funds, neither of which are bound by bank capital/LCR rules, \"also appeared reluctant to increase their lending despite attractive rates in the mid-September episode,\" attributing this to \"uncertainty about their outflows and general liquidity conditions in the market\" rather than any regulatory constraint. If MMFs — the most professionalized, rate-sensitive cash lenders in this entire population — hesitated, the far-less-resourced municipal treasuries and corporate cash desks had even less capacity to react.\n5. **Information frictions.** Per OFR's own retrospective (2023): \"Although a few market participants started to learn that cash supplies were scarce on September 16, others did not realize it or were unable to lend in response to increased tightness.\" Many ambient cash-pool managers simply were not watching repo screens in real time and did not learn of the opportunity until after the fact.\n\nCompounding all of this: triparty repo (the dominant channel by which this stub's lenders reach dealers) unwinds each morning and has an early-afternoon cutoff for same-day re-investment. A lender whose daily allocation batch has already run, or whose custodian sweep has already executed, is mechanically locked out of reacting to an afternoon spike until the next cycle.\n\n## Elasticity Prior (Tier 4 — Judgment)\n\n**Parameter: incremental ambient cash reallocated into overnight repo per 100bp move in the prevailing O/N GC repo rate.**\n\n- **Within-day (same session): +$5-15bn per 100bp.** Reasoning: only the sliver of the ~$347bn pool that (a) has cash rolling off overnight anyway that day for reasons unrelated to the rate move, AND (b) happens to have a human being empowered and paying attention to redirect it opportunistically, can respond same-day. The bulk of the pool is either committed to a term structure, gated by a governance process, or simply not being watched intraday. This is deliberately a small fraction (roughly 1.5-4%) of the total stub — consistent with the Fed's own observation that even MMFs and pension funds, the most professionalized tier of this population, did not step up same-day in September 2019 despite rates reaching 5-10%.\n- **Within-week (sustained move): +$20-50bn per 100bp.** Reasoning: over a week, more of the laddered sec-lending book rolls off and can be redirected at the next normal allocation decision; investment committees can convene for an emergency guideline review; and a persistent (not one-day) rate signal is more likely to be believed as a real, durable opportunity rather than a possible dislocation/glitch. The upper bound remains well short of \"full\" elasticity because statutory/board-set counterparty exposure caps and per-dealer concentration limits do not flex quickly even over a single week, and because a genuine credit-event reading of a rate spike (rather than a pure supply/demand imbalance reading) would if anything reduce willingness to lend further, not increase it.\n- **Directional asymmetry:** this elasticity should be treated as ratcheting up only slowly and coming back down slowly too (the mirror-image problem — cash that has been reallocated into repo takes a similar governance cycle to reallocate back out). The stub is not meant to model a smoothly continuous, symmetric supply curve; it is meant to model exactly the sluggish, quantity-sticky residual that the September 2019 episode empirically revealed.\n- **Cross-check against the event itself:** repo rates moved roughly 300-700bp intraday on 9/17 (SOFR 2.43%→5.25%, with intraday trades reported up to ~10%) and the qualitative record (Fed FEDS Notes, OFR retrospective) is unambiguous that this stub's lender population did NOT materially expand supply in response — supporting a LOW within-day elasticity parameter as the operative regime for the stress days, with the \"true\" (higher) within-week elasticity never actually getting tested within this simulation's window because the Fed's intervention (repo operations from 9/17) collapsed the rate signal before a week had elapsed.\n\n## What This Stub Deliberately Does Not Capture\n\nBank/dealer repo lending, MMF repo lending, GSE repo lending, the Fed's own operations, and Rest-of-World repo lending are all explicitly excluded and are assumed to be handled by other nodes in this simulation (sibling directories in this run include dedicated MMF-, dealer-, GSE-, Fed-, and STUB-ROW-type nodes). A material share of securities-lending cash-collateral reinvestment that is booked on a bank-affiliated custodian's own balance sheet is also excluded here on the theory that it is captured by those other nodes — see the open_questions for the unresolved risk that this attribution could be double-counting or under-counting relative to how sibling nodes actually scoped their own sectors.\n",
+ "outlook_md": "*(Strictly as knowable/published on or before 2019-09-13. Nothing below reflects the repo-rate spike, SOFR spike to 5.25%, or Fed repo operations that began 2019-09-17 — those postdate this vintage.)*\n\nAs of Friday 9/13/2019, this lender population had no public reason to expect anything unusual in the coming week:\n\n- **Rates were unremarkable.** Overnight GC repo and SOFR were trading in a normal band consistent with the prevailing 2.00-2.25% federal funds target (a FOMC meeting and expected 25bp cut were scheduled for the following Wednesday, 9/18, but that is a known, already-anticipated calendar event, not a liquidity-stress signal).\n- **No public data pointed to an unusual settlement/tax collision.** The coincidence of the ~$78bn Treasury coupon settlement and the corporate quarterly estimated-tax deadline both landing on Monday 9/16 was a knowable calendar fact (both dates were long pre-announced), but there is no evidence that municipal treasurers, corporate cash managers, or securities-lending reinvestment desks — as opposed to dealers and the Fed's own market monitors — were tracking this coincidence as a liquidity-risk event ahead of time. This asymmetry in who was watching the calendar is itself part of the answer to \"why didn't outside cash pre-position.\"\n- **Standard operating cadence continued on autopilot.** LGIPs and corporate treasuries were executing routine daily/weekly cash allocations under existing investment policies; securities-lending agents were reinvesting cash collateral per standing guidelines. No public reporting from this period indicates any of these lenders had elevated counterparty limits, added dealer counterparties, or otherwise pre-positioned for a possible liquidity event.\n- **This vintage's information set is precisely why the stub is slow.** The entire \"why didn't cash flood in at 5%\" puzzle rests on the fact that, going into the stress window, this lender population had neither the mandate, the staffing, nor (per the record) the situational awareness to anticipate or rapidly react to a liquidity event — unlike dealers and the official sector, who had at least some visibility into the settlement calendar and reserve levels beforehand.\n",
+ "relationship_memos": [],
+ "intraday_clock": [
+  {
+   "time_et": "07:00",
+   "event": "(Tier 4, general market-structure convention, not independently re-sourced for 9/2019 specifically.) Securities-lending agent-lenders' overnight reinvestment vehicles finalize prior-night NAV/P&L; front office reviews the day's scheduled maturities. No allocation decision has been made yet."
+  },
+  {
+   "time_et": "08:15-08:30",
+   "event": "Triparty repo unwind (BNY Mellon triparty platform): overnight repos maturing that morning are unwound; cash and collateral return to the respective lender and dealer accounts, freeing cash for potential re-investment that day."
+  },
+  {
+   "time_et": "09:00-11:00",
+   "event": "Municipal/LGIP treasurers and corporate cash managers run their daily cash-position forecast and execute that day's investment allocation as a single batch decision — not continuously revisited intraday."
+  },
+  {
+   "time_et": "12:00-14:00",
+   "event": "Securities-lending cash-collateral reinvestment desks place the day's repo / short-term-instrument allocations per standing investment guidelines set by the investment committee, not per-trade discretion."
+  },
+  {
+   "time_et": "~15:00",
+   "event": "Approximate triparty new-trade / re-investment cutoff for same-day settlement (afternoon deadline beyond which new overnight repo cannot be booked that day on the triparty platform) — general market-structure convention, not independently re-confirmed for the specific 2019 cutoff time this session."
+  },
+  {
+   "time_et": "16:00-17:00",
+   "event": "End-of-day cash sweeps finalize; any residual/unallocated cash defaults to a standing sweep vehicle (often itself a government MMF) rather than being opportunistically placed in repo intraday."
+  }
+ ],
+ "validation_anchors": [
+  {
+   "metric": "Ambient (non-MMF/GSE/Fed) repo cash-lending stock, order of magnitude",
+   "expected": "$300-400bn zone (task brief's stated prior)",
+   "date": "2019-09-13",
+   "found": "Independent bottom-up decomposition sums to ~$346.7bn (munis/LGIPs $144.1bn + corporates $11.0bn + other funds $106.6bn + sec-lending-attributable estimate $85.0bn, tier 1/1/1/3 respectively), landing inside the prior zone. A sensitivity sweep of the one tier-3 row across its full $50-125bn band keeps the total within $311.7-386.7bn — i.e. inside or very near the prior zone across nearly the whole plausible range.",
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm",
+    "https://fred.stlouisfed.org/series/SRPSABSNNCB",
+    "https://www.federalreserve.gov/publications/2019-november-financial-stability-report-funding.htm"
+   ]
+  },
+  {
+   "metric": "Non-bank, non-dealer cash lenders (MMFs, pension funds — proxy for this stub's population) failed to expand repo lending despite attractive (5-10%) rates in mid-September 2019",
+   "expected": "Qualitative confirmation of buy-side inertia, per the BIS/Fed/OFR post-mortem literature",
+   "date": "2019-09-17",
+   "found": "Confirmed directly by Federal Reserve Board FEDS Notes (2020-02-27): 'Many other institutional lenders such as MMFs and pension funds, which are not subject to these types of regulation, also appeared reluctant to increase their lending despite attractive rates in the mid-September episode.' Corroborated qualitatively (retrospective, lower confidence) by OFR's 2023 blog post on information frictions.",
+   "sources": [
+    "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
+    "https://www.financialresearch.gov/the-ofr-blog/2023/04/25/ofr-identifies-factors-that-may-have-contributed-to-the-2019-spike-in-repo-rates/"
+   ]
+  },
+  {
+   "metric": "Bank share of triparty repo lending, mid-Sept 2019 (context for how much weight falls on non-bank/ambient lenders)",
+   "expected": "Small minority share",
+   "date": "2019-09-17",
+   "found": "Fed Board FEDS Notes: banks accounted for 'approximately 5 percent of lending on average in the triparty market' as of mid-September 2019 — confirming that MMFs plus this stub's ambient population necessarily made up the large majority of triparty cash-lending capacity, which is precisely why their collective inertia is central to the 'why no fast inflow' puzzle.",
+   "sources": [
+    "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
+   ]
+  }
+ ],
+ "open_questions": [
+  "Exact share of USD securities-lending cash collateral reinvested SPECIFICALLY into repo (as opposed to agency/GSE debt, CP/CDs, time deposits, direct paper, or government MMF shares) circa 2019 was not recoverable this session at tier 1/2: both attempted PDF fetches of OFR's 'Reference Guide to U.S. Repo and Securities Lending Markets' (OFRwp-2015-17) and 'Anatomy of the Repo Rate Spikes in September 2019' (OFRwp-23-04) returned corrupted/binary text from the fetch tool rather than readable content. The seclending_reinvest_repo_attributable_estimate ledger row's 50-65% repo-share assumption is therefore tier-4 judgment, not a directly-sourced percentage. Recommend re-attempting with a PDF-to-text tool, or pulling OFR's Pilot Survey of Agent Securities Lending Activity (OFRwp-2016-08) / the FSB Global Securities Financing Data Collection, both of which likely contain the needed breakdown.",
+  "Whether the Z.1 'mutual funds,' 'state and local governments,' 'private pension funds,' and 'life insurance companies' RP-asset lines already INCLUDE any securities-lending cash-collateral reinvestment attributable to those same beneficial owners, or whether that cash is entirely booked elsewhere (e.g., on a custodian bank's own balance sheet) is not confirmed. If sec-lending cash IS already embedded in those sector lines, the seclending_reinvest_repo_attributable_estimate row and the other three rows may double-count some portion of the $346.7bn total; if it is NOT embedded, the total could be a modest under-count. This is the single biggest structural uncertainty in the decomposition and should be reconciled against how sibling bank/dealer nodes scoped their own sectors.",
+  "Municipal LGIP investment-policy specifics (e.g., whether the largest pools — TexPool, LAIF, STAR Ohio, PA INVEST, etc. — explicitly cap per-counterparty repo exposure or require board approval to add a counterparty) are asserted here as tier-4 general institutional-finance judgment, not confirmed against actual investment-policy-statement documents this session.",
+  "Precise 2019-vintage triparty repo unwind/cutoff times (as they stood after the mid-2010s tri-party infrastructure reforms) were not independently re-sourced this session; the intraday_clock uses general/approximate market-structure knowledge (tier 4) rather than a primary source confirming exact 2019 cutoff times.",
+  "The NY Fed's 'The Market Events of Mid-September 2019' (Afonso, Cipriani, Copeland, Kovner, La Spada, Martin — 2021 Economic Policy Review) was identified as a priority source but its PDF also failed to render through the fetch tool this session (returned raw binary/compressed stream data); it likely contains additional detail on cash-lender composition and was not incorporated beyond its title/existence.",
+  "Whether the Fed FSR's Table 4 '$3,902bn Repurchase Agreements, Q2 2019, +21.6% y/y' aggregate figure maps cleanly onto the sum of Z.1 L.207 sector RP-asset lines (as a cross-check on internal consistency between the two Fed data products) was not verified this session."
+ ],
+ "conflicts": [
+  "State & local governments' Z.1 RP-asset figure for the SAME quarter (Q2 2019) differs materially across two Z.1 release vintages read this session: $131.4bn (Sept-20-2019 release) vs. $145.1bn (Dec-12-2019 release), a ~10% ($13.7bn) gap. This may reflect a genuine benchmark/data revision between vintages, or a transcription artifact of automated HTML-table extraction (both reads were produced by the fetch tool's summarization rather than direct manual tabulation). The Dec-2019 vintage is used as this node's primary figure (closer to final, and it also covers the target Q3 2019 quarter), but the discrepancy is unresolved and should be spot-checked directly against the raw Z.1 HTML/CSV if precision matters downstream.",
+  "Nonfinancial corporate business RP-asset level for Q3 2019 differs modestly between two sourcing methods: $11.0bn (FRED CSV pull of series SRPSABSNNCB, machine-parsed) vs. $9.7bn (fetch-tool summarization of the same nominal Z.1 L.207 table). Treated as minor rounding/extraction noise; the FRED CSV figure is used as primary since it came from an unambiguous, directly machine-parsed series rather than an LLM-summarized table read.",
+  "The securities-lending-cash-collateral-reinvested-in-repo row ($85bn point estimate, $50-125bn band) is a derived, twice-removed estimate (a reasoned share-of-a-share applied to a tier-1 base), not a directly observed number — flagged tier 3 throughout and NOT to be read as equivalent in reliability to the three Z.1-sourced rows. If the orchestrator's own conservation-closing residual disagrees with this stub's $346.7bn total by materially more than the $311.7-386.7bn sensitivity band, the disagreement most likely traces to this row (or to the double-counting risk noted in open_questions) rather than to the three tier-1 rows.",
+  "This node's total ($346.7bn) sits within, rather than requiring adjustment against, the task brief's ~$300-400bn prior zone — no disagreement to log there specifically, but see the two conflicts above for the internal data-quality caveats behind that total."
+ ],
+ "sources_master": [
+  {
+   "title": "September stress in dollar repo markets: passing or structural?",
+   "url": "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
+   "publisher": "Bank for International Settlements (BIS Quarterly Review, Dec 2019; Avalos, Ehlers, Eren)",
+   "used_for": "Structural/bank-side context on reserve concentration among the four largest banks and LCR-driven preference for reserves over repo lending (retrospective, published Dec 2019); background for the elasticity-prior narrative, not a direct source on this stub's own non-bank lender population."
+  },
+  {
+   "title": "Financial Stability Report — 4. Funding risk (November 2019)",
+   "url": "https://www.federalreserve.gov/publications/2019-november-financial-stability-report-funding.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "used_for": "$649bn Q2-2019 cash-collateralized securities-lending outstanding figure (Table 4); $3,902bn Q2-2019 total repo market size context; general MMF/bank lending-reluctance discussion."
+  },
+  {
+   "title": "Nonfinancial Corporate Business; Security Repurchase Agreements; Asset, Level (SRPSABSNNCB)",
+   "url": "https://fred.stlouisfed.org/series/SRPSABSNNCB",
+   "publisher": "Federal Reserve Bank of St. Louis (FRED), sourced from Federal Reserve Board Z.1 Financial Accounts",
+   "used_for": "Quarterly nonfinancial-corporate direct repo-asset holdings, 2018-2019 (primary figure for the corporates_direct decomposition row)."
+  },
+  {
+   "title": "Financial Accounts of the United States (Z.1), Table L.207 — Federal Funds and Security Repurchase Agreements (Sept 20, 2019 release)",
+   "url": "https://www.federalreserve.gov/releases/z1/20190920/html/l207.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "used_for": "Q1/Q2 2019 sector-level RP-asset and RP-liability figures (earlier vintage; used for the state/local-government cross-vintage conflict check)."
+  },
+  {
+   "title": "Financial Accounts of the United States (Z.1), Table L.207 — Federal Funds and Security Repurchase Agreements (Dec 12, 2019 release)",
+   "url": "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "used_for": "Primary Q2/Q3 2019 sector-level RP-asset figures for state & local governments, mutual funds, nonfinancial corporates, life insurance, private pension funds, GSEs, rest of world, MMFs; RP-liability figures for dealers and monetary authority."
+  },
+  {
+   "title": "Reference Guide to U.S. Repo and Securities Lending Markets (OFR Working Paper 15-17)",
+   "url": "https://www.financialresearch.gov/working-papers/files/OFRwp-2015-17_Reference-Guide-to-U.S.-Repo-and-Securities-Lending-Markets.pdf",
+   "publisher": "Office of Financial Research",
+   "used_for": "General cash-lender taxonomy framing (MMFs, sec-lending cash-collateral reinvestment accounts, corporate treasuries, banks/securities firms/insurers as typical repo cash investors). PDF failed to render through the fetch tool this session (corrupted/binary extraction); relied on only via search-snippet-level description, not a direct full-text read — see open_questions."
+  },
+  {
+   "title": "Anatomy of the Repo Rate Spikes in September 2019 (OFR Working Paper 23-04)",
+   "url": "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf",
+   "publisher": "Office of Financial Research",
+   "used_for": "Attempted for detail on non-bank lender reluctance; PDF failed to render through the fetch tool this session (corrupted/binary extraction). Content used only via a search-engine snippet paraphrase (uncertainty about cash flows / reluctance to lend), not a direct full-text read."
+  },
+  {
+   "title": "OFR Identifies Factors That May Have Contributed to the 2019 Spike in Repo Rates",
+   "url": "https://www.financialresearch.gov/the-ofr-blog/2023/04/25/ofr-identifies-factors-that-may-have-contributed-to-the-2019-spike-in-repo-rates/",
+   "publisher": "Office of Financial Research (OFR Blog, 2023-04-25)",
+   "used_for": "Information-friction finding ('some participants didn't realize cash was scarce...'); retrospective (published 2023, ~3.5 years after the event)."
+  },
+  {
+   "title": "What Happened in Money Markets in September 2019?",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
+   "publisher": "Board of Governors of the Federal Reserve System (FEDS Notes, 2020-02-27)",
+   "used_for": "Primary documented finding that MMFs and pension funds were reluctant to expand repo lending despite attractive rates; 5% bank share of triparty lending figure. Retrospective (published ~5 months after the event) but the single strongest direct source for this node's core charter question."
+  },
+  {
+   "title": "Demystifying U.S. Repo and Securities Lending Markets",
+   "url": "https://www.financialresearch.gov/from-the-director/2015/09/09/demystifying-u-s-repo-and-securities-lending-markets/",
+   "publisher": "Office of Financial Research (From the Director, 2015-09-09)",
+   "used_for": "General taxonomy background on cash-collateral reinvestment into repo as a securities-lending program feature."
+  }
+ ]
+}

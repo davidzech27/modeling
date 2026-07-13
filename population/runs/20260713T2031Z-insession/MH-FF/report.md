@@ -1,0 +1,111 @@
+# MH-FF — Fed Funds Market Hub (EFFR / FHLB-to-FBO channel)
+
+Ledger fields: 25 | Dist: 2 | Edges: 2 | Open questions: 6 | Conflicts: 3
+
+## Charter
+
+# MH-FF: Fed Funds Market Hub -- Protocol Charter
+
+## What this market is
+
+The federal funds (fed funds) market is the market for **unsecured, overnight, U.S.-dollar loans of balances held at Federal Reserve Banks** between depository institutions and certain other eligible entities (chiefly Federal Home Loan Banks, which are not depository institutions but are permitted participants). Once the largest, most liquid short-term rate market in the world and the FOMC's primary policy-implementation venue, fed funds volume shrank by roughly 70% after the 2008 crisis (from ~$150-175bn/day pre-crisis to **$60-80bn/day** through the 2010s) as reserve abundance and the introduction of IOER changed bank cash-management incentives. Despite tiny size, the effective federal funds rate (EFFR) remains the rate the FOMC targets and the rate most other short-term benchmarks are calibrated against -- making this hub disproportionately policy-critical relative to its dollar volume.
+
+## Who participates (composition -- the key deliverable)
+
+**Lenders: Federal Home Loan Banks (FHLBs) dominate, >90% of daily lending volume.** FHLBs hold large liquidity portfolios (to meet regulatory minimums and to be ready to fund member-bank advances) but, unlike banks, **are not eligible to earn IOER** on balances at the Fed. This gives them a standing incentive to lend excess cash in the fed funds market at rates below IOER rather than let it sit idle. Other GSEs (Fannie Mae, Freddie Mac) were meaningful fed-funds lenders in the 2000s but had substantially exited by 2011-2012; today FHLBs plus a small residual of domestic/correspondent-bank lending make up the supply side.
+
+**Borrowers: U.S. branches and agencies of foreign banking organizations (FBO branches) dominate, roughly 65-95% of daily borrowing volume over 2015-2023** (with a 2019-specific estimate toward the lower end of that range, ~70%, given a rising domestic-bank share -- see below). FBO branches do not pay FDIC deposit-insurance assessments and have limited access to insured deposits, giving them (a) a lower effective marginal cost of funds than domestic banks and (b) a structural reliance on wholesale funding. This lets them borrow fed funds below IOER and redeposit at IOER, capturing a close-to-riskless spread -- the market's defining **IOER-arbitrage trade**: *FHLB lends below IOER -> FBO branch borrows and redeposits at the Fed at IOER -> FBO earns the spread; FHLB earns more than zero (its alternative) but less than IOER (which it cannot access).*
+
+**Domestic banks are the secondary borrower class**, with a share that Fed research flagged as **rising toward ~30% during 2017-2019** as reserves ran off under balance-sheet normalization -- itself cited after the fact as an early market-based signal that reserves were becoming \"less ample.\" Domestic-bank borrowing (~$25bn in mid-2019) reflects banks topping up reserve/settlement balances directly rather than exclusively via the IOER-arbitrage channel.
+
+**Trade structure:** trades are either (a) **brokered** -- a fed-funds broker matches buy/sell orders for a commission (historically about one-third of volume, though this figure is from an older NY Fed staff report and its 2019 currency is uncertain -- flagged as an open question), or (b) **direct/bilateral** -- counterparties find each other (often via standing correspondent, FHLB-member, or other relationship-lending arrangements) and negotiate size/rate themselves, representing the bulk of volume. Reporting for EFFR purposes comes from the **FR 2420 Report of Selected Money Market Rates**, filed daily by a concentrated panel: roughly 99 domestic depository institutions (large banks/thrifts, $18bn+ in assets, or $5-18bn if meeting unsecured-borrowing activity thresholds), 84 U.S. branches/agencies of foreign banks ($2.5bn+ in third-party assets), plus 82 International Banking Facilities reporting Eurodollar transactions separately (Part B) -- panel-size figures are current/recent-vintage and not confirmed as exact 2019 counts.
+
+## EFFR computation and publication (protocol)
+
+- **Source data:** FR 2420, individual overnight fed-funds transactions (same-day settle, next-business-day maturity only; term and \"open\" fed funds excluded).
+- **Calculation:** volume-weighted **median** (not average) of the reported rates -- order transactions low-to-high, cumulate volume, take the rate at the 50th percentile of dollar volume. Rounded to the nearest basis point. (Methodology since March 2, 2016; before that, EFFR was a broker-aggregated volume-weighted average.)
+- **Also published alongside the median:** the 1st, 25th, 75th, and 99th volume-weighted percentiles, plus total transaction volume. This percentile spread is the standard lens the post-mortem literature (BIS QR Dec 2019) uses to describe intraday disorder even when the headline median barely moves.
+- **Publication time:** ~9:00 a.m. ET on the business day following the trade date (i.e., the print for Monday's trading appears Tuesday morning; Tuesday 9/17's print appears Wednesday 9/18 morning).
+- **Revisions:** possible at ~2:30 p.m. ET the same publication day if a data error is found, but only if the correction would move the rate by more than 1bp.
+
+## The administered-rate corridor and target-range mechanics
+
+The FOMC sets a 25bp **target range** for the EFFR and uses two administered rates to keep it inside that range: **IOER** (interest on excess/required reserves, historically set some number of basis points *below the top* of the range, acting as a soft ceiling/gravity point) and the **ON RRP rate** (set below the bottom of the range, acting as a floor for a wider set of counterparties including money funds). As reserve supply tightened over 2018-2019, the EFFR drifted persistently toward the top of its range, and the Fed responded repeatedly with **technical adjustments** -- cuts to IOER *without* a matching change in the target range (or larger-than-range-change cuts) -- explicitly \"to foster trading in the federal funds market at rates well within the FOMC's target range.\"
+
+### IOER technical-adjustment history (reaction-function context)
+
+| Date (announced/effective) | Target range | IOER set to | Spread to top of range | Nature |
+|---|---|---|---|---|
+| 2018-06-13 / 06-14 | 1.75-2.00% | 1.95% | -5bp | Technical, alongside a 25bp hike (first such adjustment; EFFR had drifted to 5bp from the ceiling) |
+| 2018-12-19 / 12-20 | 2.25-2.50% | 2.40% | -10bp | Technical, alongside a 25bp hike (spread widened another 5bp) |
+| 2019-05-01 / 05-02 | 2.25-2.50% (unchanged) | 2.35% | -15bp | **Pure** technical adjustment -- no range change at all |
+| 2019-08-01 | 2.00-2.25% | 2.10% | -15bp | Tracks the 25bp policy cut 1-for-1; no incremental widening |
+| **2019-09-19** | **1.75-2.00%** | **1.80%** | **-20bp** | 25bp tracks the policy cut **+5bp incremental technical widening** (total IOER decline from 2.10% = 30bp) |
+
+*(Pre-June-2018 baseline: IOER was set equal to the top of the target range, i.e., 0bp spread.)*
+
+**Note on the task brief's phrasing:** the brief describes the Sept 2019 move as \"IOER cut to 1.80 ... with a 30bp technical component alongside the 25bp policy cut.\" Based on the FOMC's own Implementation Notes, the most defensible reading is: **total IOER decline = 30bp**, of which **25bp mechanically mirrors** the 25bp target-range cut and **5bp is the incremental/technical widening** of the IOER-to-ceiling spread (consistent with each prior technical adjustment being 5bp). A literal \"30bp technical component on top of a 25bp policy cut\" would imply a 55bp total move, which is not what the primary sources show. Logged in conflicts for the build team.
+
+## The September 17, 2019 EFFR ceiling breach -- mechanics (retrospective / post-mortem synthesis)
+
+*The following is documented after the fact (Fed FEDS note published Feb 2020; Chicago Fed Letter 423, 2019; BIS QR Dec 2019) and should be treated as retrospective analysis, not information available to agents acting in real time.*
+
+1. **Trigger (external to this hub):** corporate quarterly estimated-tax payments (due Monday 9/16) drained more than $100bn from bank and MMF deposit accounts over a few days, coinciding with ~$54bn of Treasury debt settlement -- draining reserves to **~$1.34 trillion, the lowest level since 2012**.
+2. **Repo spillover into fed funds (9/16 into 9/17):** Treasury/GC repo rates spiked (SOFR 2.43% on 9/16 -> above 5% intraday on 9/17) as dealers scrambled to finance larger bond inventories. Strains \"quickly spilled over to the fed funds market\" because FHLBs treat fed funds and repo as substitutable places to park cash.
+3. **FHLB supply pullback + reallocation:** FHLBs, uncertain about member banks' potential demand for advances amid the cash crunch, **defensively reduced/shortened their fed-funds lending** to preserve liquidity for their own members -- and separately shifted some marginal lending away from fed funds toward the now much-higher-yielding repo market. Both effects cut fed-funds supply at the same moment demand rose.
+4. **Demand-side amplification:** banks unable to source reserves via FHLB advances bid more aggressively for the shrinking pool of fed funds, including banks effectively borrowing fed funds to re-lend at the elevated repo rate (a repo-fed-funds arbitrage).
+5. **Result:** the EFFR volume-weighted median moved from 2.25% (9/16, already at the top of the 2.00-2.25% range) to **2.30% on 9/17 -- a breach of the ceiling** by 5bp. The headline move understates the disorder: per BIS, the **percentile spread of individual trades widened to roughly 200bp intraday** (vs. a typical <10bp spread), i.e., some trades printed far above 2.30% even though the median only moved 5bp.
+6. **Policy response:** NY Fed conducted its first overnight repo operation since the crisis on 9/17 (scheduled 9:30-9:45am ET, actually run 9:55-10:10am ET after a technical delay; $75bn offered against Treasury/agency/agency-MBS collateral at a 2.10% minimum bid rate, $53bn taken up), followed by a second $75bn operation the morning of 9/18, and then the FOMC's Sept 18 Implementation Note cutting the target range 25bp to 1.75-2.00% and IOER 30bp to 1.80% (effective 9/19) -- explicitly to reduce the risk of the EFFR piercing the ceiling again.
+
+This FHLB-pullback-plus-repo-arbitrage mechanism is the core reason a market this small (~$70bn/day) could move policy: FHLBs and FBO branches are concentrated, correlated actors, so a shared reaction to the same repo-rate signal can move the whole market's clearing rate discontinuously, unlike a market with many independent counterparties.
+
+
+## Outlook (as of t0)
+
+# MH-FF Outlook as of 2019-09-13 (Friday) -- ex-ante only
+
+*Strictly what would be knowable/expectable looking forward from the close of business Friday 9/13/2019, before the week's stress. No hindsight.*
+
+- **EFFR has been drifting toward the top of its 2.00-2.25% range** in recent weeks (consistent with the multi-year pattern of 2018-2019 that has already prompted three IOER technical adjustments -- June 2018, Dec 2018, May 2019). A close market watcher would recognize this drift as the same pattern that has previously preceded a technical adjustment, though none is confirmed.
+- **Known calendar risk for the coming week:** corporate quarterly estimated tax payments are due Monday, September 16 -- a standard, recurring mid-month drain on bank reserves/deposits as firms move cash to the Treasury's account. This is a well-understood seasonal pattern (mid-March, mid-June, mid-September, mid-December tax dates), not a novel risk.
+- **Also known:** mid-month Treasury coupon settlement is due around the same date, adding a second, coincident draw on private-sector cash as dealers and investors pay for newly settled Treasury issuance.
+- **FOMC meets September 17-18, 2019.** Fed funds futures markets are pricing a high probability of a 25bp cut to the target range (continuing the mid-cycle adjustment that began with the July 31 cut). A cut of this size, if delivered, would be expected to pass through to EFFR and IOER in the ordinary way; whether it comes with an additional technical adjustment is not yet known.
+- **Reserve levels are historically low** following balance-sheet normalization (running off since 2017, normalization formally ended August 2019) -- market commentary through the summer of 2019 has already flagged that reserves may be approaching, or have reached, the level at which money-market rate volatility increases (the 2018-2019 IOER-adjustment pattern is itself evidence of this). This is a known structural vulnerability, not a forecast of a specific disruption.
+- **No consensus expectation of a fed-funds ceiling breach or a repo-market dislocation of the kind that materializes 9/16-9/17** appears in the pre-event record; the tax-date/settlement coincidence is a recognized seasonal pressure point but historically has not produced a breach of this magnitude. This outlook should NOT be read as anticipating the 9/17 event -- it reflects only what was foreseeable ex ante.
+
+
+## Open questions
+
+- No source found gives a single-day (or even single-quarter, Sept-2019-specific) point estimate for the FHLB share of fed-funds lending; all figures are multi-year averages/ranges (2015-2023 for the >90% figure) that bracket but do not isolate September 2019.
+- No source found gives a single-day bilateral FHLB-to-FBO-branch dollar flow; the edge stock_value figures in this file are derived (marginal lender share x marginal borrower share x total volume) under an independence assumption, not directly observed. A true joint FHLB-FBO matrix (if it exists in FR 2420 microdata analyses) was not located in this pass.
+- The 'about one-third brokered' fed-funds trade-structure statistic comes from an NY Fed staff report (Bech & Klee, SR 549) of uncertain vintage relative to 2019; given further market consolidation post-2011, the true 2019 brokered share could be materially lower. Not re-verified against a 2019-dated source.
+- FR 2420 reporting-panel counts (99 domestic institutions / 84 FBO branches / 82 IBFs) were pulled from what appears to be current/recent-vintage FR 2420 instructions/FAQ documents; exact September-2019 panel counts (thresholds are reapplied annually against prior-year Call Report data) were not independently confirmed.
+- Exact EFFR prints for 2019-09-18 and 2019-09-19 were not independently confirmed by this node to a tier-1 source in this pass (the task's provided anchors of 2.25% and 1.90% were not contradicted, but also not directly corroborated) -- recommend the central daily EFFR-table pull be treated as the authoritative source for these two dates.
+- Copeland-Duffie-Yang ('Reserves Were Not So Ample After All') and the BIS QR Dec 2019 piece were reviewed only at search/summary depth (not deep-fetched) because both are predominantly repo-market-structure papers with limited direct fed-funds-market content; if MH-REPO's build has not already mined them for repo-side detail, a deeper pass may still be warranted there rather than here.
+
+## Conflicts
+
+- EFFR 2019-09-13: task-brief validation anchor states 2.25%. This node's independent research points to 2.14%, derived arithmetically from the Fed's own FEDS note ('September 16 ... 11 basis points above the Friday print' with 9/16 confirmed at 2.25%, implying 9/13 = 2.14%) and corroborated by a tertiary source (Wikipedia, explicit 2.14%). Recommend the central EFFR-table pull (NY Fed API) adjudicate; if it also shows 2.14% for 9/13, the task brief's anchor for that specific date should be corrected in downstream validation logic.
+- IOER 'technical component' sizing: the task brief describes the Sept 2019 move as carrying 'a 30bp technical component alongside the 25bp policy cut.' Based on the FOMC's July 31 and September 18, 2019 Implementation Notes, the total IOER decline (2.10% -> 1.80%) is 30bp, of which only 5bp is incremental/technical (consistent with the 5bp size of every prior technical adjustment in 2018-2019); the other 25bp simply mirrors the target-range cut. A literal reading of the brief's wording (30bp technical PLUS 25bp policy = 55bp) is not supported by the primary sources. This file adopts '30bp total IOER decline; 5bp technical, 25bp policy-tracking' and flags the brief's phrasing for build-team reconciliation.
+- FHLB lending share estimates vary meaningfully by source vintage: ~75-83% (2010-2012, Liberty Street 2013) vs. >90% (2015-2023 window, Liberty Street 2023) vs. ~97% (recent-period average, FEDS 2024 note). This node used 90% (the conservative floor of the >90% characterization spanning the 2019 date) rather than 97%, to avoid over-stating precision; downstream consumers should treat the true 2019 figure as uncertain within roughly a 85-97% band.
+
+## Sources
+
+- [Effective Federal Funds Rate](https://www.newyorkfed.org/markets/reference-rates/effr) — Federal Reserve Bank of New York (EFFR methodology (volume-weighted median, FR 2420), publication time (~9:00am ET))
+- [Additional Information about Reference Rates Administered by the New York Fed](https://www.newyorkfed.org/markets/reference-rates/additional-information-about-reference-rates) — Federal Reserve Bank of New York (Published percentiles (1st/25th/75th/99th + volume), revision window (~2:30pm ET, >1bp threshold), FR 2420 panel description)
+- [Technical Note Concerning the Methodology for the Effective Federal Funds Rate](https://www.newyorkfed.org/medialibrary/media/markets/EFFR-technical-note-070815.pdf) — Federal Reserve Bank of New York (March 2016 methodology change confirmation (broker-average -> FR2420 volume-weighted median))
+- [Who's Lending in the Fed Funds Market?](https://libertystreeteconomics.newyorkfed.org/2013/12/whos-lending-in-the-fed-funds-market/) — Liberty Street Economics (FRBNY) (FHLB lending share history 2006-2012, IOER-ineligibility rationale, GSE (Fannie/Freddie) exit from lending)
+- [Who's Borrowing and Lending in the Fed Funds Market Today?](https://libertystreeteconomics.newyorkfed.org/2023/10/whos-borrowing-and-lending-in-the-fed-funds-market-today/) — Liberty Street Economics (FRBNY) (2015-2023 lender/borrower composition ranges (FHLB >90% lending; FBO 65-95%, domestic banks 5-35% of borrowing), total market volume history ($60-80bn/day 2010s))
+- [What Happened in Money Markets in September 2019?](https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm) — Federal Reserve Board FEDS Notes (Anbil, Anderson, Senyuz) (Core post-mortem: FHLB pullback/reallocation mechanism, day-by-day EFFR/SOFR figures, reserve level ($1.34tn), repo operation take-up ($53bn of $75bn))
+- [The Recent Evolution of the Federal Funds Market and its Dynamics during Reductions of the Federal Reserve's Balance Sheet](https://www.federalreserve.gov/econres/notes/feds-notes/the-recent-evolution-of-the-federal-funds-market-and-its-dynamics-during-reductions-of-fr-balance-sheet-20240711.html) — Federal Reserve Board FEDS Notes (FHLB ~97% average lending share, domestic bank ~30% borrowing share during 2017-2019, 2019 EFFR breach description)
+- [Understanding Recent Fluctuations in Short-Term Interest Rates (Chicago Fed Letter No. 423)](https://www.chicagofed.org/publications/chicago-fed-letter/2019/423) — Federal Reserve Bank of Chicago (Tax-date/Treasury-settlement drain mechanism, EFFR values 9/16-9/17, IOER cut rationale)
+- [Implementation Note issued September 18, 2019](https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a1.htm) — Federal Reserve Board (IOER cut to 1.80% (eff. 9/19), target range to 1.75-2.00%, ON RRP to 1.70%, 'foster trading well within range' language)
+- [Implementation Note issued July 31, 2019](https://www.federalreserve.gov/newsevents/pressreleases/monetary20190731a1.htm) — Federal Reserve Board (IOER to 2.10% effective August 1, 2019; target range to 2.00-2.25%)
+- [Statement Regarding Repurchase Operation (September 17, 2019)](https://www.newyorkfed.org/markets/opolicy/operating_policy_190917) — Federal Reserve Bank of New York (First overnight repo operation details: $75bn offered, 2.10% minimum bid rate, collateral types, timing/delay)
+- [September stress in dollar repo markets: passing or structural?](https://www.bis.org/publ/qtrpdf/r_qt1912v.htm) — Bank for International Settlements, Quarterly Review December 2019 (Intraday percentile dispersion (~200bp) on 9/17 despite 5bp median move; retrospective structural framing)
+- [Reserves Were Not So Ample After All](https://www.nber.org/papers/w29090) — NBER Working Paper 29090 (Copeland, Duffie, Yang) (Background context only (primarily repo-market/intraday-payment-timing focus; limited direct fed-funds-market content))
+- [Trade Dynamics in the Market for Federal Funds (Staff Report 549)](https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr549.pdf) — Federal Reserve Bank of New York (Bech & Klee) (Brokered (~1/3) vs. direct/bilateral (~2/3) trade-structure split -- vintage uncertain relative to 2019)
+- [FR 2420 Report of Selected Money Market Rates](https://www.federalreserve.gov/apps/reportingforms/Report/Index/FR_2420) — Federal Reserve Board (Reporting panel composition/thresholds (domestic institutions, FBO branches, IBFs))
+- [September 2019 events in the U.S. repo market](https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market) — Wikipedia (Cross-check only (tier 3/4): corroborated the 2.14% EFFR figure for 9/13 and intraday timeline of the two repo operations)
+- [Fed's Technical Adjustment to IOER is a Sign of Things to Come](https://www.nisa.com/perspectives/feds-technical-adjustment-to-ioer-is-a-sign-of-things-to-come/) — NISA Investment Advisors (June 2018 / December 2018 / May 2019 IOER technical-adjustment dates and levels)
+- [Interest Rate on Excess Reserves (IOER Rate) (DISCONTINUED)](https://fred.stlouisfed.org/series/IOER) — FRED, Federal Reserve Bank of St. Louis (Cross-reference for IOER level series (not independently queried for exact daily values in this pass))

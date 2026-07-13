@@ -1,0 +1,800 @@
+{
+  "schema_version": "sept2019-v1",
+  "node_id": "N21",
+  "node_name": "Relative-value / basis hedge funds",
+  "asof_target": "2019-09-13",
+  "ledger": [
+    {
+      "field": "tff_report_schedule",
+      "value": "CFTC Traders in Financial Futures (TFF) reports reflect positions as of Tuesday and are released the following Friday at 3:30pm ET.",
+      "units": "text",
+      "asof": "2019-09-13",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm"
+      ],
+      "notes": "Confirms the 2019-09-10 (Tue) report was released 2019-09-13 (Fri) -- i.e. the freshest TFF print actually available at t0 close of business. The 2019-09-17 (Tue) report (mid-stress-week positions) was released 2019-09-20 (Fri), i.e. AFTER t0; used here only as a during-window comparison point, not as t0 initial state."
+    },
+    {
+      "field": "leveraged_funds_net_short_notional_total_2019-09-10",
+      "value": 525.7,
+      "units": "USD_bn",
+      "asof": "2019-09-10",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm",
+        "https://www.cftc.gov/files/dea/history/fut_fin_txt_2019.zip",
+        "https://www.cftc.gov/files/dea/history/com_fin_txt_2019.zip"
+      ],
+      "notes": "PRIMARY / asof_target state. CFTC TFF Futures-Only report, 2019-09-10 (nearest report <= t0=2019-09-13; released ON 2019-09-13). Own computation, contracts x face value, summed across TU+FV+TY+US+UB+TN: TU 1,237,385 ct x $200,000 = $247.477bn; FV 1,112,673 ct x $100,000 = $111.267bn; TY 893,603 ct x $100,000 = $89.360bn; US 127,264 ct x $100,000 = $12.726bn; UB 619,353 ct x $100,000 = $61.935bn; TN 29,497 ct x $100,000 = $2.950bn. Sum = $525.716bn (rounded 525.7). Net-short-contracts = Lev_Money_Positions_Short_All minus Lev_Money_Positions_Long_All per contract line (inter-month Spread_All positions excluded as directionally neutral). See dist[] for full per-contract table."
+    },
+    {
+      "field": "leveraged_funds_net_short_notional_total_2019-09-17",
+      "value": 497.3,
+      "units": "USD_bn",
+      "asof": "2019-09-17",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm",
+        "https://www.cftc.gov/files/dea/history/fut_fin_txt_2019.zip",
+        "https://www.cftc.gov/files/dea/history/com_fin_txt_2019.zip"
+      ],
+      "notes": "SECONDARY / mid-stress-week comparison point (report released 2019-09-20, after t0). Same methodology: TU 1,196,791 ct x $200,000=$239.358bn; FV 1,155,011 ct x $100,000=$115.501bn; TY 658,963 ct x $100,000=$65.896bn; US 128,142 ct x $100,000=$12.814bn; UB 618,875 ct x $100,000=$61.888bn; TN 18,801 ct x $100,000=$1.880bn. Sum=$497.337bn (rounded 497.3). This is -5.4% vs the 9/10 print; plausible drivers (not disambiguated in this pass): (a) genuine reduction/de-grossing during the stress week, (b) routine week-to-week noise, or (c) partial roll from the expiring September 2019 UST futures contract into December 2019 (Treasury futures expire quarterly; the Sep19 contract's last trading/delivery window falls in this general period) -- see open_questions."
+    },
+    {
+      "field": "leveraged_funds_net_short_notional_combined_report_2019-09-10",
+      "value": 525.15,
+      "units": "USD_bn",
+      "asof": "2019-09-10",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm",
+        "https://www.cftc.gov/files/dea/history/fut_fin_txt_2019.zip",
+        "https://www.cftc.gov/files/dea/history/com_fin_txt_2019.zip"
+      ],
+      "notes": "Cross-check using the TFF Futures-and-Options-COMBINED report (options positions converted to futures-equivalents by CFTC) for the same date. Within 0.1% of the Futures-Only figure ($525.7bn) -- options positions are immaterial for leveraged funds in these six contracts as of this date."
+    },
+    {
+      "field": "leveraged_funds_net_short_notional_combined_report_2019-09-17",
+      "value": 507.9,
+      "units": "USD_bn",
+      "asof": "2019-09-17",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm",
+        "https://www.cftc.gov/files/dea/history/fut_fin_txt_2019.zip",
+        "https://www.cftc.gov/files/dea/history/com_fin_txt_2019.zip"
+      ],
+      "notes": "Cross-check using the Combined report for 9/17: $507.93bn vs $497.34bn Futures-Only (+2.1%), driven mainly by TY (763,036 combined net-short-equivalent contracts vs 658,963 futures-only) -- leveraged funds held a modest net-short TY options position that grew slightly during the stress week. Immaterial to the aggregate conclusion."
+    },
+    {
+      "field": "ofr_cited_2019_peak_leveraged_fund_futures_short",
+      "value": 800,
+      "units": "USD_bn",
+      "asof": "2019",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf"
+      ],
+      "notes": "OFR Brief 20-01 (July 2020), Figure 7 'Hedge Fund Treasury Futures Short Positions': 'At the peak of these short positions in 2019, the total face value outstanding for hedge funds was more than $800 billion.' This is a PEAK reached SOMEWHERE in 2019 (chart spans 2008-2020; text implies late 2019, consistent with the position still growing through the second half of the year per Barth-Kahn's $553bn 2017->2019 repo-borrowing growth figure below), not a Sept-13-specific figure. Reconciles the gap with this node's own $497-526bn Sept-2019 computation -- see conflicts."
+    },
+    {
+      "field": "fed_feds_note_mid2019_peak_hedge_fund_net_repo",
+      "value": 598,
+      "units": "USD_bn",
+      "asof": "2019-06-30",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/quantifying-treasury-cash-futures-basis-trades-20240308.html"
+      ],
+      "notes": "Fed FEDS Note (Mar 2024, Baker/Haynes/et al.): 'between early 2018 and mid-2019, hedge funds' net repo grew to a peak of $598 billion.' This is the repo-financing (cash) side, dated 'mid-2019' (approx date used here: 2019-06-30, imprecise). Same methodology confirmation as this node's own approach: the note states notional is 'calculated as the number of positions multiplied by the size of the futures contract,' i.e. it validates the contracts x face-value arithmetic used throughout this file. The note also cautions that leveraged funds may short futures for reasons OTHER than the basis trade, so gross futures-short notional can overstate true basis-trade size."
+    },
+    {
+      "field": "sr1140_2020_2024_sample_mean_hedge_fund_futures_short",
+      "value": 474.41,
+      "units": "USD_bn",
+      "asof": "2020-01-01_to_2024-06-30",
+      "tier": 3,
+      "retrospective": true,
+      "sources": [
+        "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1140.pdf"
+      ],
+      "notes": "NY Fed Staff Report 1140 ('Repo Intermediation and Central Clearing: An Analysis of Sponsored Repo'), summary-statistics table: 'Hedge funds short position in futures' mean=474.41, median=394.98, std-dev=252.8 ($bn), over the paper's Jan-2020-to-Jun-2024 regression sample (their OFR centrally-cleared-repo data begins Oct 2019, so no Sept-2019 point is in their sample). Provided as an out-of-window order-of-magnitude cross-check only: this node's own $497-526bn Sept-2019 figures sit almost exactly at this later multi-year sample mean, i.e. plausible as an early point on a still-rising trajectory."
+    },
+    {
+      "field": "hedge_fund_treasury_exposure_growth_2017_2019",
+      "value": 960,
+      "units": "USD_bn",
+      "asof": "2017-12-31_to_2019-12-31",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3817544",
+        "https://www.federalreserve.gov/econres/notes/feds-notes/quantifying-treasury-cash-futures-basis-trades-20240308.html"
+      ],
+      "notes": "Barth & Kahn, 'Hedge funds and the Treasury cash-futures basis trade' (J. Monetary Econ., 2025 / SSRN 3817544): 'From the end of 2017 to the end of 2019, hedge fund Treasury exposures increased by $960 billion.' Level-of-growth figure over the exact window bracketing Sept 2019 -- confirms the position was on a strong upward trajectory through 2019, consistent with Sept-13 sitting below the later-2019 peak (~$800bn cited by OFR)."
+    },
+    {
+      "field": "hedge_fund_repo_borrowing_growth_2017_2019",
+      "value": 553,
+      "units": "USD_bn",
+      "asof": "2017-12-31_to_2019-12-31",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3817544"
+      ],
+      "notes": "Same Barth-Kahn paper: '...repo borrowing increased by $553 billion, much of which is directly associated with the basis trade,' end-2017 to end-2019. Cash-financing-side analogue to the futures-short-notional growth above."
+    },
+    {
+      "field": "basis_trade_share_of_hedge_fund_treasury_positions_pct",
+      "value": 60,
+      "units": "percent",
+      "asof": "multi_year_avg",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3817544"
+      ],
+      "notes": "Barth-Kahn: basis traders 'consistently accounting for more than 60% of all hedge fund Treasury positions.' Multi-year characterization (paper's full sample), used here as charter-calibration color, not a Sept-2019 point estimate."
+    },
+    {
+      "field": "basis_trade_share_of_hedge_fund_repo_pct",
+      "value": 70,
+      "units": "percent",
+      "asof": "multi_year_avg",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3817544"
+      ],
+      "notes": "Barth-Kahn: basis traders account for 'more than ... 70% of all hedge fund repo.' Same multi-year-sample caveat as above."
+    },
+    {
+      "field": "ficc_sponsored_repo_total_outstanding_est_sept2019",
+      "value": 142.5,
+      "units": "USD_bn",
+      "asof": "2019-09-13",
+      "tier": 3,
+      "retrospective": false,
+      "sources": [
+        "https://www.jpmorgan.com/insights/markets/fixed-income/sponsored-repo"
+      ],
+      "notes": "TRIANGULATED, not a directly observed Sept-2019 point figure. Midpoint of the task/literature validation-anchor range ($100-185bn). Cross-checks: (1) JPMorgan 'primer on sponsored repo' cites MMFs holding $138bn of sponsored repo as of Dec-2018 (the cash-LENDING side; under FICC's matched-book structure this is a same-order-of-magnitude proxy for total sponsored-repo scale shortly before Sept 2019, since sponsored lending funds sponsored borrowing 1-for-1 through FICC's netting); (2) OFR's own centrally-cleared-repo microdata collection did not begin until October 2019 (NY Fed SR 1140), so no primary Sept-2019 daily print exists in the retrospective literature reviewed; (3) NY Fed SR1140's Jan-2020-Jun-2024 sample shows sponsored-borrowing-for-funding averaging $166.6bn/day over that LATER, much-larger-scale period, making the $100-185bn range plausible-to-generous for Sept 2019 specifically (the program was still young: FICC's sponsor-eligibility expansion was only April 2019)."
+    },
+    {
+      "field": "ficc_sponsored_repo_hf_share_of_borrowing_pct",
+      "value": 65,
+      "units": "percent",
+      "asof": "2019-11_proxy",
+      "tier": 4,
+      "retrospective": true,
+      "sources": [
+        "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf"
+      ],
+      "notes": "JUDGMENT. OFR Brief 20-01 Figure 8 ('DVP Sponsored Reverse Repo by Participant Type', Nov 2019-May 2020, i.e. begins just after t0): caption states 'Hedge funds make up the majority of sponsored DVP borrowing.' No numeric share given. 65% is this node's point interpretation of 'majority' (a conservative reading; other hedge-fund-dominant characterizations in later literature, e.g. Liberty Street 2025 and SR1140, describe hedge funds as increasingly dominant sponsored-repo counterparties over time, so 65% is plausibly a floor rather than a ceiling for late 2019). Flagged as an open question -- no numeric Sept/Nov-2019 split was found."
+    },
+    {
+      "field": "hedge_fund_sponsored_borrowing_est_2019-09",
+      "value": 92.6,
+      "units": "USD_bn",
+      "asof": "2019-09-13",
+      "tier": 4,
+      "retrospective": false,
+      "sources": [
+        "https://www.jpmorgan.com/insights/markets/fixed-income/sponsored-repo",
+        "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf"
+      ],
+      "notes": "DERIVED: ficc_sponsored_repo_total_outstanding_est_sept2019 ($142.5bn) x ficc_sponsored_repo_hf_share_of_borrowing_pct (65%) = $92.6bn. Compounds a tier-3 base estimate with a tier-4 share judgment -> treat as tier 4 overall."
+    },
+    {
+      "field": "bilateral_uncleared_repo_residual_own_computation",
+      "value": 433.1,
+      "units": "USD_bn",
+      "asof": "2019-09-10",
+      "tier": 3,
+      "retrospective": false,
+      "sources": [
+        "https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm",
+        "https://www.cftc.gov/files/dea/history/fut_fin_txt_2019.zip",
+        "https://www.cftc.gov/files/dea/history/com_fin_txt_2019.zip",
+        "https://www.jpmorgan.com/insights/markets/fixed-income/sponsored-repo"
+      ],
+      "notes": "RESIDUAL, arithmetic shown: total basis-trade cash-financing need (proxy = this node's own computed net-short futures notional, 9/10/2019 = $525.7bn) MINUS hedge_fund_sponsored_borrowing_est ($92.6bn) = $433.1bn financed via uncleared bilateral repo (prime-broker / dealer relationship lines). Sensitivity: using the 9/17 futures print ($497.3bn) instead gives $404.7bn; using the sponsored range's low end ($100bn x 65%=$65bn) gives $460.7bn; using the high end ($185bn x 65%=$120.3bn) gives $405.4bn. Central-estimate band: roughly $400-460bn."
+    },
+    {
+      "field": "bilateral_uncleared_repo_residual_using_literature_range",
+      "value": 607.4,
+      "units": "USD_bn",
+      "asof": "2019-09-13",
+      "tier": 3,
+      "retrospective": false,
+      "sources": [
+        "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf"
+      ],
+      "notes": "Same residual arithmetic but substituting the task/literature $600-800bn zone (midpoint $700bn) for the financing need instead of this node's own $525.7bn CFTC computation: $700bn - $92.6bn sponsored = $607.4bn. Shown for comparison per the task's request to 'keep YOUR computed numbers; log disagreements' -- this node's primary/recommended figure is the $433.1bn computation above, which uses directly-observed Sept-2019 CFTC data rather than an unweighted literature range that may reflect a later-2019/2020 peak."
+    },
+    {
+      "field": "typical_haircut_bilateral_ust_gc_pct_2020_vintage",
+      "value": 2.0,
+      "units": "percent",
+      "asof": "2020-07-01",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf"
+      ],
+      "notes": "OFR Brief 20-01: 'Treasuries typically have haircuts of around 2 percent' in bilateral/tri-party repo (contemporaneous-with-2019-2020 characterization). Implies max leverage = 1/0.02 = 50x (shown as its own field below)."
+    },
+    {
+      "field": "nccbr_pilot_zero_haircut_share_pct",
+      "value": 74,
+      "units": "percent",
+      "asof": "2022-06-01",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://finadium.com/ofr-repo-data-project-finds-over-70-of-non-cleared-bilateral-transactions-with-0-haircut/",
+        "https://www.financialresearch.gov/the-ofr-blog/2025/08/12/are-zero-haircut-repos-as-common-as-advertised/",
+        "https://www.financialresearch.gov/the-ofr-blog/2023/05/12/why-is-so-much-repo-not-centrally-cleared/"
+      ],
+      "notes": "RETROSPECTIVE, explicitly flagged per task instructions ('zero/near-zero on bilateral UST GC per later OFR pilot'). OFR's Non-Centrally-Cleared Bilateral Repo (NCCBR) pilot (9 dealers, 3 reporting dates in June 2022 -- three years AFTER this node's window): 74% of Treasury-collateral NCCBR volume trades at a ZERO haircut, vs. a steady ~2% median haircut in non-centrally-cleared TRI-PARTY repo over the same decade. OFR attributes much of the zero-haircut share to 'netted packages' (repo + reverse-repo against different collateral, same counterparty/end-date, netted for balance-sheet purposes) rather than literal uncollateralized lending. This node cannot confirm whether the 2022 pilot's near-zero findings already applied in Sept 2019 (no pilot data exists for that date) -- carried as a plausible but unverified extension backward, consistent with the ~2%-haircut / 50x-leverage characterization from the contemporaneous-vintage OFR 2020 brief being treated as a conservative (lower-leverage) bound."
+    },
+    {
+      "field": "implied_max_leverage_at_2pct_haircut",
+      "value": 50,
+      "units": "count",
+      "asof": "2019-09-13",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf"
+      ],
+      "notes": "ARITHMETIC: max leverage = 1 / haircut = 1 / 0.02 = 50x. Matches OFR Brief 20-01's own statement: 'traders could in principle achieve 50-to-1 leverage;' the brief separately notes banks' post-crisis capital rules imply an analogous ~20x cap (5% capital-to-asset ratio), and frames hedge-fund migration into the basis trade partly as regulatory arbitrage versus bank balance-sheet constraints."
+    },
+    {
+      "field": "implied_leverage_realistic_range_low",
+      "value": 20,
+      "units": "count",
+      "asof": "2019-09-13",
+      "tier": 4,
+      "retrospective": false,
+      "sources": [
+        "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf"
+      ],
+      "notes": "Task-anchor / literature-consistent lower bound on realized (not theoretical-max) leverage for basis-trade funds; below the 50x theoretical haircut-implied ceiling, reflecting internal risk limits, prime-broker margining above bare repo haircuts, and variation-margin buffers on the futures leg. Not independently re-derived in this pass; carried as the task's own anchor."
+    },
+    {
+      "field": "implied_leverage_realistic_range_high",
+      "value": 50,
+      "units": "count",
+      "asof": "2019-09-13",
+      "tier": 4,
+      "retrospective": false,
+      "sources": [
+        "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf"
+      ],
+      "notes": "Upper bound coincides with the haircut-implied theoretical maximum (50x at 2% haircut); see implied_max_leverage_at_2pct_haircut."
+    },
+    {
+      "field": "cme_im_hike_timing_pre_window",
+      "value": "early August 2019",
+      "units": "text",
+      "asof": "2019-08-05",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.bis.org/publ/qtrpdf/r_qt2309w.htm"
+      ],
+      "notes": "BIS working paper on Treasury-futures margin leverage/vulnerabilities: 'the two episodes were preceded by significant hikes in IMs,' with one specifically dated to 'the jump in the price of US Treasury futures on the day of the IM rise, in early August 2019' (i.e. roughly 5-6 weeks before t0). No specific dollar figure given for the hike size. Relevant charter context: margin was already somewhat tightened heading into the Sept-2019 window, though this is contemporaneously knowable (pre-t0) information, not retrospective."
+    },
+    {
+      "field": "cme_im_reflects_one_day_risk_period",
+      "value": "CME Treasury futures initial margins are explicitly sized to a one-day period of risk (vs. multi-day for many other product classes), an operational efficiency the exchange markets alongside off-balance-sheet treatment and netting.",
+      "units": "text",
+      "asof": "2019-09-13",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.cmegroup.com/content/dam/cmegroup/education/files/understanding-treasury-futures.pdf"
+      ],
+      "notes": "CME Group educational document ('Understanding Treasury Futures'): Treasury futures offer 'initial margins that reflect one-day period of risk.' Directly relevant to this node's charter: because IM only has to cover ONE day of price risk, a fund's overnight repo-roll decision (this node's core behavior) is the binding daily constraint, not the futures margin per se -- reinforcing why funds roll repo rather than unwind even through a one-day funding spike."
+    },
+    {
+      "field": "cme_im_reference_TU_usd_per_contract_2024vintage",
+      "value": 1150,
+      "units": "USD",
+      "asof": "2024-04-01",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.federalreserve.gov/econres/feds/files/2024039pap.pdf"
+      ],
+      "notes": "WRONG VINTAGE (reference only, NOT a Sept-2019 figure). Fed working paper 'Reaching for Duration and Leverage in the Treasury Market' (2024-039), footnote 7: 2-year T-note futures initial margin was $1,150/contract 'as of April 1st, 2024.' No Sept-2019 CME margin figure could be located via CME's own site (margin/historical-margin pages, the PBRequirementsDatafiles.pdf datafile, and the CME educational PDF were all fetched/attempted; none yielded a 2019-dated $ figure -- see open_questions). Provided only as an order-of-magnitude anchor for the estimated_total_cme_margin_posted edge below; 2019 margins were plausibly lower given a calmer multi-year rate-vol regime pre-dating 2022-23's hiking cycle, partially offset by the confirmed early-Aug-2019 hike."
+    },
+    {
+      "field": "cme_im_reference_FV_usd_per_contract_2024vintage",
+      "value": 1400,
+      "units": "USD",
+      "asof": "2024-04-01",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.federalreserve.gov/econres/feds/files/2024039pap.pdf"
+      ],
+      "notes": "Same source/caveats as the TU reference line: 5-year T-note futures IM = $1,400/contract as of 2024-04-01."
+    },
+    {
+      "field": "cme_im_reference_TY_usd_per_contract_2024vintage",
+      "value": 2125,
+      "units": "USD",
+      "asof": "2024-04-01",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.federalreserve.gov/econres/feds/files/2024039pap.pdf"
+      ],
+      "notes": "Same source/caveats: 10-year T-note futures IM = $2,125/contract as of 2024-04-01. US/UB/TN 2019 margins were NOT found in sourced form anywhere in this session; the estimate below extrapolates US/UB to roughly 2x the TY per-contract rate (longer duration -> larger 1-day price risk per $100k face) and TN to roughly the TY rate -- this extrapolation is UNSOURCED judgment, flagged tier 4."
+    },
+    {
+      "field": "estimated_total_cme_margin_posted_2019-09-10",
+      "value": 8.12,
+      "units": "USD_bn",
+      "asof": "2019-09-10",
+      "tier": 4,
+      "retrospective": false,
+      "sources": [
+        "https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm",
+        "https://www.cftc.gov/files/dea/history/fut_fin_txt_2019.zip",
+        "https://www.cftc.gov/files/dea/history/com_fin_txt_2019.zip",
+        "https://www.federalreserve.gov/econres/feds/files/2024039pap.pdf"
+      ],
+      "notes": "ESTIMATE, full arithmetic shown (multi-layer caveats -- see notes): using 9/10/2019 net-short CONTRACT counts (a simplification; margin is technically posted on GROSS position per account, not the category's net) and the 2024-vintage per-contract $ figures above (TU $1,150, FV $1,400, TY $2,125 sourced; US/UB $4,250 and TN $2,125 UNSOURCED extrapolation): TU 1,237,385 x $1,150=$1.423bn; FV 1,112,673 x $1,400=$1.558bn; TY 893,603 x $2,125=$1.899bn; US 127,264 x $4,250=$0.541bn; UB 619,353 x $4,250=$2.632bn; TN 29,497 x $2,125=$0.063bn. Sum=$8.12bn. Cross-check: $8.12bn / $525.7bn total face notional = 1.54% blended margin-to-notional ratio, a plausible order of magnitude for SPAN-style Treasury futures IM. TREAT AS A ROUGH TIER-4 ESTIMATE ONLY -- primary Sept-2019 CME margin data could not be located this session (see open_questions)."
+    }
+  ],
+  "dist": [
+    {
+      "dimension": "futures_contract_net_short_2019-09-10",
+      "partitions": [
+        {
+          "name": "TU",
+          "value": 247.477,
+          "units": "USD_bn_net_short_notional",
+          "notes": "Lev_Money long=795,425 contracts, short=2,032,810 contracts (CFTC TFF Futures-Only); net short=1,237,385 contracts x $200,000 face/contract = $247.477bn."
+        },
+        {
+          "name": "FV",
+          "value": 111.267,
+          "units": "USD_bn_net_short_notional",
+          "notes": "Lev_Money long=474,841 contracts, short=1,587,514 contracts (CFTC TFF Futures-Only); net short=1,112,673 contracts x $100,000 face/contract = $111.267bn."
+        },
+        {
+          "name": "TY",
+          "value": 89.36,
+          "units": "USD_bn_net_short_notional",
+          "notes": "Lev_Money long=327,109 contracts, short=1,220,712 contracts (CFTC TFF Futures-Only); net short=893,603 contracts x $100,000 face/contract = $89.36bn."
+        },
+        {
+          "name": "US",
+          "value": 12.726,
+          "units": "USD_bn_net_short_notional",
+          "notes": "Lev_Money long=69,089 contracts, short=196,353 contracts (CFTC TFF Futures-Only); net short=127,264 contracts x $100,000 face/contract = $12.726bn."
+        },
+        {
+          "name": "UB",
+          "value": 61.935,
+          "units": "USD_bn_net_short_notional",
+          "notes": "Lev_Money long=28,270 contracts, short=647,623 contracts (CFTC TFF Futures-Only); net short=619,353 contracts x $100,000 face/contract = $61.935bn."
+        },
+        {
+          "name": "TN",
+          "value": 2.95,
+          "units": "USD_bn_net_short_notional",
+          "notes": "Lev_Money long=125,427 contracts, short=154,924 contracts (CFTC TFF Futures-Only); net short=29,497 contracts x $100,000 face/contract = $2.95bn."
+        }
+      ],
+      "tier": 1,
+      "sources": [
+        "https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm",
+        "https://www.cftc.gov/files/dea/history/fut_fin_txt_2019.zip",
+        "https://www.cftc.gov/files/dea/history/com_fin_txt_2019.zip"
+      ],
+      "asof": "2019-09-10",
+      "notes": "PRIMARY t0 state (nearest TFF report <= 2019-09-13; released 2019-09-13). Sum of partitions = $525.7bn. Source file: CFTC historical compressed 'Financial Futures' (Futures-Only) text archive for 2019, market lines '2-YEAR/5-YEAR/10-YEAR U.S. TREASURY NOTES', 'U.S. TREASURY BONDS', 'ULTRA U.S. TREASURY BONDS', 'ULTRA 10-YEAR U.S. T-NOTES' - all CHICAGO BOARD OF TRADE (CBT, part of CME Group)."
+    },
+    {
+      "dimension": "futures_contract_net_short_2019-09-17",
+      "partitions": [
+        {
+          "name": "TU",
+          "value": 239.358,
+          "units": "USD_bn_net_short_notional",
+          "notes": "Lev_Money long=864,448 contracts, short=2,061,239 contracts (CFTC TFF Futures-Only); net short=1,196,791 contracts x $200,000 face/contract = $239.358bn."
+        },
+        {
+          "name": "FV",
+          "value": 115.501,
+          "units": "USD_bn_net_short_notional",
+          "notes": "Lev_Money long=442,736 contracts, short=1,597,747 contracts (CFTC TFF Futures-Only); net short=1,155,011 contracts x $100,000 face/contract = $115.501bn."
+        },
+        {
+          "name": "TY",
+          "value": 65.896,
+          "units": "USD_bn_net_short_notional",
+          "notes": "Lev_Money long=440,194 contracts, short=1,099,157 contracts (CFTC TFF Futures-Only); net short=658,963 contracts x $100,000 face/contract = $65.896bn."
+        },
+        {
+          "name": "US",
+          "value": 12.814,
+          "units": "USD_bn_net_short_notional",
+          "notes": "Lev_Money long=71,805 contracts, short=199,947 contracts (CFTC TFF Futures-Only); net short=128,142 contracts x $100,000 face/contract = $12.814bn."
+        },
+        {
+          "name": "UB",
+          "value": 61.888,
+          "units": "USD_bn_net_short_notional",
+          "notes": "Lev_Money long=33,337 contracts, short=652,212 contracts (CFTC TFF Futures-Only); net short=618,875 contracts x $100,000 face/contract = $61.888bn."
+        },
+        {
+          "name": "TN",
+          "value": 1.88,
+          "units": "USD_bn_net_short_notional",
+          "notes": "Lev_Money long=131,608 contracts, short=150,409 contracts (CFTC TFF Futures-Only); net short=18,801 contracts x $100,000 face/contract = $1.88bn."
+        }
+      ],
+      "tier": 1,
+      "sources": [
+        "https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm",
+        "https://www.cftc.gov/files/dea/history/fut_fin_txt_2019.zip",
+        "https://www.cftc.gov/files/dea/history/com_fin_txt_2019.zip"
+      ],
+      "asof": "2019-09-17",
+      "notes": "SECONDARY, mid-stress-week comparison (report released 2019-09-20, after t0 -- do not use as the initial-state value). Sum of partitions = $497.3bn, -5.4% vs 9/10."
+    },
+    {
+      "dimension": "cash_financing_decomposition_2019-09-10",
+      "partitions": [
+        {
+          "name": "sponsored_repo_hedge_fund_share",
+          "value": 92.6,
+          "units": "USD_bn",
+          "notes": "Sponsored total ($142.5bn, midpoint of $100-185bn task/literature anchor, tier 3) x hedge-fund share of sponsored borrowing (65%, tier-4 judgment on OFR's 'majority' qualitative language) = $92.6bn."
+        },
+        {
+          "name": "uncleared_bilateral_repo_residual",
+          "value": 433.1,
+          "units": "USD_bn",
+          "notes": "RESIDUAL: total financing need (this node's own computed net-short futures notional, 9/10/2019 = $525.7bn) minus sponsored HF share ($92.6bn) = $433.1bn. Sensitivity band given data uncertainty: roughly $400-460bn (see ledger notes for the low/high variants)."
+        }
+      ],
+      "tier": 3,
+      "sources": [
+        "https://www.cftc.gov/files/dea/history/fut_fin_txt_2019.zip",
+        "https://www.jpmorgan.com/insights/markets/fixed-income/sponsored-repo",
+        "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf"
+      ],
+      "notes": "Two-way split of the total basis-trade financing need between (a) FICC-sponsored repo (cleared, growing but access-limited in 2019) and (b) uncleared bilateral repo with prime-broker/dealer relationship counterparties (still the dominant channel in 2019). Residual math shown explicitly per task instructions."
+    }
+  ],
+  "edges": [
+    {
+      "edge_family": "E26",
+      "segment": "UST_futures_short_leg_aggregate",
+      "from_class": "N21_basis_hedge_funds",
+      "to_class": "CME_UST_futures_market_CBOT",
+      "stock_value": 525.7,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": "term"
+      },
+      "asof": "2019-09-10",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm",
+        "https://www.cftc.gov/files/dea/history/fut_fin_txt_2019.zip",
+        "https://www.cftc.gov/files/dea/history/com_fin_txt_2019.zip"
+      ],
+      "notes": "Aggregate net-short notional across TU/FV/TY/US/UB/TN (see dist[] for per-contract breakdown and arithmetic). 'tenor: term' reflects that UST futures expire quarterly (Mar/Jun/Sep/Dec); the Sept-2019 contract's roll into Dec-2019 falls within/just after this module's window (exact 2019 roll calendar not verified this pass -- see open_questions). No repo-style rate/haircut terms apply to a futures position; variation/initial margin mechanics are captured separately under E33."
+    },
+    {
+      "edge_family": "E26",
+      "segment": "UST_futures_short_leg_aggregate",
+      "from_class": "N21_basis_hedge_funds",
+      "to_class": "CME_UST_futures_market_CBOT",
+      "stock_value": 497.3,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": "term"
+      },
+      "asof": "2019-09-17",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm",
+        "https://www.cftc.gov/files/dea/history/fut_fin_txt_2019.zip",
+        "https://www.cftc.gov/files/dea/history/com_fin_txt_2019.zip"
+      ],
+      "notes": "Mid-stress-week comparison point (report released 2019-09-20, after t0); not the initial-state value -- see the 2019-09-10 entry above for that. Provided so the reconciliation build can see both the t0 state and how it moved by the peak-stress TFF print."
+    },
+    {
+      "edge_family": "E06",
+      "segment": "sponsored",
+      "from_class": "FICC_sponsoring_dealers",
+      "to_class": "N21_basis_hedge_funds",
+      "stock_value": 92.6,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": 0.0,
+        "tenor": "ON"
+      },
+      "asof": "2019-09-13",
+      "tier": 4,
+      "retrospective": true,
+      "sources": [
+        "https://www.jpmorgan.com/insights/markets/fixed-income/sponsored-repo",
+        "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf"
+      ],
+      "notes": "DERIVED (see ledger hedge_fund_sponsored_borrowing_est_2019-09 for full arithmetic): sponsored total ($142.5bn, tier 3) x HF share (65%, tier-4 judgment) = $92.6bn. haircut_pct=0.0 reflects FICC sponsored DVP repo against UST GC typically clearing at/near-zero haircut (consistent with, though not proof of, the later 2022 OFR NCCBR finding of 74% zero-haircut bilateral UST volume); rate_pct left null pending the MH-REPO hub's sponsored-segment rate series (this node does not own rate/segment market state, only the counterparty stock per the task's ownership note)."
+    },
+    {
+      "edge_family": "E06",
+      "segment": "uncleared_bilateral",
+      "from_class": "dealers_prime_brokers",
+      "to_class": "N21_basis_hedge_funds",
+      "stock_value": 433.1,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": 1.0,
+        "tenor": "ON"
+      },
+      "asof": "2019-09-13",
+      "tier": 3,
+      "retrospective": false,
+      "sources": [
+        "https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm",
+        "https://www.cftc.gov/files/dea/history/fut_fin_txt_2019.zip",
+        "https://www.cftc.gov/files/dea/history/com_fin_txt_2019.zip",
+        "https://www.jpmorgan.com/insights/markets/fixed-income/sponsored-repo",
+        "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf"
+      ],
+      "notes": "RESIDUAL (arithmetic shown): total cash-financing need ($525.7bn, this node's own 9/10/2019 CFTC-based computation) minus sponsored HF borrowing ($92.6bn) = $433.1bn. haircut_pct=1.0 is a rough midpoint between the contemporaneous-vintage OFR-2020-brief characterization of ~2% typical UST GC haircuts and the (retrospective, 2022-dated) OFR NCCBR pilot finding of 74% zero-haircut bilateral UST volume; true 2019 bilateral haircut distribution not directly observed -- see conflicts/open_questions. Sensitivity range given sponsored-share uncertainty: roughly $400-460bn (see dist[] cash_financing_decomposition and ledger notes)."
+    },
+    {
+      "edge_family": "E33",
+      "segment": null,
+      "from_class": "N21_basis_hedge_funds",
+      "to_class": "CME_Clearing",
+      "stock_value": 8.12,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": null
+      },
+      "asof": "2019-09-10",
+      "tier": 4,
+      "retrospective": true,
+      "sources": [
+        "https://www.federalreserve.gov/econres/feds/files/2024039pap.pdf",
+        "https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm",
+        "https://www.cftc.gov/files/dea/history/fut_fin_txt_2019.zip",
+        "https://www.cftc.gov/files/dea/history/com_fin_txt_2019.zip"
+      ],
+      "notes": "ESTIMATE (see ledger estimated_total_cme_margin_posted_2019-09-10 for full per-contract arithmetic). Aggregate initial margin posted with FCMs/CME Clearing against the net-short UST futures book, using 2024-vintage per-contract $ figures (TU/FV/TY sourced to a Fed working paper; US/UB/TN extrapolated) applied to 9/10/2019 CFTC contract counts. Blended margin/notional = 1.54%. LOW CONFIDENCE -- flagged as the weakest-sourced edge in this file; primary CME 2019 margin archives could not be accessed this session (site fetch/download attempts to cmegroup.com margin and historical-margin pages timed out; see open_questions)."
+    }
+  ],
+  "charter_md": "# N21 -- Relative-Value / Basis Hedge Funds -- Protocol Charter\n\n## Identity\n\nThis node represents the population of leveraged relative-value (RV) and fixed-income\narbitrage hedge funds running the **Treasury cash-futures basis trade** at scale in\nSeptember 2019 -- a strategy class that by end-2019 accounted for the majority of\naggregate hedge-fund UST exposure and repo borrowing (Barth-Kahn: basis traders\n\"consistently accounting for more than 60% of all hedge fund Treasury positions and 70%\nof all hedge fund repo,\" retrospective characterization). The class includes large\nmulti-strategy relative-value shops and specialist fixed-income arbitrage funds; it is\nmodeled here as a single aggregate class (per the module's one-agent-per-node rule),\nwith within-class heterogeneity (dealer relationships, sponsored-access status, size)\nleft to DIST partitions rather than named funds, since fund-level Sept-2019 position\ndata is not public.\n\n## The basis-trade P&L mechanic\n\nThe trade is a three-legged, theoretically-hedged arbitrage: (1) buy a cash Treasury\nsecurity, (2) sell (short) the matching Treasury futures contract (whose price should\nconverge to the cash price at delivery, net of financing/carry -- the \"basis\"), and (3)\nfinance the cash purchase in repo, pledging the same Treasury as collateral. When the\nbasis is wide enough to exceed financing costs, the trade locks in a small, close-to-riskless\nspread -- but that spread is only a few basis points annualized, so meaningful returns\nrequire very high leverage (implied ceiling ~50x at a ~2% repo haircut, i.e.\n1/0.02 = 50; realistic operating range ~20-50x per this node's task-anchor). The futures\nleg is margined daily (variation margin against the day's settlement move) and repo must\nbe rolled every single business day (it is overnight collateralized borrowing, not term\nfunding) -- both legs impose continuous, non-optional cash-management obligations quite\napart from the trade's directional market risk (which is small and largely hedged by\ndesign).\n\n## Hard constraints\n\n| Constraint | Description |\n|---|---|\n| Daily repo rollover | The cash leg's financing is overnight; it must be re-arranged (rolled) every business day with a dealer/prime-broker (bilateral) or FICC sponsor. Failure to roll = forced liquidation of the cash leg. |\n| Futures variation margin | Marked and settled daily against CME's official settlement price; a large adverse one-day move requires same/next-day cash. |\n| CME initial margin | Posted per contract, sized (per CME's own description) to a ONE-DAY period of risk -- deliberately thin, because the exchange assumes daily settlement discipline, not because the position is low-risk. |\n| Repo haircuts | Typically ~2% on UST GC in bilateral/tri-party repo as of the contemporaneous (2020) OFR characterization (implying ~50x max leverage); a much-later (2022) OFR pilot found the true bilateral (NCCBR) figure often at/near 0% via netted-package structures -- unverified for 2019 specifically. |\n| Sponsored-repo access | FICC's sponsored program (launched 2017, eligibility expanded April 2019) offers CCP-cleared, capital-efficient financing, but SPONSOR ACCESS IS LIMITED to funds with a sponsoring FICC-member dealer relationship and program capacity; in Sept 2019 sponsored repo (whole market, all participant types) was on the order of $100-185bn versus several hundred billion dollars of aggregate basis-trade financing need -- i.e. still a MINORITY channel. The dominant channel remains uncleared bilateral repo with prime-broker/dealer relationship lines. |\n| Dealer balance-sheet capacity | Bilateral financing ultimately draws on dealer balance sheet (subject to the dealers' own SLR/G-SIB constraints -- see N31), which can reprice or ration abruptly in stress, independent of the fund's own creditworthiness. |\n\n## Behavioral priors: the roll-at-almost-any-rate threshold\n\n**Core logic: roll the overnight repo financing at almost any one-day rate rather than\nunwind the position, because the cost of paying up for ONE day's funding is trivially\nsmall next to (a) the position's own annualized carry and (b) the cost of unwinding.**\nQuantified illustration: a 300bp spike in the overnight repo rate for a single day costs\nroughly 300bp / 360 =~ 0.83bp of the notional financed -- a rounding error against typical\nbasis-trade running spreads (a handful of bp annualized) and utterly trivial against\nunwind costs, which require crossing the bid-ask and absorbing market impact on BOTH legs\n(a large block cash-UST sale plus an offsetting futures buy-to-cover) simultaneously,\neasily tens of bp for a position of meaningful size, especially in a stressed/illiquid\ntape. **Implication: the roll decision is essentially rate-inelastic within any single\ntrading day, up to a very high threshold.** Stop-out (voluntary de-grossing / unwind)\nlogic should only activate under (a) an outright FAILURE to source financing at any rate\n(a hard line-limit or counterparty refusal, not a price signal), or (b) funding stress\nthat is CREDIBLY EXPECTED TO PERSIST across multiple consecutive days (turning a\none-day rounding error into a cumulative drag that erodes the basis spread itself), or\n(c) a binding margin call on the futures leg that cannot be met from available liquidity.\nA single-day spike, however extreme (even the ~200-1000bp intraday prints realized on\n2019-09-17), does not by itself breach this threshold -- consistent with this node's\nobserved behavior of little-to-no aggregate de-grossing in the TFF data across the\n9/10-to-9/17 reporting window (see dist[]; the modest -5.4% change is well within the\nrange attributable to routine noise or quarterly futures-roll timing, not evidence of a\nstress-driven unwind).\n\n## Scar tissue and decision style\n\nThe class is generally aware of LTCM (1998) as the canonical cautionary tale for highly\nleveraged relative-value trades funded in repo -- a structural memory embedded in risk\nmanagement (position limits, stress testing) rather than a day-to-day operational\nconstraint. Decision style is quantitative and model-driven: positions are sized to\ntarget leverage/risk budgets, financing is procured mechanically through\nrelationship-dealer and (where available) sponsored channels, and the desk's attention\nin normal times is on basis-spread levels and roll logistics, not on funding-market\nstress scenarios (which have not, prior to this window, materialized at the scale seen\n9/16-9/17).\n\n### Calibration notes\n\nNumeric parameters calibrated (in part or whole) from RETROSPECTIVE sources, flagged per\ntask instructions: the ~$800bn 2019-peak futures-short figure and the ~2% typical-haircut\n/ 50x-leverage figures (OFR Brief 20-01, July 2020); the $598bn mid-2019 net-repo peak and\nthe notional-computation-methodology confirmation (Fed FEDS note, March 2024); the\n$960bn/$553bn 2017-2019 growth figures and the 60%/70% basis-trade-share figures\n(Barth-Kahn, SSRN/J. Monetary Econ. 2025); the 74%-zero-haircut NCCBR finding (OFR pilot,\nJune 2022 data, published 2022-2025). The CFTC TFF futures-short-notional figures\nthemselves (the tier-1 core of this file) are NOT retrospective -- they are the\nCFTC's own contemporaneously-collected regulatory data, merely accessed via a\npresent-day archive.\n",
+  "outlook_md": "# N21 Outlook as of 2019-09-13 (Friday) -- ex-ante only\n\n*Strictly what would be knowable/expectable looking forward from the close of business\nFriday 9/13/2019. No hindsight.*\n\n- **The basis trade is viewed as attractive and continuing to grow.** Cash-futures\n  spreads have supported profitable, highly-levered RV positioning through 2019 (the\n  position has been on a multi-quarter growth trajectory since 2018); funding is assumed\n  to be continuously available in both the bilateral dealer-repo market and the growing\n  (if still access-limited) FICC-sponsored channel, at rates close to prevailing GC/IOER\n  levels. Nothing in the ordinary course of business as of 9/13 gives a basis-trade desk\n  reason to expect financing to be difficult to source at a reasonable rate.\n- **Known, routine calendar risk for the coming week:** corporate quarterly estimated-tax\n  payments are due Monday, September 16, alongside mid-month Treasury coupon settlement --\n  a standard, recurring pattern (mid-March/June/September/December tax dates) that\n  desks understand typically produces some transient firmness in repo rates around the\n  15th-of-the-month window. This is priced in as routine seasonal noise, not a distinct\n  risk event.\n- **FOMC meets September 17-18, 2019**, with fed funds futures markets pricing a high\n  probability of a further 25bp cut continuing the 2019 \"mid-cycle adjustment.\" A basis\n  fund would view this as a routine, well-telegraphed event with no particular\n  funding-market implications beyond the ordinary administered-rate reset.\n- **Quarter-end (September 30) is on the calendar** as a standing, well-understood source\n  of dealer balance-sheet-driven repo-rate firmness (a recurring pattern basis desks are\n  accustomed to managing around, e.g. via financing slightly ahead of the date or\n  accepting modestly higher month/quarter-end rates as a known cost of the strategy).\n- **No basis-trade-specific \"crowding\" alarm is evident in the pre-9/13/2019 record found\n  in this pass.** This node did not locate any contemporaneous (pre-window) press or\n  commentary specifically flagging basis-trade crowdedness or systemic risk as of\n  September 2019 -- all such commentary located in this research pass (OFR, Fed, BIS,\n  academic) postdates the window and should NOT be read into this outlook (see\n  open_questions). The absence of a located pre-9/13 warning is not proof none existed,\n  only that this pass did not find one.\n- **No expectation of a funding-market dislocation of the kind that materializes\n  9/16-9/17.** The desk's operating assumption entering the week is that overnight\n  repo financing for its cash-UST book will be available at or near prevailing GC\n  levels, exactly as it has been in prior tax-date/settlement weeks; the roll-at-almost-any-rate\n  logic (see charter) is a standing risk-management posture for ordinary volatility, not\n  a response to any specific anticipated event this week.\n",
+  "relationship_memos": [
+    {
+      "counterparty": "dealers_prime_brokers (uncleared bilateral repo)",
+      "memo_md": "**Dominant financing channel in Sept 2019.** Basis funds finance the large majority of their cash-UST longs bilaterally through relationship prime-broker/dealer repo desks (this node's residual estimate: ~$400-460bn of the ~$525.7bn total financing need, vs. ~$92.6bn via sponsored channels). Relationship-based: financing capacity/rate depends on the fund's overall relationship value to the dealer (other business, historical reliability), not priced anonymously. Haircuts on UST GC are low (contemporaneous OFR characterization ~2%; possibly lower/near-zero for top-tier relationship clients per later evidence, unverified for 2019). Because this channel draws on dealer BALANCE SHEET (not a CCP), it is the point at which dealer-side constraints (SLR, G-SIB surcharge, quarter-end window-dressing -- see N31) can transmit funding stress to this node with little warning, independent of the fund's own risk profile. No Sept-2019-specific relationship-line data (sizes, named dealers) was found in this pass -- this memo is structural/qualitative."
+    },
+    {
+      "counterparty": "FICC (sponsored repo access)",
+      "memo_md": "**Growing but still-limited channel.** FICC's sponsored-repo program (launched 2017; sponsor/sponsored-member eligibility expanded April 2019) lets a fund access CCP-cleared, capital-efficient financing PROVIDED it has a sponsoring FICC-member dealer relationship and available program capacity. As of Sept 2019 this node estimates sponsored repo (whole market) at $100-185bn (task/literature anchor; own Sept-2019 point figure not directly found -- OFR's centrally-cleared-repo microdata collection did not begin until October 2019), of which hedge funds are described (OFR, Nov-2019-onward data) as making up 'the majority' of sponsored DVP borrowing. This node's derived estimate of its OWN sponsored borrowing is ~$92.6bn (tier 4, see ledger). Structurally important for the module: sponsored access is a release valve that was still small and growing in Sept 2019, not yet large enough to absorb a major bilateral-market disruption."
+    },
+    {
+      "counterparty": "CME Clearing (futures clearing / FCM relationship)",
+      "memo_md": "Standard futures-clearing relationship via an FCM: daily variation-margin settlement against CME's official settlement price, initial margin posted per CME's SPAN-style methodology (explicitly sized to a ONE-DAY risk period per CME's own materials). This node estimates aggregate initial margin posted across the short UST futures book at ~$8.1bn as of 9/10/2019 (tier 4, rough estimate -- see ledger/edges caveats; primary 2019 CME margin figures could not be located this session). A margin hike is confirmed to have occurred 'in early August 2019' (BIS working paper), tightening this constraint modestly heading into the window, though the exact dollar change is not sourced."
+    }
+  ],
+  "intraday_clock": [
+    {
+      "time_et": "07:00-08:00",
+      "event": "Financing desk begins arranging/confirming the day's overnight repo roll for the cash-UST book (bilateral dealer calls and/or sponsored-channel allocation), ahead of the broader market's morning session."
+    },
+    {
+      "time_et": "08:00",
+      "event": "Prior-day SOFR/GC repo rate publication (stale-rate reference point the desk uses when negotiating that morning's roll -- true same-day clearing rate is not yet known)."
+    },
+    {
+      "time_et": "09:00",
+      "event": "Morning repo-market allocation/matching session; the fund's overnight financing is expected to be secured (rolled) by/around this window in the ordinary course."
+    },
+    {
+      "time_et": "~14:00-15:00 CT (approx.)",
+      "event": "CME Treasury futures approach the daily settlement window; the short futures leg's variation margin for the day is effectively determined."
+    },
+    {
+      "time_et": "afternoon/EOD",
+      "event": "FCM computes and issues variation-margin calls (if any) against the day's futures settlement move; any call must be met, typically by the start of the next business day."
+    },
+    {
+      "time_et": "overnight",
+      "event": "Repo matures overnight (standard ON tenor); the cycle repeats the next business day -- this daily repo-roll dependency is the core rate-inelastic-demand mechanism this node contributes to the module."
+    }
+  ],
+  "validation_anchors": [
+    {
+      "metric": "Leveraged-fund UST futures net short notional (task/literature validation anchor)",
+      "expected": "~$600-800bn notional zone, characterized as a 2019 level/peak in the literature",
+      "date": "2019",
+      "sources": [
+        "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf"
+      ]
+    },
+    {
+      "metric": "Leveraged-fund UST futures net short notional (this node's own CFTC TFF computation, Futures-Only report)",
+      "expected": "$525.7bn (2019-09-10 report, PRIMARY/t0 state); $497.3bn (2019-09-17 report, mid-stress comparison). Both below the $600-800bn literature zone -- see conflicts for reconciliation.",
+      "date": "2019-09-10",
+      "sources": [
+        "https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm",
+        "https://www.cftc.gov/files/dea/history/fut_fin_txt_2019.zip",
+        "https://www.cftc.gov/files/dea/history/com_fin_txt_2019.zip"
+      ]
+    },
+    {
+      "metric": "OFR-cited 2019 peak of hedge-fund Treasury-futures short face value",
+      "expected": "> $800bn (peak reached at some point in 2019, not confirmed as the Sept-13 level)",
+      "date": "2019",
+      "sources": [
+        "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf"
+      ]
+    },
+    {
+      "metric": "Fed FEDS-note-cited mid-2019 peak of hedge-fund net repo (financing side)",
+      "expected": "$598bn",
+      "date": "2019-06-30",
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/quantifying-treasury-cash-futures-basis-trades-20240308.html"
+      ]
+    },
+    {
+      "metric": "FICC sponsored repo market total (task/literature validation anchor)",
+      "expected": "~$100-185bn zone",
+      "date": "2019",
+      "sources": [
+        "https://www.jpmorgan.com/insights/markets/fixed-income/sponsored-repo"
+      ]
+    },
+    {
+      "metric": "Typical UST GC repo haircut / implied max leverage",
+      "expected": "~2% haircut (contemporaneous 2020 OFR characterization) implying ~50x max leverage; task anchor realistic range 20-50x",
+      "date": "2019-09-13",
+      "sources": [
+        "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf"
+      ]
+    }
+  ],
+  "open_questions": [
+    "Exact CME initial margin levels ($/contract) for TY, US, UB, TN, TU, FV specifically as of September 2019 were not located. Attempted: CME margin pages (current-only, no historical view without DataMine access), CME's 'PBRequirementsDatafiles.pdf' (download timed out via direct fetch), CME's 'Understanding Treasury Futures' educational PDF (no $ figures), a BIS working paper on margin leverage (confirms an 'early August 2019' IM hike occurred but gives no dollar figure), and a 2024 Fed working paper (gives TU/FV/TY figures but dated April 2024, not Sept 2019). The estimated_total_cme_margin_posted edge (E33, ~$8.1bn) is accordingly a low-confidence, multiply-caveated tier-4 estimate.",
+    "Precise hedge-fund share of FICC sponsored DVP borrowing specifically in September 2019 is not known numerically -- the only source found (OFR Brief 20-01) uses qualitative 'majority' language and its own chart data begins November 2019 (after this window). This node used 65% as an explicit judgment call.",
+    "Precise FICC sponsored-repo total outstanding/volume specifically dated September 2019 was not found -- OFR's own centrally-cleared-repo data collection (the basis for most later precise figures) only began in October 2019 per NY Fed Staff Report 1140. This node carried the task's own $100-185bn anchor forward as a working estimate rather than an independently sourced point figure.",
+    "Whether the -5.4% change in aggregate net-short notional between the 2019-09-10 and 2019-09-17 TFF reports reflects real de-grossing during the stress week, routine week-to-week noise, or partial roll from the expiring September 2019 UST futures contract into the December 2019 contract (Treasury futures expire quarterly) was not disambiguated -- the exact 2019 futures-roll calendar was not verified this session.",
+    "No pre-2019-09-13-dated press or practitioner commentary specifically flagging Treasury basis-trade 'crowdedness' was located in this session; all crowding/systemic-risk commentary found (OFR, Fed, BIS, academic) postdates the window. outlook_md is written conservatively to avoid overclaiming contemporaneous market awareness of the risk that materialized in March 2020.",
+    "Bilateral (uncleared) UST GC haircuts specifically prevailing in September 2019 are not directly evidenced -- this file interpolates between a contemporaneous-vintage OFR characterization (~2% typical) and a much-later (June 2022) OFR pilot finding (74% zero-haircut), without proof the latter already held in 2019."
+  ],
+  "conflicts": [
+    "This node's own CFTC TFF computation ($525.7bn net short notional, 2019-09-10 report; $497.3bn, 2019-09-17 report; both Futures-Only and Combined report types cross-checked and closely agreeing with each other) is meaningfully BELOW the task brief's own '$600-800bn zone' validation anchor for 2019. Investigated and reconciled: OFR Brief 20-01 clarifies that '>$800bn' was a PEAK reached at some point during 2019 (the brief's Figure 7 spans 2008-2020; text strongly implies a later-2019 peak), not the Sept-13 level specifically -- consistent with Barth-Kahn's finding that hedge-fund Treasury exposure grew a further $960bn and repo borrowing a further $553bn from end-2017 to end-2019 (i.e. the position was still climbing through 2019, with Sept 13 sitting below the eventual within-2019 high). Recommend the downstream reconciliation/build step treat this node's $497-526bn Sept-2019-specific figures as authoritative for the t0 ledger state, while retaining $600-800bn as a correct characterization of the broader 2019 trajectory/peak (e.g. for calibrating growth dynamics or an October/Q1-2020 continuation, if the module is ever extended past 10/11).",
+    "Minor (2.1%) Futures-Only vs. Combined-report divergence for the 2019-09-17 TY line specifically (658,963 vs. 763,036 net-short-equivalent contracts) -- logged, immaterial to the aggregate total.",
+    "No independently-sourced September-2019 point figure for total FICC sponsored repo could be found (see open_questions); this file's $142.5bn point estimate is a midpoint of the task's own $100-185bn anchor rather than a freshly-verified number, and should be treated as tier 3 (order-of-magnitude), not tier 1.",
+    "CME margin dollar figures used in the E33 estimate are sourced to an April-2024-dated Fed working-paper footnote, not a Sept-2019 primary source -- flagged tier 4 throughout, not tier 3, despite the task's suggestion that tier 3 might be achievable; this reflects an honest assessment that the vintage mismatch and the US/UB/TN extrapolation are too uncertain for tier 3."
+  ],
+  "sources_master": [
+    {
+      "title": "CFTC Historical Compressed Reports -- Traders in Financial Futures, Futures-Only (2019)",
+      "url": "https://www.cftc.gov/files/dea/history/fut_fin_txt_2019.zip",
+      "publisher": "Commodity Futures Trading Commission (CFTC)",
+      "used_for": "PRIMARY tier-1 source: leveraged-funds long/short/spread contract counts for 2-Year, 5-Year, 10-Year, T-Bond, Ultra T-Bond, Ultra 10-Year UST futures, report dates 2019-09-10 and 2019-09-17."
+    },
+    {
+      "title": "CFTC Historical Compressed Reports -- Traders in Financial Futures, Futures-and-Options Combined (2019)",
+      "url": "https://www.cftc.gov/files/dea/history/com_fin_txt_2019.zip",
+      "publisher": "Commodity Futures Trading Commission (CFTC)",
+      "used_for": "Cross-check of the Futures-Only computation (options positions converted to futures-equivalent)."
+    },
+    {
+      "title": "Commitments of Traders -- Release Schedule",
+      "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+      "publisher": "CFTC",
+      "used_for": "Confirming TFF reports reflect Tuesday positions, released the following Friday 3:30pm ET -- establishes that the 2019-09-10 report was released exactly on t0 (2019-09-13)."
+    },
+    {
+      "title": "U.S. Treasury futures contract specifications (10-Year, 5-Year, 2-Year, Ultra 10-Year, Bond)",
+      "url": "https://www.cmegroup.com/markets/interest-rates/us-treasury/10-year-us-treasury-note.contractSpecs.html",
+      "publisher": "CME Group",
+      "used_for": "Face value per contract: $200,000 for 2-year/3-year; $100,000 for 5-year, 10-year, Ultra 10-year, T-Bond, Ultra T-Bond."
+    },
+    {
+      "title": "Hedge funds and the Treasury cash-futures basis trade (Barth & Kahn)",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3817544",
+      "publisher": "SSRN / Journal of Monetary Economics (2025)",
+      "used_for": "2017-2019 growth figures ($960bn Treasury exposure, $553bn repo borrowing); basis-trade share of hedge fund Treasury positions (>60%) and repo (>70%); general basis-trade characterization."
+    },
+    {
+      "title": "Quantifying Treasury Cash-Futures Basis Trades",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/quantifying-treasury-cash-futures-basis-trades-20240308.html",
+      "publisher": "Federal Reserve Board, FEDS Notes",
+      "used_for": "Mid-2019 $598bn peak hedge-fund net-repo figure; confirms notional = contracts x contract size methodology; caveat that futures shorts may overstate pure basis-trade activity."
+    },
+    {
+      "title": "Basis Trades and Treasury Market Illiquidity (OFR Brief 20-01)",
+      "url": "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf",
+      "publisher": "Office of Financial Research (OFR Brief Series, July 2020)",
+      "used_for": ">$800bn 2019-peak futures-short figure; ~2% typical haircut / 50x max leverage; LTCM historical reference; sponsored DVP repo hedge-fund-majority characterization (Fig. 8, Nov 2019 onward); basis-trade mechanics and risk narrative."
+    },
+    {
+      "title": "Repo Intermediation and Central Clearing: An Analysis of Sponsored Repo (Staff Report 1140)",
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1140.pdf",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "2020-2024 sample summary statistics for hedge-fund futures short position ($474bn mean); confirmation that OFR's centrally-cleared-repo microdata collection began October 2019 (i.e. no Sept-2019 primary print exists); sponsored lending/borrowing average daily volumes (2020-2024 sample)."
+    },
+    {
+      "title": "A primer on sponsored repo",
+      "url": "https://www.jpmorgan.com/insights/markets/fixed-income/sponsored-repo",
+      "publisher": "J.P. Morgan",
+      "used_for": "MMF sponsored-repo holdings of $138bn as of December 2018, used as a triangulation point for the Sept-2019 sponsored-repo total."
+    },
+    {
+      "title": "September stress in dollar repo markets: passing or structural?",
+      "url": "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
+      "publisher": "Bank for International Settlements, Quarterly Review, December 2019",
+      "used_for": "Qualitative confirmation that leveraged players (hedge funds) increasing Treasury-repo demand for basis-type arbitrage trades was identified as a structural contributor to the Sept-2019 stress; macro repo/fed-funds figures (context only, not this node's core data)."
+    },
+    {
+      "title": "Margin leverage and vulnerabilities in US Treasury futures",
+      "url": "https://www.bis.org/publ/qtrpdf/r_qt2309w.htm",
+      "publisher": "Bank for International Settlements, Quarterly Review, September 2023",
+      "used_for": "Confirmation that a 'significant' CME initial-margin hike occurred in early August 2019, ahead of the window (no dollar figure given)."
+    },
+    {
+      "title": "Reaching for Duration and Leverage in the Treasury Market (FEDS Working Paper 2024-039)",
+      "url": "https://www.federalreserve.gov/econres/feds/files/2024039pap.pdf",
+      "publisher": "Federal Reserve Board",
+      "used_for": "Only located sourced CME initial-margin dollar figures (TU $1,150 / FV $1,400 / TY $2,125 per contract), dated April 1, 2024 -- used as a wrong-vintage order-of-magnitude proxy for the Sept-2019 CME-margin estimate, heavily caveated."
+    },
+    {
+      "title": "Understanding Treasury Futures (CME educational document)",
+      "url": "https://www.cmegroup.com/content/dam/cmegroup/education/files/understanding-treasury-futures.pdf",
+      "publisher": "CME Group",
+      "used_for": "Confirmation that CME Treasury-futures initial margins are explicitly sized to a one-day period of risk; general repo-financing/leverage framing."
+    },
+    {
+      "title": "Are Zero-Haircut Repos as Common as Advertised? / Key Findings on Non-centrally Cleared Repo (OFR blog, NCCBR pilot)",
+      "url": "https://www.financialresearch.gov/the-ofr-blog/2025/08/12/are-zero-haircut-repos-as-common-as-advertised/",
+      "publisher": "Office of Financial Research",
+      "used_for": "74% zero-haircut share of Treasury-collateral non-centrally-cleared bilateral repo (NCCBR pilot, June 2022 data) -- retrospective, explicitly flagged per task instructions."
+    },
+    {
+      "title": "Why Is So Much Repo Not Centrally Cleared? (OFR blog)",
+      "url": "https://www.financialresearch.gov/the-ofr-blog/2023/05/12/why-is-so-much-repo-not-centrally-cleared/",
+      "publisher": "Office of Financial Research",
+      "used_for": "Additional context on the NCCBR pilot and haircut/netting structure."
+    }
+  ]
+}

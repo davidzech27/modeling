@@ -1,0 +1,1927 @@
+{
+ "schema_version": "sept2019-v1",
+ "node_id": "N17",
+ "node_name": "Money Market Funds (Government / Prime / Treasury-only)",
+ "asof_target": "2019-09-13",
+ "ledger": [
+  {
+   "field": "aum_government_ex_treasury_aug31",
+   "value": 1753,
+   "units": "USD_bn",
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "Government (non-Treasury-only) MMF AUM, 48.7% of total taxable assets. Crane Data 'Sept. Money Fund Portfolio Holdings' article published 2019-09-12 aggregating N-MFP-sourced fund-level portfolio postings (funds must post holdings to their own websites by 5th business day of month per 2a-7(c)(12), so this Aug-31 data was contemporaneously public by ~Sept 7 and Crane's article predates t0 by one day)."
+  },
+  {
+   "field": "aum_treasury_only_aug31",
+   "value": 809,
+   "units": "USD_bn",
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "Treasury-only (Treasury-holdings-only, no repo/agency) MMF subtype, 22.5% of total. Sum with government_ex_treasury = 2.562T combined 'government complex' AUM (71.2%)."
+  },
+  {
+   "field": "aum_government_treasury_combined_aug31",
+   "value": 2562,
+   "units": "USD_bn",
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "Government + Treasury-only combined, 71.2% of total taxable AUM. This is the cut most comparable to common press usage of 'government MMF AUM.'"
+  },
+  {
+   "field": "aum_prime_aug31",
+   "value": 1035,
+   "units": "USD_bn",
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "Prime MMF AUM, 28.8% of total taxable assets."
+  },
+  {
+   "field": "aum_total_taxable_aug31",
+   "value": 3597,
+   "units": "USD_bn",
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "Sum of government (1753) + treasury-only (809) + prime (1035) = 3597; internally consistent with percentages given (48.7+22.5+28.8=100.0)."
+  },
+  {
+   "field": "aum_tax_exempt_circa_sept2019",
+   "value": 139.1,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7929/"
+   ],
+   "notes": "3.6% of total industry per Crane 'SEC Stats' column (Oct 24, 2019 article). Exact underlying as-of date is ambiguous in source extraction (could be Aug-31 or a blended estimate) -- see open_questions. Not part of this node's DIST (govt/prime/Treasury-only) but included for completeness of total industry sizing."
+  },
+  {
+   "field": "aum_government_ex_treasury_sept30",
+   "value": 1798,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION MATRIX (labeled per task instructions). 48.7% of total. Published Oct 10 2019 -- postdates t0, hence retrospective=true even though methodology identical to Aug-31 tier-1 source."
+  },
+  {
+   "field": "aum_treasury_only_sept30",
+   "value": 842,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION. 22.8% of total."
+  },
+  {
+   "field": "aum_prime_sept30",
+   "value": 1050,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION. 28.5% of total."
+  },
+  {
+   "field": "aum_total_taxable_sept30",
+   "value": 3690,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION. Computed sum 1798+842+1050=3690; cross-checks closely against independent ICI/Crane weekly estimate of $3.689T for week ended ~Sept 18 (see aum_decline_ici_week_sept flow fields), supporting internal consistency across sources."
+  },
+  {
+   "field": "repo_total_aug31",
+   "value": 1293,
+   "units": "USD_bn",
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "35.9% of total MMF holdings. PRIMARY LINE-MATRIX DENOMINATOR. Internally verified: sum of named top-10 counterparties ($824.2bn) / total ($1293bn) = 63.7%, matching sum of published percentages (63.6%)."
+  },
+  {
+   "field": "repo_treasury_collateral_aug31",
+   "value": 777.1,
+   "units": "USD_bn",
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "21.6% of total assets; US Treasury-collateralized repo."
+  },
+  {
+   "field": "repo_agency_collateral_aug31",
+   "value": 467.9,
+   "units": "USD_bn",
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "13.0% of total assets; US Government Agency-collateralized repo."
+  },
+  {
+   "field": "repo_other_collateral_aug31",
+   "value": 48.1,
+   "units": "USD_bn",
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "1.3% of total assets; non-Treasury/non-Agency (e.g. equity/corporate-collateralized, prime-fund only) repo."
+  },
+  {
+   "field": "repo_total_sept30",
+   "value": 1216,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION. 33.0% of total holdings, down from 35.9% Aug-31 -- consistent with the 'post-crisis reallocation' validation anchor (funds shifted toward bills after the stress). Top-10 sum ($796.4bn)/total = 65.5%, matches published percentage sum exactly."
+  },
+  {
+   "field": "repo_treasury_collateral_sept30",
+   "value": 749.4,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION. Down $27.7bn (-3.6%) from Aug-31."
+  },
+  {
+   "field": "repo_agency_collateral_sept30",
+   "value": 415.5,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION. Down $52.4bn (-11.2%) from Aug-31 -- agency repo contracted much faster than Treasury repo post-crisis, notable reallocation signal."
+  },
+  {
+   "field": "repo_other_collateral_sept30",
+   "value": 51.4,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION. Up $3.3bn (+6.9%)."
+  },
+  {
+   "field": "ficc_sponsored_repo_counterparty_aug31",
+   "value": 204.8,
+   "units": "USD_bn",
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "FICC as named repo counterparty = 15.8% of total repo = ALL of MMFs' FICC-sponsored repo exposure (MMFs cannot be direct FICC/GCF members; all FICC-line exposure is via the sponsored program). Corroborated qualitatively by NY Fed SR918 Figure 11 (sponsored-repo share climbing toward mid-teens % through 2019)."
+  },
+  {
+   "field": "ficc_sponsored_repo_counterparty_sept30",
+   "value": 201.5,
+   "units": "USD_bn",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION. 16.6% of total repo -- share of sponsored repo rose even as total repo fell, consistent with NY Fed SR918's finding that GSIBs (not sponsored program) absorbed most of the MMF pullback."
+  },
+  {
+   "field": "wam_government_funds_aug2019",
+   "value": 30,
+   "units": "count",
+   "asof": "2019-08-31",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7877/"
+   ],
+   "notes": "Weighted-average-maturity, days, ICI monthly portfolio composition cut, all government funds. Up from July. Well under the 60-day 2a-7 ceiling."
+  },
+  {
+   "field": "wal_government_funds_aug2019",
+   "value": 98,
+   "units": "count",
+   "asof": "2019-08-31",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7877/"
+   ],
+   "notes": "Weighted-average-life, days. Long relative to WAM because government funds hold adjustable-rate agency/Treasury FRNs with long legal final maturity but short interest-reset periods -- consistent with 2a-7's separate 120-day WAL test."
+  },
+  {
+   "field": "wam_prime_funds_aug2019",
+   "value": 37,
+   "units": "count",
+   "asof": "2019-08-31",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7877/"
+   ],
+   "notes": "ICI monthly cut, all prime funds, +2 days m/m."
+  },
+  {
+   "field": "wal_prime_funds_aug2019",
+   "value": 71,
+   "units": "count",
+   "asof": "2019-08-31",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7877/"
+   ],
+   "notes": "+3 days m/m."
+  },
+  {
+   "field": "wam_prime_institutional_sept2019",
+   "value": 31.0,
+   "units": "count",
+   "asof": "2019-09-30",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7929/"
+   ],
+   "notes": "SEC-stats-style institutional/retail split (differs from ICI blended 'prime' cut above -- institutional share classes run shorter WAM than retail). Asof date has some uncertainty, see open_questions."
+  },
+  {
+   "field": "wal_prime_institutional_sept2019",
+   "value": 32.1,
+   "units": "count",
+   "asof": "2019-09-30",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7929/"
+   ],
+   "notes": "See wam_prime_institutional_sept2019 note."
+  },
+  {
+   "field": "wam_prime_retail_sept2019",
+   "value": 40.7,
+   "units": "count",
+   "asof": "2019-09-30",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7929/"
+   ],
+   "notes": "Retail prime share classes run materially longer WAM/WAL than institutional -- retail is less rate/redemption sensitive."
+  },
+  {
+   "field": "wal_prime_retail_sept2019",
+   "value": 72.8,
+   "units": "count",
+   "asof": "2019-09-30",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7929/"
+   ],
+   "notes": "See wam_prime_retail_sept2019 note."
+  },
+  {
+   "field": "wam_treasury_funds_sept2019",
+   "value": 36.9,
+   "units": "count",
+   "asof": "2019-09-30",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7929/"
+   ],
+   "notes": "Treasury-only fund subtype."
+  },
+  {
+   "field": "wal_treasury_funds_sept2019",
+   "value": 95.2,
+   "units": "count",
+   "asof": "2019-09-30",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7929/"
+   ],
+   "notes": "Treasury-only fund subtype; long WAL reflects FRN holdings, same mechanism as government funds."
+  },
+  {
+   "field": "wam_government_institutional_index_aug2019",
+   "value": 25,
+   "units": "count",
+   "asof": "2019-08-31",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.ssga.com/ch/en_gb/institutional/insights/why-were-funds-so-short"
+   ],
+   "notes": "SSGA 'Government Institutional Money Fund Index', published 2020-03-17 (retrospective). Shorter than the ICI all-government-funds figure (30 days) because institutional share classes run leaner than retail-heavy blended averages -- not a contradiction, a different population cut."
+  },
+  {
+   "field": "wam_prime_institutional_index_aug2019",
+   "value": 33,
+   "units": "count",
+   "asof": "2019-08-31",
+   "tier": 3,
+   "retrospective": true,
+   "sources": [
+    "https://www.ssga.com/ch/en_gb/institutional/insights/why-were-funds-so-short"
+   ],
+   "notes": "SSGA Prime Institutional Index, published retrospectively; range given as 33-35 days across Jul-Oct 2019, Aug value approximated at low end of range (tier 3)."
+  },
+  {
+   "field": "dla_regulatory_minimum_2019",
+   "value": 10,
+   "units": "percent",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.sec.gov/files/rules/final/2010/rule2a-7amendments.pdf"
+   ],
+   "notes": "Rule 2a-7(c)(5)(ii): fund may not acquire any security other than a Daily Liquid Asset if it would result in <10% of Total Assets in DLA. NOT applicable to Tax Exempt Funds. This 10%/30% regime (not the 25%/50% regime adopted in the 2023 reforms) was in force as of Sept 2019 -- vintage-correct value confirmed from primary rule text."
+  },
+  {
+   "field": "wla_regulatory_minimum_2019",
+   "value": 30,
+   "units": "percent",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.sec.gov/files/rules/final/2010/rule2a-7amendments.pdf"
+   ],
+   "notes": "Rule 2a-7(c)(5)(iii): minimum 30% Weekly Liquid Assets. Vintage-correct for 2019 (pre-2023 reform)."
+  },
+  {
+   "field": "dla_actual_prime_aug2019",
+   "value": 29.2,
+   "units": "percent",
+   "asof": "2019-08-31",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7877/"
+   ],
+   "notes": "Prime funds ran DLA far above the 10% regulatory floor -- ~3x cushion. Up from 26.7% in July."
+  },
+  {
+   "field": "wla_actual_prime_aug2019",
+   "value": 43.5,
+   "units": "percent",
+   "asof": "2019-08-31",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7877/"
+   ],
+   "notes": "Up from 42.0% in July. ~1.45x the 30% regulatory floor."
+  },
+  {
+   "field": "dla_actual_government_aug2019",
+   "value": 62.3,
+   "units": "percent",
+   "asof": "2019-08-31",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7877/"
+   ],
+   "notes": "Government funds run far higher DLA than prime (repo+short bills dominate portfolio). Up from 60.3% in July."
+  },
+  {
+   "field": "wla_actual_government_aug2019",
+   "value": 79.8,
+   "units": "percent",
+   "asof": "2019-08-31",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7877/"
+   ],
+   "notes": "Up from 79.4% in July -- ~2.7x the 30% regulatory floor, reflecting deep structural liquidity buffer well before the stress hit."
+  },
+  {
+   "field": "issuer_diversification_limit_pct",
+   "value": 5,
+   "units": "percent",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.sec.gov/files/rules/final/2010/rule2a-7amendments.pdf"
+   ],
+   "notes": "Rule 2a-7(c)(4)(i)(A): general 5% single-issuer cap (25% for up to 3 business days after acquisition, one issuer at a time). Government Securities and non-controlled-person guarantees exempted from this test."
+  },
+  {
+   "field": "repo_lookthrough_exception",
+   "value": "collateralized_fully_plus_creditworthiness_eval",
+   "units": "text",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.sec.gov/files/rules/final/2010/rule2a-7amendments.pdf"
+   ],
+   "notes": "Rule 2a-7(c)(4)(ii)(A): 'Acquisition of a repurchase agreement may be deemed to be an Acquisition of the underlying securities, provided the obligation of the seller to repurchase...is Collateralized Fully and the fund's board...has evaluated the seller's creditworthiness.' -- i.e. if repo is collateralized fully (cash/govt securities, marked to market) AND counterparty creditworthiness is separately vetted, the repo counterparty (dealer) itself is exempt from the 5% issuer test (look-through to govt-security collateral, which is itself diversification-exempt). If NOT collateralized fully, the dealer counterparty must be tested against the 5% cap directly -- this is the key 'nuance' that lets funds concentrate large notional with top dealers (BNP, JPM, RBC, etc. each >5%, even >9%, of total assets in the Aug-31 matrix) without breaching diversification rules."
+  },
+  {
+   "field": "second_tier_security_limit_pct",
+   "value": 3,
+   "units": "percent",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.sec.gov/files/rules/final/2010/rule2a-7amendments.pdf"
+   ],
+   "notes": "Rule 2a-7(c)(3)(ii) as amended by 2014 reforms (in force well before Sept 2019): max 3% of Total Assets in Second Tier Securities, max 45-day remaining maturity on any Second Tier Security acquisition."
+  },
+  {
+   "field": "illiquid_security_limit_pct",
+   "value": 5,
+   "units": "percent",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.sec.gov/files/rules/final/2010/rule2a-7amendments.pdf"
+   ],
+   "notes": "Rule 2a-7(c)(5)(i): max 5% of Total Assets in Illiquid Securities (cannot be sold within 7 calendar days at ascribed value)."
+  },
+  {
+   "field": "wam_regulatory_max_days",
+   "value": 60,
+   "units": "count",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.sec.gov/files/rules/final/2010/rule2a-7amendments.pdf"
+   ],
+   "notes": "Rule 2a-7(c)(2)(ii): dollar-weighted average portfolio maturity may not exceed 60 calendar days."
+  },
+  {
+   "field": "wal_regulatory_max_days",
+   "value": 120,
+   "units": "count",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.sec.gov/files/rules/final/2010/rule2a-7amendments.pdf"
+   ],
+   "notes": "Rule 2a-7(c)(2)(iii): dollar-weighted average LIFE (computed without the interest-rate-readjustment maturity-shortening exceptions used for WAM) may not exceed 120 calendar days."
+  },
+  {
+   "field": "aum_decline_govt_prime_week_sept13_16_nyfed",
+   "value": 34,
+   "units": "USD_bn",
+   "asof": "2019-09-16",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
+   ],
+   "notes": "NY Fed Staff Report 918 (published Mar 2020, retrospective): 'During the week of September 13-16, AUM of government and prime MMFs decreased by $34bn, mainly coming from institutional funds, whose investors were affected by the corporate tax day.' Explicitly characterized as similar in magnitude to prior tax dates and reverting in following days -- i.e. NOT itself the trigger of the rate spike."
+  },
+  {
+   "field": "aum_decline_all_mmf_sept16_ofr",
+   "value": 35,
+   "units": "USD_bn",
+   "asof": "2019-09-16",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+   ],
+   "notes": "OFR Working Paper 23-04 (Apr 2023, retrospective, uses Crane's Money Fund Wisdom daily series): 'decrease in MMF total assets by about $35 billion on September 16 from the week prior... in line with decreases observed on previous tax dates.' Corroborates NY Fed SR918's $34bn figure to within $1bn -- treated as mutually confirming, not conflicting."
+  },
+  {
+   "field": "aum_decline_ici_crane_week_sept18",
+   "value": 38.0,
+   "units": "USD_bn",
+   "asof": "2019-09-18",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7877/"
+   ],
+   "notes": "Crane/ICI-style weekly figure: total MMF assets declined $38.0bn to $3.689 trillion during the week. Published contemporaneously (article dated Sept 18, 2019, within the task's requested Sept 13-18 flow window). All-MMF-industry cut (broader population than the govt+prime-only $34bn NY Fed figure), so a somewhat larger absolute number is expected, not a true conflict."
+  },
+  {
+   "field": "daily_outflow_sept13_crane_est",
+   "value": 20.4,
+   "units": "USD_bn",
+   "asof": "2019-09-13",
+   "tier": 3,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7877/"
+   ],
+   "notes": "Day-level estimate attributed to Crane's daily MFI series within the same article; day-level MMF flow data is less standardized/publicly documented than weekly ICI series, so tier lowered to 3 (order-of-magnitude confidence) pending independent confirmation."
+  },
+  {
+   "field": "daily_outflow_sept16_crane_est",
+   "value": 13.9,
+   "units": "USD_bn",
+   "asof": "2019-09-16",
+   "tier": 3,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7877/"
+   ],
+   "notes": "See daily_outflow_sept13_crane_est note. Sum of Sept13+Sept16 day-level figures (20.4+13.9=34.3) closely matches the NY Fed SR918 weekly $34bn figure, a useful internal cross-check."
+  },
+  {
+   "field": "repo_lending_contraction_week_sept16_nyfed",
+   "value": 43,
+   "units": "USD_bn",
+   "asof": "2019-09-16",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
+   ],
+   "notes": "MMF repo lending (DVP+tri-party) contracted $43bn in the week of Sept 16 -- larger than the $34bn AUM decline, meaning MMFs cut repo allocation MORE than the underlying redemption, i.e. rotated some non-redeemed cash away from repo too (consistent with the pre-existing Aug rotation into bills)."
+  },
+  {
+   "field": "repo_lending_contraction_following_week_nyfed",
+   "value": 31,
+   "units": "USD_bn",
+   "asof": "2019-09-23",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
+   ],
+   "notes": "Further $31bn repo-lending contraction in the week after Sept 16, even as AUM reverted -- pullback persisted beyond the AUM shock itself."
+  },
+  {
+   "field": "repo_lending_cumulative_decline_aug20_sept17_nyfed",
+   "value": 60,
+   "units": "USD_bn",
+   "asof": "2019-09-17",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
+   ],
+   "notes": "Cumulative MMF repo-investment decline of ~$60bn between Aug 20 and Sept 17, 2019 -- the largest such decline since early 2018. NY Fed explicitly notes this exceeded what the historical AUM-repo elasticity would predict, i.e. MMFs pulled back MORE than mechanically necessitated by redemptions."
+  },
+  {
+   "field": "govt_mmf_aum_growth_apr_aug2019_nyfed",
+   "value": 264,
+   "units": "USD_bn",
+   "asof": "2019-08-31",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
+   ],
+   "notes": "Government MMF AUM grew $264bn April-August 2019 (driven by reach-for-yield vs. sticky bank deposit rates), which the paper estimates drove $159bn of the increase in MMF Treasury-repo lending over the same period -- context for why dealers had become accustomed to abundant, growing MMF repo supply right before it reversed."
+  },
+  {
+   "field": "treasury_repo_lending_growth_apr_aug2019_nyfed",
+   "value": 159,
+   "units": "USD_bn",
+   "asof": "2019-08-31",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
+   ],
+   "notes": "See govt_mmf_aum_growth_apr_aug2019_nyfed."
+  },
+  {
+   "field": "aum_to_repo_elasticity_2016_2019_avg_nyfed",
+   "value": 0.69,
+   "units": "count",
+   "asof": "2019-08-31",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
+   ],
+   "notes": "Average historical pass-through since Oct 2016 SEC reform: for every $1 change in AUM, MMF repo investment changes by $0.69 on average. Afonso et al. cite this same 0.69 estimate for the 2016-2019 period."
+  },
+  {
+   "field": "aum_to_repo_elasticity_sept16_specific_ofr",
+   "value": 0.993,
+   "units": "count",
+   "asof": "2019-09-16",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+   ],
+   "notes": "OFR WP23-04 regression restricted to Sept 16, 2019 specifically found near-1:1 pass-through ($0.993 repo decline per $1 AUM decline, t-stat 7.68, R2=0.546) -- materially higher than the 0.69 historical average, i.e. the tax-date pullback from repo was unusually complete/immediate relative to typical MMF behavior."
+  },
+  {
+   "field": "hedge_fund_sponsored_repo_borrowing_increase_sept17_18_ofr",
+   "value": 8,
+   "units": "USD_bn",
+   "asof": "2019-09-18",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+   ],
+   "notes": "Net increase in hedge-fund sponsored-repo borrowing Sept 17-18 was only ~$8bn, 'quite small compared to the overall changes in lending and borrowing' -- both OFR WP23-04 and NY Fed SR918 conclude hedge-fund basis-trade demand was NOT a major direct driver of the Sept 2019 spike (contra some contemporaneous press speculation)."
+  },
+  {
+   "field": "sofr_median_peak_sept17",
+   "value": 5.25,
+   "units": "percent",
+   "asof": "2019-09-17",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
+   ],
+   "notes": "SOFR published same/next business day by NY Fed -- contemporaneously public fact, not retrospective, even though sourced here via a later paper reproducing the NY Fed series. NY Fed SR918 gives 'over 5 percent' (chart shows ~5.25%); OFR WP23-04 gives tri-party rate reaching 3.06% spread over fed funds target on the same day."
+  },
+  {
+   "field": "sofr_p99_sept17",
+   "value": 9,
+   "units": "percent",
+   "asof": "2019-09-17",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
+   ],
+   "notes": "99th percentile of SOFR-underlying transactions reached ~9%. Confirms task framing's P99 figure."
+  },
+  {
+   "field": "effr_ceiling_breach_date",
+   "value": "2019-09-17",
+   "units": "date",
+   "asof": "2019-09-17",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
+   ],
+   "notes": "EFFR broke above the FOMC's target range ceiling (2.30% at the time) on Sept 17, 2019."
+  },
+  {
+   "field": "fed_repo_op_sept17_max_size",
+   "value": 75,
+   "units": "USD_bn",
+   "asof": "2019-09-17",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf",
+    "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917a"
+   ],
+   "notes": "First overnight repo operation, announced ~9:00am Sept 17, against Treasury/Agency/Agency-MBS collateral; not fully subscribed because most repo trading occurs before 9am and had already cleared."
+  },
+  {
+   "field": "fed_repo_op_schedule_sept20_quarter_end",
+   "value": "3x_2wk_term_plus_daily_75bn_overnight_through_oct10",
+   "units": "text",
+   "asof": "2019-09-20",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf",
+    "https://www.newyorkfed.org/markets/opolicy/operating_policy_190920"
+   ],
+   "notes": "Desk announced three 2-week term operations covering quarter-end plus daily overnight ops of $75bn through Oct 10."
+  },
+  {
+   "field": "fed_repo_op_size_increase_sept25",
+   "value": "overnight_100bn_term_60bn",
+   "units": "text",
+   "asof": "2019-09-25",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
+   ],
+   "notes": "Overnight operation size increased to $100bn, term operation size to $60bn; reverted to $75bn overnight after quarter-end."
+  },
+  {
+   "field": "fed_bill_purchase_and_ample_reserves_announcement_date",
+   "value": "2019-10-11",
+   "units": "date",
+   "asof": "2019-10-11",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf",
+    "https://www.federalreserve.gov/newsevents/pressreleases/monetary20191011a.htm"
+   ],
+   "notes": "FOMC announced intent to maintain ample reserves at/above early-Sept levels; Desk instructed to purchase Treasury bills at least into Q2 2020 and continue repo operations."
+  },
+  {
+   "field": "treasury_settlement_gross_sept16_ofr",
+   "value": 78,
+   "units": "USD_bn",
+   "asof": "2019-09-16",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+   ],
+   "notes": "Gross new Treasury coupon issuance settling Sept 16, 2019, per OFR WP23-04's precise reconstruction from TreasuryDirect data."
+  },
+  {
+   "field": "treasury_settlement_net_sept16_ofr",
+   "value": 19,
+   "units": "USD_bn",
+   "asof": "2019-09-16",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+   ],
+   "notes": "Net settlement after $24bn nominal coupon maturities + $35bn CMB (cash management bill) maturities same morning ($78bn gross - $59bn maturities = $19bn net). SEE CONFLICTS: this is materially smaller than the commonly-cited '$54bn' figure used in some contemporaneous/retrospective commentary and in this task's own framing."
+  },
+  {
+   "field": "treasury_settlement_commonly_cited_figure",
+   "value": 54,
+   "units": "USD_bn",
+   "asof": "2019-09-16",
+   "tier": 3,
+   "retrospective": true,
+   "sources": [
+    "https://www.ssga.com/ch/en_gb/institutional/insights/why-were-funds-so-short"
+   ],
+   "notes": "SSGA (Mar 2020, retrospective) and this task's own briefing both cite '$54 billion of long-term Treasury debt settlement' on Sept 16. Likely refers to gross coupon-only settlement under a different netting convention than OFR's $78bn-gross/$19bn-net reconstruction. Recorded as a genuine unresolved figure conflict -- see conflicts."
+  },
+  {
+   "field": "ici_crane_weekly_sample_total_assets_sept13",
+   "value": 1690,
+   "units": "USD_bn",
+   "asof": "2019-09-13",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7877/"
+   ],
+   "notes": "Crane's weekly-tracked SUBSET of 77 money funds (NOT the full ~$3.6T industry) -- roughly 47% coverage of total industry AUM. Useful for portfolio-composition ratios (repo %, Treasury %) but not as an industry-total figure."
+  },
+  {
+   "field": "ici_crane_weekly_sample_repo_pct_sept13",
+   "value": 40.0,
+   "units": "percent",
+   "asof": "2019-09-13",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7877/"
+   ],
+   "notes": "$675.4bn repo / $1690bn sample. Repo share within this (government-fund-heavy) weekly sample runs higher than the industry-wide Aug-31 35.9% figure because the weekly-reporting sample skews toward larger government/institutional funds with higher repo concentration."
+  },
+  {
+   "field": "ici_crane_weekly_sample_treasury_pct_sept13",
+   "value": 31.0,
+   "units": "percent",
+   "asof": "2019-09-13",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7877/"
+   ],
+   "notes": "$524.0bn Treasury debt / $1690bn sample."
+  },
+  {
+   "field": "dealer_count_active_repo_2018q3_jpm_est",
+   "value": 49,
+   "units": "count",
+   "asof": "2018-09-30",
+   "tier": 3,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7400/"
+   ],
+   "notes": "JPMorgan's own count of active dealers borrowing from MMFs in repo, Q3 2018 (up from 45 a year earlier; 42 of 49 had increased MMF borrowing y/y, median increase $4bn). One-year-stale relative to t0 but the only dealer-count figure located within budget; used to size the 'long tail' beyond the named top-10 (see dist: dealer_counterparty_concentration)."
+  },
+  {
+   "field": "ficc_sponsored_program_2019_april_expansion",
+   "value": "second_tier_sponsors_incl_broker_dealers",
+   "units": "text",
+   "asof": "2019-04-01",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
+   ],
+   "notes": "FICC sponsored-repo program expanded April 2019: previously only custodial banks with $5bn+ equity capital could be sponsors; expansion created a second tier of eligible sponsors including broker-dealers, widening the pipe MMFs use to reach hedge funds/other cash borrowers indirectly."
+  },
+  {
+   "field": "reserves_aggregate_level_mid_sept2019",
+   "value": 1400,
+   "units": "USD_bn",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
+   ],
+   "notes": "Aggregate bank reserves dipped below $1.4tn in mid-September 2019, lowest since 2011 (down from $2.8tn peak in 2014). This is almost certainly a CENTRAL PULL item (FRED H.4.1) already sourced by the orchestrator directly; included here only because it is the direct structural precondition for this node's tax-date behavior."
+  },
+  {
+   "field": "reserves_decline_sept16_single_day",
+   "value": 65,
+   "units": "USD_bn",
+   "asof": "2019-09-16",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
+   ],
+   "notes": "Single-day reserve decline on Sept 16, 2019, reaching the lowest level since 2011 (quickly partially reversed Sept 17). Likely duplicative of central FRED H.4.1 pull; retained for node-local narrative continuity."
+  }
+ ],
+ "dist": [
+  {
+   "dimension": "fund_type_aum_split_aug31_2019",
+   "partitions": [
+    {
+     "name": "government_ex_treasury",
+     "value": 1753,
+     "units": "USD_bn",
+     "notes": "48.7% of total taxable AUM"
+    },
+    {
+     "name": "treasury_only",
+     "value": 809,
+     "units": "USD_bn",
+     "notes": "22.5%; combined with government = 71.2% 'government complex'"
+    },
+    {
+     "name": "prime",
+     "value": 1035,
+     "units": "USD_bn",
+     "notes": "28.8%"
+    },
+    {
+     "name": "tax_exempt",
+     "value": 139.1,
+     "units": "USD_bn",
+     "notes": "Outside the taxable total above; asof date approximate, see open_questions"
+    }
+   ],
+   "tier": 1,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/",
+    "https://cranedata.com/archives/all-articles/7929/"
+   ]
+  },
+  {
+   "dimension": "fund_type_aum_split_sept30_2019_VALIDATION",
+   "partitions": [
+    {
+     "name": "government_ex_treasury",
+     "value": 1798,
+     "units": "USD_bn",
+     "notes": "48.7%; POST-EVENT, retrospective"
+    },
+    {
+     "name": "treasury_only",
+     "value": 842,
+     "units": "USD_bn",
+     "notes": "22.8%; POST-EVENT, retrospective"
+    },
+    {
+     "name": "prime",
+     "value": 1050,
+     "units": "USD_bn",
+     "notes": "28.5%; POST-EVENT, retrospective"
+    }
+   ],
+   "tier": 1,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ]
+  },
+  {
+   "dimension": "wam_wal_by_subtype_aug_sept_2019",
+   "partitions": [
+    {
+     "name": "government_ICI_blended",
+     "value": 30,
+     "units": "WAM_days",
+     "notes": "WAL 98 days. ICI monthly cut, all government funds, Aug 2019."
+    },
+    {
+     "name": "prime_ICI_blended",
+     "value": 37,
+     "units": "WAM_days",
+     "notes": "WAL 71 days. ICI monthly cut, all prime funds, Aug 2019."
+    },
+    {
+     "name": "prime_institutional",
+     "value": 31.0,
+     "units": "WAM_days",
+     "notes": "WAL 32.1 days. Institutional share classes run leaner than blended/retail."
+    },
+    {
+     "name": "prime_retail",
+     "value": 40.7,
+     "units": "WAM_days",
+     "notes": "WAL 72.8 days. Retail runs materially longer, less redemption-sensitive."
+    },
+    {
+     "name": "treasury_only",
+     "value": 36.9,
+     "units": "WAM_days",
+     "notes": "WAL 95.2 days."
+    },
+    {
+     "name": "government_institutional_index_SSGA",
+     "value": 25,
+     "units": "WAM_days",
+     "notes": "SSGA index cut, institutional-only govt funds, Aug 2019 -- shorter than ICI blended 30-day figure (different population, not a contradiction)."
+    }
+   ],
+   "tier": 2,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7877/",
+    "https://cranedata.com/archives/all-articles/7929/",
+    "https://www.ssga.com/ch/en_gb/institutional/insights/why-were-funds-so-short"
+   ]
+  },
+  {
+   "dimension": "liquidity_buffers_by_fund_type_aug2019",
+   "partitions": [
+    {
+     "name": "prime_DLA",
+     "value": 29.2,
+     "units": "percent",
+     "notes": "vs 10% regulatory floor; WLA 43.5% vs 30% floor"
+    },
+    {
+     "name": "government_DLA",
+     "value": 62.3,
+     "units": "percent",
+     "notes": "vs 10% regulatory floor; WLA 79.8% vs 30% floor. Government funds run ~2x the liquidity cushion of prime."
+    }
+   ],
+   "tier": 2,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7877/"
+   ]
+  },
+  {
+   "dimension": "repo_collateral_composition_aug31_2019",
+   "partitions": [
+    {
+     "name": "treasury_collateral",
+     "value": 777.1,
+     "units": "USD_bn",
+     "notes": "60.1% of total repo, 21.6% of total AUM"
+    },
+    {
+     "name": "agency_collateral",
+     "value": 467.9,
+     "units": "USD_bn",
+     "notes": "36.2% of total repo, 13.0% of total AUM"
+    },
+    {
+     "name": "other_collateral",
+     "value": 48.1,
+     "units": "USD_bn",
+     "notes": "3.7% of total repo, 1.3% of total AUM (prime-fund only, e.g. equity/corporate collateral)"
+    }
+   ],
+   "tier": 1,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ]
+  },
+  {
+   "dimension": "repo_collateral_composition_sept30_2019_VALIDATION",
+   "partitions": [
+    {
+     "name": "treasury_collateral",
+     "value": 749.4,
+     "units": "USD_bn",
+     "notes": "-3.6% m/m; 61.6% of total repo"
+    },
+    {
+     "name": "agency_collateral",
+     "value": 415.5,
+     "units": "USD_bn",
+     "notes": "-11.2% m/m (largest % contraction); 34.2% of total repo"
+    },
+    {
+     "name": "other_collateral",
+     "value": 51.4,
+     "units": "USD_bn",
+     "notes": "+6.9% m/m; 4.2% of total repo"
+    }
+   ],
+   "tier": 1,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ]
+  },
+  {
+   "dimension": "dealer_counterparty_concentration_aug31_2019",
+   "partitions": [
+    {
+     "name": "top3_dealers_share",
+     "value": 32.6,
+     "units": "percent",
+     "notes": "FICC+BNP Paribas+RBC = 15.8+9.6+7.2 of total repo"
+    },
+    {
+     "name": "top10_dealers_share",
+     "value": 63.6,
+     "units": "percent",
+     "notes": "Sum of published top-10 percentages; $824.2bn of $1293bn total"
+    },
+    {
+     "name": "ficc_sponsored_alone_share",
+     "value": 15.8,
+     "units": "percent",
+     "notes": "Single largest counterparty line, structurally distinct (CCP, not bilateral credit exposure)"
+    },
+    {
+     "name": "residual_other_dealers_share",
+     "value": 36.4,
+     "units": "percent",
+     "notes": "~$468.8bn spread across an estimated ~35-45 smaller dealers (per JPM's 2018Q3 count of 49 active repo dealers to MMFs); this node's TOP-15 request could not be fully populated within budget -- only top-10 is published by the Crane/N-MFP secondary source located, see open_questions"
+    }
+   ],
+   "tier": 2,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/",
+    "https://cranedata.com/archives/all-articles/7400/"
+   ]
+  },
+  {
+   "dimension": "flow_shock_sept16_2019_triangulation",
+   "partitions": [
+    {
+     "name": "nyfed_govt_prime_aum_decline",
+     "value": 34,
+     "units": "USD_bn",
+     "notes": "week of Sept 13-16, govt+prime institutional-driven"
+    },
+    {
+     "name": "ofr_all_mmf_aum_decline",
+     "value": 35,
+     "units": "USD_bn",
+     "notes": "Sept 16 vs week prior, all MMFs"
+    },
+    {
+     "name": "crane_ici_style_weekly_decline",
+     "value": 38.0,
+     "units": "USD_bn",
+     "notes": "week ended ~Sept 18, all MMF industry"
+    },
+    {
+     "name": "repo_lending_contraction_same_week",
+     "value": 43,
+     "units": "USD_bn",
+     "notes": "larger than AUM decline -- MMFs cut repo MORE than redemptions required"
+    }
+   ],
+   "tier": 2,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf",
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf",
+    "https://cranedata.com/archives/all-articles/7877/"
+   ]
+  },
+  {
+   "dimension": "regulatory_hard_floors_vs_actual_buffers_2019",
+   "partitions": [
+    {
+     "name": "DLA_floor_vs_actual",
+     "value": 10,
+     "units": "percent_floor",
+     "notes": "actual: prime 29.2%, government 62.3% (Aug 2019) -- both funds ran multi-x cushions above the binding constraint pre-crisis"
+    },
+    {
+     "name": "WLA_floor_vs_actual",
+     "value": 30,
+     "units": "percent_floor",
+     "notes": "actual: prime 43.5%, government 79.8%"
+    },
+    {
+     "name": "WAM_ceiling_vs_actual",
+     "value": 60,
+     "units": "days_ceiling",
+     "notes": "actual: government 30, prime 37 (ICI blended, Aug 2019) -- roughly half the ceiling"
+    },
+    {
+     "name": "WAL_ceiling_vs_actual",
+     "value": 120,
+     "units": "days_ceiling",
+     "notes": "actual: government 98, prime 71 -- meaningfully closer to the ceiling than WAM is, because of adjustable-rate agency/Treasury holdings"
+    }
+   ],
+   "tier": 2,
+   "sources": [
+    "https://www.sec.gov/files/rules/final/2010/rule2a-7amendments.pdf",
+    "https://cranedata.com/archives/all-articles/7877/"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "edge_family": "E06",
+   "segment": "sponsored",
+   "from_class": "N17_MMF",
+   "to_class": "FICC_CCP_sponsored_repo",
+   "stock_value": 204.8,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "PRIMARY AUG-31 MATRIX, rank #1 of 10, 15.8% of total MMF repo. All MMF exposure to FICC is via the sponsored-repo program (MMFs are not direct FICC/GCF members). Structurally a CCP exposure, not bilateral dealer credit.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_BNP_Paribas",
+   "stock_value": 124.1,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "PRIMARY AUG-31 MATRIX, rank #2, 9.6%. Likely maps to a European-G-SIB-dealer class node.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_RBC",
+   "stock_value": 93.6,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "PRIMARY AUG-31 MATRIX, rank #3, 7.2%. Likely maps to a Canadian-bank-dealer class node.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_JPMorgan",
+   "stock_value": 79.3,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "PRIMARY AUG-31 MATRIX, rank #4, 6.1%. Likely maps to US-G-SIB-dealer class node. Note JPMorgan CEO later stated (Oct 15, 2019 earnings call) internal reserve limits prevented JPM from lending more into repo during the stress -- a scar-tissue-relevant fact for the dealer-side node, cross-referenced here.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_Barclays",
+   "stock_value": 71.7,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "PRIMARY AUG-31 MATRIX, rank #5, 5.5%.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_Wells_Fargo",
+   "stock_value": 66.4,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "PRIMARY AUG-31 MATRIX, rank #6, 5.1%.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_Credit_Agricole",
+   "stock_value": 52.8,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "PRIMARY AUG-31 MATRIX, rank #7, 4.1%. Dropped out of top-10 by Sept-30 (see validation matrix) -- notable post-crisis reallocation.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_Societe_Generale",
+   "stock_value": 47.6,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "PRIMARY AUG-31 MATRIX, rank #8, 3.7%. Also dropped out of top-10 by Sept-30.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_MUFG",
+   "stock_value": 45.3,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "PRIMARY AUG-31 MATRIX, rank #9, 3.5%.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_HSBC",
+   "stock_value": 38.6,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-08-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "PRIMARY AUG-31 MATRIX, rank #10, 3.0%.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "residual_other_dealers",
+   "stock_value": 468.8,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-08-31",
+   "tier": 3,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ],
+   "notes": "Residual: total repo ($1293bn) minus named top-10 ($824.2bn) = $468.8bn (36.4%) spread across an estimated ~35-45 smaller/non-top-10 dealers. Order-of-magnitude inference, not itemized.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "sponsored",
+   "from_class": "N17_MMF",
+   "to_class": "FICC_CCP_sponsored_repo",
+   "stock_value": 201.5,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION MATRIX, rank #1, 16.6% (share ROSE despite total repo falling -- GSIBs, not the sponsored program, absorbed most of the MMF pullback per NY Fed SR918).",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_BNP_Paribas",
+   "stock_value": 125.0,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION, rank #2, 10.3% -- essentially flat vs Aug-31 ($124.1bn), share rose as total repo shrank.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_RBC",
+   "stock_value": 106.3,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION, rank #3, 8.7% -- grew from $93.6bn.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_JPMorgan",
+   "stock_value": 91.6,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION, rank #4, 7.5% -- grew from $79.3bn, consistent with GSIBs stepping in post-crisis.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_Wells_Fargo",
+   "stock_value": 68.2,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION, rank #5, 5.6%, rose to overtake Barclays.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_Barclays",
+   "stock_value": 44.8,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION, rank #6, 3.7% -- fell sharply from $71.7bn (Aug-31 rank #5), one of the larger relative decliners.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_MUFG",
+   "stock_value": 44.0,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION, rank #7, 3.6% -- roughly flat.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_Bank_of_America",
+   "stock_value": 40.9,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION, rank #8, 3.4% -- NEW ENTRANT to top-10 (was outside top-10 Aug-31), consistent with GSIB step-in.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_HSBC",
+   "stock_value": 37.9,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION, rank #9, 3.1% -- roughly flat.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_Nomura",
+   "stock_value": 36.2,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION, rank #10, 3.0% -- NEW ENTRANT (Nomura not in Aug-31 top-10); Credit Agricole and Societe Generale (Aug-31 ranks #7,#8) both fell OUT of the top-10 -- clearest single reallocation signal in the whole dataset.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "residual_other_dealers",
+   "stock_value": 419.6,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 3,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION residual: $1216bn total - $796.4bn named top-10 = $419.6bn (34.5%).",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E10",
+   "segment": null,
+   "from_class": "N17_MMF",
+   "to_class": "US_Treasury_bills_and_short_govt_debt",
+   "stock_value": null,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": null
+   },
+   "asof": "2019-09-13",
+   "tier": 3,
+   "retrospective": false,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7877/",
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
+   ],
+   "notes": "Direct (non-repo) holdings of Treasury bills/short govt debt. No single clean industry-wide figure obtained within budget; best proxies: (1) Crane's weekly 77-fund sample showed Treasury debt = 31.0% of that $1690bn sample ($524.0bn) as of Sept 13 -- scaling this ratio to full industry AUM (~$3.68T) implies an order-of-magnitude estimate of roughly $1,100-1,150bn industry-wide, tier 3; (2) NY Fed SR918 Figure 10 shows MMFs had been actively ROTATING OUT of repo INTO bills since early August 2019 in anticipation of the Sept FOMC rate cut (WAM-extension behavior), meaning bill holdings were on a rising trend into the Sept 13-16 window even before the tax-date repo pullback amplified this shift further.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E04",
+   "segment": null,
+   "from_class": "N17_MMF",
+   "to_class": "Fed_foreign_repo_pool_FIMA",
+   "stock_value": null,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": null
+   },
+   "asof": "2019-09-13",
+   "tier": 4,
+   "retrospective": false,
+   "sources": [
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+   ],
+   "notes": "QUALITATIVE NOTE, not a quantified transactional edge. MMFs and the Fed's foreign/international repo pool (FIMA repo facility, official-institution counterparty) both compete for the SAME scarce dealer balance-sheet/intermediation capacity, especially around quarter-ends when dealers retreat from intermediation to manage GSIB-surcharge and leverage-ratio snapshot dates. No source located within budget that quantifies MMF vs. FIMA-pool crowding-out directly; flagged as an open question. Judgment (tier 4): this competition is structurally real (both are 'cash in search of dealer balance sheet') but was a SECOND-ORDER factor in Sept 2019 specifically, since the FIMA repo facility as an active, publicly-used tool was still nascent pre-2019/2020 relative to its later (2021+) prominence.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  }
+ ],
+ "charter_md": "# N17 -- Money Market Funds (Government / Prime / Treasury-only)\n\n## Identity\n\nThis node represents the ~$3.6 trillion US taxable money market fund (MMF) complex as of August 2019, split by DIST into three sub-populations: **Government** (ex-Treasury-only, $1.753T, 48.7%), **Treasury-only** ($809bn, 22.5%), and **Prime** ($1.035T, 28.8%). A small tax-exempt sleeve (~$139bn) sits outside this node's core mandate and is noted for completeness only. The complex is dominated by a handful of very large fund families (Fidelity, BlackRock, Federated, Goldman Sachs, JPMorgan, Vanguard, Schwab, Dreyfus/BNY, Morgan Stanley, Invesco) whose collective allocation decisions move tens of billions of dollars in a single morning.\n\n## Mandate\n\nMaintain a stable $1.00 NAV (or, for institutional prime, a floating NAV with minimal deviation) while providing same-day or next-day liquidity to shareholders, subject to SEC Rule 2a-7. The fund's entire business model is a spread business: capture yield on short-dated, high-quality paper (repo, T-bills, agency debt, and -- for prime only -- bank CP/CDs and time deposits) while paying shareholders a lower, smoothed rate. Government funds are legally restricted to Treasury/agency debt and repo collateralized by Treasury/agency securities (or cash); prime funds add unsecured bank and corporate paper.\n\n## Hard Constraints (Rule 2a-7, in force Sept 2019 -- pre-2023 reform)\n\n| Constraint | Value | Notes |\n|---|---|---|\n| Minimum Daily Liquid Assets (DLA) | 10% of Total Assets | Cash, direct US govt obligations, or securities maturing/demand-payable within 1 business day. Not applicable to Tax Exempt Funds. |\n| Minimum Weekly Liquid Assets (WLA) | 30% of Total Assets | Cash, direct US govt obligations, qualifying short-dated discount govt agency debt (<=60-day remaining maturity), or securities maturing/demand-payable within 5 business days. |\n| Issuer diversification | 5% of Total Assets per issuer (25% for <=3 business days, one issuer at a time) | Government Securities and non-controlled-person guarantees are EXEMPT from this test. |\n| Repo look-through exception | N/A (mechanism) | A repo counterparty is exempt from the 5% issuer test if the repo is \"Collateralized Fully\" (cash/govt collateral, marked to market) AND the board has evaluated the seller's creditworthiness -- this is precisely why funds can run >5%, even >9-15%, notional exposure to a single dealer (BNP Paribas, FICC) without breaching diversification rules. |\n| Second Tier Security limit | 3% of Total Assets; max 45-day maturity | In force since 2014 reform. |\n| Illiquid securities | 5% of Total Assets max | Cannot be sold within 7 calendar days at ascribed value. |\n| WAM (dollar-weighted avg maturity) | <=60 calendar days | Actual Aug-2019: government 30 days, prime 37 days -- roughly half the ceiling. |\n| WAL (dollar-weighted avg life) | <=120 calendar days | Actual Aug-2019: government 98 days, prime 71 days -- closer to the ceiling because of adjustable-rate agency/Treasury FRN holdings. |\n\n## Behavioral Priors (as of Sept 13, 2019)\n\n1. **NAV stability dominates everything.** Every portfolio decision is filtered first through \"does this jeopardize the stable/floating NAV or invite a shadow-price deviation above 1/2 of 1%,\" not through yield maximization.\n2. **Stale-rate anchoring.** Because the tri-party repo market is bilateral/OTC (not a lit screen) and the bulk of a fund's cash must be allocated very early in the morning -- well before the interdealer (GCF/DVP) market has fully discovered the day's price -- MMFs mechanically tend to lend near yesterday's published/observed rate rather than a forward-looking rate. This is a structural, not a negligent, feature: funds have limited real-time visibility into interdealer screens and rely on dealer relationships and custodian (BNYM) processes for price discovery.\n3. **Early-afternoon-anchored operational cutoffs.** Tri-party allocation instructions to the custodian are effectively locked in well before end of day; the bulk of GCF/DVP/tri-party VOLUME clears in the first two hours of the trading day (7-9am), with a secondary cluster around midday, driven partly by clearing banks' 8:30am daylight-overdraft-fee assessment. This means afternoon rate signals have limited ability to pull in same-day MMF cash.\n4. **Counterparty concentration is a deliberate, board-monitored choice, not an accident.** The look-through exception means the fund's true constraint is credit-committee-set internal dealer limits (tier 4 judgment, not directly sourced this round), not the 2a-7 5% rule -- hence the observed concentration (top-3 dealers = ~33% of all MMF repo, top-10 = ~64%).\n5. **Seasonal tax-date and quarter-end familiarity.** Corporate-tax-driven AUM dips on the 15th/16th of March/June/September/December are routine and expected to revert within days; MMF treasury/ops desks plan for them.\n6. **Reach for yield vs. bank deposits.** Government MMF AUM grew ~$264bn between April-August 2019 alone, reflecting persistently more attractive money-fund yields vs. sluggish (low-beta) bank deposit rates -- a multi-year trend, not new information.\n\n## Scar Tissue\n\nThe 2008 Reserve Primary Fund \"breaking the buck\" and the 2016 SEC reform (floating NAV + gates/fees for institutional prime, effective Oct 2016) permanently reshaped this complex: institutional prime shrank and government funds swelled, hence the government-heavy AUM split seen in this node's DIST as of 2019. Boards and risk committees are institutionally conservative about NAV deviation and shareholder-facing liquidity after 2008 and 2016 -- this shapes point 1 above.\n\n## Decision Style\n\nCentralized-but-siloed: individual funds within a complex (e.g., all of a single sponsor's government funds) coordinate cash-allocation decisions at the FUND-FAMILY level (not fund-by-fund), particularly for repo, per market-participant practice noted in the OFR working paper. Decisions are made by portfolio managers/trading desks each morning against overnight liquidity needs, dealer relationship considerations, and 2a-7 constraints, with limited intraday flexibility once the morning allocation window closes.\n\n### Calibration notes (retrospective, for downstream tuning only -- NOT part of the Sept-13 belief state)\n\n- NY Fed Staff Report 918 (Mar 2020) and OFR Working Paper 23-04 (Apr 2023) both find that the actual Sept 16, 2019 repo-lending pullback ($43-60bn peak-to-trough) exceeded what the funds' own historical AUM-to-repo elasticity (0.69 long-run average) would predict -- the OFR paper's day-specific regression finds a near-1:1 (0.993) pass-through on Sept 16 itself, i.e. MMFs cut repo allocation MORE than mechanically required by redemptions, suggesting an additional precautionary/defensive element layered on top of the routine tax-date mechanics.\n- Sept-30, 2019 dealer-counterparty data shows Credit Agricole and Societe Generale dropping out of the top-10 while Bank of America and Nomura entered -- useful evidence for calibrating a post-shock reallocation parameter.",
+ "outlook_md": "# N17 Outlook as of 2019-09-13 (Friday) -- contemporaneous view only, no hindsight\n\n## Baseline expectations for the coming week\n\nMoney market fund treasury/portfolio-management desks enter the weekend of Sept 13-15, 2019 expecting a **routine, well-understood confluence of two known calendar events on Monday, September 16**: (1) the Q3 corporate estimated-tax payment deadline, which every quarter pulls tens of billions of dollars of corporate cash out of MMF shares (and bank deposits) and into the Treasury General Account, and (2) the mid-month Treasury note/bond coupon settlement, whose size has been publicly known since the relevant auctions were announced and priced in the preceding days via TreasuryDirect's public auction calendar. Desks that have been through the March, June, and previous September tax dates have institutional memory that this combination typically produces a one-to-few-day AUM dip of a few tens of billions of dollars industry-wide, followed by a reversion within the week -- not a market event.\n\n## Rates and the FOMC\n\nThe FOMC's two-day meeting concludes Wednesday, September 18, with fed funds futures markets pricing a high probability of a further 25bp cut (continuing the \"mid-cycle adjustment\" begun with the July 31 cut). MMF portfolio managers have been positioning for this for weeks: since early August, government and prime desks have been extending weighted-average maturity and rotating cash out of overnight repo and into short Treasury bills, on the standard MMF playbook of locking in a bit more yield ahead of an expected rate cut (this WAM-extension-ahead-of-cuts pattern is well-recognized institutional behavior, not a new insight). This rotation has already been gently pulling down the level of repo funding MMFs supply to dealers through August and into September, independent of anything tax-date-related.\n\n## Reserves and repo-market backdrop\n\nIt is public knowledge (via the Fed's weekly H.4.1 release) that aggregate bank reserves have fallen substantially over 2019 as the Fed continues balance-sheet normalization, and are near their lowest level since the immediate post-crisis years. The FOMC's January 2019 statement committed to operating in an \"ample reserves\" regime, but desks and some outside commentators (e.g., a St. Louis Fed blog post from March 2019 explicitly argued the Fed should stand up a permanent/standing repo facility) have already flagged that the central bank currently has **no standing repo facility** -- if a funding shock were to hit, there is no pre-committed backstop mechanism, only the possibility of ad hoc intervention. Separately, repo rates have shown occasional but short-lived spikes around prior quarter-ends (Dec 2018, Mar 2019, Jun 2019) when dealer balance-sheet reporting dates cause temporary intermediation pullback; this is a known seasonal pattern MMF desks are accustomed to, and the September 30 quarter-end four-and-a-half weeks out is on every desk's calendar for the same reason, though the Sept 16 tax-date event itself falls mid-quarter, not at quarter-end, and is not expected to carry the same balance-sheet-reporting dynamics.\n\n## What is NOT anticipated\n\nAs of Sept 13, nothing in the public record or in ordinary MMF planning suggests the Sept 16 tax/settlement combination -- individually unremarkable and historically well-absorbed -- will interact with low reserves, high dealer Treasury inventory, and post-crisis bank internal-liquidity practices to produce a multi-percentage-point overnight rate spike or a fed-funds ceiling breach. Government and prime funds are running liquidity buffers (DLA/WLA) multiple times above their regulatory floors and WAM/WAL well inside their ceilings, which desks would regard as ample cushion for a routine tax-date event. The prevailing expectation is: modest, short-lived AUM dip Monday; some rate noise reverting within days; ordinary quarter-end repo-rate firmness expected in the back half of September as usual; and a probable 25bp cut at Wednesday's FOMC. Fed intervention on the scale ultimately required, and the persistence of elevated rates into the following week, is outside the base case as of this Friday.",
+ "relationship_memos": [
+  {
+   "counterparty": "FICC (Fixed Income Clearing Corporation) / sponsored repo program",
+   "memo_md": "Single largest named counterparty line (15.8% of total MMF repo, $204.8bn as of Aug 31, 2019), but structurally distinct from bilateral dealer exposure: FICC is a CCP, and MMFs access it only via sponsorship (a custodial bank -- historically BNYM and State Street, with the program expanded in April 2019 to allow broker-dealer sponsors too). This channel exists to let funds reach a broader set of ultimate cash borrowers (including hedge funds running basis trades) with netting benefits for the sponsoring dealer. As of Sept 13, this program is viewed favorably by MMF desks as a capital-efficient, growing distribution channel (its share of total MMF repo has been climbing steadily since 2017)."
+  },
+  {
+   "counterparty": "BNP Paribas / RBC / Barclays / Credit Agricole / Societe Generale / MUFG / HSBC (foreign G-SIB dealers)",
+   "memo_md": "Collectively the largest bloc of named bilateral tri-party counterparties (roughly 33% of total repo across these names as of Aug 31, 2019). Foreign banks, especially European and Japanese dealers, have historically been large, reliable absorbers of MMF cash because their US primary-dealer subsidiaries actively compete for repo funding to finance Treasury/agency inventory and because they are somewhat less constrained by certain US-specific supplementary-leverage-ratio dynamics than some domestic peers at certain points in the cycle. Relationships here are sticky (repeat daily trading relationships matter for tri-party allocation, per market practice), which is part of why MMFs can run >5%, even >9%, single-counterparty concentration under the 2a-7 repo look-through exception."
+  },
+  {
+   "counterparty": "JPMorgan / Wells Fargo / Bank of America (US G-SIB dealers)",
+   "memo_md": "Large but, as of Aug 31 2019, somewhat less dominant in the named MMF repo matrix than the biggest foreign names (JPM ranks #4 at 6.1%, Wells Fargo #6 at 5.1%; Bank of America is outside the Aug-31 top-10 but enters by Sept-30). US G-SIBs are understood by MMF desks to run tight internal liquidity/reserve limits set well above regulatory minima -- this is a live operational fact, not merely a theoretical constraint (JPMorgan's CEO would later confirm, in an Oct 15, 2019 earnings call, that internal reserve limits capped how much more JPM could lend into repo during the stress -- a fact this node's model should treat as a recurring structural feature of the US-G-SIB counterparty class, not a one-off)."
+  },
+  {
+   "counterparty": "Federal Reserve / System Open Market Account",
+   "memo_md": "As of Sept 13, 2019, the Fed is a monetary-policy setter and a counterparty only through the (comparatively small, by 2019 standards) ON RRP facility -- MMFs are not otherwise a direct counterparty of the Fed's balance sheet operations at this date. No standing repo facility exists yet. This relationship is expected to change materially and quickly after Sept 17 (the Fed begins ad hoc daily/term repo operations against Treasury/Agency/Agency-MBS collateral, competing with and complementing private dealers for the same underlying collateral and, from Oct 11, begins outright bill purchases) -- downstream simulation states for this node after t0 should reflect the Fed becoming an active, large, and highly reliable counterparty within days, a discontinuity from the Sept-13 baseline."
+  },
+  {
+   "counterparty": "Corporate treasury depositors (tax-date redemption source)",
+   "memo_md": "MMFs, especially institutional government and prime share classes, hold large corporate operating-cash balances that are mechanically drawn down every estimated-tax-payment date (mid-March, mid-June, mid-September, mid-December) as corporations instruct their funds/banks to remit quarterly taxes to the TGA. This is the proximate trigger of this node's Sept 16 liquidity event: a $34-38bn (multi-source range) AUM decline concentrated in institutional funds, which mechanically flows through almost one-for-one into reduced repo lending by the fund complex (historical elasticity ~0.69 per dollar of AUM change; the Sept 16, 2019 pullback specifically was closer to 1:1, i.e. larger than the historical average). This counterparty relationship is entirely mechanical/calendar-driven and was not, ex ante, viewed by MMF desks as a source of risk."
+  }
+ ],
+ "intraday_clock": [
+  {
+   "time_et": "07:00",
+   "event": "GCF and DVP interdealer trading begins; bulk of daily repo-market volume (across all four segments) clears in the first two hours of the day, well before most afternoon price signals could reach MMF allocation decisions."
+  },
+  {
+   "time_et": "08:30",
+   "event": "Clearing banks assess daylight-overdraft fees; market participants describe this as a driver of the concentration of trading volume at the start of the day."
+  },
+  {
+   "time_et": "09:00-12:00",
+   "event": "Typical window in which MMF tri-party cash-allocation instructions to the custodian (historically BNYM) are substantially finalized for the day -- this is the practical 'stale-rate anchoring' window: allocation happens before the interdealer market has fully processed the day's supply/demand picture, so MMFs' realized rate can lag the true clearing rate by hours."
+  },
+  {
+   "time_et": "2019-09-16 ~12:00",
+   "event": "(Contemporaneously observed pattern, not knowable ex ante) Maximum tri-party rates begin rising toward ~4% and DVP toward ~8% in early afternoon trading; average tri-party rate stays near ~2% because 70-80% of the day's volume had already been negotiated before the spike became visible."
+  },
+  {
+   "time_et": "2019-09-17 09:00",
+   "event": "NY Fed Desk announces intention to conduct an overnight repo operation in response to the prior day's upward rate pressure."
+  },
+  {
+   "time_et": "2019-09-17 09:30",
+   "event": "Fed implements its first overnight repo operation of the episode: up to $75bn against Treasury/Agency/Agency-MBS collateral. Not fully subscribed because most repo trading had already cleared before 9am."
+  },
+  {
+   "time_et": "2019-09-17 morning",
+   "event": "Tri-party average rate rises to ~6% and remains elevated for much of the day's traded volume; SOFR prints ~5.25% with P99 near 9%; EFFR breaches the FOMC target ceiling (2.30%)."
+  },
+  {
+   "time_et": "2019-09-17 ~15:30",
+   "event": "Sponsored/tri-party repo rates begin to decline, lagging the earlier decline already visible in the (Fed-supported) interdealer DVP market."
+  },
+  {
+   "time_et": "2019-09-18 (all day)",
+   "event": "Average rates fall back to roughly ~2%, but the market remains volatile with several intraday spikes in both tri-party and DVP; Fed conducts a second overnight operation (announced 8:15am prior afternoon)."
+  },
+  {
+   "time_et": "2019-09-20 morning",
+   "event": "NY Fed Desk announces a quarter-end operation schedule: three 2-week term repo operations spanning quarter-end, plus daily overnight operations of $75bn through October 10."
+  },
+  {
+   "time_et": "2019-09-25",
+   "event": "Fed increases operation sizes: overnight to $100bn, term to $60bn (reverting to $75bn overnight after quarter-end)."
+  },
+  {
+   "time_et": "2019-09-30",
+   "event": "Quarter-end: usual dealer-balance-sheet-driven repo pressure expected by MMF desks as routine, now compounded by the still-fresh Sept 16-18 stress; Fed's term operations specifically designed to span this date."
+  },
+  {
+   "time_et": "2019-10-11",
+   "event": "FOMC announces intent to maintain ample reserves at/above early-September levels; Desk instructed to purchase Treasury bills into at least Q2 2020 and continue repo operations."
+  }
+ ],
+ "validation_anchors": [
+  {
+   "metric": "Government MMF AUM",
+   "expected": "~$2.35T (task validation anchor)",
+   "date": "2019-08-31",
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ]
+  },
+  {
+   "metric": "Total MMF repo outstanding",
+   "expected": "~$1.1-1.2T (task validation anchor)",
+   "date": "2019-08-31",
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7869/"
+   ]
+  },
+  {
+   "metric": "Visible institutional-government-fund outflow around 9/16",
+   "expected": "Confirmed: $34-38bn range across three independent sources (NY Fed SR918, OFR WP23-04, Crane/ICI weekly), concentrated in institutional share classes",
+   "date": "2019-09-16",
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf",
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf",
+    "https://cranedata.com/archives/all-articles/7877/"
+   ]
+  },
+  {
+   "metric": "Sept-30 snapshot shows post-crisis reallocation",
+   "expected": "Confirmed: agency-collateral repo fell -11.2% m/m vs Treasury-collateral repo -3.6% m/m; Credit Agricole and Societe Generale dropped out of the top-10 dealer counterparties while Bank of America and Nomura entered; total repo/AUM ratio fell from 35.9% to 33.0%",
+   "date": "2019-09-30",
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ]
+  }
+ ],
+ "open_questions": [
+  "Task requested ~15 named dealer counterparties for the line matrix; only a published top-10 could be located (via Crane Data's secondary reporting of N-MFP-derived data) within the research budget. Ranks 11-15 (an estimated ~35-45 smaller dealers splitting the remaining ~36% of total repo) were not individually itemized -- would require direct EDGAR N-MFP XML parsing across ~300+ fund filings, beyond this task's budget.",
+  "The exact 'as of' date underlying Crane Data's 'SEC Stats' column (article 7929, published Oct 24 2019) reporting '$3.85 trillion, up 15 months in a row' and tax-exempt AUM of $139.1bn is ambiguous in the extracted text -- could reflect the lagged official SEC N-MFP filing (July 31, would be ~60-day-disclosure-compliant), the faster Aug-31 fund-website-posted data, or a blended/current ICI-style weekly estimate as of the article date. Treated cautiously (tier 2) pending clarification; does not affect the primary Aug-31/Sept-30 dealer matrices, which are independently and consistently sourced.",
+  "No primary source was located within budget that quantifies direct competition/crowding-out between MMF repo lending and the Federal Reserve's foreign/international-official-institution repo pool (FIMA repo facility) for scarce dealer balance sheet -- the E04 edge is populated only as a qualitative, tier-4 structural note.",
+  "The precise intraday cutoff time for MMF tri-party cash-allocation instructions (charter's 'early afternoon' framing) is based on structural/indirect evidence (OFR WP23-04's Figure 4 daily-clearing-cycle CDF, itself computed over 2021 data, and general market-practice descriptions in the NY Fed and OFR papers) rather than a primary source pinned specifically to Sept 2019 cutoff times; treated as tier 3-4.",
+  "The commonly-cited '$54 billion' Treasury settlement figure (used in this task's own framing and in a retrospective SSGA piece) could not be reconciled against OFR Working Paper 23-04's more granular, precisely-sourced reconstruction of $78bn gross issuance / $19bn net (after $24bn coupon + $35bn CMB maturities same morning). Both are recorded; the discrepancy likely reflects different measurement conventions (e.g. coupon-only vs. all-instrument, gross vs. net-of-same-day-maturities) that could not be fully disentangled within budget."
+ ],
+ "conflicts": [
+  "Government MMF AUM: task's validation anchor suggests ~$2.35T; this node's sourced tier-1 Crane/N-MFP data (Aug 31, 2019) shows $1.753T for 'government' alone (ex-Treasury-only) or $2.562T for 'government+Treasury-only combined.' Neither cut lands exactly on $2.35T. Kept sourced numbers per instructions; likely explained by differing government-fund taxonomy conventions across data providers (Crane splits 'government' and 'Treasury-only' as distinct reporting categories, while some other sources/anchors may blend them differently).",
+  "Total MMF repo outstanding: task's validation anchor suggests ~$1.1-1.2T; sourced Aug-31, 2019 figure is $1.293T (above the anchor range), while the Sept-30, 2019 figure of $1.216T falls within the anchor range. Kept sourced numbers; the Aug-31 figure may simply reflect that repo reached a seasonal/cyclical local high just before the Sept 16 pullback pulled it back down toward the anchor's range by month-end.",
+  "FICC sponsored-repo participation: task's node notes suggest ~$100-150bn; sourced tier-1 data shows $204.8bn (15.8% of total repo) as of Aug 31, 2019 and $201.5bn (16.6%) as of Sept 30, 2019 -- both meaningfully above the suggested range. Kept sourced numbers; this may reflect that the sponsored program had grown faster through 2019 than the task's anchor assumed, consistent with the NY Fed SR918 narrative of a rapidly rising sponsored-repo share since the April 2019 program expansion.",
+  "Sept 16, 2019 Treasury settlement size: multiple divergent figures in circulation -- a commonly-cited '$54 billion' (used in this task's own framing and a retrospective SSGA note) vs. OFR Working Paper 23-04's precise reconstruction of '$78 billion gross new issuance, $19 billion net after $24bn coupon + $35bn CMB maturities same morning.' Both recorded in the ledger; true reconciliation not achieved within budget.",
+  "Government-fund WAM for August 2019: ICI's blended monthly figure (30 days, all government funds, tier 2) vs. SSGA's 'Government Institutional Money Fund Index' (25 days, institutional-only, tier 2, retrospective). Not a true contradiction -- different underlying populations (blended vs. institutional-only share classes) -- but flagged so the two series are not conflated as the same metric downstream.",
+  "MMF AUM decline estimates for the Sept 16 tax date range from $34bn (NY Fed SR918, govt+prime only) to $35bn (OFR WP23-04, all MMFs) to $38.0bn (Crane/ICI-style weekly, all MMF industry, week ended ~Sept 18). All three are mutually corroborating in order of magnitude and direction; treated as triangulating evidence rather than a genuine conflict, but the spread (up to ~12%) is noted."
+ ],
+ "sources_master": [
+  {
+   "title": "Sept. Money Fund Portfolio Holdings: Treasuries, Repo Jump; CP Down",
+   "url": "https://cranedata.com/archives/all-articles/7869/",
+   "publisher": "Crane Data",
+   "used_for": "PRIMARY Aug-31, 2019 line matrix: AUM by fund type, total repo and collateral-type breakdown, top-10 named dealer counterparties. Published Sept 12, 2019 (pre-t0)."
+  },
+  {
+   "title": "Oct. Money Fund Portfolio Holdings: Treasuries Surge, Break $1 Trillion",
+   "url": "https://cranedata.com/archives/all-articles/7911/",
+   "publisher": "Crane Data",
+   "used_for": "POST-EVENT VALIDATION Sept-30, 2019 line matrix: AUM, repo, top-10 dealer counterparties. Published Oct 10, 2019 (retrospective relative to t0)."
+  },
+  {
+   "title": "ICI MMF Holdings Show Liquidity Up; Weekly Portfolio Holdings Jump",
+   "url": "https://cranedata.com/archives/all-articles/7877/",
+   "publisher": "Crane Data (reporting ICI/Crane data)",
+   "used_for": "DLA/WLA and WAM/WAL by fund type (Aug 2019); Sept 13-18 flow data (weekly AUM decline, day-level estimates); weekly-sample repo/Treasury composition."
+  },
+  {
+   "title": "SEC Stats: Money Fund Assets Hit $3.85 Trillion, Up 15 Months in a Row",
+   "url": "https://cranedata.com/archives/all-articles/7929/",
+   "publisher": "Crane Data (reporting SEC/ICI-style data)",
+   "used_for": "Tax-exempt AUM, institutional/retail WAM-WAL split, bank-related-securities and repo-counterparty-by-country tables. Asof date has some ambiguity, see open_questions."
+  },
+  {
+   "title": "JPM and Citi on Portfolio Holdings, FICC Repo; N-MFP and Weekly Holds",
+   "url": "https://cranedata.com/archives/all-articles/7400/",
+   "publisher": "Crane Data",
+   "used_for": "2018Q3 active-dealer count (49 dealers) used to size the residual/long-tail of the dealer-concentration DIST block."
+  },
+  {
+   "title": "The Market Events of Mid-September 2019 (Staff Report No. 918)",
+   "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf",
+   "publisher": "Federal Reserve Bank of New York",
+   "used_for": "Reserve scarcity mechanics, MMF AUM/repo flow figures for the tax-date week, FICC sponsored-repo mechanics and April 2019 expansion, SOFR/EFFR levels, Fed operation sizes/dates, Jamie Dimon Oct 15 2019 earnings-call anecdote."
+  },
+  {
+   "title": "Anatomy of the Repo Rate Spikes in September 2019 (OFR Working Paper 23-04)",
+   "url": "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf",
+   "publisher": "Office of Financial Research",
+   "used_for": "Treasury settlement gross/net reconstruction, MMF asset/repo daily series (Crane's Money Fund Wisdom), AUM-to-repo elasticity regression, hedge-fund sponsored-repo borrowing figures, intraday rate/segment analysis, repo market segment structure (tri-party/GCF/DVP/sponsored)."
+  },
+  {
+   "title": "September stress in dollar repo markets: passing or structural?",
+   "url": "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
+   "publisher": "Bank for International Settlements (BIS Quarterly Review, Dec 2019)",
+   "used_for": "FICC-cleared repo share (~20% of MMF repo by mid-2019) and general MMF/hedge-fund/counterparty-limit narrative; retrospective triangulation source."
+  },
+  {
+   "title": "What Happened in Money Markets in September 2019?",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/what-happened-in-money-markets-in-september-2019-20200227.html",
+   "publisher": "Federal Reserve Board of Governors (FEDS Notes)",
+   "used_for": "General event framing (reviewed but found to contain no MMF-specific quantitative data beyond what SR918 and OFR WP23-04 already provided)."
+  },
+  {
+   "title": "SEC Rule 2a-7 (amended 2010, redline showing subsequent amendments through the 2014 reform)",
+   "url": "https://www.sec.gov/files/rules/final/2010/rule2a-7amendments.pdf",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "used_for": "All hard regulatory constraints: DLA/WLA minimums, issuer diversification and repo look-through exception, Second Tier/illiquid limits, WAM/WAL ceilings."
+  },
+  {
+   "title": "Why Were Money Funds So Short?",
+   "url": "https://www.ssga.com/ch/en_gb/institutional/insights/why-were-funds-so-short",
+   "publisher": "State Street Global Advisors",
+   "used_for": "Government/Prime Institutional Index WAM figures (alternate population cut), industry-practitioner narrative on WAM positioning ahead of the Sept 2019 FOMC meeting, and the commonly-cited '$54bn' Treasury settlement figure (flagged as a conflict). Published March 2020 -- retrospective."
+  },
+  {
+   "title": "Money Market Fund Monitor",
+   "url": "https://www.financialresearch.gov/money-market-funds/",
+   "publisher": "Office of Financial Research",
+   "used_for": "Background on OFR's N-MFP-derived counterparty-type methodology; live tool did not yield historical 2019 data directly within budget, superseded by the Crane Data secondary-reporting route."
+  },
+  {
+   "title": "OFR STFM - Money Market Fund Investment Holdings Of Repos By Counterparty Type",
+   "url": "https://www.financialresearch.gov/short-term-funding-monitor/market-digests/volume/chart-28/",
+   "publisher": "Office of Financial Research",
+   "used_for": "Confirmed the four-category counterparty taxonomy (FICC, Fed/RRP, US financial institutions, foreign financial institutions, other) used industry-wide; no 2019-specific historical values retrievable within budget."
+  }
+ ]
+}

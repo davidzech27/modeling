@@ -1,0 +1,591 @@
+{
+ "schema_version": "sept2019-v1",
+ "node_id": "N46",
+ "node_name": "FICC — GCF Repo & Sponsored Repo (Fixed Income Clearing Corporation / Government Securities Division)",
+ "asof_target": "2019-09-13",
+ "ledger": [
+  {
+   "field": "DTCC GCF Repo Index - Treasury class weighted-average rate (t0)",
+   "value": 2.288,
+   "units": "percent",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.dtcc.com/data/GCF_Index_Graph.xlsx",
+    "https://www.dtcc.com/-/media/Files/Downloads/Clearing-Services/FICC/GCF-Repo-Index-Fact-Sheet.pdf"
+   ],
+   "notes": "Par-weighted average of overnight GCF Repo transactions in the U.S. Treasury <30yr CUSIP (371487AE9), submitted for clearing to FICC/GSD. Pulled directly from DTCC's own published historical data workbook (sheet 'Data 2005-2020'). Baseline pre-stress level."
+  },
+  {
+   "field": "DTCC GCF Repo Index - MBS class weighted-average rate (t0)",
+   "value": 2.298,
+   "units": "percent",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.dtcc.com/data/GCF_Index_Graph.xlsx",
+    "https://www.dtcc.com/-/media/Files/Downloads/Clearing-Services/FICC/GCF-Repo-Index-Fact-Sheet.pdf"
+   ],
+   "notes": "Par-weighted average of overnight GCF Repo transactions in the Fannie Mae/Freddie Mac fixed-rate MBS CUSIP (371487AL3)."
+  },
+  {
+   "field": "DTCC GCF Repo Index - Treasury class weighted-average rate, 9/16 (Monday, tax+settlement day)",
+   "value": 2.876,
+   "units": "percent",
+   "asof": "2019-09-16",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.dtcc.com/data/GCF_Index_Graph.xlsx"
+   ],
+   "notes": "First up-leg: corporate tax payment + $54bn Treasury coupon settlement drained cash same day."
+  },
+  {
+   "field": "DTCC GCF Repo Index - Treasury class weighted-average rate, 9/17 (peak day)",
+   "value": 6.007,
+   "units": "percent",
+   "asof": "2019-09-17",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.dtcc.com/data/GCF_Index_Graph.xlsx"
+   ],
+   "notes": "Peak print. This is the FULL-DAY par-weighted average (not simply an intraday high), i.e. the average GCF Treasury trade that day cleared just above 6%, confirming the 'GCF Treasury printed ~5-6%' validation anchor (actual came in fractionally above the top of that range on a whole-day average basis; intraday max was almost certainly higher still per OFR/NY Fed intraday-tick studies, which show DVP-brokered intraday maxima near 8-9% and tri-party maxima near 9% on 9/17)."
+  },
+  {
+   "field": "DTCC GCF Repo Index - MBS class weighted-average rate, 9/17 (peak day)",
+   "value": 6.699,
+   "units": "percent",
+   "asof": "2019-09-17",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.dtcc.com/data/GCF_Index_Graph.xlsx"
+   ],
+   "notes": "MBS-class GCF rate spiked even higher than Treasury-class same day."
+  },
+  {
+   "field": "DTCC GCF Repo Index - Treasury class weighted-average rate, 9/18 (post-Fed-intervention)",
+   "value": 3.0,
+   "units": "percent",
+   "asof": "2019-09-18",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.dtcc.com/data/GCF_Index_Graph.xlsx"
+   ],
+   "notes": "Retrospective marker: still elevated the morning after the Fed's first overnight repo operation (9/17 ~9:30am); full normalization took until 9/19."
+  },
+  {
+   "field": "DTCC GCF Repo Index - Treasury class weighted-average rate, 9/19-9/20 (normalized)",
+   "value": 1.908,
+   "units": "percent",
+   "asof": "2019-09-20",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.dtcc.com/data/GCF_Index_Graph.xlsx"
+   ],
+   "notes": "By 9/20 rate had fallen back below the 9/13 baseline (1.908% vs 2.288%), consistent with Fed's daily operations and MMF/GSIB re-normalization."
+  },
+  {
+   "field": "DTCC GCF Repo Index - Treasury class weighted-average rate, 9/30 (quarter-end echo)",
+   "value": 2.46,
+   "units": "percent",
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.dtcc.com/data/GCF_Index_Graph.xlsx"
+   ],
+   "notes": "Modest quarter-end bump (echo of dealer balance-sheet-reporting effects) but far below the 9/17 peak, consistent with the Fed's pre-announced (9/20) quarter-end operation schedule (three 2-week term ops + daily $75bn overnight through 10/10) having pre-positioned reserves."
+  },
+  {
+   "field": "GCF Repo average daily par amount, Treasury class (CY2018, most recent full-year figure published as of the Sept-2019 SIFMA fact sheet)",
+   "value": 32.4,
+   "units": "USD_bn",
+   "asof": "2018-12-31",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://www.sifma.org/wp-content/uploads/2019/09/US-Repo-Factsheet-2019-09-18.pdf"
+   ],
+   "notes": "SIFMA's '2019 US Repo Market Fact Sheet' (published 2019-09-18, i.e., mid-crisis-week) sources this from DTCC: CY2018 GCF Treasury-class average daily par = $32.4bn (down from $160.4bn in 2010; secular decline reflects MMF-reform-era and Basel-III-era migration away from GCF into bilateral/sponsored channels). CY2018 combined GCF average daily par (Treasury+MBS) = $134.1bn (+8.7% Y/Y); MBS-class alone = $101.7bn/day; collateral mix 76% MBS / 24% UST (Agency-class GCF was discontinued after 2016). NOTE: this is a CY2018 annual average, the latest full-year figure available in the nearest-dated public fact sheet found; no Aug/Sept-2019-specific monthly GCF volume figure could be sourced within this research session (see open_questions). Given the reported +8.7% Y/Y 2018 growth trend, a plausible 2019 run-rate would be modestly higher than $32.4bn/day, but that extrapolation is not sourced and is NOT asserted as fact."
+  },
+  {
+   "field": "GCF Repo total par amount, all classes (CY2018 annual total, context only)",
+   "value": 33300,
+   "units": "USD_bn",
+   "asof": "2018-12-31",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://www.sifma.org/wp-content/uploads/2019/09/US-Repo-Factsheet-2019-09-18.pdf"
+   ],
+   "notes": "CY2018 annual total GCF par submitted for clearing = $33.3 trillion, versus a 2010 peak of $83.2 trillion -- illustrates the decade-long secular decline in GCF Repo's role as sponsored/bilateral clearing channels grew."
+  },
+  {
+   "field": "FICC Sponsored Repo program origin and expansion history",
+   "value": "started 2005; expanded 2017 (sponsored entities allowed to borrow, not just lend); expanded further ~March/April 2019 (SEC order, Federal Register publication 2019-04-04) creating a second tier of eligible sponsors including broker-dealers -- previously only custodial banks with >=$5bn equity capital could sponsor",
+   "units": "qualitative",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1140.pdf",
+    "https://www.federalregister.gov/documents/2019/04/04/2019-06527/self-regulatory-organizations-fixed-income-clearing-corporation-order-approving-a-proposed-rule"
+   ],
+   "notes": "Per Copeland & Kahn (NY Fed Staff Report 1140) Sec 1.2.1/1.4 and the Federal Register order '...Order Approving a Proposed Rule Change To Expand Sponsoring Member Eligibility in the Government Securities Division Rulebook and Make Other Changes' (2019-06527, published 2019-04-04). This is the 'Mar-2019 expansion' referenced in the mission brief; SEC approval preceded the Federal Register publication by some weeks, consistent with a late-March/early-April 2019 effective date."
+  },
+  {
+   "field": "FICC Sponsored Repo program structure (who participates)",
+   "value": "Sponsoring Members = FICC direct clearing members (dealers, and after April-2019 expansion, broker-dealers as well as the original custodial-bank tier) who guarantee their sponsored members' obligations to FICC. Sponsored Members must meet the Qualified Institutional Buyer (QIB) standard -- in practice dominated by money market funds (as cash lenders) and hedge funds (as cash/collateral borrowers).",
+   "units": "qualitative",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf",
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1140.pdf"
+   ],
+   "notes": "Afonso et al. (NY Fed EPR 27-2, 2021), Sec 1.2: 'an FICC member can sponsor institutions that satisfy the Qualified Institutional Buyer (QIB) standard... The sponsor is required to provide a guaranty to FICC with respect to all obligations of its sponsored members.' Later-period (2020-2024) OFR-collection data in Copeland & Kahn (2024) confirms MMFs dominate sponsored lending (69.8% of funding-trade $ volume) and hedge funds dominate sponsored borrowing (75.9-86.0%); this MMF/hedge-fund split is consistent with, though not separately verified for, the Sept-2019 period specifically."
+  },
+  {
+   "field": "FICC Sponsored Repo netting benefit mechanism",
+   "value": "Sponsored repo brings dealer-to-customer trades into FICC's DVP CCP, so a dealer's borrow-from-sponsored-entity-A and lend-to-sponsored-entity-B legs both novate to FICC as counterparty, making the two exposures balance-sheet-nettable (same counterparty = FICC) for regulatory capital / leverage-ratio purposes -- whereas the equivalent uncleared bilateral trades (different counterparties A and B) cannot be netted.",
+   "units": "qualitative",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
+   ],
+   "notes": "Afonso et al. (2021), Exhibit 3, worked numeric example: without CCP, dealer B faces both A ($1 owed) and C ($1 owed) gross; with CCP, B nets to a $0 balance-sheet position against FICC. This lower balance-sheet/leverage-ratio cost is the primary driver of Sponsored Repo's rapid growth after 2017 and its intensified use around quarter-ends."
+  },
+  {
+   "field": "Sponsoring/Sponsored member counts (bracketing data points -- no clean Sept-2019 point sourced)",
+   "value": "~1 Sponsoring Member / ~1,422 Sponsored Members as of Mar-2017 (pre-2017-expansion baseline); ~27 Sponsoring Members / ~1,894 Sponsored Members by end of 2020",
+   "units": "count",
+   "asof": "2020-12-31",
+   "tier": 3,
+   "retrospective": false,
+   "sources": [
+    "https://natlawreview.com/article/fixing-ficc-agency-proposes-rule-changes-to-encourage-more-repo-clearing",
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1140.pdf"
+   ],
+   "notes": "The March-2017 and end-2020 figures triangulate a growth path but neither is a Sept-2019 point observation. Given the April-2019 second-tier-sponsor rule change had only just taken effect, the Sept-13-2019 sponsoring-member count was plausibly still small (low single digits), well short of the eventual 27; this is a tier-4 judgment interpolation, not sourced to a specific point-in-time filing. Copeland & Kahn (2024) separately note sponsored-member count grew by only 38 between Dec-2020 and Aug-2022, versus +555 between Aug-2022 and Jul-2024 -- underscoring that most of the eventual scale-up (including the SEC's 2023 central-clearing mandate effects) is very much a post-2019 phenomenon."
+  },
+  {
+   "field": "FICC Sponsored Repo program size, order-of-magnitude, 2019",
+   "value": "~100-185",
+   "units": "USD_bn",
+   "asof": "2019-09-13",
+   "tier": 3,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1140.pdf",
+    "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
+   ],
+   "notes": "No single clean, precisely-dated public figure for Sept-2019 sponsored-repo outstanding/peak was located within this research session's budget. Triangulation: (a) Copeland & Kahn (NY Fed SR1140, 2024) report the 'aggregate price of Sponsored Member Trades' at $32.2bn (Mar-2017) rising to $286bn (Mar-2021), implying an intermediate value in 2019 plausibly in the low-to-mid hundreds of billions; (b) Afonso et al. (2021) Chart 5 ('MMF Repo Lending and the Sponsored Repo Program') plots the sponsored-repo share of MMF total repo lending rising from near-zero in 2017 to a range visually spanning roughly 5%-20% through 2018-2019 against an MMF total-repo book of roughly $1,000-1,300bn (their Chart 4), consistent with an MMF-side sponsored-lending stock in very roughly the $100-250bn zone at various points in 2019. Both are consistent with, and do not contradict, the brief's stated ~$100-185bn validation-anchor zone, but neither delivers a precise September-2019 point estimate -- flagged as an open question. A third, lower-confidence claim ('$138bn of sponsored repos held by MMFs as of Dec-2018') surfaced in search-engine synthesis but could not be traced to a specific citable primary document within budget and is NOT used as a sourced value here (see conflicts)."
+  },
+  {
+   "field": "Sept-2019 stress mechanism specific to FICC Sponsored Repo (MMF pullback)",
+   "value": "MMF repo lending (across DVP+tri-party) contracted ~$43bn between 9/10 and 9/17, and ~$60bn cumulatively between 8/20 and 9/17 (the largest monthly decline since early 2018), with a further ~$31bn contraction 9/17-9/24. Per Afonso et al., 'both the increase and the subsequent decrease in MMF repo lending were mirrored by changes in the size of the FICC sponsored repo program,' i.e. a large share of this MMF pullback specifically drained FICC Sponsored-Repo cash-lending capacity (MMFs preferring to cut the newer, less-relationship-based sponsored channel over established tri-party dealer relationships).",
+   "units": "qualitative",
+   "asof": "2019-09-17",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
+   ],
+   "notes": "This is the core FICC-specific transmission channel for the crisis: with sponsored MMF cash lending withdrawn, large domestic GSIBs had to step in and replace the shortfall (notably on 9/16 and 9/17) using cash from other sources (likely DI-affiliate reserves), which raised their intermediation cost (loss of the sponsored-program netting benefit on the marginal dollar) and widened the spread between what GSIBs paid to borrow in tri-party versus what they charged to lend in FICC DVP -- a spread that 'ticked up in the days leading up to September 17, before skyrocketing on September 17 itself.'"
+  },
+  {
+   "field": "Hedge-fund sponsored-borrowing contribution to the Sept-2019 spike (found to be minor)",
+   "value": "Hedge funds increased net sponsored-repo borrowing by only about $8bn on 9/17-18, judged 'quite minor compared to the overall changes in lending and borrowing' -- OFR explicitly finds 'a limited role for hedge funds' sponsored activity in the repo spike.'",
+   "units": "qualitative",
+   "asof": "2019-09-18",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+   ],
+   "notes": "Directly rebuts a contemporaneous market narrative (cited in OFR's own bibliography, e.g. Kaminska 2019, Smith 2019) that hedge-fund basis-trade borrowing via sponsored repo was a principal driver of the spike; OFR's transaction-level data says otherwise."
+  },
+  {
+   "field": "FICC/GSD Clearing Fund - aggregate Required Fund Deposit (pre-haircut)",
+   "value": 20.287,
+   "units": "USD_bn",
+   "asof": "2019-12-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
+   ],
+   "notes": "CPMI-IOSCO Quantitative Disclosure for CCPs, 'As of December 31, 2019' (DTCC/FICC's own published, intentionally-public quarterly disclosure). GSD Required Fund Deposit (members' individual margin, aggregated) = $20.287bn required / $26.228bn actually posted (post-haircut) -- collectively 'the Clearing Fund.' MBSD (separate FICC division) = $4.594bn required / $5.929bn posted. VINTAGE CAVEAT: this is Q4-2019 (as of 12/31/2019), not Q3-2019/Sept-2019. A cleanly-public Q3-2019-dated version of this disclosure could not be located within this session (an internal-looking DTCC master-tracking workbook was found at a guessed URL containing a 'Q3_19' tab, but it also contained an internal 'Contacts' sheet with named staff and approval routing -- inconsistent with DTCC's normal clean public-facing disclosure format -- and was deliberately NOT used or retained here; see open_questions/conflicts). Q4-2019 is presented as the nearest verified, genuinely public data point."
+  },
+  {
+   "field": "FICC/GSD Clearing Fund - aggregate Required Fund Deposit (post-haircut, posted)",
+   "value": 26.228,
+   "units": "USD_bn",
+   "asof": "2019-12-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
+   ],
+   "notes": "Post-haircut value of members' aggregate posted margin/default-fund contributions for GSD (covers both GCF Repo and non-GCF/DVP CCP services, per the disclosure's own explanatory notes). Each member's deposit operates as that member's individual margin; the aggregate of all members' deposits collectively IS the Clearing Fund / default fund."
+  },
+  {
+   "field": "FICC Kccp (minimum own-capital-at-risk contribution, quarter-end)",
+   "value": 0.594,
+   "units": "USD_bn",
+   "asof": "2019-12-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
+   ],
+   "notes": "GSD 'Kccp' (qualifying-CCP capital requirement per relevant law) = $594mm as of 2019-12-31; n/a for MBSD."
+  },
+  {
+   "field": "FICC/GSD margin model type",
+   "value": "Historical Simulation + Haircut (VaR-based)",
+   "units": "qualitative",
+   "asof": "2019-12-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
+   ],
+   "notes": "Per CPMI-IOSCO Disclosure 6.4: GSD and MBSD both use 'Historical Simulation + Haircut'; NSCC (sister DTCC CCP) uses 'Parametric VaR + Haircut'. Confidence interval for haircut testing = 99%; assumed holding/liquidation period = 3 business days; look-back period = 10+ years (from Jan-1-2008 forward)."
+  },
+  {
+   "field": "FICC/GSD initial-margin backtesting performance",
+   "value": "99.2% achieved coverage (235 breaches across 27,919 account-day observations, previous 12 months)",
+   "units": "qualitative",
+   "asof": "2019-12-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
+   ],
+   "notes": "MBSD: 99.3% (112 breaches / 16,434 observations). Peak breach size GSD $96mm, average breach size $8mm."
+  },
+  {
+   "field": "FICC/GSD maximum aggregate initial-margin call, any single business day (Q4-2019 period)",
+   "value": 3.53,
+   "units": "USD_bn",
+   "asof": "2019-12-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
+   ],
+   "notes": "Disclosure explanatory note: 'Amount represents the largest aggregate deficit over amounts on deposit. Call amount would be inclusive of any intraday calls made.' This CONFIRMS FICC/GSD does make intraday margin calls as routine practice, and had a $3.53bn peak single-day aggregate call at some point within Q4-2019 (Oct-Dec). NOTE: this figure is NOT dated specifically to September 2019 (it is the Q4-2019 reporting-period max) -- no source located in this session ties a specific dollar figure to an intraday call made on 9/16 or 9/17/2019 itself; flagged as an open question. MBSD comparable figure: $1.158bn."
+  },
+  {
+   "field": "FICC/GSD average and maximum daily variation-margin flow (Q4-2019 period)",
+   "value": {
+    "average_per_day_usd_bn": 2.961,
+    "maximum_single_day_usd_bn": 4.555
+   },
+   "units": "USD_bn",
+   "asof": "2019-12-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
+   ],
+   "notes": "GSD: average VM paid to CCP by participants per business day = $2.961bn; maximum on any single day in the period = $4.555bn. For GSD, VM is described as 'a cash pass-through process across the members' (FICC collects debits and passes them to members owed credits) -- i.e., mark-to-market gains/losses are trued up daily and routed through FICC as central counterparty."
+  },
+  {
+   "field": "FICC/GSD Capped Contingency Liquidity Facility (CCLF)",
+   "value": 108.056,
+   "units": "USD_bn",
+   "asof": "2019-12-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
+   ],
+   "notes": "GSD's principal secured/committed liquidity resource (Disclosure 7.1(e)) is a 'rules-based facility,' the Capped Contingency Liquidity Facility, sized at $108.056bn as of 2019-12-31 -- this sits ALONGSIDE (not inside) the Clearing Fund/margin regime; it is a liquidity backstop for meeting payment obligations in a member default, not initial margin."
+  },
+  {
+   "field": "FICC/GSD DvP settlement coverage",
+   "value": 100,
+   "units": "percent",
+   "asof": "2019-12-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
+   ],
+   "notes": "100% of GSD settlements (both by value and by volume) are effected via a DvP settlement mechanism, covering both GCF Repo and non-GCF/DVP CCP services -- consistent with FICC's core value proposition as a delivery-versus-payment CCP."
+  },
+  {
+   "field": "FICC/GSD number of clearing members",
+   "value": 130,
+   "units": "count",
+   "asof": "2019-12-31",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
+   ],
+   "notes": "GSD does not distinguish clearing-member sub-categories (all treated as 'general' clearing members for reporting purposes): 130 total, of which 42 are banks, 88 'other' (broker/dealers, GSEs, etc.); 96 domestic / 34 foreign. This is the population of DIRECT clearing members eligible for GCF/DVP -- distinct from, and much smaller than, the count of Sponsored Members (~1,400-1,900) who access FICC indirectly through a sponsor."
+  },
+  {
+   "field": "DTCC GCF Repo Index publication mechanics",
+   "value": "Published on DTCC's public website and to Bloomberg (page GCFR) daily at ~3:30pm ET; also posted to SIFMA's website monthly. Par-weighted average of overnight rates on the two 'generic' GCF CUSIPs (UST<30yr: 371487AE9; FNMA/FHLMC fixed-rate MBS: 371487AL3). Validated against prior-day rate before posting; anomalies trigger a GSD-operations review.",
+   "units": "qualitative",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.dtcc.com/-/media/Files/Downloads/Clearing-Services/FICC/GCF-Repo-Index-Fact-Sheet.pdf"
+   ],
+   "notes": "Index has been published since November 2010, developed in response to Treasury Market Practices Group (TMPG, Fed-sponsored) concerns about Treasury/agency/MBS market transparency."
+  },
+  {
+   "field": "GCF Repo Index inclusion in SOFR / BGCR benchmark construction",
+   "value": "GCF Repo transaction data (obtained by the NY Fed from OFR) is one of three legs of SOFR: (1) tri-party GC repo (ex-GCF), (2) GCF Repo, (3) bilateral Treasury repo cleared through FICC's DVP service (after filtering 'specials'). BGCR = legs (1)+(2) only (i.e., SOFR = BGCR + cleared bilateral DVP).",
+   "units": "qualitative",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/markets/reference-rates/sofr"
+   ],
+   "notes": "Confirms the mission brief's note on 'GCF's inclusion in SOFR/BGCR': GCF Repo is a foundational input to both benchmarks, which is why the 9/17 GCF spike mechanically fed directly into the SOFR print for that date (SOFR reached >5% on 9/17 per multiple sources, e.g. Afonso et al. 2021 Chart 1)."
+  },
+  {
+   "field": "FICC DVP service and Sponsored Repo relationship to GCF",
+   "value": "GCF Repo and FICC's DVP service are two distinct FICC/GSD offerings. GCF accepts only general-collateral trades and nets to BNYM's tri-party settlement platform; DVP requires specifying exact securities and settles via each member's own arrangements. Sponsored Repo (the Sponsored DVP Service in 2019) operates WITHIN the DVP segment, not within GCF -- i.e., in Sept 2019 there was no 'Sponsored GC' service; that was only introduced in September 2021.",
+   "units": "qualitative",
+   "asof": "2019-09-13",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1140.pdf",
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+   ],
+   "notes": "Important vintage-discipline point: several later-dated sources (2021+) discuss a 'Sponsored General Collateral Service' that did NOT exist as of the 2019-09-13 target date -- explicitly excluded from this node's asof-2019 charter to avoid anachronism."
+  }
+ ],
+ "dist": [],
+ "edges": [
+  {
+   "edge_family": "E06",
+   "segment": "GCF",
+   "from_class": "primary_dealer_or_bank_GCF_participant",
+   "to_class": "primary_dealer_or_bank_GCF_participant",
+   "stock_value": 32.4,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": 2.288,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-13",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://www.dtcc.com/data/GCF_Index_Graph.xlsx",
+    "https://www.sifma.org/wp-content/uploads/2019/09/US-Repo-Factsheet-2019-09-18.pdf"
+   ],
+   "notes": "Blind-brokered, anonymous interdealer GCF Treasury-class cell, novated through FICC/GSD; settles on BNYM's tri-party platform. rate_pct=2.288 is the tier-1, exactly-dated (9/13/2019) DTCC GCF Treasury weighted-average rate; stock_value=32.4 (USD_bn/day) is the tier-2 CY2018 average daily par (nearest sourced volume figure; no Aug/Sept-2019-specific monthly volume found). On 9/17/2019 this same rate series printed 6.007% (Treasury) / 6.699% (MBS) -- see validation_anchors and ledger for the full series.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E06",
+   "segment": "sponsored",
+   "from_class": "money_market_fund_cash_lender",
+   "to_class": "hedge_fund_collateral_provider",
+   "stock_value": 140,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-13",
+   "tier": 3,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1140.pdf",
+    "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
+   ],
+   "notes": "MMFs are the dominant sponsored cash-lender leg; hedge funds the dominant sponsored cash/collateral-borrower leg, intermediated by a Sponsoring Member dealer who guarantees both sides to FICC. stock_value=140 is a tier-3 order-of-magnitude midpoint of the brief's own ~$100-185bn validation-anchor zone (no precise Sept-2019 point sourced -- see ledger notes on 'FICC Sponsored Repo program size'). This is precisely the cell that transmitted stress into dealer intermediation costs on 9/16-9/17 (see ledger entry on MMF sponsored-repo pullback): MMF sponsored lending contracted sharply into the stress window, forcing GSIBs to backfill at higher spreads.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  },
+  {
+   "edge_family": "E33",
+   "segment": null,
+   "from_class": "FICC_GSD_clearing_members",
+   "to_class": "FICC_GSD_CCP",
+   "stock_value": 26.228,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": null
+   },
+   "asof": "2019-12-31",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
+   ],
+   "notes": "GSD Clearing Fund = aggregate posted (post-haircut) Required Fund Deposit across all GSD members, collected via a VaR-based ('Historical Simulation + Haircut') risk methodology; this is FICC/GSD's initial-margin-like default-fund resource (E33/IM). VINTAGE CAVEAT: value is as-of 2019-12-31 (Q4-2019 CPMI-IOSCO disclosure), the nearest cleanly-public officially-published figure located; a genuine Q3-2019 (9/30/2019) figure could not be verified from a clean public source within this session (see open_questions). Companion figures from the same disclosure: max aggregate single-day IM call within the Q4-2019 period = $3.53bn (confirms FICC/GSD does make intraday calls); CCLF (separate liquidity backstop, not IM) = $108.056bn; margin model = Historical Simulation + Haircut, 99% confidence, 3-day holding period, 10yr+ lookback.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED"
+  }
+ ],
+ "charter_md": "# N46 -- FICC (GCF + Sponsored Repo CCP): Charter\n\n## What FICC/GSD is\nThe **Government Securities Division (GSD) of the Fixed Income Clearing Corporation (FICC)**, a wholly-owned\nDTCC subsidiary, is the sole U.S. central counterparty (CCP) for cleared Treasury and agency-MBS repo. It\nnovates trades -- becoming buyer to every seller and seller to every buyer -- across three related but\noperationally distinct services as of September 2019: **GCF Repo**, the **DVP (Delivery-versus-Payment)\nservice**, and, as a sub-segment of DVP, the **Sponsored Repo Service**. (A fourth service, \"Sponsored\nGeneral Collateral,\" did not yet exist in Sept 2019 -- it launched September 2021 and is out of scope here.)\n\n## 1. GCF Repo -- blind-brokered interdealer protocol\n- GCF Repo lets FICC/GSD dealer members trade **general-collateral** repo (any security within a broad class,\n  not a specific CUSIP) anonymously through inter-dealer broker (IDB) screens throughout the day, without\n  requiring intraday trade-for-trade DVP settlement. Trades are executed blind (counterparty-anonymous) on\n  IDB platforms; FICC novates each executed trade so that both original counterparties end up facing FICC,\n  not each other.\n- Settlement occurs on Bank of New York Mellon's tri-party platform at end of day (members settle a single\n  net position), even though GCF is centrally cleared (this is why GCF is sometimes miscategorized as\n  \"tri-party\" -- functionally it belongs with the **interdealer** market, alongside DVP, because it is\n  centrally cleared and blind-brokered, unlike the genuinely bilateral, relationship-based, non-centrally-\n  cleared tri-party segment where dealers borrow from MMFs/asset managers).\n- Only two CUSIPs qualify for the published **DTCC GCF Repo Index**: U.S. Treasury <30yr (371487AE9) and\n  FNMA/FHLMC fixed-rate MBS (371487AL3); the Index is the par-weighted average of that day's overnight rate\n  on each CUSIP, published on DTCC's site and Bloomberg (GCFR) ~3:30pm ET daily, and to SIFMA monthly. GCF\n  Repo transaction data also feeds directly into the Fed's SOFR and BGCR benchmarks (BGCR = tri-party-ex-GCF\n  + GCF; SOFR = BGCR + cleared bilateral DVP), so a GCF dislocation propagates mechanically into SOFR same-day.\n- GCF activity (par amount submitted for clearing) has been in decade-long secular decline: from an average\n  daily par of ~$160bn (Treasury class, 2010) to ~$32bn (2018), as balance-sheet-constrained dealers shifted\n  volume toward bilateral and sponsored channels post-Basel III.\n\n## 2. FICC DVP service and the Sponsored Repo Service\n- **DVP** is FICC's other core repo service: members must specify the exact securities delivered/received\n  (not general collateral), and each member settles its own net DVP position via its own arrangements (not\n  BNYM tri-party). DVP is open only to **direct clearing members**.\n- **Sponsored Repo** (the \"Sponsored DVP Service\") extends indirect access to FICC's DVP CCP to\n  non-dealer institutions that meet the SEC's **Qualified Institutional Buyer (QIB)** standard -- chiefly\n  **money market funds** (as cash lenders / sponsored lending) and **hedge funds** (as cash borrowers /\n  collateral providers / sponsored borrowing). A direct clearing member sponsoring such an entity becomes a\n  \"Sponsoring Member\" and must **guarantee to FICC all obligations of its sponsored members**.\n- Program history: launched 2005 (lending-only, small); **expanded 2017** to allow sponsored entities to also\n  *borrow* cash; **expanded again in ~March/April 2019** (SEC order, Federal Register publication 2019-04-04,\n  \"Order Approving a Proposed Rule Change To Expand Sponsoring Member Eligibility in the GSD Rulebook\")\n  creating a **second tier of eligible Sponsoring Members including broker-dealers** -- previously only\n  custodial banks with >=$5bn of equity capital could sponsor. This is the rule change specifically\n  referenced in this node's mission brief; it had been in effect only ~5 months by the Sept-13-2019 target date.\n- **Netting benefit (the core economic rationale for dealers):** because FICC novation makes every sponsored\n  trade face FICC as counterparty, a dealer that both borrows from Sponsored Entity A and lends to Sponsored\n  Entity B can **net those two exposures on its balance sheet** (same counterparty = FICC), reducing\n  regulatory-capital/leverage-ratio cost versus the equivalent pair of uncleared bilateral trades (which\n  cannot net because the true counterparties, A and B, differ). This netting benefit is what makes sponsored\n  repo attractive precisely when dealer balance-sheet space is scarce (e.g., month-end, or when accommodating\n  a surge in customer funding demand) -- and, symmetrically, its withdrawal (an MMF pulling sponsored cash\n  back) directly *raises* a dealer's marginal intermediation cost.\n\n## 3. Clearing Fund / margin model\n- Each GSD member posts a risk-based **\"Required Fund Deposit\"**; the aggregate of all members' deposits is,\n  collectively, the **Clearing Fund** (FICC's mutualized default-fund/initial-margin resource). GSD margin\n  model type = **Historical Simulation + Haircut** (a VaR-style approach): 99% confidence interval, 3-business-day\n  assumed holding/liquidation period, 10-year-plus historical look-back (from Jan-1-2008 forward, including the\n  2008 crisis and, from late 2019 onward, the Sept-2019 spike itself).\n- FICC additionally maintains **Kccp** (a qualifying-CCP own-capital contribution, ~$0.59bn for GSD as of\n  Q4-2019) and a **Capped Contingency Liquidity Facility (CCLF)** -- a separate, rules-based *liquidity*\n  backstop (~$108bn for GSD, Q4-2019) that sits alongside, not inside, the margin/default-fund regime.\n- FICC/GSD **does make intraday margin calls** as routine practice (confirmed by its own CPMI-IOSCO\n  disclosure language: \"call amount would be inclusive of any intraday calls made\"); the largest single-day\n  aggregate GSD initial-margin call disclosed for the Q4-2019 reporting window was **$3.53bn** (not\n  specifically dated to a September event in the sources reviewed for this node).\n- DvP settlement discipline: **100% of GSD settlement value and volume** (across both GCF and non-GCF/DVP\n  services) uses a delivery-versus-payment mechanism.\n\n## 4. Procyclicality note\nHistorical-simulation VaR margin is mechanically procyclical: a look-back-window model that has just lived\nthrough a multi-sigma one-day rate spike (like 9/17/2019's ~6% GCF Treasury print, ~30x the prior week's\nspread over fed funds) will, on subsequent recalculation, raise its margin/haircut requirement precisely when\nliquidity is already scarce -- the classic margin-spiral risk flagged generically for VaR-based CCP models.\nFICC's disclosure shows some mitigating design features specific to its MBS book (e.g., a \"Blackout Period\nExposure Adjustment\" that recalibrates GCF Clearing Fund requirements around MBS factor/paydown dates), and a\nNSCC-only \"Margin Requirement Differential\" component aimed at intraday-versus-next-day VaR gaps -- but no\ndisclosed GSD-specific anti-procyclicality buffer (e.g., no \"Coverage Component\" reported for GSD, unlike\nNSCC). A 6% single-day GCF print of the kind observed 9/17/2019, if it entered a VaR model's look-back window,\nwould mechanically push up subsequent Required Fund Deposits for GCF-heavy members -- a channel to model\nexplicitly if simulating margin-call dynamics into the 9/30 quarter-end echo.\n\n## 5. Relationship to the broader Sept-2019 mechanism\nFICC/GSD is not merely a passive pipe: the **withdrawal of MMF cash from the Sponsored Repo channel** on\n9/16-9/17/2019 (part of a broader ~$60bn cumulative MMF repo-lending pullback, Aug 20-Sept 17) is one of the\ntwo mechanisms the NY Fed's own post-mortem (Afonso et al. 2021) identifies as central to the spike -- the\nother being aggregate reserve scarcity. As sponsored MMF lending fell, U.S. GSIBs stepped in to fill the gap\n(notably 9/16-9/17), but at a higher marginal intermediation cost because they lost the sponsored-program's\nnetting benefit on the incremental dollar -- a cost that shows up as a widening GSIB tri-party-borrow /\nFICC-DVP-lend spread that \"ticked up... before skyrocketing on September 17 itself.\" Hedge-fund sponsored\n*borrowing* (the basis-trade narrative) is explicitly found by OFR's own transaction-level analysis to have\nplayed only a minor role (~$8bn net increase 9/17-18).\n",
+ "outlook_md": "# N46 -- Outlook as of 2019-09-13 (t0)\n\n*(Infrastructure node -- kept brief per mission brief; strictly what would have been knowable/expected looking\nforward from Friday 9/13/2019, before the stress materialized.)*\n\n- **Calendar-known events already on the map:** market participants and the Fed knew, well before 9/13, that\n  Monday 9/16 would combine the quarterly corporate-tax date with settlement of a recent Treasury coupon\n  auction -- a combination that reliably produces *some* seasonal repo-rate firming and has done so at prior\n  tax/settlement dates without prior incident. Quarter-end (9/30) was likewise a known, recurring source of\n  dealer balance-sheet-driven repo tightness. Nothing about the calendar itself flagged an unusual event.\n- **Background reserve-scarcity commentary already circulating:** the FOMC's Jan-2019 statement committed to\n  an \"ample reserves\" implementation regime, and commentary earlier in 2019 (e.g., the March-2019\n  \"why the Fed should create a standing repo facility\" St. Louis Fed blog) had already flagged that the Fed's\n  ongoing balance-sheet runoff was pushing aggregate reserves toward levels where money-market friction could\n  reappear -- but this was a slow-moving, widely-discussed structural concern, not a specific forecast of a\n  September event, and reserves (~$1.4tn) were still well above pre-2008 norms in absolute terms.\n- **FICC/Sponsored-Repo specifically:** the April-2019 expansion of Sponsoring Member eligibility (adding a\n  broker-dealer sponsor tier) was recent news as of 9/13 -- the expectation among market participants would\n  have been for continued, gradual growth in sponsored-program participation and volume, not for the program\n  to become a *stress-transmission* channel. There is no evidence in sources reviewed that FICC, DTCC, or the\n  Fed anticipated the sponsored-repo/MMF-withdrawal dynamic that materialized 9/16-9/17.\n- **GCF Repo Index** was trading in its normal recent range (Treasury class ~2.2-2.3% through the first half\n  of September) with no indication in the published series of unusual stress heading into the weekend of\n  9/13-9/15.\n- Net expectation as of 9/13: a routine, closely-watched but not alarming run-up to a known tax/settlement\n  date and quarter-end, against a backdrop of gradually tightening (but not yet obviously \"scarce\") reserves.\n",
+ "relationship_memos": [],
+ "intraday_clock": [
+  {
+   "time_et": "07:00",
+   "event": "GCF and DVP cleared-repo trading activity begins ramping; per OFR intraday studies, GCF/DVP volume is heavily front-loaded relative to tri-party, with 50%+ of daily GCF volume typically transacted well before 9:00am."
+  },
+  {
+   "time_et": "08:30",
+   "event": "Clearing-bank daylight-overdraft fee assessment cited by market participants as a driver of the early-morning concentration of GCF/DVP trading activity."
+  },
+  {
+   "time_et": "09:00",
+   "event": "9/17/2019: NY Fed Open Market Trading Desk announces its intention to conduct an overnight repo operation in response to the prior day's (9/16) upward rate pressure."
+  },
+  {
+   "time_et": "09:00-09:30",
+   "event": "9/17/2019: DVP-brokered interdealer max rates reported spiking toward ~8% and tri-party average toward ~6% in this window, ahead of/around the Fed's operation; GCF Treasury full-day weighted average that day settled at 6.007% (DTCC GCF Repo Index)."
+  },
+  {
+   "time_et": "09:30",
+   "event": "9/17/2019: Fed's first overnight repo operation actually executed/settled ($75bn max, vs Treasury/agency/agency-MBS collateral); DVP-brokered rates decline substantially afterward, though tri-party and sponsored-lending rates remain elevated until mid-afternoon."
+  },
+  {
+   "time_et": "15:30",
+   "event": "DTCC publishes the day's DTCC GCF Repo Index print (Treasury and MBS classes) on its public site and Bloomberg page GCFR -- the standing daily publication mechanic, every business day including 9/16-9/20."
+  },
+  {
+   "time_et": "09:00 (9/20/2019)",
+   "event": "NY Fed Desk announces the schedule of repo operations spanning quarter-end: three 2-week term operations plus daily overnight operations of $75bn through 10/10, pre-positioning reserves ahead of the 9/30 quarter-end echo."
+  }
+ ],
+ "validation_anchors": [
+  {
+   "metric": "DTCC GCF Repo Index daily weighted-average rate, Treasury & MBS classes, full series 9/13-10/11/2019 (sourced directly from DTCC's published historical data workbook)",
+   "expected": "2019-08-30: Treasury 2.23% / MBS 2.276%; 2019-09-03: Treasury 2.304% / MBS 2.335%; 2019-09-04: Treasury 2.298% / MBS 2.37%; 2019-09-05: Treasury 2.269% / MBS 2.307%; 2019-09-06: Treasury 2.204% / MBS 2.238%; 2019-09-09: Treasury 2.197% / MBS 2.22%; 2019-09-10: Treasury 2.229% / MBS 2.244%; 2019-09-11: Treasury 2.24% / MBS 2.261%; 2019-09-12: Treasury 2.268% / MBS 2.294%; 2019-09-13: Treasury 2.288% / MBS 2.298%; 2019-09-16: Treasury 2.876% / MBS 3.109%; 2019-09-17: Treasury 6.007% / MBS 6.699%; 2019-09-18: Treasury 3.0% / MBS 3.462%; 2019-09-19: Treasury 1.975% / MBS 2.108%; 2019-09-20: Treasury 1.908% / MBS 1.999%; 2019-09-23: Treasury 2.0% / MBS 1.987%; 2019-09-24: Treasury 2.014% / MBS 2.11%; 2019-09-25: Treasury 2.01% / MBS 2.136%; 2019-09-26: Treasury 1.869% / MBS 1.935%; 2019-09-27: Treasury 1.874% / MBS 1.909%; 2019-09-30: Treasury 2.46% / MBS 2.651%; 2019-10-01: Treasury 1.96% / MBS 1.975%; 2019-10-02: Treasury 1.901% / MBS 1.922%; 2019-10-03: Treasury 1.871% / MBS 1.895%; 2019-10-04: Treasury 1.876% / MBS 1.871%; 2019-10-07: Treasury 1.884% / MBS 1.879%; 2019-10-08: Treasury 1.898% / MBS 1.911%; 2019-10-09: Treasury 1.899% / MBS 1.907%; 2019-10-10: Treasury 1.887% / MBS 1.902%; 2019-10-11: Treasury 1.888% / MBS 1.898%",
+   "date": "2019-09-13_to_2019-10-11",
+   "sources": [
+    "https://www.dtcc.com/data/GCF_Index_Graph.xlsx"
+   ]
+  },
+  {
+   "metric": "GCF Treasury ~5-6% intraday-average print on 9/17 (brief's validation anchor)",
+   "expected": "5-6% (per mission brief); DTCC's own published full-day par-weighted average for 9/17/2019 = 6.007% (Treasury class) / 6.699% (MBS class) -- consistent with, fractionally above, the top of the anchor range on a whole-day basis; intraday maxima (not published by DTCC's index, but reported in NY Fed/OFR tick-level studies) ran higher still (~8-9% in DVP-brokered and tri-party segments).",
+   "date": "2019-09-17",
+   "sources": [
+    "https://www.dtcc.com/data/GCF_Index_Graph.xlsx",
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf",
+    "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
+   ]
+  },
+  {
+   "metric": "FICC Sponsored Repo program outstanding, ~$100-185bn zone through 2019 (brief's validation anchor)",
+   "expected": "$100-185bn (per mission brief); this session's triangulation (Copeland & Kahn 2024 growth bracket of $32.2bn Mar-2017 to $286bn Mar-2021; Afonso et al. 2021 Chart 5 visual pattern of sponsored share of MMF repo lending) is consistent with, but does not independently pin down a precise point within, this zone -- no single clean Sept-2019-dated public figure was located within this session's research budget.",
+   "date": "2019",
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1140.pdf",
+    "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
+   ]
+  }
+ ],
+ "open_questions": [
+  "Precise GCF Repo average daily par volume (Treasury class) specifically for Aug/Sept 2019 -- only a CY2018 annual average ($32.4bn/day, DTCC via SIFMA fact sheet published 2019-09-18) was located; no monthly/quarterly 2019 figure found within budget.",
+  "Precise FICC Sponsored Repo program outstanding balance / peak specifically as of Sept 2019 -- only bracketing endpoints (Mar-2017, Mar-2021) and a qualitatively-read chart (Afonso et al. 2021 Chart 5) were located; consistent with but not a precise confirmation of the brief's $100-185bn validation-anchor zone.",
+  "Precise number of FICC Sponsoring Members and Sponsored Members specifically as of Sept 2019 -- only Mar-2017 (~1 sponsor / ~1,422 sponsored) and end-2020 (~27 sponsors / ~1,894 sponsored) endpoints were located.",
+  "FICC/GSD Clearing Fund size specifically as of Q3-2019 (9/30/2019) -- the officially published CPMI-IOSCO quantitative disclosure located and used here is dated Q4-2019 (12/31/2019); a Q3-2019-labeled workbook was found at a plausible DTCC URL but appeared to be an internal DTCC working file (contained an internal 'Contacts' tab with named staff and approval routing, unlike DTCC's normal clean public disclosure PDFs) and was deliberately not used or retained -- see conflicts.",
+  "No FICC-specific dollar figure was found, within this session's sources, for an intraday margin call made specifically on 9/16 or 9/17/2019 (the post-mortems reviewed discuss the MMF sponsored-repo pullback and GSIB step-in mechanism in detail, and FICC's own Q4-2019 disclosure confirms intraday calls are routine practice and discloses a $3.53bn single-day peak call somewhere within Q4-2019, but nothing ties a figure to a specific September date).",
+  "FICC DVP (non-GCF bilateral cleared repo) average daily volume specifically for 2019 -- only a stale ~2016-vintage figure (~$400bn/day, from a 2017 Fed note covering Aug-2014-Oct-2016 data) and a much later 2020-2024 average (~$1,086bn/day interdealer DVP, from Copeland & Kahn 2024) were located; neither is a valid 2019 point and neither is used as a 2019 ledger value."
+ ],
+ "conflicts": [
+  "A search-engine-synthesized claim stated FICC sponsored repo 'climbed from approximately $30 billion in daily volume in early 2017 to peak at over $525 billion in March 2019.' This conflicts with Copeland & Kahn (NY Fed Staff Report 1140, 2024), which reports the 'aggregate price of Sponsored Member Trades' at only $32.2bn (Mar-2017) rising to $286bn (Mar-2021) -- a $525bn peak in March 2019 would imply an implausible subsequent multi-year decline back to $286bn by 2021 that is not described or charted anywhere in that paper (whose own Figure 4 shows combined sponsored lending+borrowing still under ~$350bn even in 2020-2022, only exceeding $500bn around 2023). Treated as an unreliable/garbled claim (likely conflating a much later daily-volume figure with the March-2019 date) and NOT used in the ledger.",
+  "A search-engine synthesis separately asserted 'money market funds reported holding $138 billion of sponsored repos as of December 2018,' without a traceable specific primary source URL. Retained only as an unverified secondary data point in ledger notes (not as a sourced ledger value) because it could not be independently confirmed to a specific citable document within this session's budget."
+ ],
+ "sources_master": [
+  {
+   "title": "DTCC GCF Repo Index -- historical data workbook (Data 2005-2020 sheet)",
+   "url": "https://www.dtcc.com/data/GCF_Index_Graph.xlsx",
+   "publisher": "DTCC",
+   "used_for": "Primary daily GCF Repo Index rate series (Treasury & MBS classes), 2005-2020, including the full 9/13-10/11/2019 window."
+  },
+  {
+   "title": "DTCC GCF Repo Index Fact Sheet (Jan 2022 pub. date, describes stable/unchanged methodology)",
+   "url": "https://www.dtcc.com/-/media/Files/Downloads/Clearing-Services/FICC/GCF-Repo-Index-Fact-Sheet.pdf",
+   "publisher": "DTCC",
+   "used_for": "GCF Repo Index methodology, publication mechanics, CUSIP composition, calculation formula."
+  },
+  {
+   "title": "CPMI-IOSCO Quantitative Disclosures for Central Counterparties -- FICC and NSCC, as of December 31, 2019",
+   "url": "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf",
+   "publisher": "DTCC/FICC",
+   "used_for": "Clearing Fund / Required Fund Deposit size, Kccp, margin model type, backtest coverage, max IM call, VM flows, CCLF, DvP %, clearing-member counts (Q4-2019 vintage, nearest clean public disclosure to the Sept-2019 target date)."
+  },
+  {
+   "title": "Anatomy of the Repo Rate Spikes in September 2019 (OFR Working Paper 23-04)",
+   "url": "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf",
+   "publisher": "Office of Financial Research / Federal Reserve Board / Federal Reserve Bank of Dallas / U.S. Treasury",
+   "used_for": "Intraday GCF/DVP/tri-party rate and volume dynamics 9/16-9/18, market-segment structure, hedge-fund sponsored-borrowing role (found minor), MMF asset/repo-lending data, Fed intervention timing detail."
+  },
+  {
+   "title": "Repo Intermediation and Central Clearing: An Analysis of Sponsored Repo (NY Fed Staff Report 1140)",
+   "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1140.pdf",
+   "publisher": "Federal Reserve Bank of New York",
+   "used_for": "Sponsored repo economics, netting mechanism, margining methodology, sponsor/sponsored-member counts (2017-2024 data, used only as bracketing context for 2019), March/April-2019 rule-change reference."
+  },
+  {
+   "title": "The Market Events of Mid-September 2019 (NY Fed Economic Policy Review 27-2)",
+   "url": "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf",
+   "publisher": "Federal Reserve Bank of New York",
+   "used_for": "Core FICC-specific stress mechanism (MMF sponsored-repo withdrawal -> GSIB step-in -> intermediation-cost spike), GCF/DVP/tri-party market-structure definitions, April-2019 sponsoring-member expansion detail, Fed operation timeline, reserve-level chart."
+  },
+  {
+   "title": "2019 US Repo Market Fact Sheet (published 2019-09-18)",
+   "url": "https://www.sifma.org/wp-content/uploads/2019/09/US-Repo-Factsheet-2019-09-18.pdf",
+   "publisher": "SIFMA Research (data sourced from DTCC / NY Fed)",
+   "used_for": "CY2018 GCF Repo average daily par volume by collateral class (Treasury/MBS/Agency), CY2018 total par amount, bilateral/tri-party repo market sizing context."
+  },
+  {
+   "title": "SOFR reference-rate page",
+   "url": "https://www.newyorkfed.org/markets/reference-rates/sofr",
+   "publisher": "Federal Reserve Bank of New York",
+   "used_for": "Confirming GCF Repo's inclusion in SOFR and BGCR construction."
+  },
+  {
+   "title": "Self-Regulatory Organizations; Fixed Income Clearing Corporation; Order Approving a Proposed Rule Change To Expand Sponsoring Member Eligibility in the Government Securities Division Rulebook and Make Other Changes (Federal Register 2019-06527)",
+   "url": "https://www.federalregister.gov/documents/2019/04/04/2019-06527/self-regulatory-organizations-fixed-income-clearing-corporation-order-approving-a-proposed-rule",
+   "publisher": "U.S. Securities and Exchange Commission / Federal Register",
+   "used_for": "Confirming existence, title, and publication date (2019-04-04) of the March/April-2019 sponsoring-member-eligibility rule change (full text could not be fetched directly -- site blocks automated access -- so detail is corroborated via the NY Fed staff report instead)."
+  },
+  {
+   "title": "Fixing FICC: Agency Proposes Rule Changes to Encourage More Repo Clearing",
+   "url": "https://natlawreview.com/article/fixing-ficc-agency-proposes-rule-changes-to-encourage-more-repo-clearing",
+   "publisher": "National Law Review",
+   "used_for": "March-2017 baseline sponsoring/sponsored-member counts and aggregate Sponsored Member Trade value ($32.2bn); background on later (post-2019) FICC rule proposals."
+  },
+  {
+   "title": "DTCC reports 31% growth in FICC clearing volumes",
+   "url": "https://www.securitiesfinancetimes.com/securitieslendingnews/industryarticle.php?article_id=226912",
+   "publisher": "Securities Finance Times",
+   "used_for": "Checked for 2019 data; found to contain only 2024-dated figures (not used as 2019 evidence)."
+  }
+ ]
+}

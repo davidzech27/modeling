@@ -1,0 +1,153 @@
+{
+ "run": "20260713T2031Z-insession",
+ "executor": "in-session Claude Code research subagents (model: sonnet), same research contract + output schema as populate_sept2019_nodes.py; ANTHROPIC_API_KEY unavailable in environment \u2014 see DECISIONS.md D3",
+ "t0": "2019-09-13",
+ "window_end": "2019-10-11",
+ "generated_utc": "2026-07-13T21:10:06+00:00",
+ "nodes": {
+  "N10": {
+   "ok": true,
+   "ledger_fields": 38,
+   "dist_blocks": 4,
+   "edges": 10,
+   "open_questions": 6,
+   "conflicts": 2
+  },
+  "N06": {
+   "ok": true,
+   "ledger_fields": 38,
+   "dist_blocks": 0,
+   "edges": 13,
+   "open_questions": 4,
+   "conflicts": 3
+  },
+  "N11": {
+   "ok": true,
+   "ledger_fields": 53,
+   "dist_blocks": 5,
+   "edges": 5,
+   "open_questions": 8,
+   "conflicts": 5
+  },
+  "N12": {
+   "ok": true,
+   "ledger_fields": 38,
+   "dist_blocks": 3,
+   "edges": 4,
+   "open_questions": 6,
+   "conflicts": 2
+  },
+  "N15": {
+   "ok": true,
+   "ledger_fields": 23,
+   "dist_blocks": 0,
+   "edges": 6,
+   "open_questions": 8,
+   "conflicts": 2
+  },
+  "N16": {
+   "ok": true,
+   "ledger_fields": 24,
+   "dist_blocks": 4,
+   "edges": 3,
+   "open_questions": 8,
+   "conflicts": 4
+  },
+  "N17": {
+   "ok": true,
+   "ledger_fields": 74,
+   "dist_blocks": 9,
+   "edges": 24,
+   "open_questions": 5,
+   "conflicts": 6
+  },
+  "N31": {
+   "ok": true,
+   "ledger_fields": 41,
+   "dist_blocks": 2,
+   "edges": 7,
+   "open_questions": 7,
+   "conflicts": 4
+  },
+  "N21": {
+   "ok": true,
+   "ledger_fields": 28,
+   "dist_blocks": 3,
+   "edges": 5,
+   "open_questions": 6,
+   "conflicts": 4
+  },
+  "N02": {
+   "ok": true,
+   "ledger_fields": 17,
+   "dist_blocks": 0,
+   "edges": 3,
+   "open_questions": 6,
+   "conflicts": 4
+  },
+  "N14": {
+   "ok": true,
+   "ledger_fields": 38,
+   "dist_blocks": 1,
+   "edges": 8,
+   "open_questions": 6,
+   "conflicts": 5
+  },
+  "N46": {
+   "ok": true,
+   "ledger_fields": 30,
+   "dist_blocks": 0,
+   "edges": 3,
+   "open_questions": 6,
+   "conflicts": 2
+  },
+  "MH-REPO": {
+   "ok": true,
+   "ledger_fields": 36,
+   "dist_blocks": 5,
+   "edges": 6,
+   "open_questions": 6,
+   "conflicts": 5
+  },
+  "MH-FF": {
+   "ok": true,
+   "ledger_fields": 25,
+   "dist_blocks": 2,
+   "edges": 2,
+   "open_questions": 6,
+   "conflicts": 3
+  },
+  "MH-UST": {
+   "ok": true,
+   "ledger_fields": 18,
+   "dist_blocks": 2,
+   "edges": 12,
+   "open_questions": 5,
+   "conflicts": 3
+  },
+  "STUB-ROW": {
+   "ok": true,
+   "ledger_fields": 10,
+   "dist_blocks": 0,
+   "edges": 4,
+   "open_questions": 5,
+   "conflicts": 1
+  },
+  "STUB-AMBIENT": {
+   "ok": true,
+   "ledger_fields": 23,
+   "dist_blocks": 1,
+   "edges": 1,
+   "open_questions": 6,
+   "conflicts": 4
+  },
+  "TAPE": {
+   "ok": true,
+   "ledger_fields": 0,
+   "dist_blocks": 0,
+   "edges": 38,
+   "open_questions": 8,
+   "conflicts": 1
+  }
+ }
+}

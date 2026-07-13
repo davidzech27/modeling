@@ -1,0 +1,1078 @@
+{
+  "schema_version": "sept2019-v1",
+  "node_id": "MH-REPO",
+  "node_name": "Repo Market Hub — Segment Structure, Rate Distributions & Line Matrix",
+  "asof_target": "2019-09-13",
+  "ledger": [
+    {
+      "field": "triparty_ust_overnight_activity",
+      "value": 300,
+      "units": "USD_bn",
+      "asof": "2019-09-13",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
+      ],
+      "notes": "Average daily OVERNIGHT Treasury-collateral trading VOLUME/ACTIVITY (flow, not outstanding stock) in the non-GCF tri-party segment, described as a 'since 2017' average — directly spans t0. Tri-party also carries non-UST collateral (~49% of its mix per SIFMA 2018: agency MBS/CMOs 33.7%, equities 4.6%, corporates 4.2%, ABS/other 1.8%, agency securities 1.8%) not captured in this UST-only figure, so total tri-party (all collateral) is materially larger than $300bn. Source: Anbil, Anderson, Senyuz FEDS Notes 'What Happened in Money Markets in September 2019?' (Feb 27, 2020), verified via direct HTML fetch, not tool-summary."
+    },
+    {
+      "field": "dvp_ficc_cleared_bilateral_ust_overnight_activity",
+      "value": 700,
+      "units": "USD_bn",
+      "asof": "2019-09-13",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
+      ],
+      "notes": "Average daily overnight Treasury-collateral volume/activity (flow) in the FICC-cleared bilateral (DVP) segment, 'since 2017' average. DVP includes both pure interdealer trades and sponsored trades (MMFs/hedge funds via sponsor). Same source/caveats as triparty_ust_overnight_activity above."
+    },
+    {
+      "field": "sofr_underlying_volume_20190917",
+      "value": 1180,
+      "units": "USD_bn",
+      "asof": "2019-09-17",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
+      ],
+      "notes": "Combined transaction volume underlying the SOFR calculation (tri-party ex-GCF + GCF + FICC DVP with lower-quartile specials trim) on 2019-09-17: $1.18 trillion, +$20bn vs 2019-09-16. This is a volume figure complementing (not duplicating) the central-pull daily SOFR rate table."
+    },
+    {
+      "field": "gcf_repo_adv_2018",
+      "value": 134.1,
+      "units": "USD_bn",
+      "asof": "2018",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.sifma.org/wp-content/uploads/2019/09/US-Repo-Factsheet-2019-09-18.pdf"
+      ],
+      "notes": "GCF Repo average daily PAR AMOUNT, 2018 annual average (+8.7% Y/Y per SIFMA). Nearest comprehensive published figure; no September-2019-specific GCF ADV was retrieved this session. Collateral mix 2018: 76% agency MBS / 24% UST; non-MBS agency debt collateral appears phased out of GCF eligibility by ~2016-2017 (SIFMA's agency-specific chart series ends 2016). Source: DTCC data via SIFMA 2019 US Repo Market Fact Sheet (published 2019-09-18, i.e. contemporaneous with t0, using 2018 annuals)."
+    },
+    {
+      "field": "gcf_repo_total_par_annual_2018",
+      "value": 33300,
+      "units": "USD_bn",
+      "asof": "2018",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.sifma.org/wp-content/uploads/2019/09/US-Repo-Factsheet-2019-09-18.pdf"
+      ],
+      "notes": "GCF Repo total ANNUAL par amount submitted for clearing to FICC in 2018 (+7.8% Y/Y): $33.3 trillion. This is a cumulative annual flow, not a daily or outstanding figure — divide by ~248 business days for approx. consistency with the $134.1bn ADV figure above (33,300/248 ≈ 134.3, consistent)."
+    },
+    {
+      "field": "primary_dealer_gross_repo_outstanding_2018",
+      "value": 2200,
+      "units": "USD_bn",
+      "asof": "2018",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.sifma.org/wp-content/uploads/2019/09/US-Repo-Factsheet-2019-09-18.pdf"
+      ],
+      "notes": "Primary dealer average daily REPO outstanding (dealers pledging collateral to borrow cash; includes both tri-party and bilateral per SIFMA/NY Fed FR2004 methodology), 2018 annual average, -2.1% Y/Y. Composition: 68% overnight / 32% term; 65.5% UST / 18.1% MBS / 6.4% TIPS / 3.1% corporate / 2.8% equities / 2.0% other / 1.3% agency / 0.8% ABS collateral."
+    },
+    {
+      "field": "primary_dealer_gross_reverserepo_outstanding_2018",
+      "value": 1700,
+      "units": "USD_bn",
+      "asof": "2018",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.sifma.org/wp-content/uploads/2019/09/US-Repo-Factsheet-2019-09-18.pdf"
+      ],
+      "notes": "Primary dealer average daily REVERSE REPO outstanding (dealers lending cash against collateral, i.e. financing clients/hedge funds), 2018 annual average, -4.7% Y/Y. Composition: 45% overnight / 55% term; 75.2% UST / 12.8% MBS / 8.7% TIPS / other small. Primary dealer list as of Sept 2019 (24 firms) included in same factsheet."
+    },
+    {
+      "field": "sponsored_dvp_hedgefund_borrowing_est",
+      "value": 150,
+      "units": "USD_bn",
+      "asof": "2019-10",
+      "tier": 3,
+      "retrospective": true,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/recent-developments-in-hedge-funds-treasury-futures-and-repo-positions-20230830.html"
+      ],
+      "notes": "Hedge-fund DVP sponsored-repo BORROWING, approx. $150bn as of Oct 2019 (nearest available data point to t0; fell to ~$75bn by Jan 2021 per same retrospective 2023 Fed note describing hedge fund Treasury futures/repo positions). This is a SUBSET of the FICC DVP total above, not additive. Sponsored program's second-tier expansion (broker-dealers permitted as sponsors, alongside pre-existing $5bn-equity-capital custodial bank sponsors) took effect April 2019, directly preceding t0 — see sponsored_repo_program_milestones below. Only ~10% of total hedge fund repo borrowing runs through the sponsored channel per the same source; most hedge fund repo financing is uncleared bilateral."
+    },
+    {
+      "field": "uncleared_bilateral_residual_estimate",
+      "value": 1870,
+      "units": "USD_bn",
+      "asof": "2019-09-13",
+      "tier": 3,
+      "retrospective": false,
+      "sources": [
+        "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf",
+        "https://www.sifma.org/wp-content/uploads/2019/09/US-Repo-Factsheet-2019-09-18.pdf"
+      ],
+      "notes": "RESIDUAL, order-of-magnitude only. OFR's own 'Anatomy of the Repo Rate Spikes' working paper states explicitly: 'there is no data available on this market for September 2019' for non-centrally cleared bilateral repo (NCCBR), confirming this must be estimated as a residual. ARITHMETIC SHOWN: (1) Total US repo market activity described by OFR (2023, same paper) as 'currently exceeds $3 trillion' daily — treated as an order-of-magnitude anchor for total market size (not September-2019-dated precisely, but the closest available all-segment total). (2) Observed/sourced segments this session: tri-party UST overnight activity $300bn + FICC DVP UST overnight activity $700bn + GCF all-collateral 2018 ADV $134bn = $1,134bn ≈ $1.13T. (3) Residual = $3.00T - $1.13T ≈ $1.87T. CAVEATS: this mixes a UST-only flow basis (tri-party, DVP) with an all-collateral flow basis (GCF) against an approximate all-in total; it does not gross up tri-party/DVP for their non-UST collateral share, which would enlarge the subtracted amount and REDUCE the residual somewhat. Plausible range given these uncertainties: $1.5-2.2 trillion. Treat the point estimate as illustrative of scale, not precise."
+    },
+    {
+      "field": "reserves_decline_20190916",
+      "value": -65,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": true,
+      "sources": [
+        "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
+      ],
+      "notes": "Aggregate reserves declined $65bn on Monday 2019-09-16, bringing the level to its lowest since 2011 (chart axis range approx. $1.3-1.4T). Source: Federal Reserve internal accounting records, as reported in Afonso, Cipriani, Copeland, Kovner, La Spada, Martin, NY Fed Economic Policy Review, Aug 2021 (also issued as NY Fed Staff Report 918, March 2020)."
+    },
+    {
+      "field": "aggregate_reserves_level_sept2019_approx",
+      "value": 1400,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": true,
+      "sources": [
+        "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso",
+        "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+      ],
+      "notes": "Aggregate bank reserves dipped below $1.4 trillion by mid-September 2019, lowest since 2011 (down from a peak of $2.8T in October 2014). Corroborated independently by both the NY Fed EPR paper and the OFR anatomy working paper."
+    },
+    {
+      "field": "treasury_settlement_gross_20190916",
+      "value": 78,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+      ],
+      "notes": "Gross Treasury coupon/note/bond issuance settling 2019-09-16: $78bn. RESIDUAL ARITHMETIC per source: net new cash draw ≈ $19bn after $24bn of nominal coupon maturities + $35bn of Cash Management Bill (CMB) maturities that same morning (78 - 24 - 35 = 19). Source: OFR Working Paper 23-04."
+    },
+    {
+      "field": "corporate_tax_mmf_aum_decline_sept1316",
+      "value": -34,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso",
+        "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+      ],
+      "notes": "MMF total assets under management decreased cumulatively by $34bn on Sept 13 and 16, 2019 combined (Afonso et al. EPR), mainly from institutional funds whose corporate-client investors paid quarterly taxes; magnitude 'similar to other recent corporate tax dates.' Cross-check: OFR anatomy paper independently reports a close figure, ~$35bn decrease in MMF total assets on Sept 16 alone vs. the week prior — both figures triangulate to the same event; treated as tier-1/2 given independent-source agreement within $1bn."
+    },
+    {
+      "field": "mmf_repo_lending_contraction_sept1017",
+      "value": -43,
+      "units": "USD_bn",
+      "asof": "2019-09-10_to_2019-09-17",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
+      ],
+      "notes": "Repo lending BY money market funds contracted by $43bn between September 10 and 17, 2019 — larger than implied by the historical AUM-to-repo-lending relationship (~$0.67 per $1 of AUM change), suggesting the pullback exceeded what tax-date AUM effects alone would predict."
+    },
+    {
+      "field": "mmf_repo_lending_contraction_aug20sept17",
+      "value": -60,
+      "units": "USD_bn",
+      "asof": "2019-08-20_to_2019-09-17",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
+      ],
+      "notes": "Cumulative decline in MMF repo lending of about $60bn between August 20 and September 17, 2019 — described as the largest monthly decrease since early 2018. A further $31bn contraction followed between Sept 17-24."
+    },
+    {
+      "field": "mmf_aum_growth_aprAug2019",
+      "value": 251,
+      "units": "USD_bn",
+      "asof": "2019-04_to_2019-08",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
+      ],
+      "notes": "MMF assets under management grew $251bn from April to August 2019, driving a $235bn increase in MMF repo lending (yield-seeking amid attractive MMF yields vs. sticky bank deposit rates). This expansion — concentrated in the FICC sponsored-repo channel per Chart 5 of the same source — reversed sharply in early August as MMFs rotated into term T-bills ahead of an expected FOMC rate cut, priming the funding-supply fragility that the Sept 16 tax/settlement shock then hit."
+    },
+    {
+      "field": "fed_repo_op_20190917_size_max",
+      "value": 75,
+      "units": "USD_bn",
+      "asof": "2019-09-17",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917",
+        "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
+      ],
+      "notes": "Maximum offering size of the Sept 17, 2019 overnight repo operation: $75bn against Treasury, agency debt, and agency MBS collateral, conducted as a competitive auction with Primary Dealers (up to two propositions per security type, $10bn cap per proposition). Minimum bid rate 2.10% (= IOER at the time). Per NY Fed Markets Group's 2019 annual report, this was 'the first such operation since 2008.'"
+    },
+    {
+      "field": "fed_repo_op_20190917_takeup",
+      "value": 53,
+      "units": "USD_bn",
+      "asof": "2019-09-17",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market"
+      ],
+      "notes": "Actual amount borrowed/awarded in the Sept 17 operation: ~$53bn (undersubscribed relative to the $75bn max). The NY Fed EPR paper corroborates qualitatively: 'the operation was not fully subscribed,' attributing this to most repo trading occurring earlier in the morning, before the operation's announcement."
+    },
+    {
+      "field": "fed_repo_op_20190917_announce_and_window",
+      "value": "announced ~9:00-9:11am ET; window originally 9:30-9:45am ET, RESCHEDULED to 9:55-10:10am ET due to technical difficulties",
+      "units": "text",
+      "asof": "2019-09-17",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917"
+      ],
+      "notes": "Per the NY Fed's own operating-policy statement: operation originally scheduled 9:30-9:45am ET, actually 'rescheduled to run from 9:55 AM ET to 10:10 AM ET' due to technical difficulties. Secondary sources (EPR paper, Wikipedia, OFR anatomy paper Figure 10) describe the announcement as 'shortly after 9 a.m.' / intervention 'implementation' at 9:30am — see conflicts log for the discrepancy between the academic papers' stated 9:30am intervention time and the NY Fed's own rescheduled 9:55-10:10am execution window."
+    },
+    {
+      "field": "fed_repo_op_20190918_size_and_announce",
+      "value": "75; announced 8:15am ET on 9/18 (pre-announced afternoon of 9/17)",
+      "units": "text",
+      "asof": "2019-09-18",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso",
+        "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market"
+      ],
+      "notes": "Second overnight repo operation, $75bn max, announced at 8:15am ET Sept 18 (the Desk had pre-announced Tuesday afternoon 9/17 that a second-day operation would occur, allaying market concern about one-off intervention)."
+    },
+    {
+      "field": "fed_repo_op_series_quarterend_20190920",
+      "value": "3x two-week term repo operations spanning quarter-end + daily overnight $75bn operations through 2019-10-10; 9/25 overnight raised to $100bn and term to $60bn, reverting to $75bn ON after quarter-end",
+      "units": "text",
+      "asof": "2019-09-20",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso",
+        "https://www.newyorkfed.org/markets/opolicy/operating_policy_190920"
+      ],
+      "notes": "Announced the morning of Sept 20, 2019. Sized to address anticipated 9/30 quarter-end pressure (dealers retreat from intermediation on regulatory-ratio snapshot dates, a mechanism the sponsored-repo program was designed to partially offset)."
+    },
+    {
+      "field": "fed_ops_q4_2019_collateral_composition",
+      "value": "Treasury 76%, agency MBS 23%, agency debt minimal (average of awards across overnight ops)",
+      "units": "text",
+      "asof": "2019-10_to_2019-12",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.newyorkfed.org/medialibrary/media/markets/omo/omo2019-pdf.pdf"
+      ],
+      "notes": "From NY Fed Markets Group's 'Open Market Operations During 2019' annual report (published May 2020): average overnight-operation award composition. Average bid-to-cover ratio for overnight ops was 0.60 (generally undersubscribed, except some initial mid-Sept and one mid-Oct operation); term operations described as mostly oversubscribed yet reported an average bid-to-cover of 0.89 — an apparent internal tension in the source, quoted as-is (see conflicts log). This is a Q4-2019 aggregate, NOT specific to the 9/17 operation."
+    },
+    {
+      "field": "gcf_no_haircut_feature",
+      "value": "0% — GCF Repo trades are not over-collateralized; securities posted = cash lent exactly",
+      "units": "text",
+      "asof": "2019",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr671.pdf"
+      ],
+      "notes": "Distinctive GCF protocol feature per NY Fed Staff Report 671 ('A Primer on the GCF Repo Service', Copeland/Davis/Martin): unlike most repo (including tri-party, which carries collateral-specific haircuts of 2-10%, see dist), GCF Repo trades carry NO haircut — the value of securities pledged equals the cash lent exactly. FICC's guaranty of the trade (via novation/CCP) substitutes for counterparty-level over-collateralization."
+    },
+    {
+      "field": "gcf_unwind_postreform_time",
+      "value": "15:30 ET (delayed from 6:30am pre-reform)",
+      "units": "text",
+      "asof": "2019",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr671.pdf"
+      ],
+      "notes": "Post-reform (mirroring the tri-party reforms of August 2011): GCF's morning unwind was delayed from 6:30am to 3:30pm, shortening the window of intraday credit clearing banks extend to dealers. Dealers' net GCF positions are typically settled between 3:30pm and 5:30pm ET, after FICC's netting process runs. Collateral-substitution mechanisms let dealers access/swap pledged securities intraday despite the absence of a morning unwind."
+    },
+    {
+      "field": "jpmorgan_triparty_exit_2017",
+      "value": "2017",
+      "units": "date",
+      "asof": "2019",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
+      ],
+      "notes": "J.P. Morgan stopped serving the market as a tri-party clearing bank in 2017 (per EPR footnote 11); Bank of New York Mellon (BNYM) was the sole tri-party clearing bank by 2019 — a structural concentration point relevant to clearing-bank intraday credit capacity."
+    },
+    {
+      "field": "sponsored_repo_program_milestones",
+      "value": "launched 2005 (lend-only); expanded 2017 (borrowing permitted); expanded again April 2019 (broker-dealers added as a second tier of eligible sponsors alongside $5bn-equity-capital custodial banks)",
+      "units": "text",
+      "asof": "2019",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
+      ],
+      "notes": "FICC Sponsored Repo Service history. A sponsored institution (MMF, hedge fund, etc.) meeting the Qualified Institutional Buyer (QIB) standard can access the FICC-cleared interdealer market through an FICC-member sponsor, who guarantees the sponsored member's obligations to FICC. Key benefit: balance-sheet netting eligibility for the sponsoring dealer. Note: a separate, newer 'Sponsored General Collateral' service began trading only in Sept 2021 — explicitly out of scope for the Sept-2019 state (per OFR anatomy paper footnote)."
+    },
+    {
+      "field": "gse_float_period_sept16",
+      "value": "Sept 16 2019 = Freddie Mac MBS P&I payment date (pre-uniform-MBS 15th/25th cycle); occurred just before Fannie Mae's cash-buildup period began",
+      "units": "text",
+      "asof": "2019-09-16",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+      ],
+      "notes": "GSEs hold cash (or invest it in repo) in the ~5 days leading up to their MBS principal-and-interest payment dates (historically the 15th for Freddie Mac, 25th for Fannie Mae, pre-Single Security/Uniform MBS alignment). Sept 16 fell in the window after Freddie's payment (float ending) and before Fannie's float-building began, plausibly a net cash-outflow window from repo markets that week — cited by OFR as a contributing structural factor layered onto the tax/settlement shock."
+    },
+    {
+      "field": "dvp_market_participant_note",
+      "value": "DVP participants = FICC clearing members (dealers/banks) plus sponsored non-members (MMFs, hedge funds) via sponsor guaranty; GCF = FICC clearing members + GSEs (blind-brokered, anonymous until novation); tri-party = dealers/large banks borrowing bilaterally-negotiated (relationship-based) from MMFs, smaller dealers, asset managers, GSEs; Federal Reserve intervenes via the tri-party channel",
+      "units": "text",
+      "asof": "2019",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf",
+        "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
+      ],
+      "notes": "Participant-access matrix synthesized from OFR anatomy paper Figure 2/3 and EPR Exhibits 1-4. On Sept 17-18, the Fed's emergency liquidity was lent to primary dealers and foreign banks specifically THROUGH the tri-party market channel (OFR anatomy paper Section 4.1) — i.e., the Fed's repo operations settle as tri-party transactions with primary dealers as counterparty, then those dealers on-lent a portion into DVP (OFR anatomy paper Table 2: coefficient 0.46 of every Fed dollar borrowed passed through to DVP lending 9:30-10:00am on 9/17)."
+    },
+    {
+      "field": "effr_target_range_pre_fomc_cut",
+      "value": "2.00-2.25%",
+      "units": "percent",
+      "asof": "2019-08-01_to_2019-09-18",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/medialibrary/media/markets/omo/omo2019-pdf.pdf"
+      ],
+      "notes": "Fed funds target range in effect through Sept 18, 2019 (IOER 2.10%, ON RRP 2.00%) — the range EFFR (2.30% on 9/17) breached on the upside. The FOMC's Sept 17-18 meeting concluded Sept 18 with a 25bp cut to 1.75-2.00% (IOER 1.80%), effective Sept 19 — i.e., the crisis peaked on the final day of the OLD, higher target range."
+    },
+    {
+      "field": "fed_funds_volume_avg_2019",
+      "value": "70-80",
+      "units": "USD_bn",
+      "asof": "2019",
+      "tier": 1,
+      "retrospective": true,
+      "sources": [
+        "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
+      ],
+      "notes": "Fed funds market volume remained relatively stable around $70-80bn/day in 2019 (vs. tri-party/DVP repo volumes an order of magnitude larger); bank-to-bank fed funds activity was only ~5% of total fed funds borrowing, with FHLBs the dominant lender (mainly to foreign bank branches for arbitrage)."
+    },
+    {
+      "field": "dealer_treasury_position_and_issuance_growth",
+      "value": "Total public debt outstanding grew from ~$13.5T (2016) to ~$17T (2019); primary dealer net Treasury positions near all-time highs by Sept 2019",
+      "units": "text",
+      "asof": "2019-09",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+      ],
+      "notes": "Structural backdrop: rapid Treasury issuance growth increased dealer balance-sheet financing needs via repo just as reserve supply was declining — the 'confluence of factors' framing common to all four post-mortems reviewed."
+    },
+    {
+      "field": "fedwire_securities_close_times",
+      "value": "Interbank originations 15:15 ET; interbank reversals 15:30 ET; repositioning free-of-payment 19:00 ET",
+      "units": "text",
+      "asof": "2019",
+      "tier": 3,
+      "retrospective": true,
+      "sources": [
+        "https://www.frbservices.org/resources/financial-services/securities/operating-hours"
+      ],
+      "notes": "Fedwire Securities Service standing cutoff schedule (general operating-hours reference; not September-2019-dated specifically but no interim changes identified before the relevant 2021+ Fedwire Funds hour-extension proposal). Coincides closely with the post-reform GCF/tri-party 3:30pm unwind/settlement window."
+    },
+    {
+      "field": "fedwire_funds_close_time",
+      "value": "18:30 ET",
+      "units": "text",
+      "asof": "2019",
+      "tier": 3,
+      "retrospective": true,
+      "sources": [
+        "https://www.frbservices.org/resources/financial-services/wires/operating-hours.html"
+      ],
+      "notes": "Fedwire Funds Service standing close, 2019 (prior to the operating-hours expansion proposed in a Dec 2019 Federal Register notice, which took effect years later). Relevant as the hard backstop for same-day cash-leg finality on repo unwinds/rewinds."
+    },
+    {
+      "field": "gcf_index_publication_mechanics",
+      "value": "Published daily ~15:30 ET (3:30pm EST) to DTCC's public website, Bloomberg (GCFR page), and the SIFMA website; components include current-day weighted-average rate, previous week's weighted-average rate, and total par value",
+      "units": "text",
+      "asof": "2019",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.dtcc.com/-/media/Files/Downloads/Clearing-Services/FICC/GCF-Repo-Index-Fact-Sheet.pdf"
+      ],
+      "notes": "DTCC GCF Repo Index fact sheet (vintage Jan 2022; methodology described as materially unchanged since index inception, used here as the best-available description of the mechanics operative in 2019). Publication timing coincides with the post-reform GCF settlement window (3:30-5:30pm)."
+    },
+    {
+      "field": "sofr_bgcr_tgcr_publication_time",
+      "value": "~08:00 ET on T+1 (the next business day)",
+      "units": "text",
+      "asof": "2019",
+      "tier": 1,
+      "retrospective": true,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/historical-proxies-for-the-secured-overnight-financing-rate-20190715.html"
+      ],
+      "notes": "Structural/mechanism note supporting the 'stale-anchor' dynamic: SOFR/BGCR/TGCR for a given trade date are published the following business day around 8:00am ET, meaning market participants price new overnight repo each morning against yesterday's realized (already-stale) reference rate. Central-pull daily rate tables carry the actual printed values; this entry documents only the publication-timing mechanism."
+    },
+    {
+      "field": "sofr_composition_methodology",
+      "value": "Volume-weighted median of tri-party (ex-GCF) + GCF Repo + FICC DVP bilateral, with the lower quartile of DVP bilateral trades trimmed to exclude specials",
+      "units": "text",
+      "asof": "2019",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/historical-proxies-for-the-secured-overnight-financing-rate-20190715.html"
+      ],
+      "notes": "TGCR = tri-party (ex-GCF) general collateral only. BGCR = TGCR plus GCF Repo blind-brokered GC trades. SOFR = BGCR plus FICC DVP-cleared bilateral Treasury repo (specials-trimmed). This node does not restate the daily rate series (central pull) but documents the compositional/methodological mapping onto the four segments this node owns."
+    }
+  ],
+  "dist": [
+    {
+      "dimension": "segment",
+      "partitions": [
+        {
+          "name": "triparty_ex_GCF",
+          "value": 300,
+          "units": "USD_bn",
+          "notes": "Overnight UST-collateral activity/volume (flow), 'since 2017' avg, tier 2. Total tri-party across ALL collateral classes is materially larger (non-UST ~49% of mix per 2018 SIFMA composition) but no comprehensive all-collateral total or outstanding-stock figure for Aug/Sep 2019 specifically was retrieved this session (see open_questions)."
+        },
+        {
+          "name": "GCF",
+          "value": 134.1,
+          "units": "USD_bn",
+          "notes": "All-collateral average daily par amount, 2018 annual average (76% MBS/24% UST), tier 2. Blind-brokered interdealer, settles on BNYM books but excluded from 'tri-party' by NY Fed analytical convention (see conflicts)."
+        },
+        {
+          "name": "FICC_DVP",
+          "value": 700,
+          "units": "USD_bn",
+          "notes": "Overnight UST-collateral activity/volume (flow), 'since 2017' avg, tier 2. Includes both pure interdealer and sponsored sub-flows; the $150bn sponsored figure below is a SUBSET of this, not additive."
+        },
+        {
+          "name": "sponsored",
+          "value": 150,
+          "units": "USD_bn",
+          "notes": "Hedge-fund DVP sponsored-repo BORROWING outstanding, Oct 2019 (nearest available), tier 3, retrospective source (2023 Fed note). Subset of FICC_DVP above. MMF sponsored-lending side not separately isolated."
+        },
+        {
+          "name": "uncleared_bilateral",
+          "value": 1870,
+          "units": "USD_bn",
+          "notes": "RESIDUAL, tier 3. Plausible range $1.5-2.2T. Full arithmetic in ledger field 'uncleared_bilateral_residual_estimate'. OFR's own working paper confirms no direct September-2019 data exists for this segment."
+        }
+      ],
+      "tier": 3,
+      "sources": [
+        "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf",
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
+        "https://www.sifma.org/wp-content/uploads/2019/09/US-Repo-Factsheet-2019-09-18.pdf"
+      ]
+    },
+    {
+      "dimension": "triparty_collateral_composition_2018",
+      "partitions": [
+        {
+          "name": "UST",
+          "value": 50.9,
+          "units": "percent",
+          "notes": "excl. STRIPS, shown separately at 2.0% haircut tier below"
+        },
+        {
+          "name": "Agency_MBS_CMO",
+          "value": 33.7,
+          "units": "percent",
+          "notes": null
+        },
+        {
+          "name": "Equities",
+          "value": 4.6,
+          "units": "percent",
+          "notes": null
+        },
+        {
+          "name": "Corporates",
+          "value": 4.2,
+          "units": "percent",
+          "notes": "IG + non-IG combined in this collateral-mix cut"
+        },
+        {
+          "name": "NonAgency_ABS_MBS",
+          "value": 3.1,
+          "units": "percent",
+          "notes": null
+        },
+        {
+          "name": "Other",
+          "value": 1.8,
+          "units": "percent",
+          "notes": null
+        },
+        {
+          "name": "Agency_Securities_ex_MBS",
+          "value": 1.8,
+          "units": "percent",
+          "notes": "agency debentures/strips"
+        }
+      ],
+      "tier": 2,
+      "sources": [
+        "https://www.sifma.org/wp-content/uploads/2019/09/US-Repo-Factsheet-2019-09-18.pdf"
+      ]
+    },
+    {
+      "dimension": "triparty_cash_investor_median_haircut_by_collateral_2018",
+      "partitions": [
+        {
+          "name": "Agency_Debentures_Strips",
+          "value": 2.0,
+          "units": "percent",
+          "notes": null
+        },
+        {
+          "name": "Agency_MBS",
+          "value": 2.0,
+          "units": "percent",
+          "notes": null
+        },
+        {
+          "name": "UST_excl_Strips",
+          "value": 2.0,
+          "units": "percent",
+          "notes": null
+        },
+        {
+          "name": "UST_Strips",
+          "value": 2.0,
+          "units": "percent",
+          "notes": null
+        },
+        {
+          "name": "Agency_CMOs",
+          "value": 4.0,
+          "units": "percent",
+          "notes": null
+        },
+        {
+          "name": "Corporates_IG",
+          "value": 5.0,
+          "units": "percent",
+          "notes": null
+        },
+        {
+          "name": "International_Securities",
+          "value": 5.0,
+          "units": "percent",
+          "notes": null
+        },
+        {
+          "name": "Money_Market",
+          "value": 5.0,
+          "units": "percent",
+          "notes": null
+        },
+        {
+          "name": "Municipality_Debt",
+          "value": 5.0,
+          "units": "percent",
+          "notes": null
+        },
+        {
+          "name": "ABS_IG",
+          "value": 7.0,
+          "units": "percent",
+          "notes": null
+        },
+        {
+          "name": "CMO_PrivateLabel_IG",
+          "value": 7.0,
+          "units": "percent",
+          "notes": null
+        },
+        {
+          "name": "Equities",
+          "value": 7.5,
+          "units": "percent",
+          "notes": null
+        },
+        {
+          "name": "CMO_PrivateLabel_NonIG",
+          "value": 8.0,
+          "units": "percent",
+          "notes": null
+        },
+        {
+          "name": "Corporates_NonIG",
+          "value": 8.0,
+          "units": "percent",
+          "notes": null
+        },
+        {
+          "name": "ABS_NonIG",
+          "value": 10.0,
+          "units": "percent",
+          "notes": null
+        }
+      ],
+      "tier": 2,
+      "sources": [
+        "https://www.sifma.org/wp-content/uploads/2019/09/US-Repo-Factsheet-2019-09-18.pdf"
+      ]
+    },
+    {
+      "dimension": "gcf_collateral_composition_2018",
+      "partitions": [
+        {
+          "name": "Agency_MBS",
+          "value": 76,
+          "units": "percent",
+          "notes": "30Y MBS issued by Fannie or Freddie"
+        },
+        {
+          "name": "UST",
+          "value": 24,
+          "units": "percent",
+          "notes": "Treasuries 30yr or less"
+        }
+      ],
+      "tier": 2,
+      "sources": [
+        "https://www.sifma.org/wp-content/uploads/2019/09/US-Repo-Factsheet-2019-09-18.pdf"
+      ]
+    },
+    {
+      "dimension": "fed_repo_op_collateral_composition_q4_2019",
+      "partitions": [
+        {
+          "name": "Treasury",
+          "value": 76,
+          "units": "percent",
+          "notes": "average of awards, overnight operations, Q4 2019"
+        },
+        {
+          "name": "Agency_MBS",
+          "value": 23,
+          "units": "percent",
+          "notes": null
+        },
+        {
+          "name": "Agency_debt",
+          "value": 1,
+          "units": "percent",
+          "notes": "minimally used, approximate residual"
+        }
+      ],
+      "tier": 2,
+      "sources": [
+        "https://www.newyorkfed.org/medialibrary/media/markets/omo/omo2019-pdf.pdf"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "edge_family": "E06",
+      "segment": "triparty",
+      "from_class": "MMF_AssetManager_GSE",
+      "to_class": "LargeDealer_Bank",
+      "stock_value": 300,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": 2.0,
+        "tenor": "ON"
+      },
+      "asof": "2019-09-13",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
+        "https://www.sifma.org/wp-content/uploads/2019/09/US-Repo-Factsheet-2019-09-18.pdf"
+      ],
+      "notes": "Cash lenders (MMFs, asset managers, smaller dealers, GSEs) lend via BNYM custodian to large/high-credit-quality dealers and banks, on bilaterally-negotiated (relationship-based) terms. Value shown is UST-only overnight activity; haircut is the UST median (2.0%), range 2.0-10.0% across collateral classes (see dist). Rate: deferred to central-pull TGCR/BGCR series — this node does not restate daily rates. Fed's emergency liquidity settles through this channel (see dvp_market_participant_note in ledger)."
+    },
+    {
+      "edge_family": "E06",
+      "segment": "GCF",
+      "from_class": "LargeDealer_Bank_GSE",
+      "to_class": "LargeDealer_Bank_GSE",
+      "stock_value": 134.1,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": 0.0,
+        "tenor": "ON"
+      },
+      "asof": "2018",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr671.pdf",
+        "https://www.sifma.org/wp-content/uploads/2019/09/US-Repo-Factsheet-2019-09-18.pdf"
+      ],
+      "notes": "Blind-brokered interdealer general-collateral market; FICC novates as CCP so original counterparties never see each other. Settles on BNYM's books but the NY Fed's own analytical papers treat GCF as a distinct interdealer segment, NOT part of 'tri-party' (see conflicts). No haircut: collateral posted equals cash lent exactly. GSEs are notable cash providers alongside dealers/banks. Value is 2018 all-collateral ADV (76% MBS/24% UST); no Sept-2019-specific ADV retrieved."
+    },
+    {
+      "edge_family": "E06",
+      "segment": "FICC_DVP",
+      "from_class": "LargeDealer_MMF_HedgeFund_sponsored",
+      "to_class": "SmallDealer_LargeDealer",
+      "stock_value": 700,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": "ON"
+      },
+      "asof": "2019-09-13",
+      "tier": 2,
+      "retrospective": true,
+      "sources": [
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
+        "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+      ],
+      "notes": "Centrally-cleared bilateral (specific-security) market; FICC clearing members trade directly, plus non-members (MMFs, hedge funds) participate via sponsorship. Small dealers, confined to this cleared segment without tri-party access, faced funding costs ~1 percentage point higher than tri-party-connected participants on Sept 16-17 (Anbil/Anderson/Senyuz finding cited in OFR anatomy paper). Value is UST-only overnight activity. Haircuts vary by specific security/counterparty and are not published as a single schedule (unlike tri-party's posted median-margin table)."
+    },
+    {
+      "edge_family": "E06",
+      "segment": "sponsored_DVP",
+      "from_class": "MMF_HedgeFund",
+      "to_class": "FICC_via_SponsoringDealer",
+      "stock_value": 150,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": "ON"
+      },
+      "asof": "2019-10",
+      "tier": 3,
+      "retrospective": true,
+      "sources": [
+        "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso",
+        "https://www.federalreserve.gov/econres/notes/feds-notes/recent-developments-in-hedge-funds-treasury-futures-and-repo-positions-20230830.html"
+      ],
+      "notes": "Subset of FICC_DVP row above (not additive) — sponsored members (QIB-qualifying MMFs/hedge funds) access the cleared interdealer market via an FICC-member sponsor's guaranty, enabling balance-sheet netting for the sponsor. Value shown is hedge-fund borrowing side, Oct 2019 (nearest to t0). MMF sponsored-lending pullback in this channel (mirroring the ~$60bn Aug20-Sept17 MMF repo-lending contraction) is identified by the EPR paper as a likely driver of increased dealer intermediation costs into Sept 17."
+    },
+    {
+      "edge_family": "E06",
+      "segment": "uncleared_bilateral",
+      "from_class": "LargeDealer",
+      "to_class": "HedgeFund_SmallDealer",
+      "stock_value": 1870,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": "ON_or_term"
+      },
+      "asof": "2019-09-13",
+      "tier": 3,
+      "retrospective": false,
+      "sources": [
+        "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+      ],
+      "notes": "RESIDUAL estimate (see ledger + dist notes for full arithmetic; plausible range $1.5-2.2T). Primary venue for hedge-fund leverage (incl. Treasury cash-futures basis-trade financing) and the primary venue for primary-dealer bilateral repo lending per OFR anatomy paper Section 2.1. Haircut left null: later OFR non-centrally-cleared bilateral repo (NCCBR) pilot data (launched 2022, well post-2019) characterizes much of this book as zero/very-low haircut for dealer-to-hedge-fund UST financing, but that evidence is RETROSPECTIVE and should not be read as a Sept-2019-dated observation — flagged explicitly, not asserted as t0 fact."
+    },
+    {
+      "edge_family": "E06",
+      "segment": "triparty",
+      "from_class": "FederalReserve",
+      "to_class": "PrimaryDealer",
+      "stock_value": 75,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": 2.1,
+        "haircut_pct": null,
+        "tenor": "ON"
+      },
+      "asof": "2019-09-17",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917"
+      ],
+      "notes": "Temporary/contingent crisis-response edge, NOT steady-state: NY Fed Desk's emergency overnight repo operation, max $75bn, min bid (floor) rate 2.10% = IOER, collateral Treasury/agency debt/agency MBS. Settles through the tri-party channel with primary dealers as direct counterparty (see dvp_market_participant_note). Repeated daily at $75bn through the 9/17-9/20 stress window and into the quarter-end operations series (see ledger)."
+    }
+  ],
+  "charter_md": "# MH-REPO — Repo Market Hub: Segment Protocols & Publication Mechanics (as of 2019-09-13)\n\nThis node is not a believing agent. It is the matching-book state of the U.S. repo market: the protocol\nparameters, clearing/settlement mechanics, and publication schedule that governed how cash and collateral\nactually moved across four structurally distinct segments in September 2019. Charter content below describes\n**how each segment operated**, not what any participant believed would happen.\n\n## 1. The four segments (per NY Fed / OFR analytical convention)\n\nThe U.S. Treasury repo market in 2019 is best described as four segments, split along two axes: whether a\ntransaction is centrally cleared by the Fixed Income Clearing Corporation (FICC), and whether it settles on the\nbooks of a tri-party custodian bank.\n\n| | Central clearing (FICC): No | Central clearing (FICC): Yes |\n|---|---|---|\n| **Custodian bank: Yes** | Tri-party | GCF Repo |\n| **Custodian bank: No** | Non-centrally-cleared bilateral (NCCBR) | FICC DVP |\n\nSource: OFR Working Paper 23-04 (Kahn, McCormick, Nguyen, Paddrik, Young), Figure 2, cross-validated against\nAfonso/Cipriani/Copeland/Kovner/La Spada/Martin, NY Fed EPR 27(2), Aug 2021.\n\n**Important convention note:** because GCF Repo settles on Bank of New York Mellon's (BNYM) books, it is\n*sometimes* informally folded into \"tri-party\" by market commentary. This node follows the NY Fed's own\nanalytical papers, which explicitly EXCLUDE GCF from \"tri-party\" and treat it as a distinct interdealer segment\n(see conflicts log) — because GCF's blind-brokered, FICC-novated mechanics and participant base (dealers,\nbanks, GSEs) differ fundamentally from tri-party's relationship-based, bilaterally-negotiated structure.\n\n### 1.1 Tri-party repo\n- **Mechanics:** Dealers/large banks (borrowers) and MMFs, asset managers, smaller dealers, and GSEs (lenders)\n  transact bilaterally-negotiated general-collateral repo, with BNYM acting as custodian: valuing collateral,\n  managing margin, and (post-2011/2012 reform) allocating/settling collateral at end of day rather than via an\n  early-morning unwind (see §3).\n- **Sole clearing bank:** J.P. Morgan exited the tri-party clearing-bank business in 2017; BNYM was the only\n  tri-party custodian by 2019 — a single point of operational concentration for the whole segment's intraday\n  credit extension.\n- **Protocol parameters:** access is governed by bilateral master agreements and standing \"lines\" — relationship-\n  based allocation, with MMF-side lending limits (issuer/counterparty caps under Rule 2a-7 diversification\n  rules) that make a fund family's aggregate cash position (not just the marginal repo rate) the binding\n  constraint on how much it can lend to any one dealer on a given day. Haircuts (posted median margins, 2018):\n  2.0% for UST/agency MBS/agency debentures, rising through 4-8% for CMOs/corporates/munis/ABS(IG), to 10% for\n  non-investment-grade ABS.\n- **Fed's channel of intervention:** the Federal Reserve's emergency repo operations (from 9/17) settle as\n  tri-party transactions with primary dealers as direct counterparty.\n\n### 1.2 GCF Repo (General Collateral Finance)\n- **Mechanics:** blind-brokered — participants submit orders through interdealer brokers without seeing the\n  counterparty; FICC novates every matched trade, becoming buyer to every seller and seller to every buyer, and\n  multilaterally nets participants' positions.\n- **Distinctive feature — no haircut:** unlike every other segment, GCF trades are not over-collateralized;\n  securities posted equal cash lent exactly (FICC's CCP guaranty substitutes for counterparty-level margin).\n- **Settlement clock (post-reform):** the morning unwind — previously as early as 6:30am, creating a large\n  intraday credit exposure for clearing banks — was delayed to 3:30pm, mirroring the August 2011 tri-party\n  reform. Net dealer positions in GCF typically settle 3:30-5:30pm ET, after FICC's netting run. Intrabank\n  collateral-substitution mechanisms let dealers access/swap pledged securities intraday despite the absence of\n  a morning unwind.\n- **Collateral eligibility:** Fedwire-eligible securities only — Treasuries and Agency/GSE debt and MBS. Non-MBS\n  agency debt appears to have been phased out of practical GCF use by ~2016-2017 (2018 mix: 76% agency MBS /\n  24% UST).\n- **Participants:** FICC netting members only (dealers, banks, GSEs) — no direct MMF or hedge-fund access\n  (that access route is DVP sponsored repo, §1.3).\n- **Publication:** the DTCC GCF Repo Index — a volume-weighted GCF rate/volume benchmark — publishes daily at\n  approximately 3:30pm ET to DTCC's site, Bloomberg (GCFR page), and SIFMA's site, coinciding with the\n  settlement window above.\n\n### 1.3 FICC DVP (Delivery-versus-Payment) bilateral\n- **Mechanics:** centrally cleared, but — unlike GCF — allows trading of *specific* securities rather than pure\n  general collateral, and is not blind-brokered in the same anonymous fashion.\n- **Sponsored repo (a sub-channel of DVP):** launched 2005 as a lend-only facility for non-FICC-members;\n  expanded in 2017 to permit sponsored borrowing; expanded again in April 2019 (directly preceding t0) to add\n  broker-dealers as a second tier of eligible sponsors alongside the pre-existing $5bn-equity-capital custodial-\n  bank sponsors. A sponsored institution (an MMF or hedge fund meeting the Qualified Institutional Buyer\n  standard) accesses the cleared market through an FICC-member sponsor, who guarantees the sponsored member's\n  FICC obligations. Chief benefit: balance-sheet netting eligibility for the sponsor (a matched dealer book that\n  cannot otherwise net for regulatory-capital purposes can net once both legs novate through FICC).\n- **Where hedge-fund basis-trade financing partly lives:** only ~10% of total hedge-fund repo borrowing runs\n  through sponsored DVP; the bulk of hedge-fund repo leverage sits in uncleared bilateral (§1.4).\n- **Segmentation cost:** smaller dealers, without tri-party access, are confined to FICC-cleared venues (DVP/\n  GCF) and — per Anbil/Anderson/Senyuz — faced funding costs roughly 1 percentage point higher than other FICC\n  participants on Sept 16-17, 2019, precisely because they could not reach tri-party cash directly.\n\n### 1.4 Non-centrally-cleared bilateral repo (NCCBR / \"uncleared bilateral\")\n- **Mechanics:** pure OTC search market — cash investors and collateral providers deal directly, no custodian,\n  no CCP. Widest dispersion of terms; least transparent segment by construction.\n- **Role:** the primary venue for hedge-fund leverage (including Treasury cash-futures basis-trade financing)\n  and the primary venue through which primary dealers extend repo lending to non-dealer clients.\n  **No transaction-level data existed for this segment as of September 2019** — OFR's own working paper\n  states this explicitly. Any 2019 sizing is necessarily a residual estimate (see ledger/dist arithmetic).\n  Later retrospective evidence (OFR's NCCBR data-collection pilot, launched 2022 — well after this window) has\n  characterized much dealer-to-hedge-fund UST financing in this segment as zero/very-low haircut; that\n  characterization is flagged here as **retrospective judgment**, not a dated 2019 observation.\n\n## 2. Rate mechanics and publication (SOFR/BGCR/TGCR — mapping onto the segments above)\n\n- **TGCR** (Tri-Party General Collateral Rate) = tri-party (ex-GCF) general-collateral trades only.\n- **BGCR** (Broad General Collateral Rate) = TGCR **plus** GCF Repo blind-brokered GC trades.\n- **SOFR** = BGCR **plus** FICC DVP-cleared bilateral Treasury repo, with the lower quartile of DVP trades\n  trimmed to exclude \"specials\" (security-specific low rates that do not reflect general funding conditions).\n- **Publication timing — the stale-anchor mechanism:** all three rates for trade-date T publish the following\n  business day (T+1) at approximately 8:00am ET. Because the bulk of each day's new repo is negotiated in the\n  first one-to-two hours of the morning (see §3), dealers and MMFs price a new overnight trade each morning\n  against a reference rate that is, by construction, one full business day stale — a structural reason price\n  discovery lagged reality during the Sept 16-17 spike.\n- **This node does NOT restate the daily SOFR/BGCR/TGCR/EFFR rate tables** — those arrive via the orchestrator's\n  central pull from the NY Fed reference-rates API. This node's value-add is the segment structure and\n  mechanics *underlying* those published numbers.\n\n## 3. Why activity clusters in the morning (intraday clearing-cycle rationale)\n\nAcross all three data-visible segments (tri-party, GCF, DVP), the overwhelming majority of a day's volume is\nnegotiated within the first one-to-two hours of trading — commonly cited at 70-80% of a day's volume already\nnegotiated by late morning. Two explanations recur in the literature: (i) DVP and GCF settle slightly earlier\nthan tri-party because of settlement-timing differences between centrally-cleared and custodian-settled flows,\nand (ii) market participants have historically pointed to clearing banks' 8:30am overdraft-fee assessment as an\nincentive to square positions early. This morning-heavy concentration is precisely why the Fed's 9:00-9:11am\nannouncement (and even more so its delayed 9:55-10:10am execution — see conflicts) landed after most of the\nday's cash had already changed hands on 9/17, muting the operation's immediate take-up (~$53bn awarded against\na $75bn offering).\n\n## 4. GSE cash-placement rhythm\n\nGSEs (Fannie Mae, Freddie Mac, FHLBs) are active cash providers in both GCF and tri-party. Fannie/Freddie build\nup cash reserves in the ~5 days before their MBS principal-and-interest payment dates (pre-Uniform-MBS: the\n15th for Freddie, 25th for Fannie) and invest that cash in repo in the interim. September 16, 2019 fell in the\nnarrow window just after Freddie's payment (float ending) and before Fannie's float-building began — a\nplausible net cash-outflow window from repo markets layered directly onto the tax/settlement shock. FHLBs,\nseparately, are the dominant lender in the fed funds market and have, since April 2019 (when repo rates rose\nconsistently above IOER), increasingly also lent directly in repo — giving them a channel to arbitrage between\nthe two markets when rates diverge.\n",
+  "outlook_md": "# MH-REPO — Outlook as of 2019-09-13 (contemporaneous framing only)\n\n**Vintage discipline note:** this section describes what was anticipated *before* the event, reconstructed from\npost-mortems' explicit characterization of contemporaneous market awareness. No dated (pre-9/17) primary-source\ncommentary snippet was independently retrieved this session (see open_questions) — the framing below rests on\nthe post-mortems' own repeated statements that the triggering events were \"well anticipated.\"\n\n## What was known and expected as of 9/13\n\nTwo calendar events converging on Monday, September 16, 2019 were **known well in advance and not considered\nunusual in isolation**:\n\n1. **Quarterly corporate tax payments** were due Sept 16 — a recurring date on which corporations habitually\n   draw down money-market-fund balances to fund payments to the Treasury General Account, transiently reducing\n   MMF assets (and hence repo-lending capacity) by an amount \"in line with decreases observed on previous tax\n   dates\" (per the OFR and NY Fed post-mortems' framing of what was anticipated).\n2. **Mid-month Treasury coupon settlement** — $78bn gross (about $19bn net of same-day CMB/coupon maturities)\n   of new Treasury debt was scheduled to settle the same day, a routine mid-month auction-settlement event that\n   both drains reserves (buyers fund the purchase from bank/MMF balances into the TGA) and adds to dealer\n   Treasury inventories awaiting distribution.\n\nMoney-market desks and Fed watchers were explicitly described (in the post-mortems reconstructing this period)\nas being \"well aware that the occurrence of both events on the same day would lead to a drop in the level of\nreserves, a reduction in cash available to be lent in the repo market, and an increase in the demand for cash in\nthat market.\" The expectation, in other words, was for a **routine, transient firming of repo rates around the\ntax/settlement date** — consistent with prior tax-date patterns — not a multi-point spike or federal-funds-rate\nbreach.\n\n## What was NOT anticipated\n\nThe post-mortems are unanimous that the **combination of (a) both shocks landing on the same calendar day,\n(b) reserves already having fallen to their lowest level since 2011, and (c) segmented market structure\npreventing price signals from reaching cash-rich lenders (MMFs) quickly enough** — was not something market\nparticipants or the Fed had specifically flagged as an acute risk for this particular date. Reserve scarcity\nitself had been a slow-building, widely-discussed condition through 2019 (the FOMC's own January 2019 statement\nhad already committed to maintaining an \"ample\" reserve regime), but the September 16-17 rate response was, in\nthe words of one post-mortem, unexpected precisely *because* similar shocks of comparable magnitude had\noccurred on prior dates without triggering comparable rate pressure.\n\n## Sponsored-repo and MMF backdrop entering the date\n\nMMF assets under management had grown $251bn from April-August 2019 (pushing $235bn of incremental repo\nlending, much of it through the FICC sponsored-repo channel) — but that trend had already reversed in early\nAugust as funds rotated into term T-bills ahead of an expected FOMC rate cut at the September 17-18 meeting.\nEntering September 13, the sponsored-repo/MMF funding cushion that had been building all summer was already\nreceding, a fact visible in contemporaneous fund-flow data but not obviously connected, ex ante, to tax-date\nfunding risk.\n\n**Gap flagged:** a specific dated pre-event source (e.g., a Wrightson ICAP Money Market Observer note or dealer\nresearch piece published before 9/17) was not independently retrieved this session to corroborate the \"well\nanticipated, not to this scale\" framing with a true ex-ante primary document; the framing above is reconstructed\nentirely from post-mortems' retrospective characterization of contemporaneous awareness.\n",
+  "relationship_memos": [],
+  "intraday_clock": [
+    {
+      "time_et": "07:00-08:00",
+      "event": "Early repo negotiation window opens; GSE cash-placement decisions begin (Fannie/Freddie repo-vs-Fed-cash-balance allocation ahead of MBS P&I dates; FHLB fed-funds/repo lending allocation). Bulk of DVP and GCF trade negotiation begins slightly ahead of tri-party."
+    },
+    {
+      "time_et": "08:00",
+      "event": "Prior business day's SOFR, BGCR, and TGCR published (~8:00am ET, T+1) — the 'stale anchor' new repo is priced against each morning (central-pull rate values; this node documents only the publication-timing mechanism)."
+    },
+    {
+      "time_et": "08:00-09:00",
+      "event": "Bulk of tri-party negotiation occurs; by late morning an estimated 70-80% of the day's total repo volume (tri-party+DVP+GCF) has typically already been negotiated (OFR anatomy paper finding, illustrated using 2021 data but cited as explaining the muted response to the Fed's late-morning 9/17 operation)."
+    },
+    {
+      "time_et": "08:30",
+      "event": "Historical/structural reference point: clearing banks' overdraft-fee assessment time, cited by market participants as one reason volume concentrates at the start of the day."
+    },
+    {
+      "time_et": "09:00-09:11",
+      "event": "[9/17/2019 specific] NY Fed Open Market Trading Desk announces an overnight repo operation, max $75bn — the first such operation since 2008. Secondary sources describe this as 'shortly after 9am'; see conflicts for the exact-minute discrepancy."
+    },
+    {
+      "time_et": "09:30-09:45",
+      "event": "[9/17/2019 specific] ORIGINALLY SCHEDULED operation window per the Desk's own statement (also the time academic post-mortems cite as the 'implementation' of the liquidity injection)."
+    },
+    {
+      "time_et": "09:55-10:10",
+      "event": "[9/17/2019 specific] ACTUAL operation window per the NY Fed's operating-policy statement, rescheduled from 9:30-9:45 due to technical difficulties. ~$53bn awarded against the $75bn offering (undersubscribed)."
+    },
+    {
+      "time_et": "13:00",
+      "event": "Modest secondary intraday activity spike in the tri-party market noted in Fed research on 'typical day' triparty dynamics (distinct from, and much smaller than, the morning concentration of volume)."
+    },
+    {
+      "time_et": "15:15",
+      "event": "Fedwire Securities Service interbank-origination cutoff."
+    },
+    {
+      "time_et": "15:30",
+      "event": "Fedwire Securities Service interbank-reversal cutoff. Coincides with: (a) the post-reform GCF/tri-party settlement-window opening (unwind delayed to this time since the 2011/2012 reforms, vs. 6:30-8:30am pre-reform), and (b) the DTCC GCF Repo Index's daily publication to DTCC/Bloomberg/SIFMA."
+    },
+    {
+      "time_et": "15:30-17:30",
+      "event": "GCF net-position settlement window (dealers' net GCF positions settled with clearing banks after FICC's netting run completes)."
+    },
+    {
+      "time_et": "18:30",
+      "event": "Fedwire Funds Service close (2019 standing hours, prior to the later operating-hours expansion)."
+    },
+    {
+      "time_et": "19:00",
+      "event": "Fedwire Securities Service free-of-payment repositioning cutoff — final securities-movement backstop of the day."
+    },
+    {
+      "time_et": "~afternoon (9/17 specific)",
+      "event": "[9/17/2019 specific] Desk announces (Tuesday afternoon) that a second overnight operation will run 8:15am Wednesday 9/18 — allaying concern that Tuesday's intervention was a one-off."
+    },
+    {
+      "time_et": "08:15 (9/18 specific)",
+      "event": "[9/18/2019 specific] Second $75bn overnight repo operation announced/conducted."
+    },
+    {
+      "time_et": "morning (9/20 specific)",
+      "event": "[9/20/2019 specific] Desk announces the quarter-end operations series: three two-week term repo operations spanning quarter-end plus daily $75bn overnight operations through 10/10/2019."
+    }
+  ],
+  "validation_anchors": [
+    {
+      "metric": "SOFR 99th percentile",
+      "expected": "corroborated: 'over 5 percent [median], with the 99th percentile trading at 9 percent' — matches the task's ~9.00 anchor. Central-pull table carries the authoritative daily print; this node's sources independently corroborate the order of magnitude.",
+      "date": "2019-09-17",
+      "sources": [
+        "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso",
+        "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+      ]
+    },
+    {
+      "metric": "Tri-party average intraday rate on 9/17",
+      "expected": "rose to 6% and 'remained high for much of the traded volume that day' (OFR anatomy paper); DVP interdealer maximum reached ~8% on 9/16 and rates 'as high as 10 percent' intraday are reported market-wide on 9/17.",
+      "date": "2019-09-17",
+      "sources": [
+        "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+      ]
+    },
+    {
+      "metric": "GCF Treasury prints ~5-6% intraday average 9/17 (task-supplied anchor)",
+      "expected": "NOT independently isolated as a GCF-SPECIFIC series this session — the 6% figure found in primary sources (OFR anatomy paper) is explicitly labeled 'tri-party', not GCF; DVP is described separately (~8% max). No GCF-specific rate print distinct from tri-party/DVP was located. Flagged as an open question / possible source-basis mismatch rather than a confirmed match or contradiction.",
+      "date": "2019-09-17",
+      "sources": [
+        "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
+      ]
+    },
+    {
+      "metric": "Tri-party UST collateral ~$1.4-1.6T zone Aug 2019 (task-supplied anchor)",
+      "expected": "NOT reconciled this session. Best directly-sourced tri-party figure obtained is $300bn/day OVERNIGHT UST ACTIVITY (a flow/turnover measure, 'since 2017' average, Anbil-Anderson-Senyuz FEDS note) — a different basis than an outstanding STOCK/collateral-value 'zone' figure. The NY Fed's own monthly tri-party statistics portal (one-day-per-month snapshot, published ~11th business day) was identified but its underlying data table could not be retrieved via available tools this session (requires interactive download). Not necessarily contradictory — plausibly different bases — but unconfirmed.",
+      "date": "2019-08",
+      "sources": [
+        "https://www.newyorkfed.org/data-and-statistics/data-visualization/tri-party-repo",
+        "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
+      ]
+    },
+    {
+      "metric": "EFFR breach of target range on 9/17",
+      "expected": "Corroborated: target range in effect through 9/18 was 2.00-2.25% (IOER 2.10%); EFFR printed at 2.30% on 9/17, breaching the upper bound — confirmed via the NY Fed 2019 annual open-market-operations report's target-range history table, independent of the central-pull daily EFFR series.",
+      "date": "2019-09-17",
+      "sources": [
+        "https://www.newyorkfed.org/medialibrary/media/markets/omo/omo2019-pdf.pdf"
+      ]
+    },
+    {
+      "metric": "Fed's first repo operation since 2008",
+      "expected": "Corroborated directly: NY Fed Markets Group's 'Open Market Operations During 2019' annual report states the Sept 17 overnight repo operation was 'the first such operation since 2008.'",
+      "date": "2019-09-17",
+      "sources": [
+        "https://www.newyorkfed.org/medialibrary/media/markets/omo/omo2019-pdf.pdf"
+      ]
+    }
+  ],
+  "open_questions": [
+    "Exact NY Fed monthly tri-party/GCF statistics snapshot (one business day per month, ~7th business day, published ~11th business day) for August 2019 and September 2019 was NOT retrieved — the interactive data-visualization portal (newyorkfed.org/data-and-statistics/data-visualization/tri-party-repo) requires an interactive file download not accessible to this session's tools. General market commentary suggests total tri-party (all collateral, all tenors) in the >$2T/day zone circa 2019, but this was not confirmed to a specific reporting month. A direct data pull (CSV/XLS download from that portal) would resolve validation_anchors item 'Tri-party UST collateral ~$1.4-1.6T zone Aug 2019'.",
+    "A GCF-SPECIFIC (as opposed to tri-party-specific) intraday rate print for September 17, 2019 was not independently isolated. Sources retrieved this session distinguish 'tri-party' (avg ~6%) and 'DVP interdealer' (max ~8%) series explicitly but do not present a GCF-only rate series for that date. The task's supplied validation anchor of 'GCF Treasury prints ~5-6% intraday average' may reference a data cut (e.g., the DTCC GCF Index itself, which was not directly queried for its 9/17 print) not covered by the documents retrieved here.",
+    "Precise non-centrally-cleared bilateral repo (NCCBR / 'uncleared bilateral') size for September 2019 does not exist as directly observed data — OFR's own working paper states this explicitly. The $1.87T figure in this node's ledger/dist is a residual, order-of-magnitude estimate (plausible range $1.5-2.2T); a more authoritative circa-2019 estimate, if one exists in a source not retrieved this session (e.g., a contemporaneous Fed Board or IMF financial-stability estimate), would improve on this.",
+    "Precise afternoon MMF NAV-strike / same-day-flow cutoff times, and precise per-fund-family sponsored-repo allocation cutoffs, were not sourced this session (would likely require ICI operational guidance or individual fund prospectus operational sections, not fetched).",
+    "A dated, pre-event (before 2019-09-17) primary market-commentary source — e.g., a Wrightson ICAP Money Market Observer note, dealer research piece, or similar — to directly corroborate the outlook_md's 'well anticipated, not to this scale' framing was not independently retrieved; the framing rests on post-mortems' retrospective characterization of contemporaneous awareness.",
+    "The exact per-collateral-class haircut schedule for the FICC DVP segment (analogous to the tri-party median-margin table sourced from SIFMA) was not located; DVP haircuts are described qualitatively as varying by specific security/counterparty rather than following a single published schedule."
+  ],
+  "conflicts": [
+    "Fed 9/17 operation ANNOUNCEMENT time: described as 'shortly after 9 a.m.' (NY Fed EPR paper; Wikipedia) versus a more precise '9:11am' figure surfaced in general web-search synthesis (not independently pinned to a primary-source quote this session). The NY Fed's own operating-policy statement gives the operation WINDOW but not an exact announcement minute. Logged as an unresolved minute-level discrepancy; the operation's SIZE ($75bn), collateral, and minimum bid rate (2.10%) are consistent across all sources.",
+    "Fed 9/17 operation EXECUTION window: the OFR anatomy working paper's Figure 10 narrative places the liquidity-injection 'implementation' at 9:30am (matching the Desk's ORIGINALLY SCHEDULED window), while the NY Fed's own operating-policy statement for that day states the operation was RESCHEDULED to run 9:55-10:10am ET due to technical difficulties. This is a genuine conflict between an academic post-mortem's stated intervention time and the NY Fed's own operational record; this node's intraday_clock carries both, labeled as 'originally scheduled' vs. 'actual.'",
+    "Segment taxonomy: whether GCF Repo counts as part of 'tri-party' (because it settles on BNYM's books) or as a distinct interdealer segment. NY Fed analytical papers (Afonso et al. EPR footnote 14; OFR anatomy paper Figure 2) explicitly adopt the latter (4 distinct segments) and this node follows that convention throughout — but market commentary and some data providers may bundle GCF into a broader 'tri-party' figure, which would explain part of the unresolved gap in validation_anchors around the tri-party UST collateral 'zone.'",
+    "NY Fed 2019 annual open-market-operations report contains an internal tension: term repo operations are described narratively as 'mostly oversubscribed, with aggregate bids greater than or very close to the offering amount,' yet the same passage reports an average bid-to-cover ratio of 0.89 (which is, by the conventional bids/offered definition, UNDER-subscribed). Quoted as-is from the primary source in the ledger; not resolved this session — may reflect a non-standard bid-to-cover convention in the source or a mix effect across operations of differing offer sizes.",
+    "Validation anchor 'tri-party UST collateral ~$1.4-1.6T zone Aug 2019' (task-supplied) could not be reconciled against this session's best directly-sourced tri-party figure ($300bn/day overnight UST ACTIVITY, a flow/turnover measure). These may describe different bases (outstanding stock across all tenors vs. new overnight origination flow) rather than being contradictory, but the reconciliation was not achieved with available tools this session."
+  ],
+  "sources_master": [
+    {
+      "title": "Anatomy of the Repo Rate Spikes in September 2019 (Working Paper 23-04)",
+      "url": "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf",
+      "publisher": "Office of Financial Research (Kahn, McCormick, Nguyen, Paddrik, Young)",
+      "used_for": "Segment definitions/taxonomy (4-segment framework), intraday rate anecdotes (tri-party 6% avg, DVP 8% max on 9/16-17), Treasury settlement residual arithmetic ($78bn gross/$19bn net), MMF asset decline, NCCBR data-unavailability confirmation, GSE float-period detail, Fed-intervention pass-through regression, 'first operation since 2008' framing cross-context"
+    },
+    {
+      "title": "The Market Events of Mid-September 2019 (NY Fed Economic Policy Review 27:2, Aug 2021)",
+      "url": "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso",
+      "publisher": "Federal Reserve Bank of New York (Afonso, Cipriani, Copeland, Kovner, La Spada, Martin)",
+      "used_for": "Segment structure exhibits, sponsored-repo program history (2005/2017/April-2019 expansions), MMF AUM/repo-lending time series (Apr-Aug growth $251bn, Sept contraction), reserve decline ($65bn on 9/16), Fed response timeline (9/17 9am / 9/18 8:15am / 9/20 quarter-end series), JPMorgan 2017 tri-party exit, fed funds volume ($70-80bn/day)"
+    },
+    {
+      "title": "The Market Events of Mid-September 2019 (NY Fed Staff Report No. 918, March 2020 — working-paper precursor to the EPR article above)",
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "Cross-validation of the EPR article's content (near-identical text/figures in working-paper form)"
+    },
+    {
+      "title": "What Happened in Money Markets in September 2019? (FEDS Notes, Feb 27 2020)",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
+      "publisher": "Federal Reserve Board of Governors (Anbil, Anderson, Senyuz)",
+      "used_for": "Tri-party and FICC-cleared-bilateral overnight UST volume figures ($300bn/$700bn 'since 2017' averages), SOFR volume on 9/17 ($1.18T), segment definitions (triparty vs. FICC-cleared bilateral)"
+    },
+    {
+      "title": "Are Repo Markets Fragile? Evidence from September 2019 (FEDS Working Paper 2021-028)",
+      "url": "https://www.federalreserve.gov/econres/feds/files/2021028pap.pdf",
+      "publisher": "Federal Reserve Board of Governors (Anbil, Anderson, Senyuz)",
+      "used_for": "Segmentation-cost finding (smaller dealers ~1pp higher funding cost 9/16-17 from lack of tri-party access)"
+    },
+    {
+      "title": "September stress in dollar repo markets: passing or structural? (BIS Quarterly Review, Dec 2019)",
+      "url": "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
+      "publisher": "Bank for International Settlements (Avalos, Ehlers, Eren)",
+      "used_for": "Intraday rate range (~700bp), FICC-cleared repo share of MMF lending (~20% by Sept 2019), large-bank reverse-repo asset concentration (~$300bn, 4 largest banks, end-June 2019), dealer balance-sheet constraint framing"
+    },
+    {
+      "title": "Statement Regarding Repurchase Operation (Sept 17, 2019)",
+      "url": "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917",
+      "publisher": "Federal Reserve Bank of New York (Open Market Trading Desk)",
+      "used_for": "Authoritative operational record of the 9/17 operation: size ($75bn), original vs. rescheduled window (9:30-9:45 -> 9:55-10:10am ET), collateral eligibility, minimum bid rate (2.10%), per-dealer bid limits"
+    },
+    {
+      "title": "Statement Regarding Repurchase Operations (Sept 20, 2019)",
+      "url": "https://www.newyorkfed.org/markets/opolicy/operating_policy_190920",
+      "publisher": "Federal Reserve Bank of New York (Open Market Trading Desk)",
+      "used_for": "Quarter-end operations series announcement (term + overnight through 10/10/2019)"
+    },
+    {
+      "title": "A Primer on the GCF Repo Service (NY Fed Staff Report No. 671)",
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr671.pdf",
+      "publisher": "Federal Reserve Bank of New York (Copeland, Davis, Martin)",
+      "used_for": "GCF blind-brokered/novation mechanics, no-haircut feature, post-reform unwind timing (6:30am -> 3:30pm), 3:30-5:30pm net settlement window, participant base (FICC netting members only)"
+    },
+    {
+      "title": "DTCC GCF Repo Index Fact Sheet",
+      "url": "https://www.dtcc.com/-/media/Files/Downloads/Clearing-Services/FICC/GCF-Repo-Index-Fact-Sheet.pdf",
+      "publisher": "DTCC / FICC",
+      "used_for": "GCF Repo Index publication mechanics and timing (~3:30pm ET daily to DTCC/Bloomberg/SIFMA)"
+    },
+    {
+      "title": "2019 US Repo Market Fact Sheet (published 2019-09-18)",
+      "url": "https://www.sifma.org/wp-content/uploads/2019/09/US-Repo-Factsheet-2019-09-18.pdf",
+      "publisher": "SIFMA Research",
+      "used_for": "Primary dealer gross repo/reverse-repo outstanding (2018 annual avg: $2.2T/$1.7T), GCF ADV and total par ($134.1bn/$33.3T, 2018), tri-party collateral composition and haircut-by-collateral schedule (2018), primary dealer list as of Sept 2019"
+    },
+    {
+      "title": "Tri-Party Repo Infrastructure Reform White Paper (May 2010)",
+      "url": "https://www.newyorkfed.org/medialibrary/microsites/tpr/white_paper.pdf",
+      "publisher": "Federal Reserve Bank of New York / Payments Risk Committee Task Force",
+      "used_for": "Pre-reform unwind/rewind mechanics baseline (8:30am unwind, intraday overdraft problem the reform later fixed); historical tri-party scale references (largest dealer positions >$400bn peak, >$100bn+ for largest individual cash investors)"
+    },
+    {
+      "title": "Open Market Operations During 2019 (Annual report to the FOMC, published May 2020)",
+      "url": "https://www.newyorkfed.org/medialibrary/media/markets/omo/omo2019-pdf.pdf",
+      "publisher": "Federal Reserve Bank of New York Markets Group",
+      "used_for": "Fed repo-operation collateral composition (Q4 2019: 76% Treasury/23% agency MBS), bid-to-cover statistics, 'first operation since 2008' framing, FOMC target-range history table (2.00-2.25% through 9/18, cut to 1.75-2.00% effective 9/19)"
+    },
+    {
+      "title": "Historical Proxies for the Secured Overnight Financing Rate (FEDS Notes, July 15 2019)",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/historical-proxies-for-the-secured-overnight-financing-rate-20190715.html",
+      "publisher": "Federal Reserve Board of Governors",
+      "used_for": "SOFR composition methodology (tri-party ex-GCF + GCF + FICC DVP, lower-quartile trim), publication-timing mechanism (T+1, ~8am ET)"
+    },
+    {
+      "title": "The Dynamics of the U.S. Overnight Triparty Repo Market (FEDS Notes, Aug 2 2021)",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/the-dynamics-of-the-us-overnight-triparty-repo-market-20210802.html",
+      "publisher": "Federal Reserve Board of Governors",
+      "used_for": "Tri-party settlement timing (8-9am negotiation with a modest ~1pm secondary spike), relationship-based haircut/rate variation, custodial collateral-allocation-at-close description"
+    },
+    {
+      "title": "September 2019 events in the U.S. repo market",
+      "url": "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market",
+      "publisher": "Wikipedia",
+      "used_for": "Cross-check timeline and take-up figure ($53bn awarded 9/17); secondary source only, press citations noted but not independently followed up (paywalled)"
+    },
+    {
+      "title": "Fedwire Securities Service operating hours",
+      "url": "https://www.frbservices.org/resources/financial-services/securities/operating-hours",
+      "publisher": "Federal Reserve Financial Services",
+      "used_for": "Fedwire Securities Service standing cutoff schedule (interbank origination 15:15, reversal 15:30, FoP repositioning 19:00 ET)"
+    },
+    {
+      "title": "Wholesale Services Operating Hours (Fedwire Funds Service)",
+      "url": "https://www.frbservices.org/resources/financial-services/wires/operating-hours.html",
+      "publisher": "Federal Reserve Financial Services",
+      "used_for": "Fedwire Funds Service standing close (18:30 ET, 2019 vintage)"
+    },
+    {
+      "title": "Recent Developments in Hedge Funds' Treasury Futures and Repo Positions: is the Basis Trade 'Back'? (FEDS Notes, Aug 30 2023)",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/recent-developments-in-hedge-funds-treasury-futures-and-repo-positions-20230830.html",
+      "publisher": "Federal Reserve Board of Governors",
+      "used_for": "Retrospective chart description giving hedge-fund DVP sponsored-repo borrowing ~$150bn as of Oct 2019 (nearest available data point to t0)"
+    },
+    {
+      "title": "Tri-Party/GCF Repo Statistics (data portal)",
+      "url": "https://www.newyorkfed.org/data-and-statistics/data-visualization/tri-party-repo",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "Identified as the authoritative source for monthly tri-party/GCF collateral-value snapshots; underlying Aug/Sep 2019 data table could NOT be retrieved this session (interactive download required) — see open_questions"
+    },
+    {
+      "title": "Reference Guide to U.S. Repo and Securities Lending Markets (NY Fed Staff Report No. 740, 2015)",
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr740.pdf",
+      "publisher": "Federal Reserve Bank of New York (Baklanova, Copeland, McCaughrin)",
+      "used_for": "Background/general structural reference only — explicitly 2015-vintage, pre-dates the FICC sponsored-repo program's prominence and 2017-2019 market evolution; not used for any 2019-dated quantitative figure"
+    }
+  ]
+}

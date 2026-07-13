@@ -1,0 +1,74 @@
+# N15 — Federal Home Loan Banks (FHLB System — 11 District Banks + Office of Finance)
+
+Ledger fields: 23 | Dist: 0 | Edges: 6 | Open questions: 8 | Conflicts: 2
+
+## Charter
+
+# N15 — Federal Home Loan Banks: Charter
+
+## Identity
+The Federal Home Loan Bank (FHLB) System is eleven separately chartered, GSE-status regional cooperative wholesale banks (Atlanta, Boston, Chicago, Cincinnati, Dallas, Des Moines, Indianapolis, New York, Pittsburgh, San Francisco, Topeka) plus the Office of Finance, which issues joint-and-several consolidated obligations (COs) on behalf of all eleven. FHFA is the safety-and-soundness regulator. This node (N15) treats the System as one class agent because, for system-wide money-market behavior, the eleven banks act as a correlated class: shared joint-and-several CO liability, a common FHFA liquidity floor (AB 2018-07), and overlapping dealer/market relationships dominate any single bank's idiosyncrasies.
+
+## Mandate: Advances-First
+The System's statutory mission is secured lending (advances) to members -- banks, thrifts, credit unions, insurance companies, CDFIs -- to fund housing and community-development finance. FHFA regulation requires a FHLBank to 'offer to provide advances to all members with maturities of up to ten years' and explicitly expects a FHLBank 'to be a liquidity provider by offering to make advances to all members, even in times of market disruption' (FHFA AB 2018-07). Advances are therefore never rationed by choice; money-market placement (fed funds sold, reverse repo, interest-bearing deposits) is the flexible, discretionary residual use of the liquidity buffer and short-term debt proceeds, sized to satisfy FHFA's liquidity guidance while advances absorb member demand first.
+
+## Hard Constraints
+1. No Federal Reserve discount-window access and no daylight overdraft privileges at a Reserve Bank (explicit in AB 2018-07) -- unlike member banks, FHLBs have no central-bank backstop and must self-insure liquidity via CO issuance and an on-balance-sheet liquid-asset buffer.
+2. Joint-and-several liability on all COs across all eleven banks, which makes the whole System liquidity-conservative: any one bank's stress is a tail risk to all.
+3. FHFA Base Case Liquidity guidance (AB 2018-07, phased in from March 31, 2019, full measurement by December 31, 2019): a positive-cash-flow buffer sized to 10-30 days of stressed outflows without CO market access, plus a standby-letter-of-credit liquidity reserve of 1-20% of SLOC commitments ($149.4bn SLOC book at year-end 2017), plus funding-gap ceilings of -10%/-20% (3-month) and -25%/-35% (1-year).
+4. Ineligible for IOER (not a reserve-eligible depository institution) -- this is the structural reason FHLBs lend fed funds rather than hold reserves, chiefly to IOER-eligible counterparties (heavily FBO branches/agencies that run the IOER-fed-funds arbitrage).
+5. Advances (E08) are legally restricted to actual System members (domestic depositories/insurers/CDFIs); FBO branches are NOT members and cannot receive advances, even though they are major counterparties for FHLB fed-funds lending (E05) and repo placement (E06). This bifurcation is structurally important and should not be collapsed in the simulation.
+
+## Behavioral Priors
+(a) Baseline overnight money-market placement scale of roughly $40-70bn/day (tier 3, order-of-magnitude, triangulated from quarter-end fed-funds-sold balance-sheet snapshots of $55.9-74.8bn in the 2019 combined financial reports).
+(b) Tenor/venue substitution: FHLBs shift the marginal placement dollar between fed funds and repo as relative rates move, rather than holding a fixed split.
+(c) TIER-4 HOLDBACK PARAMETER (explicit judgment call, to be tuned): under acute funding stress FHLBs delay/reduce gross overnight cash placement while they assess dislocated rates and possible member liquidity draws. Retrospective evidence (NY Fed Staff Report 918) documents this for September 16-17, 2019: fed funds volumes were 'unusually low' on Monday 9/16 (consistent with FHLBs rotating lending from fed funds into repo), and on Tuesday 9/17 'there was very little fed funds activity early on ... as market participants, including FHLBs, may have delayed their lending, to assess the situation in money markets, [and] wait to find out about potential liquidity draws from their members.' No FHLB-specific volume series was located to quantify this precisely, so the parameter is set judgmentally: bounds of a 20-45% reduction in gross overnight placement (fed funds + repo combined) at the worst single point (morning of 9/17) relative to a non-stress baseline, tapering through the day as rates/intervention clarify, with partial (not full) recovery by 9/18-9/20 and a full return to baseline plausible only after quarter-end (9/30) passes without renewed stress. These bounds are illustrative/tunable, not measured, and should be revisited if better intraday FHLB-specific data surface.
+
+## Scar Tissue
+AB 2018-07 itself is scar tissue: it explicitly invokes the Treasury's Government Sponsored Enterprise Credit Facility, a 2008 crisis backstop that expired in December 2009, noting FHLBs 'do not have access to any material off-balance sheet liquidity sources' since. This memory of going without a backstop is why the System runs a standing, regulator-enforced liquidity buffer and reacts quickly (hoards cash) at the first sign of market stress, well before September 2019.
+
+## Decision Style
+Eleven independent treasury desks, correlated (not centrally coordinated) via shared FHFA floors, shared CO liability, and common market intelligence. Reactive/mechanical cash management, not speculative risk-taking: advances are protected first; fed funds/repo placement is the shock absorber.
+
+## Calibration Notes
+- Advances: $689.4bn (Q2 2019, non-retrospective) to $658.8bn (Q3 2019, retrospective), a ~4.4% QoQ decline. The Q2 figure sits inside the task's validation-anchor zone of $680-730bn; the Q3 figure sits below it -- logged as a conflict, see conflicts[].
+- Fed-funds market share ~90%: corroborated by multiple Fed sources (tier 2/3, mostly retrospective quantification; the underlying dominance of FHLBs in fed funds was qualitatively established well before 2019).
+- 9/16-9/17 pullback: directly and specifically corroborated by NY Fed SR918 (tier 1, retrospective true) -- validation anchor confirmed.
+- Balance-sheet lines used throughout are System-wide combined (not consolidated in the GAAP-parent sense) totals per FHLB Office of Finance Combined Financial Reports.
+
+## Outlook (as of t0)
+
+# N15 Outlook — as of Friday, September 13, 2019
+
+As of Friday, September 13, 2019, the FHLB System's most recently published system-wide financial position was the Q2 2019 Combined Financial Report (period ended June 30, 2019), showing advances of $689.4bn, total assets of $1,122.0bn, and an overnight/short money-market book of roughly $145.6bn (fed funds sold $74.8bn + interest-bearing deposits $12.3bn + securities purchased under agreements to resell $58.5bn), funded alongside $426.3bn of discount notes and $621.8bn of bonds outstanding. The System had just completed its first full quarter operating under FHFA's revised Base Case Liquidity framework (Advisory Bulletin 2018-07): the cash-flow component's initial (phased) measurement period began March 31, 2019, its full measurement is scheduled to phase in by December 31, 2019, and the standby-letter-of-credit liquidity-reserve component also took effect March 31, 2019.
+
+Money markets had been broadly orderly through the summer of 2019, apart from the usual mild month-end/quarter-end firming. Two calendar events were already on every FHLB treasury desk's radar for the coming week: corporate estimated-tax payments due Monday, September 16 (which predictably drain corporate deposits into the Treasury General Account and tighten bank reserves/repo funding for a few days each mid-quarter), and Treasury's mid-month coupon settlement, which fell in the same window in September 2019 and implied larger-than-usual dealer financing needs. Quarter-end (September 30) -- historically associated with elevated repo rates as balance-sheet-constrained dealers and banks pull back -- sat on the two-to-three-week horizon as well.
+
+Absent any information available as of September 13, FHLB treasury managers would reasonably plan for a routine, perhaps somewhat larger than usual, mid-month funding-pressure event around September 16-17 given the tax-date/coupon-settlement overlap -- consistent with historical mid-September patterns in prior years -- while continuing to prioritize advance funding for members and treating fed-funds and repo placement as the flexible, quickly adjustable residual use of overnight cash. There is no basis in information available as of this date to anticipate the effective federal funds rate breaching the top of its target range or the Federal Reserve conducting emergency repo operations; those are subsequent developments outside this outlook's vintage.
+
+## Open questions
+
+- Precise daily/weekly time-series volume data for FHLB fed-funds lending (as opposed to point-in-time quarter-end balance-sheet stocks) was not located; the ~$40-70bn/day placement-scale parameter is order-of-magnitude (tier 3), not a measured flow series.
+- The exact ~90% fed-funds-market-share figure is well corroborated qualitatively across 2015-2026 Fed research but was not pinned to a single contemporaneous (2019) primary quantitative source; treat as tier 2/3 triangulated, not tier 1.
+- FHFA's actual initial numeric thresholds under AB 2018-07 (the specific day-count n within 10-30, the specific SLOC percentage within 1-20%, the specific funding-gap percentages within the stated ranges) were set via a non-public DBR supervisory letter referenced by the AB but not itself located/published; only the outer bounds are documented here.
+- This pack aggregates all 11 individual FHLBanks into one class agent per task instructions; bank-level dispersion (e.g., FHLB of New York vs. smaller regional banks) in September 2019 behavior was not researched and may matter for finer-grained simulation.
+- The precise split of FHLB fed-funds counterparties between domestic banks (N11) and FBO branches (N12) was not found as a dated 2019 percentage; only qualitative 'predominantly FBO' statements were located.
+- intraday_clock entries are illustrative/order-of-magnitude (tier 4 judgment) based on general fed-funds/repo market conventions, not an FHLB-specific documented intraday schedule.
+- BIS Quarterly Review (Dec 2019) was fetched but the tool summary reported no FHLB discussion in the article; this was not independently verified against the full primary-source PDF text and may reflect a summarization gap rather than a true absence -- flagged, not resolved.
+- FHLB System capital/retained-earnings figures were not extracted from the combined financial reports for this pack (outside the task's required field list); if needed later, they are available in the same Q2/Q3 2019 combined financial reports already sourced.
+
+## Conflicts
+
+- Task-provided validation anchor states FHLB advances ~$680-730bn zone for 2019; the Q3 2019 (9/30/2019) combined financial report shows advances of $658.8bn, below this zone (Q2 2019, 6/30/2019, was $689.4bn, inside the zone). This is a ~4.4% QoQ decline into the stress quarter rather than growth, worth flagging for calibration against the anchor.
+- WebFetch summarization of the BIS Quarterly Review Dec 2019 (bis.org) claimed the article contains no discussion of FHLBs, which is in tension with NY Fed SR918's reliance on adjacent BIS-style research on dealer/GSE repo behavior to support the repo-market-structure narrative; not independently resolved by reading the full BIS PDF text.
+
+## Sources
+
+- [FHLBanks Office of Finance — Financial Data / Combined Financial Reports (Q2 2019 and Q3 2019)](https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36) — Federal Home Loan Banks Office of Finance (Q2 2019 (6/30/2019) and Q3 2019 (9/30/2019) System-wide combined balance sheet: advances, total assets, fed funds sold, interest-bearing deposits, securities purchased under agreements to resell, discount notes, bonds.)
+- [Advisory Bulletin 2018-07: Federal Home Loan Bank Liquidity Guidance](https://www.fhfa.gov/sites/default/files/2023-06/AB-2018-07-FHLB-Liquidity-Guidance.pdf) — Federal Housing Finance Agency (Liquidity policy/charter: advances-first mandate, Base Case Liquidity framework, SLOC liquidity reserve, funding-gap limits, no discount-window access, effective dates.)
+- [The Market Events of Mid-September 2019 (Staff Report 918)](https://www.newyorkfed.org/research/staff_reports/sr918.html) — Federal Reserve Bank of New York (Post-mortem mechanism; FHLB fed-funds-to-repo rotation on 9/16/2019 and fed-funds holdback/delay on 9/17/2019 (basis for the tier-4 holdback parameter); reserve-scarcity narrative.)
+- [What Happened in Money Markets in September 2019?](https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm) — Board of Governors of the Federal Reserve System (FEDS Notes; Anbil, Anderson, Senyuz) (Corroboration of FHLB market dominance and stress-day behavior; tax-date/coupon-settlement mechanism.)
+- [The Increased Role of the Federal Home Loan Bank System in Funding Markets, Part 1: Background](https://www.federalreserve.gov/econres/notes/feds-notes/the-increased-role-of-the-federal-home-loan-bank-system-in-funding-markets-part-1-background-20171018.html) — Board of Governors of the Federal Reserve System (FEDS Notes) (Background on FHLB role in funding markets pre-2019 (non-retrospective structural context).)
+- [The Increased Role of the Federal Home Loan Bank System in Funding Markets, Part 2: Recent Trends and Potential Drivers](https://www.federalreserve.gov/econres/notes/feds-notes/the-increased-role-of-the-federal-home-loan-bank-system-in-funding-markets-part-2-20171018.html) — Board of Governors of the Federal Reserve System (FEDS Notes) (FHLB fed-funds holdings (~7.5% of assets) for liquidity buffer purposes; funding-market role.)
+- [Bankers' Banks and their Role in the Federal Funds Market](https://www.federalreserve.gov/econres/notes/feds-notes/bankers-banks-and-their-role-in-the-federal-funds-market-20260130.html) — Board of Governors of the Federal Reserve System (FEDS Notes) (Corroborates FHLBs' >90% share of fed-funds-market lending (retrospective/current-vintage framing, cited for triangulation only).)
+- [BIS Quarterly Review, December 2019](https://www.bis.org/publ/qtrpdf/r_qt1912v.htm) — Bank for International Settlements (Attempted corroboration of dealer/GSE repo-market behavior; inconclusive per tool summary, see open_questions/conflicts.)

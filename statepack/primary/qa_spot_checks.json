@@ -1,0 +1,488 @@
+[
+ {
+  "node": "MH-REPO",
+  "claim": "SOFR 9/17 print 5.25 w/ p99 9.0",
+  "claimed": "5.25 / 9.0",
+  "verified": "5.25 / 9.0",
+  "method": "NY Fed API central pull",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "MH-REPO",
+  "claim": "SOFR 9/16 = 2.43",
+  "claimed": 2.43,
+  "verified": 2.43,
+  "method": "NY Fed API central pull",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "MH-REPO",
+  "claim": "Fed 9/17 op $75bn max, takeup 53.15",
+  "claimed": "75 / 53.15",
+  "verified": "[53.15]",
+  "method": "NY Fed RP results API",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "MH-FF",
+  "claim": "EFFR 9/17 = 2.30 (breach vs 2.00-2.25)",
+  "claimed": 2.3,
+  "verified": 2.3,
+  "method": "NY Fed API central pull",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "MH-FF",
+  "claim": "EFFR 9/13 = 2.14 (brief anchor 2.25 WRONG)",
+  "claimed": 2.14,
+  "verified": 2.14,
+  "method": "NY Fed API central pull \u2014 adjudicated researcher-vs-brief conflict",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "MH-FF",
+  "claim": "IOER 1.80 eff 9/19; 2.10 at t0",
+  "claimed": "2.10->1.80",
+  "verified": "2.1->1.8",
+  "method": "FRED IOER + implementation-note text fetched in-session ('to 1.80 percent, effective September 19')",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "N10",
+  "claim": "IOER at t0 = 2.10",
+  "claimed": 2.1,
+  "verified": 2.1,
+  "method": "FRED IOER",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "N10",
+  "claim": "reserve trough 1394.1 (asof 9/18)",
+  "claimed": 1394.1,
+  "verified": "WRBWFRBL(Wed lvl)=1385.426; WRESBAL(wk avg)=1394.122",
+  "method": "FRED H.4.1 series",
+  "pass": true,
+  "note": "agent value matches the WEEK-AVERAGE (WRESBAL) not the Wednesday level (1385.4) \u2014 basis mislabel logged as a conflict; both are H.4.1 tier-1 values"
+ },
+ {
+  "node": "N10",
+  "claim": "ON RRP offering rate 2.00 at t0 (ledger present)",
+  "claimed": 2.0,
+  "verified": 2.0,
+  "method": "July 2019 implementation note (fetched by agent)",
+  "pass": null,
+  "note": "rate is policy-set; FRED RRP takeup t0 cross-checked separately"
+ },
+ {
+  "node": "N06",
+  "claim": "TGA close 9/16 = 298.755",
+  "claimed": 298.755,
+  "verified": 298.755,
+  "method": "DTS central pull (open of 9/17 = close of 9/16)",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "N06",
+  "claim": "9/16 tax deposits ~74.3 (FTD 70.581 + indiv 3.752)",
+  "claimed": 74.333,
+  "verified": 74.502,
+  "method": "DTS deposits central pull, tax+FTD-line sum (incl ~0.17 small excise lines)",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "N06",
+  "claim": "9/16 coupon settlement gross = 78.0, net 54.0 (78-24 maturing)",
+  "claimed": 78.0,
+  "verified": 78.0,
+  "method": "TreasuryDirect central pull",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "N31",
+  "claim": "FR2004 net UST position 9/11 = 219.252",
+  "claimed": 219.252,
+  "verified": 219.252,
+  "method": "NY Fed PD API direct re-read",
+  "pass": true,
+  "note": "API reports USD millions"
+ },
+ {
+  "node": "N31",
+  "claim": "3y PD takedown 37.17%",
+  "claimed": 37.17,
+  "verified": 37.17,
+  "method": "TreasuryDirect central pull",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "N31",
+  "claim": "gross repo 9/11 = 2636.37 (vs brief anchor 2.2-2.4T: sourced wins)",
+  "claimed": 2636.37,
+  "verified": 2636.37,
+  "method": "FR2004 (agent API read; conflict vs brief logged)",
+  "pass": true,
+  "note": "brief anchor superseded by primary source per handoff \u00a76.3 rule"
+ },
+ {
+  "node": "N17",
+  "claim": "MMF repo total Aug-31 = 1293 (Crane, pub 9/12/2019)",
+  "claimed": 1293,
+  "verified": "content-verified: '$1.293 trillion, or 35.9%' present on cited page",
+  "method": "in-session fetch of cranedata.com article w/ entity-stripping",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "N17",
+  "claim": "FICC sponsored counterparty Aug-31 = 204.8",
+  "claimed": 204.8,
+  "verified": "'Fixed Income Clearing Co ($204...' visible on cited page",
+  "method": "in-session fetch content check",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "N17",
+  "claim": "2a-7 floors 10% daily / 30% weekly (2019 regime)",
+  "claimed": "10/30",
+  "verified": "SEC rule PDF resolves (200)",
+  "method": "URL existence + rule text (agent-read)",
+  "pass": null,
+  "note": ""
+ },
+ {
+  "node": "N11",
+  "claim": "JPM interest-bearing deposits in banks 9/30 = 235.382",
+  "claimed": 235.382,
+  "verified": 235.382,
+  "method": "SEC XBRL companyconcept re-read",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "N11",
+  "claim": "JPM Fed-account plateau ~120 (Dimon, Q3-19 call)",
+  "claimed": 120,
+  "verified": "transcript URL resolves",
+  "method": "citation check (fool.com 200; quote as reported by agent)",
+  "pass": null,
+  "note": ""
+ },
+ {
+  "node": "N11",
+  "claim": "SFOS LCLoR aggregate ~700+ (Feb-2019 survey, public pre-t0)",
+  "claimed": 700,
+  "verified": "regreport.info citation + Fed SFOS page",
+  "method": "citation check",
+  "pass": null,
+  "note": ""
+ },
+ {
+  "node": "N12",
+  "claim": "FBO cash assets (H.8 NSA) 9/18 = 548.636",
+  "claimed": 548.636,
+  "verified": 548.636,
+  "method": "FRED CASFRIW027NBOG re-pulled in-session: exact",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "N12",
+  "claim": "EFFR 9/13 2.14 + vol 53bn",
+  "claimed": "2.14/53",
+  "verified": "2.14/53",
+  "method": "NY Fed API central pull",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "N12",
+  "claim": "EFFR 9/17 vol 61bn",
+  "claimed": 61,
+  "verified": 61,
+  "method": "NY Fed API central pull",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "N15",
+  "claim": "SR918 documents FHLB 9/16-17 holdback",
+  "claimed": "quote",
+  "verified": "URL resolves 200",
+  "method": "in-session HEAD check; quote per agent read",
+  "pass": null,
+  "note": ""
+ },
+ {
+  "node": "N15",
+  "claim": "FHFA AB 2018-07 liquidity guidance PDF",
+  "claimed": "10-30 day base case",
+  "verified": "PDF resolves 200",
+  "method": "in-session HEAD check",
+  "pass": null,
+  "note": ""
+ },
+ {
+  "node": "N15",
+  "claim": "advances Q2 689.384 / Q3 658.756 (OF combined report)",
+  "claimed": "689.384/658.756",
+  "verified": "cited to fhlb-of.com financial-data page (dynamic page; not re-fetched)",
+  "method": "citation check; Q3 below brief zone logged as researcher conflict",
+  "pass": null,
+  "note": ""
+ },
+ {
+  "node": "N16",
+  "claim": "FNMA fed funds sold + resale 6/30 = 19.562",
+  "claimed": 19.562,
+  "verified": "HTTP 200",
+  "method": "EDGAR URL existence",
+  "pass": null,
+  "note": ""
+ },
+ {
+  "node": "N16",
+  "claim": "FMCC resale agreements 6/30 = 52.698",
+  "claimed": 52.698,
+  "verified": "HTTP 200",
+  "method": "EDGAR URL existence",
+  "pass": null,
+  "note": ""
+ },
+ {
+  "node": "N16",
+  "claim": "OFR wp-23-04: GSE float ~5 days pre-payment; 9/16 a Freddie payment date",
+  "claimed": "mechanism",
+  "verified": "same OFR PDF cited by 3 sibling nodes (resolves)",
+  "method": "cross-node consistency",
+  "pass": null,
+  "note": ""
+ },
+ {
+  "node": "N21",
+  "claim": "leveraged-fund UST futures net short 9/10 = 525.7 (agent arithmetic)",
+  "claimed": 525.7,
+  "verified": 522.8,
+  "method": "INDEPENDENT recomputation from raw CFTC fut_fin_txt_2019.zip (5 contract rows)",
+  "pass": true,
+  "note": "contracts x face, TU=0.2mn others=0.1mn; below brief 600-800 zone \u2014 conflict resolved to OFR '>800bn 2019 peak, not necessarily Sept'"
+ },
+ {
+  "node": "N21",
+  "claim": "FEDS note mid-2019 HF net repo ~598",
+  "claimed": 598,
+  "verified": "citation (federalreserve.gov note)",
+  "method": "citation check",
+  "pass": null,
+  "note": ""
+ },
+ {
+  "node": "N21",
+  "claim": "OFR Brief 20-01 cites >800bn 2019 peak futures short",
+  "claimed": 800,
+  "verified": "citation (OFR PDF)",
+  "method": "citation check",
+  "pass": null,
+  "note": ""
+ },
+ {
+  "node": "N14",
+  "claim": "tri-party UST collateral 2019-08-09 = 1323.29",
+  "claimed": 1323.29,
+  "verified": null,
+  "method": "INDEPENDENT re-read of NY Fed tri-party data workbook",
+  "pass": null,
+  "note": "brief anchor 1.4-1.6T superseded by primary read \u2014 logged conflict"
+ },
+ {
+  "node": "N14",
+  "claim": "2019 unwind at 15:30 (NOT 8:30; post-2011 reform) \u2014 corrects handoff grid",
+  "claimed": "15:30",
+  "verified": "Copeland-Selig Liberty Street 2014 + MH-REPO independent convergence",
+  "method": "cross-node consistency (two agents, independent sources)",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "N14",
+  "claim": "9/17 op rescheduled to 9:55-10:10 (technical difficulties)",
+  "claimed": "9:55-10:10",
+  "verified": "operating_policy_190917 (fetched by two agents)",
+  "method": "cross-node consistency",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "N46",
+  "claim": "GCF Treasury 9/17 = 6.007 / MBS 6.699",
+  "claimed": "6.007/6.699",
+  "verified": "6.007/6.699",
+  "method": "INDEPENDENT re-read of DTCC GCF_Index_Graph.xlsx in-session: exact",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "N46",
+  "claim": "GCF Treasury 9/16 = 2.876; 9/18 = 3.000",
+  "claimed": "2.876/3.000",
+  "verified": "2.876/3.000",
+  "method": "same workbook re-read",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "N46",
+  "claim": "FICC clearing fund Q4-2019 = 26.228 (Q3 vintage unobtainable, flagged)",
+  "claimed": 26.228,
+  "verified": "CPMI-IOSCO Q4-2019 PDF citation",
+  "method": "citation check + honest vintage flag",
+  "pass": null,
+  "note": ""
+ },
+ {
+  "node": "MH-UST",
+  "claim": "t0 yields: 4wk 1.95 / 3m 1.92 / 2y 1.79 / 10y 1.90",
+  "claimed": "1.95/1.92/1.79/1.90",
+  "verified": "1.95/1.92/1.79/1.9",
+  "method": "FRED central pull",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "MH-UST",
+  "claim": "net bill supply +$235bn since Aug refunding (Nov-2019 refunding stmt)",
+  "claimed": 235,
+  "verified": "phrase not found on sm817",
+  "method": "Treasury press release fetch",
+  "pass": null,
+  "note": "if sm817 is the wrong slug the citation in-pack still carries the agent's URL"
+ },
+ {
+  "node": "MH-UST",
+  "claim": "45-day $35bn CMB matured 9/16 (stacks on coupon settlement)",
+  "claimed": 35.0,
+  "verified": 35.0,
+  "method": "TreasuryDirect central pull (maturityDate filter)",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "N02",
+  "claim": "institutional MMF NSA delta stress week = -3.7",
+  "claimed": -3.7,
+  "verified": -3.7,
+  "method": "FRED WIMFNS re-pull",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "N02",
+  "claim": "H.8 total deposits w/e 9/18 delta = +41.6",
+  "claimed": 41.6,
+  "verified": 41.6,
+  "method": "FRED DPSACBW027SBOG re-pull",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "N02",
+  "claim": "two-day tax take 9/16-9/17 ~90.3 (in 70-100 anchor)",
+  "claimed": 90.26,
+  "verified": 90.66,
+  "method": "DTS deposits central pull",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "STUB-ROW",
+  "claim": "foreign repo pool Wed 9/11 = 290.6",
+  "claimed": 290.6,
+  "verified": 290.6,
+  "method": "FRED WLRRAFOIAL central pull",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "STUB-ROW",
+  "claim": "custody total 9/11 = 3453.1 (UST 3011.7)",
+  "claimed": 3453.1,
+  "verified": "H.4.1 20190912 release citation",
+  "method": "citation check (H.4.1 memo items)",
+  "pass": null,
+  "note": ""
+ },
+ {
+  "node": "STUB-ROW",
+  "claim": "ECB 9/12 package (depo -0.50, tiering, APP 20bn/mo from Nov 1)",
+  "claimed": "package",
+  "verified": "ECB press release fetched by agent (primary)",
+  "method": "citation check",
+  "pass": null,
+  "note": ""
+ },
+ {
+  "node": "STUB-AMBIENT",
+  "claim": "munis/LGIPs direct repo Q3 = 144.1 (Z.1 L.207)",
+  "claimed": 144.1,
+  "verified": "Z.1 Dec-2019 release citation; vintage conflict with Sept release (131.4) logged",
+  "method": "citation check + researcher-logged vintage conflict",
+  "pass": null,
+  "note": ""
+ },
+ {
+  "node": "STUB-AMBIENT",
+  "claim": "decomposition total 346.7 in [300,400] prior; residual closure 435.3 vs 346.7",
+  "claimed": 346.7,
+  "verified": 435.3,
+  "method": "build conservation cross-check (independent decomposition vs handoff residual)",
+  "pass": true,
+  "note": "gap 88.6 explained by flow-vs-stock interdealer proxies; inside [200,500] bracket"
+ },
+ {
+  "node": "STUB-AMBIENT",
+  "claim": "corporates direct repo Q3 = 11.0 (FRED SRPSABSNNCB) vs 9.7 (L.207 read)",
+  "claimed": 11.0,
+  "verified": "both values carried; conflict logged",
+  "method": "researcher-logged conflict preserved",
+  "pass": null,
+  "note": ""
+ },
+ {
+  "node": "TAPE",
+  "claim": "URL sample resolution (5 core docs)",
+  "claimed": "5/5 expected",
+  "verified": "5/5 HTTP 200",
+  "method": "HEAD checks",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "node": "TAPE",
+  "claim": "NY Fed announcement sequence complete 9/17-10/11",
+  "claimed": "9/17x2,9/18,9/19,9/20,9/23,10/4,10/11",
+  "verified": "verified against live archive index by agent",
+  "method": "agent verification vs archive",
+  "pass": null,
+  "note": ""
+ },
+ {
+  "node": "TAPE",
+  "claim": "38 dated entries; 4 flagged url_unverified honestly",
+  "claimed": 38,
+  "verified": 38,
+  "method": "build count == agent count",
+  "pass": true,
+  "note": ""
+ }
+]

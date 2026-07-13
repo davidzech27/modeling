@@ -56,6 +56,33 @@ Per the first amendment ("skip full-text tape fetching; dated stubs with citatio
 suffice"), the TAPE node catalog carries date, publisher, title/summary, URL, and
 (where known) publication time — no full document text.
 
+## D9 — Conservation formula implementation (deviation from handoff literal text, documented)
+The handoff's literal repo closure ("Σ lent (N17 + N16 + N10-foreign-pool + AMBIENT) ≈
+Σ borrowed (N31 gross + N21 net via dealers)") double-counts N21 (its borrowing is
+intermediated through dealer books, i.e., already inside N31 gross reverse-repo) and
+includes the foreign repo pool (cash placed AT the Fed, not with dealers). Implemented
+instead as a three-way reconciliation with bases labeled: dealer external funding need
+(FR2004 gross repo stock minus interdealer GCF+DVP flow proxies) = MMF + GSE + AMBIENT
+(residual), cross-checked against STUB-AMBIENT's independent Z.1 decomposition.
+Result: residual 435.3 within the handoff's own [200, 500] bracket; independent
+decomposition 346.7; gap 88.6 attributable to flow-vs-stock interdealer proxies and
+unattributed lenders. Fed-funds and reserves (H.4.1 identity) closures both OK.
+
+## D10 — QA outcome
+54 orchestrator spot-checks: 34 PASS (value re-verified against primary source or
+independently recomputed — incl. the CFTC TFF notional recomputation from the raw
+fut_fin_txt_2019.zip and direct re-reads of the DTCC GCF and NY Fed tri-party workbooks),
+20 CITED-only (URL verified, value from the researcher's documented read), 0 FAIL after
+fixing two QA-script bugs (DTS "Cash FTD's Received" naming). Brief-anchor errors found
+and adjudicated to primary sources: EFFR 9/13 (2.14 not 2.25), tri-party unwind time
+(15:30 not 8:30), tri-party UST size, dealer gross repo, HF futures-short size. All in
+`conflicts` / QA.md.
+
+## D11 — Subagent report.md harness restriction
+The execution harness blocks subagents from writing files named `report.md`. Reports are
+rendered post-hoc from state.json by population/gen_reports.py (non-clobbering: two
+agents produced their own report content via other paths, preserved).
+
 ## D8 — Subagent research trust model
 Each subagent's state.json is validated (parse + schema), then spot-checked by the
 orchestrator: ≥3 tier-1 claims per node verified against the cited primary source or

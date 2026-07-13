@@ -1,0 +1,448 @@
+{
+ "schema_version": "sept2019-v1",
+ "node_id": "N02",
+ "node_name": "Corporate treasurers (tax-payer cash pools)",
+ "asof_target": "2019-09-13",
+ "ledger": [
+  {
+   "field": "ici_h6_institutional_mmf_net_change_stress_week_nsa",
+   "value": -3.7,
+   "units": "USD_bn",
+   "asof": "2019-09-23",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/WIMFNS"
+   ],
+   "notes": "Federal Reserve H.6-collection 'Institutional Money Funds; Total Financial Assets, Level', NOT seasonally adjusted (NSA), Monday-dated weekly series, sourced from the same underlying ICI weekly collection (this node could not directly access ICI's own native ici.org archive page for the week ended 2019-09-18 — repeated URL guesses and searches returned 404s / no 2019 index hits — so this FRED-hosted H.6 series is used as the closest obtainable proxy; it blends institutional GOVERNMENT + PRIME funds, it does not isolate government-only as the task ideally wants). Full weekly path (NSA, $bn): 2019-08-26=2155.9, 09-02=2139.1, 09-09=2145.4, 09-16=2157.1, 09-23=2153.4, 09-30=2189.7, 10-07=2199.4. Value reported = 2153.4-2157.1 = -3.7, i.e. the week whose Monday label spans the 9/17-9/20 stress days shows a small NET decline versus the prior week — but this is far smaller than the ~$70-100bn tax bill, because trend inflows that week were otherwise strongly positive. See 'inferred_mmf_funded_share_of_tax_payment' for a trend-adjusted estimate."
+  },
+  {
+   "field": "ici_h6_institutional_mmf_net_change_stress_week_sa",
+   "value": 15.4,
+   "units": "USD_bn",
+   "asof": "2019-09-23",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/WIMFSL"
+   ],
+   "notes": "Seasonally-adjusted counterpart to the NSA series above (same underlying H.6/ICI collection). Full weekly path (SA, $bn): 2019-08-26=2142.1, 09-02=2132.3, 09-09=2144.2, 09-16=2154.9, 09-23=2170.3, 09-30=2184.2, 10-07=2201.7. Value = 2170.3-2154.9 = +15.4, i.e. OPPOSITE SIGN from the NSA series for the same week. Likely explanation (judgment): X-12-ARIMA seasonal-adjustment factors partially net out a recurring quarterly (mid-tax-quarter) pattern, which would tend to launder away exactly the effect this node is investigating — logged as a conflict. NSA is treated as the more informative series here."
+  },
+  {
+   "field": "ici_h6_retail_mmf_net_change_stress_week_nsa",
+   "value": 7.0,
+   "units": "USD_bn",
+   "asof": "2019-09-23",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/WRMFNS"
+   ],
+   "notes": "Retail MMF counterpart (NSA), same H.6/ICI collection. Full weekly path ($bn): 2019-08-26=936.8, 09-02=937.9, 09-09=946.8, 09-16=950.2, 09-23=957.2, 09-30=959.8. Value = 957.2-950.2 = +7.0 — retail funds show NO dip at all around the tax date, consistent with the tax-driven redemption being an institutional/corporate phenomenon, not a retail one. Used as a control series."
+  },
+  {
+   "field": "h8_total_deposits_all_commercial_banks_delta_w_ended_0918",
+   "value": 41.6,
+   "units": "USD_bn",
+   "asof": "2019-09-18",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/DPSACBW027SBOG"
+   ],
+   "notes": "FRED series DPSACBW027SBOG, 'Deposits, All Commercial Banks' (H.8), weekly, seasonally adjusted, Wednesday-dated. Full path ($bn): 08-07=12834.79, 08-14=12816.31, 08-21=12818.85, 08-28=12849.70, 09-04=12894.85, 09-11=12869.26, 09-18=12910.87, 09-25=12978.72, 10-02=13038.68, 10-09=13038.72. Value = 12910.87-12869.26 = +41.6. The system-wide aggregate ROSE both across the 9/11->9/18 week and the 9/18->9/25 week (+67.9bn) that follows — this $12.9 TRILLION aggregate, dominated by non-corporate depositors, is far too broad/noisy to isolate any corporate-specific tax-related drawdown; a true drawdown could easily be present and fully masked by unrelated system-wide deposit growth."
+  },
+  {
+   "field": "h8_total_deposits_all_commercial_banks_delta_w_ended_0925",
+   "value": 67.9,
+   "units": "USD_bn",
+   "asof": "2019-09-25",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/DPSACBW027SBOG"
+   ],
+   "notes": "12978.72-12910.87 = +67.9; see full series in the prior ledger entry's notes."
+  },
+  {
+   "field": "z1_nonfin_corp_checkable_deposits_and_currency",
+   "value": 1050.8,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20190920/html/b103.htm"
+   ],
+   "notes": "Federal Reserve Z.1 Financial Accounts, Table B.103 'Balance Sheet of Nonfinancial Corporate Business', release dated 2019-09-20 (one week after t0; a regularly scheduled quarterly release reporting 2019 Q2 data, NOT a later retrospective post-mortem). Q1 2019 comparison value = $950.1bn. Not seasonally adjusted, amounts outstanding end of period. This is the whole-economy nonfinancial-corporate-sector stock, not specific to tax-paying treasurers, but is the best available proxy for the deposit side of the funding-pecking-order stock."
+  },
+  {
+   "field": "z1_nonfin_corp_time_and_savings_deposits",
+   "value": 184.9,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20190920/html/b103.htm"
+   ],
+   "notes": "Same Z.1 B.103 table. Q1 2019 comparison value = $181.2bn."
+  },
+  {
+   "field": "z1_nonfin_corp_mmf_shares",
+   "value": 492.0,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20190920/html/b103.htm"
+   ],
+   "notes": "Same Z.1 B.103 table. Q1 2019 comparison value = $472.6bn."
+  },
+  {
+   "field": "z1_nonfin_corp_total_financial_assets",
+   "value": 19516.7,
+   "units": "USD_bn",
+   "asof": "2019-06-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20190920/html/b103.htm"
+   ],
+   "notes": "Same Z.1 B.103 table. Q1 2019 = $19,217.0bn. The three liquid-asset lines above (checkable deposits+currency, time/savings deposits, MMF shares) sum to $1,727.7bn in Q2 2019 — only ~8.8% of total nonfinancial corporate financial assets; most corporate financial assets are non-cash (trade receivables, equity in subsidiaries, etc.)."
+  },
+  {
+   "field": "z1_derived_bank_deposit_share_of_liquid_bucket",
+   "value": 71.5,
+   "units": "percent",
+   "asof": "2019-06-30",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://www.federalreserve.gov/releases/z1/20190920/html/b103.htm"
+   ],
+   "notes": "Derived: (checkable deposits+currency $1050.8bn + time/savings deposits $184.9bn) / (those two + MMF shares $492.0bn) = 1235.7/1727.7 = 71.5%. Implies MMF shares are ~28.5% of the three-bucket liquid total. Contrast with the AFP 2019 survey's ~46% bank-deposit share of 'short-term investments' (different population/definition — see conflicts)."
+  },
+  {
+   "field": "afp_2019_liquidity_survey_bank_deposit_allocation_pct",
+   "value": 46,
+   "units": "percent",
+   "asof": "2019-10-01",
+   "tier": 3,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/10886/"
+   ],
+   "notes": "AFP's annual Liquidity Survey is fielded in the first months of the calendar year and results are typically published/cited later that year (AFP's fall conference cycle); 2019-10-01 is used as an approximate placeholder asof date, not a confirmed publication date. This node could NOT retrieve the primary 2019 AFP survey release directly (afponline.org / financialprofessionals.org survey archive pages did not yield the 2019-specific figures via search or direct fetch this session). The 46% figure is TRIANGULATED: multiple independent later-year (2024/2025) AFP survey retrospective write-ups, when comparing their own year's allocation to 2019, state the 2019 bank-deposit allocation was 46% of organizations' short-term investment balances. Tier 3 (triangulated, consistent across 2+ independent citations) rather than a direct primary read."
+  },
+  {
+   "field": "afp_2019_liquidity_survey_govt_treasury_mmf_allocation_pct",
+   "value": null,
+   "units": "percent",
+   "asof": "2019-10-01",
+   "tier": 4,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/10373/",
+    "https://www.financialprofessionals.org/training-resources/resources/survey-research-economic-data/Details/liquidity-survey"
+   ],
+   "notes": "NOT independently confirmed for the 2019 vintage specifically — could not locate the exact 2019 government/Treasury MMF allocation share. Adjacent-year data points found for trend context only: 2023 ~18.0%, 2024 ~19.8%, 2025 ~20.4% (rising trend). The task's stated expectation of '~20%' for 2019 is a plausible extrapolation from this trend but is UNCONFIRMED — see open_questions. Do not treat as a sourced 2019 figure."
+  },
+  {
+   "field": "afp_2019_liquidity_survey_direct_securities_allocation_pct",
+   "value": null,
+   "units": "percent",
+   "asof": "2019-10-01",
+   "tier": 4,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/10373/"
+   ],
+   "notes": "NOT confirmed for 2019. Only data point found: 2024 direct Treasury securities (bills/notes/bonds combined) allocation = 12.4%. No 2019-specific figure located."
+  },
+  {
+   "field": "fed_system_reserves_decline_sept16_17_2019",
+   "value": 120,
+   "units": "USD_bn",
+   "asof": "2019-09-17",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
+   ],
+   "notes": "Fed FEDS Notes (Anbil, Anderson, Senyuz; published 2020-02-27): 'reserves in the banking system declined by about $120 billion over two business days' in mid-September; reserves were $1.34 trillion on both Sept 13 and Sept 16 (lowest since 2012). Not an MMF/deposit-specific figure — included as cross-check context (also relevant to N10/N06 reserve-path ledgers). NOTE: the BIS Quarterly Review (Dec 2019) separately describes 'more than $120 billion of reserves in the 30 days between 14 August and 17 September' — an apparently different time window for a similarly-sized figure; see conflicts."
+  },
+  {
+   "field": "inferred_mmf_funded_share_of_tax_payment",
+   "value": 20,
+   "units": "USD_bn",
+   "asof": "2019-09-16",
+   "tier": 3,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/WIMFNS"
+   ],
+   "notes": "SELF-DERIVED, tier-3 judgment estimate — trend-adjustment method, shown explicitly: institutional MMF (NSA) weekly changes in the weeks around the event were +6.3bn (09-02->09-09), +11.7bn (09-09->09-16), -3.7bn (09-16->09-23, the stress week), +36.3bn (09-23->09-30). If 'normal' (non-tax) trend growth that week would otherwise have continued somewhere in the +6bn to +24bn range (bracketed by the neighboring weeks), and the actual outcome was -3.7bn, the implied ONE-TIME tax-related net redemption effect is on the order of $10-30bn; 20 is used as an illustrative midpoint. CAVEAT: this series has roughly $15-20bn of week-to-week noise even absent any tax effect (e.g. a -16.8bn swing around the unrelated Labor Day week), so this is a fragile, order-of-magnitude inference, not a measurement."
+  },
+  {
+   "field": "inferred_deposit_funded_share_of_tax_payment",
+   "value": 65,
+   "units": "USD_bn",
+   "asof": "2019-09-16",
+   "tier": 3,
+   "retrospective": false,
+   "sources": [
+    "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/daily-treasury-statement",
+    "https://fred.stlouisfed.org/series/WIMFNS"
+   ],
+   "notes": "RESIDUAL/plug estimate, NOT an independent measurement: combined mid-Sept tax receipts ($70-100bn per the task's DTS-anchored range, midpoint ~85) MINUS the inferred MMF-funded share above (~10-30bn, midpoint ~20) implies a deposit-funded residual on the order of $45-90bn; 65 is an illustrative midpoint. This is directionally consistent with corporate cash being deposit-majority by stock (Z.1: ~71.5% deposits vs ~28.5% MMF of the liquid bucket) even though the AFP survey's 'short-term investment' framing shows a less deposit-heavy split (~46% deposits). No direct H.8 measurement supports this residual — the H.8 aggregate itself ROSE that week (see h8_total_deposits ledger entries) and cannot be used to directly observe a corporate-specific drawdown."
+  },
+  {
+   "field": "tax_flow_to_tga_central_pull_reference",
+   "value": null,
+   "units": "USD_bn",
+   "asof": "2019-09-16",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/daily-treasury-statement"
+   ],
+   "notes": "central-pull: DTS 9/16-9/17 — per task instructions, the Daily Treasury Statement daily tax-deposit lines for 9/16-9/17/2019 were pulled centrally by the orchestrator (see N06) and are NOT re-fetched here. This node relies on the task-provided validation-anchor range of ~$70-100bn combined corporate + individual estimated tax receipts over 9/16-9/17, cross-checked qualitatively against the $120bn reserve-decline figure above."
+  }
+ ],
+ "dist": [],
+ "edges": [
+  {
+   "edge_family": "E39",
+   "segment": null,
+   "from_class": "Corporate + individual taxpayer cash pools (N02)",
+   "to_class": "Treasury General Account / US Treasury (N06)",
+   "stock_value": null,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": null
+   },
+   "asof": "2019-09-16",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/daily-treasury-statement"
+   ],
+   "notes": "central-pull: DTS 9/16-9/17 (exact daily receipts pulled centrally by the orchestrator / reported under N06; deliberately not re-fetched here per task instructions). Validation anchor: combined corporate+individual estimated tax receipts ~$70-100bn over 2019-09-16 to 2019-09-17.",
+   "from_class_canonical": "N02_corp",
+   "to_class_canonical": "N06_treasury"
+  },
+  {
+   "edge_family": "E23",
+   "segment": "institutional (government+prime blend; government-only breakout not obtained)",
+   "from_class": "Money market funds (N17)",
+   "to_class": "Corporate treasurers (N02)",
+   "stock_value": -3.7,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "T+0/T+1 redemption"
+   },
+   "asof": "2019-09-23",
+   "tier": 2,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/WIMFNS",
+    "https://fred.stlouisfed.org/series/WIMFSL"
+   ],
+   "notes": "stock_value = NET weekly change in the FRED/H.6 (ICI-sourced) institutional MMF total net assets series (NSA), Monday-dated, over the week spanning the stress days (label 2019-09-16 -> 2019-09-23). This is a NET figure across ALL institutional MMF activity that week (redemptions net of ordinary subscriptions), NOT a gross tax-specific redemption figure. A trend-adjusted, tier-3 inference of the tax-specific gross/net redemption effect is ~$10-30bn (see ledger field 'inferred_mmf_funded_share_of_tax_payment'). The seasonally-adjusted version of the same underlying series shows +15.4bn for the same week (opposite sign) — flagged as a conflict, likely because X-12-ARIMA seasonal factors partly net out this recurring quarterly pattern. Could not access ICI's own native weekly release (ici.org archive pages returned 404) to obtain a government-only (vs government+prime blended) breakout — see open_questions. Retail MMFs (WRMFNS) show +7.0bn the same week, i.e. no redemption pressure, supporting the interpretation that this is an institutional/corporate-driven effect.",
+   "from_class_canonical": "N17_mmf",
+   "to_class_canonical": "N02_corp"
+  },
+  {
+   "edge_family": "E03",
+   "segment": "large/operating corporate deposits (not separately observable at weekly frequency)",
+   "from_class": "Commercial banks / deposit base (N11)",
+   "to_class": "Corporate treasurers (N02)",
+   "stock_value": null,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "same-day/T+0"
+   },
+   "asof": "2019-09-18",
+   "tier": 3,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/DPSACBW027SBOG",
+    "https://www.federalreserve.gov/releases/z1/20190920/html/b103.htm"
+   ],
+   "notes": "H.8 aggregate total deposits (all commercial banks, ALL depositor types) ROSE +41.6bn over 2019-09-11->09-18 and +67.9bn over 09-18->09-25 (SA) — a $12.9 TRILLION base too broad/noisy to isolate a corporate-specific drawdown, so stock_value is left null rather than reporting the misleading system-wide aggregate as if it were the corporate-specific signal. Tier-3 RESIDUAL estimate (conservation logic, not a direct measurement): combined tax bill ($70-100bn DTS-anchored range, midpoint ~85) minus the inferred MMF-funded share (~10-30bn, midpoint ~20) implies a deposit-funded residual on the order of $45-90bn (midpoint ~65 — see ledger field 'inferred_deposit_funded_share_of_tax_payment'). This is directionally consistent with the corporate cash stock mix: Z.1 B.103 (Q2 2019) implies bank deposits are ~71.5% vs MMF ~28.5% of the combined liquid-asset bucket for the nonfinancial corporate sector, i.e. deposits are the larger stock base treasurers could draw from, even though the AFP 2019 survey's narrower 'short-term investment portfolio' framing shows a less deposit-heavy split (~46% deposits).",
+   "from_class_canonical": "N11_banks",
+   "to_class_canonical": "N02_corp"
+  }
+ ],
+ "charter_md": "## Identity & role in the mechanism\n\nCorporate treasurers — together with the broader population of individual and\nnon-corporate quarterly estimated-tax payers — are the **source node** for the\ncash that drains into the Treasury General Account (TGA) on September 16, 2019.\nThis is not a sophisticated liquidity-supplying or repo-market agent; it is the\nplumbing's origin point. A large, diffuse population of corporate cash desks has\na fixed statutory obligation to remit estimated federal income tax on a\ncalendar-certain date, forcing a predictable, lumpy withdrawal from whichever\npool of same-day/T+1 liquidity the firm keeps its tax reserve in: bank operating\ndeposits or government/prime money market fund (MMF) shares.\n\n## Mandate\n\nPreserve principal and near-immediate liquidity for operating cash; meet the\nIRS's quarterly estimated-tax deadline exactly (IRC §6655 for corporations),\nwith essentially no benefit to paying early (forgone yield/float) and a\nmeaningful penalty for paying late. The treasurer's task on this date is\ncalendar compliance and mechanical cash-position management, not a view on\nfunding-market conditions.\n\n## Hard constraints (charter table)\n\n| Constraint | Detail |\n|---|---|\n| Payment date | Fixed by IRS calendar: 15th of the month for Apr/Jun/Sep/Dec (calendar-year corporations), shifted to the next business day on a weekend/holiday — Sept 15, 2019 was a Sunday, so the due date was Monday, Sept 16, 2019. No discretion to shift for funding-market reasons. |\n| Payment channel | EFTPS (Electronic Federal Tax Payment System) ACH debit (scheduled ahead of due date) or same-day Fedwire for large/late-scheduled payments. |\n| Funding pecking order | Draw same-day/near-same-day liquid assets first: bank demand/operating deposits and government or prime MMF shares (T+0 to T+1 redemption). No economic logic to liquidate term investments, CP, or bank CDs early to fund a known, calendar-certain payment — the tax reserve is pre-positioned in the most liquid bucket well before the date. |\n| Repo sophistication | None at the margin. This node does not lend or borrow in repo directly; it IS the ultimate cash base that MMFs and banks re-lend into repo. Its \"decision\" (deposit vs MMF draw) is a balance-sheet composition choice made for cash-management reasons, not a funding-market judgment. |\n| Scale sensitivity | Individual firm payments are small; in aggregate (with individuals) they produced combined receipts on the order of $70–100bn over Sept 16–17, 2019 (DTS; central-pull, see N06) — large enough, concentrated on one or two days, to matter systemically even though no single treasurer perceives systemic consequence. |\n\n## Behavioral priors\n\nTreasury departments size a \"tax reserve\" bucket in the weeks ahead of each\nquarterly date based on the firm's own estimated 2019 liability (safe-harbor or\nannualized-income method) and typically decide the funding source (deposit vs\nMMF) as routine cash-management policy, not a same-day tactical call. Larger,\nmore sophisticated corporates (the AFP survey population) hold a diversified\nshort-term portfolio across bank deposits (~46% per the 2019 survey,\ntriangulated — see ledger), government/Treasury MMFs, prime MMFs, and direct\nT-bills/CP; smaller/private firms skew more toward plain operating deposits\n(Z.1 data implies roughly 70/30 deposits-to-MMF-shares in the aggregate\nnonfinancial corporate liquid-asset mix — see ledger and conflicts).\n\n## Scar tissue\n\nPost-2008 and post-October-2016 money-fund reform (floating NAV for\ninstitutional prime funds) pushed large institutional cash managers toward\ngovernment/Treasury MMFs and bank deposits and away from prime funds for\n\"safe\" tax-reserve cash specifically — this is why the redemption pressure\nthis node generates on the tax date lands disproportionately on\n**government/institutional** MMFs and banks rather than prime funds. There is\nno scar tissue specific to repo-market functioning; this node has never had\nreason to think about repo before, during, or after this episode.\n\n## Decision style\n\nMechanical, calendar-driven, policy-based — not discretionary and not\nforward-looking about market conditions. The node would not have anticipated,\nand had no channel by which to anticipate, that its routine, individually\nimmaterial action would combine across thousands of taxpayers to produce a\nsystem-wide reserve/deposit drain large enough to move overnight repo rates.\n\n## Calibration notes\n\nThe quantified funding-mix split (deposits vs MMF) discussed in this node's\nledger/edges is a retrospective, triangulated inference built from Z.1 (Fed\nflow-of-funds) balance-sheet composition, the AFP 2019 Liquidity Survey's\nallocation shares, and the observed ICI/H.6 weekly MMF asset series — none of\nwhich any individual treasurer would have \"known\" contemporaneously; they\ninform the AGGREGATE population parameter this node represents, not any single\nagent's real-time belief.",
+ "outlook_md": "**As of Friday, September 13, 2019 — no hindsight beyond this date.**\n\nThe September 16 due date carried zero informational surprise. The third 2019\nquarterly estimated-tax installment for calendar-year corporations and\nindividuals is fixed by the IRS calendar months in advance (15th of\nApr/Jun/Sep/Dec, shifted to the next business day off a weekend — Sept 15,\n2019 fell on a Sunday, pushing the due date to Monday, Sept 16). The IRS\nitself publishes routine reminders of this date well ahead of time (e.g., IRS\nNewsroom pieces on the \"third quarter estimated tax payment due Sept. 16\").\nEvery corporate treasury department, bank, and dealer funding desk carries\nthis date on its calendar as a matter of course, alongside the (separately\nknown-in-advance) September 16 Treasury coupon settlement of roughly $54bn\nnet.\n\nFrom a treasurer's chair, the funding decision (draw bank deposits vs redeem\nMMF shares) is a pre-set cash-management policy choice, not a same-day\ntactical read of money-market conditions — there is no evidence, and no\nreason to expect, that treasurers were pricing in a repo-market outcome when\nthey built their tax reserve in the weeks before Sept 13.\n\nFrom the vantage of the wider money market, the mid-month tax date was a\nknown, recurring seasonal factor. What could reasonably have been expected\nby market participants going into Sept 16, based on 2019's own two prior\nquarterly tax dates (April 15 and June 17, 2019), was **mild** upward rate\npressure at most: those two 2019 tax dates, and prior years' September dates,\nhad produced only modest, transient upticks in repo/fed-funds rates — not\ndislocation. (This is a pre-9/13 base rate available to any market\nparticipant who lived through the year's earlier tax dates; it is NOT the\nsame as saying anyone forecast the magnitude that actually occurred on\n9/17.) A narrower, specialist-level signal was also technically observable\non September 13 itself: the spread between SOFR and IOER on that date was,\nper later Fed Bank of Chicago analysis of the contemporaneous data, \"the\nhighest yet on the business day before a tax date\" for 2019 — a fact ABOUT\n9/13, not a retrospective judgment, though this is a dealer/money-desk-level\ntechnical indicator, not something an individual corporate treasurer would\ntypically track or act on.\n\nNo pre-September-13 dealer or bank research note explicitly forecasting\noutsized repo-market impact from the Sept 16 date was located in this\nresearch pass (flagged as an open question); the working assumption, and the\none consistent with contemporaneous evidence, is that market participants\nexpected \"routine\" mild seasonal pressure, not the scale of what followed.\nCorporate treasurers themselves had no view on repo markets at all — they\nsimply executed a pre-positioned, calendar-certain cash movement.",
+ "relationship_memos": [],
+ "intraday_clock": [
+  {
+   "time_et": "20:00 (T-1)",
+   "event": "Generic EFTPS convention: ACH-debit tax payments are typically scheduled by 8:00 PM ET the business day before the due date for next-day settlement; large/late payments can instead use same-day Fedwire. Not independently re-verified against a 2019-dated primary source this session (tier 4, industry-standard convention)."
+  },
+  {
+   "time_et": "08:00-15:00",
+   "event": "Corporate treasury cash-forecasting desks monitor intraday wires/receipts and confirm same-day funding sufficiency ahead of the scheduled tax debit or same-day wire; this is routine daily cash-positioning work, not specific to repo conditions (tier 4, generic)."
+  },
+  {
+   "time_et": "15:00-17:00",
+   "event": "Approximate window for institutional government/prime MMF same-day (T+0) redemption cutoffs and late-day NAV strikes, which allow a treasurer to convert fund shares to same-day cash if the funding plan calls for an MMF draw rather than a deposit draw (tier 4, fund-specific/generic industry convention, not independently sourced this session)."
+  },
+  {
+   "time_et": "17:00-18:00",
+   "event": "Typical corporate cash-concentration/sweep window: subsidiary/operating-account balances are swept into the parent's master disbursement account ahead of day-end, positioning cash for the next EFTPS debit or a same-day wire (tier 4, generic)."
+  },
+  {
+   "time_et": "18:00",
+   "event": "Fedwire Funds Service close under the 2019 operating schedule (21:00 ET prior day to 18:00 ET) — hard cutoff for same-day large-value wire transfers, including any late MMF-redemption proceeds wired to fund a same-day tax payment."
+  }
+ ],
+ "validation_anchors": [
+  {
+   "metric": "Combined corporate + individual estimated tax receipts into the TGA",
+   "expected": "~$70-100bn over 2019-09-16 to 2019-09-17 (DTS; central-pull, see N06 for exact daily figures)",
+   "date": "2019-09-17",
+   "sources": [
+    "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/daily-treasury-statement"
+   ]
+  },
+  {
+   "metric": "System-wide bank reserve decline, mid-September 2019",
+   "expected": "~$120bn over two business days; reserves ~$1.34 trillion on both 9/13 and 9/16 (lowest since 2012)",
+   "date": "2019-09-17",
+   "sources": [
+    "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
+   ]
+  },
+  {
+   "metric": "Visible net weekly change in institutional MMF assets (ICI/H.6-sourced, NSA) spanning the stress week",
+   "expected": "-$3.7bn net (small relative to the ~$70-100bn tax bill; masked by offsetting non-tax inflows — this is WHY no large 'smoking gun' MMF outflow appears in the headline weekly print, which is itself an important, correctly-tiered finding of this node)",
+   "date": "2019-09-23",
+   "sources": [
+    "https://fred.stlouisfed.org/series/WIMFNS"
+   ]
+  }
+ ],
+ "open_questions": [
+  "ICI's own native weekly MMF release (ici.org) for the week ended 2019-09-18, broken out by government/prime/tax-exempt AND institutional/retail, could not be retrieved directly this session — repeated URL-pattern guesses (e.g. ici.org/research/stats/mmf/mm_09_19_19) returned 404, and web search returned no indexed 2019 archive pages, only 2024-2026 vintage releases. Substituted the FRED-hosted, ICI-sourced Federal Reserve H.6-collection institutional/retail total series (Monday-dated, does not separate government from prime within 'institutional'). A follow-up should try ICI's paid/member archive, Crane Data's paid historical archive, or SEC N-MFP aggregation (already tasked to N17) for the exact 9/18/2019 government-only print.",
+  "The AFP 2019 Liquidity Survey's exact allocation percentages for government/Treasury MMFs and direct Treasury securities could not be confirmed for the 2019 vintage specifically — only the bank-deposit figure (~46%) was well triangulated across 2+ independent later-year retrospective citations. The primary 2019 AFP survey report/press release itself was not retrievable via search or direct URL attempts this session (afponline.org/financialprofessionals.org survey archive pages either 404'd, redirected to the current-year survey, or returned only metadata).",
+  "The OFR working paper 'Anatomy of the Repo Rate Spikes in September 2019' (financialresearch.gov, OFRwp-23-04) could not be parsed by the fetch tool this session (it returned corrupted/binary-looking text instead of readable content); it may contain a more precise MMF-vs-deposit funding split than the Fed's FEDS Notes companion piece, which explicitly does not quantify the split. Worth a re-fetch attempt with a different method/tool.",
+  "No corporate-specific (as opposed to system-wide) weekly bank deposit series was found; the H.8 total-deposit aggregate ($12.9 trillion) is too broad and in fact ROSE across both weeks bracketing the tax date, making it impossible to directly observe a corporate operating-deposit drawdown at weekly frequency from published aggregates alone. The deposit-funded share reported in this node's edges/ledger is a residual/plug, not a direct measurement.",
+  "intraday_clock timings (EFTPS scheduling cutoff, MMF redemption NAV-strike windows, cash-concentration sweep timing) reflect generic, well-established treasury/fund-industry operational conventions rather than a 2019-dated primary source verified in this session — flagged tier 4 throughout.",
+  "Could not locate a genuinely pre-2019-09-13 dealer or bank research note explicitly previewing the Sept 16 tax date's expected repo-market impact; only retrospective Fed/BIS/regional-Fed pieces describing what was 'expected' in hindsight framing were found. outlook_md therefore relies on the undisputed calendar fact, the observed mild impact of 2019's own two earlier tax dates (April, June), and one contemporaneously-dated technical data point (the 9/13 SOFR-IOER spread), rather than a dated contemporaneous forecast quote."
+ ],
+ "conflicts": [
+  "A web-search-engine-generated summary (not a direct quote) attributed to the Fed's FEDS Notes ('What Happened in Money Markets in September 2019?') the claim that 'taxpayers withdrew more than $100 billion out of the banking system and money market funds to pay their taxes.' A subsequent, careful full-text re-extraction of the same article (explicitly requesting every number mentioned anywhere in the piece) did NOT surface this figure — the article's only explicit combined aggregate was 'reserves in the banking system declined by about $120 billion over two business days' (a bank-reserves concept, not a deposits+MMF-withdrawal concept). Treat the '>$100bn withdrawal' figure as UNCONFIRMED against primary text; this node relies instead on the task's own DTS-based $70-100bn validation-anchor range.",
+  "Seasonally-adjusted vs not-seasonally-adjusted institutional MMF series disagree in SIGN for the week spanning the stress days: SA (WIMFSL) shows +$15.4bn; NSA (WIMFNS) shows -$3.7bn for the identical week. Likely explanation (judgment, not confirmed): X-12-ARIMA seasonal-adjustment factors partially net out a recurring quarterly (mid-tax-quarter) pattern that recurs every Apr/Jun/Sep/Dec, which would tend to launder away exactly the effect this node is trying to observe. NSA is treated as the more informative series for this node's purposes, but this is a judgment call.",
+  "Two different priors on the 'corporate cash mix' disagree: Z.1 B.103 (nonfinancial corporate business balance sheet, Q2 2019) implies ~71.5% bank deposits / ~28.5% MMF shares of the combined liquid-asset bucket; the AFP 2019 survey (as triangulated) implies a less deposit-heavy split of ~46% deposits, with MMF share unconfirmed (order ~18-20% based on adjacent-year data). These measure different populations — Z.1 covers the FULL nonfinancial corporate sector's balance sheet cash (including small/private firms' working-capital deposits), while AFP surveys treasury/finance professionals specifically about their 'short-term investment portfolio' (arguably excluding pure working-capital deposits, and skewing toward larger, more sophisticated cash managers) — and are not fully reconcilable with the data gathered this session.",
+  "Two Fed-family sources give apparently inconsistent time windows for a similarly-sized '~$120bn reserve decline' figure: the Fed's own FEDS Notes states reserves declined 'about $120 billion over two business days' (implying a sharp, tax/settlement-day-specific drop around 9/16-9/17), while the BIS Quarterly Review (Dec 2019) states 'more than $120 billion of reserves in the 30 days between 14 August and 17 September' (implying a gradual, month-long decline). Both cannot describe the identical dynamic with an identical magnitude over such different windows without ambiguity — possibly the BIS figure is the cumulative decline over the full run-up (bill issuance drain + both tax dates) while the Fed figure isolates just the final tax-date shock within that longer decline. Not reconciled this session; flagged for the central pass (also relevant to N10's reserve-path ledger)."
+ ],
+ "sources_master": [
+  {
+   "title": "What Happened in Money Markets in September 2019? (FEDS Notes, Anbil/Anderson/Senyuz, 2020-02-27)",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
+   "publisher": "Federal Reserve Board (FEDS Notes)",
+   "used_for": "system reserve-decline context; tax-payment mechanism narrative; cross-check on the $120bn figure; verified this article does NOT quantify an MMF-vs-deposit split"
+  },
+  {
+   "title": "What Happened in Money Markets in September 2019? (SSRN listing)",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3672609",
+   "publisher": "SSRN",
+   "used_for": "attempted for additional detail; fetch returned HTTP 403, not used"
+  },
+  {
+   "title": "September stress in dollar repo markets: passing or structural? (BIS Quarterly Review, Dec 2019)",
+   "url": "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
+   "publisher": "Bank for International Settlements",
+   "used_for": "corroboration that the MMF/deposit split is not quantified in this literature either; alternate reserve-decline time-window (logged as a conflict)"
+  },
+  {
+   "title": "Anatomy of the Repo Rate Spikes in September 2019 (OFR Working Paper 23-04)",
+   "url": "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf",
+   "publisher": "Office of Financial Research",
+   "used_for": "attempted; PDF returned corrupted/unparseable text this session, not used (open question)"
+  },
+  {
+   "title": "Institutional Money Funds; Total Financial Assets, Level (WIMFSL, seasonally adjusted)",
+   "url": "https://fred.stlouisfed.org/series/WIMFSL",
+   "publisher": "FRED / Federal Reserve Bank of St. Louis (Fed H.6 collection, ICI-sourced)",
+   "used_for": "SA institutional MMF weekly series (contrast with NSA)"
+  },
+  {
+   "title": "Institutional Money Funds; Total Financial Assets, Level (WIMFNS, not seasonally adjusted)",
+   "url": "https://fred.stlouisfed.org/series/WIMFNS",
+   "publisher": "FRED / Federal Reserve Bank of St. Louis (Fed H.6 collection, ICI-sourced)",
+   "used_for": "NSA institutional MMF weekly series — primary evidence for the stress-week net-redemption estimate"
+  },
+  {
+   "title": "Retail Money Funds; Total Financial Assets, Level (WRMFSL, seasonally adjusted)",
+   "url": "https://fred.stlouisfed.org/series/WRMFSL",
+   "publisher": "FRED / Federal Reserve Bank of St. Louis (Fed H.6 collection, ICI-sourced)",
+   "used_for": "SA retail MMF weekly series (control)"
+  },
+  {
+   "title": "Retail Money Funds; Total Financial Assets, Level (WRMFNS, not seasonally adjusted)",
+   "url": "https://fred.stlouisfed.org/series/WRMFNS",
+   "publisher": "FRED / Federal Reserve Bank of St. Louis (Fed H.6 collection, ICI-sourced)",
+   "used_for": "NSA retail MMF weekly series (control) — shows no dip around the tax date"
+  },
+  {
+   "title": "Deposits, All Commercial Banks (DPSACBW027SBOG)",
+   "url": "https://fred.stlouisfed.org/series/DPSACBW027SBOG",
+   "publisher": "FRED / Federal Reserve Board (H.8 release)",
+   "used_for": "system-wide weekly deposit aggregate"
+  },
+  {
+   "title": "B.103 Balance Sheet of Nonfinancial Corporate Business (Z.1, release dated 2019-09-20)",
+   "url": "https://www.federalreserve.gov/releases/z1/20190920/html/b103.htm",
+   "publisher": "Federal Reserve Board (Financial Accounts of the United States, Z.1)",
+   "used_for": "nonfinancial corporate cash composition (checkable deposits, time/savings deposits, MMF shares), Q1-Q2 2019"
+  },
+  {
+   "title": "AFP Liquidity Survey coverage citing the 2019 bank-deposit allocation (46%)",
+   "url": "https://cranedata.com/archives/all-articles/10886/",
+   "publisher": "Crane Data",
+   "used_for": "triangulating the AFP 2019 bank-deposit allocation figure (this specific article covers the 2025 survey but states the 2019 comparison figure in its text)"
+  },
+  {
+   "title": "AFP Liquidity Survey coverage with government/Treasury MMF and direct-securities allocations (adjacent years)",
+   "url": "https://cranedata.com/archives/all-articles/10373/",
+   "publisher": "Crane Data",
+   "used_for": "adjacent-year (2024) AFP allocation figures used only as a trend prior; 2019-specific figures for these two categories remain unconfirmed"
+  },
+  {
+   "title": "2025 AFP Liquidity Survey (survey research & economic data hub)",
+   "url": "https://www.financialprofessionals.org/training-resources/resources/survey-research-economic-data/Details/liquidity-survey",
+   "publisher": "Association for Financial Professionals / Financial Professionals",
+   "used_for": "adjacent-year trend prior for government/Treasury MMF allocation share"
+  },
+  {
+   "title": "2018 AFP Liquidity Survey Report (landing page)",
+   "url": "https://dynamic.afponline.org/liquidity",
+   "publisher": "Association for Financial Professionals",
+   "used_for": "attempted; page did not yield extractable percentages this session (likely JS-rendered/gated)"
+  },
+  {
+   "title": "Third quarter estimated tax payment due Sept. 16 (IRS Newsroom)",
+   "url": "https://www.irs.gov/newsroom/third-quarter-estimated-tax-payment-due-sept-16",
+   "publisher": "Internal Revenue Service",
+   "used_for": "confirms the Sept 16, 2019 due date is a fixed, publicly known IRS calendar date — basis for the vintage-safe outlook_md framing"
+  },
+  {
+   "title": "Understanding Recent Fluctuations in Short-Term Interest Rates (Chicago Fed Letter No. 423, 2019)",
+   "url": "https://www.chicagofed.org/publications/chicago-fed-letter/2019/423",
+   "publisher": "Federal Reserve Bank of Chicago",
+   "used_for": "confirms 2019's own April/June tax dates produced only mild rate pressure (legitimate pre-9/13 base rate), and that the SOFR-IOER spread on 9/13 itself was already the highest yet on a pre-tax-date business day; article itself is post-dated (published after 9/17-19) so used only for these two carefully-scoped, dated facts, not for its retrospective 'surprise' characterization"
+  }
+ ]
+}

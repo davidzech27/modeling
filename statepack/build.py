@@ -80,6 +80,14 @@ def source_rank(urls):
 
 
 # Canonical counterparty classes for edge cells.
+CLASS_IDS = {
+    "n10": "N10_fed", "n06": "N06_treasury", "n11": "N11_banks", "n11-tiera": "N11_banks",
+    "n11-tierb": "N11_banks", "n12": "N12_fbo", "n15": "N15_fhlb", "n16": "N16_gse",
+    "n17": "N17_mmf", "n31": "N31_dealers", "n21": "N21_hf", "n02": "N02_corp",
+    "n14": "N14_bny", "n46": "N46_ficc", "mh-ff": "MHFF_hub", "mh-repo": "MHREPO_hub",
+    "mh-ust": "MHUST_hub", "stub-row": "ROW_foreign", "stub-ambient": "AMBIENT_cash",
+    "u.s. treasury": "N06_treasury", "us treasury": "N06_treasury", "treasury": "N06_treasury",
+}
 CLASS_RULES = [
     ("N10_fed",        r"\bfed(eral reserve)?\b|\bfrb\b|\bsoma\b|central bank(?!s of)|\bdesk\b"),
     ("N06_treasury",   r"treasur(y|ies) general|us treasury(?! (bill|note|bond|securit))|\btga\b|fiscal"),
@@ -103,6 +111,11 @@ def canon_class(raw):
     if raw is None:
         return "UNMAPPED", None
     s = str(raw).strip().lower()
+    base = s.split("(")[0].strip()
+    if s in CLASS_IDS:
+        return CLASS_IDS[s], raw
+    if base in CLASS_IDS:
+        return CLASS_IDS[base], raw
     for cid, pat in CLASS_RULES:
         if re.search(pat, s, re.I):
             return cid, raw
@@ -180,8 +193,12 @@ def normalize_entries(nodes, problems, open_qs):
             fc, fr = canon_class(e.get("from_class"))
             tc, tr = canon_class(e.get("to_class"))
             e["from_class_canonical"], e["to_class_canonical"] = fc, tc
-            if fc == "UNMAPPED" or tc == "UNMAPPED":
-                problems.append(f"{nid}: unmapped edge class from='{e.get('from_class')}' to='{e.get('to_class')}'")
+            if e.get("edge_family") != "E38":
+                for side, c in (("from", fc), ("to", tc)):
+                    if c == "UNMAPPED":
+                        problems.append(f"{nid}: uncanonicalized {side}_class "
+                                        f"'{e.get(side + '_class')}' (kept raw — fine for "
+                                        f"named-counterparty cells like the line matrix)")
 
 
 # --------------------------------------------------------------------------- central-pull injection
@@ -249,9 +266,9 @@ def inject_central(nodes, conflicts):
         ("WALCL", "fed_total_assets_wed_level", "USD_mn", "H.4.1 total assets"),
         ("TREAST", "soma_ust_holdings_wed_level", "USD_mn", "SOMA UST held outright"),
         ("WSHOMCB", "soma_mbs_holdings_wed_level", "USD_mn", "SOMA MBS held outright"),
-        ("WTREGEN", "tga_wed_level", "USD_bn", "TGA Wednesday level"),
+        ("WTREGEN", "tga_wed_level", "USD_mn", "TGA Wednesday level"),
         ("WLRRAFOIAL", "foreign_repo_pool_wed_level", "USD_mn", "reverse RP w/ foreign official accts"),
-        ("WCURCIR", "currency_in_circulation_wed_level", "USD_bn", "currency in circulation"),
+        ("WCURCIR", "currency_in_circulation_wed_level", "USD_mn", "currency in circulation"),
     ]:
         v = fred_val(fred, sid, "2019-09-11")
         if v is not None:
@@ -299,7 +316,8 @@ def inject_central(nodes, conflicts):
         if (r.get("transaction_type") or "").lower() != "deposits":
             continue
         cat = (r.get("transaction_catg") or "") + " " + (r.get("transaction_catg_desc") or "")
-        if re.search(r"tax", cat, re.I):
+        # DTS books corporate estimated taxes as "Cash FTD's Received" (Federal Tax Deposits)
+        if re.search(r"tax|ftd", cat, re.I):
             amt = (fnum(r.get("transaction_today_amt")) or 0) / 1000.0
             if r.get("record_date") == "2019-09-16":
                 tax16 += amt
@@ -308,7 +326,8 @@ def inject_central(nodes, conflicts):
     dep_url = ("https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/"
                "deposits_withdrawals_operating_cash?filter=record_date:gte:2019-09-12,record_date:lte:2019-09-20")
     add("N06", "tax_deposits_2019_09_16", round(tax16, 2), "USD_bn", "2019-09-16", [dep_url],
-        f"sum of DTS deposit lines matching 'tax' on 9/16; 9/17 companion: {round(tax17, 2)}")
+        f"sum of DTS deposit lines matching tax/FTD on 9/16 (incl. Cash FTD's Received + "
+        f"individual not-withheld + small excise lines); 9/17 companion: {round(tax17, 2)}")
 
     settling = [a for a in auc if (a.get("issueDate") or "").startswith("2019-09-16")]
     gross = sum((fnum(a.get("totalAccepted")) or 0) for a in settling) / 1e9
@@ -354,10 +373,23 @@ def inject_central(nodes, conflicts):
 def dedupe_edges(nodes, conflicts):
     cells = {}
     order = []
+    def side_key(e, side):
+        c = e.get(f"{side}_class_canonical")
+        if c and c != "UNMAPPED":
+            return c
+        # preserve distinct raw counterparties (e.g. per-dealer line-matrix cells)
+        return "RAW:" + re.sub(r"\s+", " ", str(e.get(f"{side}_class", "")).strip().lower())
+
+    tape_seq = 0
     for nid, st in nodes.items():
         for e in st.get("edges", []):
-            key = (e.get("edge_family"), e.get("segment"),
-                   e.get("from_class_canonical"), e.get("to_class_canonical"))
+            if e.get("edge_family") == "E38":
+                # tape documents are each unique — never dedupe
+                tape_seq += 1
+                key = ("E38", e.get("asof"), tape_seq, nid)
+            else:
+                key = (e.get("edge_family"), e.get("segment"),
+                       side_key(e, "from"), side_key(e, "to"))
             e2 = dict(e)
             e2["reported_by"] = [nid]
             if key not in cells:
@@ -404,74 +436,99 @@ def dedupe_edges(nodes, conflicts):
 
 # --------------------------------------------------------------------------- conservation
 
-def first_ledger(nodes, nid, *fields, contains=None):
+def find_field(nodes, nid, pattern, prefer_asof=None):
+    """First ledger value whose field matches regex; prefer entries at prefer_asof."""
+    hits = []
     for e in nodes.get(nid, {}).get("ledger", []):
-        f = e.get("field", "")
-        if f in fields or (contains and contains in f):
+        if re.search(pattern, e.get("field", ""), re.I):
             v = fnum(e.get("value"))
             if v is not None:
+                hits.append((e.get("asof", ""), v, e))
+    if not hits:
+        return None, None
+    if prefer_asof:
+        for a, v, e in hits:
+            if a == prefer_asof:
                 return v, e
-    return None, None
+    return hits[0][1], hits[0][2]
 
 
-def edge_stock(edges, family=None, seg=None, frm=None, to=None):
-    tot, found = 0.0, False
-    for e in edges:
-        if family and e.get("edge_family") != family:
-            continue
-        if seg and e.get("segment") != seg:
-            continue
-        if frm and e.get("from_class_canonical") != frm:
-            continue
-        if to and e.get("to_class_canonical") != to:
-            continue
-        v = fnum(e.get("stock_value"))
-        if v is not None:
-            tot += v
-            found = True
-    return (tot if found else None)
+def dist_partition(nodes, nid, dim_pattern, name_pattern):
+    for d in nodes.get(nid, {}).get("dist", []):
+        if re.search(dim_pattern, str(d.get("dimension", "")), re.I):
+            for p in d.get("partitions", []):
+                if re.search(name_pattern, str(p.get("name", "")), re.I):
+                    return fnum(p.get("value"))
+    return None
 
 
 def conservation(nodes, edges, fred):
     res = {}
 
-    # --- repo cash: lenders vs dealer-complex external need ---
-    mmf_repo = edge_stock(edges, family="E06", frm="N17_mmf") or \
-        first_ledger(nodes, "N17", "repo_total", contains="repo")[0]
-    gse = edge_stock(edges, family="E06", frm="N16_gse") or \
-        first_ledger(nodes, "N16", contains="repo")[0]
-    ambient_decomp = first_ledger(nodes, "STUB-AMBIENT", "ambient_total", contains="total")[0]
-    dealer_gross, _ = first_ledger(nodes, "N31", "gross_repo_financing",
-                                   contains="repo")  # securities-out
-    interdealer = edge_stock(edges, family="E06", seg="GCF") or 0.0
-    hf_borrow = edge_stock(edges, family="E06", frm="N31_dealers", to="N21_hf") or \
-        first_ledger(nodes, "N21", contains="repo_borrow")[0]
+    # --- repo cash: three-way reconciliation around the dealer complex ---
+    dealer_gross, _ = find_field(nodes, "N31", r"gross_repo_securities_out_all_collateral",
+                                 prefer_asof="2019-09-11")
+    dealer_reverse, _ = find_field(nodes, "N31", r"gross_reverse_repo_securities_in",
+                                   prefer_asof="2019-09-11")
+    mmf_repo, _ = find_field(nodes, "N17", r"^repo_total_aug31$")
+    gse, _ = find_field(nodes, "N16", r"combined_money_market_placement_interpolated")
+    if gse is None:
+        gse, _ = find_field(nodes, "N16", r"combined_money_market_placement")
+    ambient_decomp, _ = find_field(nodes, "STUB-AMBIENT", r"ambient_total_decomposition")
+    gcf = dist_partition(nodes, "MH-REPO", r"^segment$", r"^GCF$")
+    dvp = dist_partition(nodes, "MH-REPO", r"^segment$", r"FICC_DVP")
+    sponsored, _ = find_field(nodes, "N17", r"ficc_sponsored_repo_counterparty_aug31")
 
-    demand = None
-    if dealer_gross is not None:
-        demand = dealer_gross - (interdealer or 0.0)
-    supply_known = sum(v for v in (mmf_repo, gse) if v is not None)
-    residual = (demand - supply_known) if (demand is not None and supply_known) else None
+    known = [v for v in (mmf_repo, gse, ambient_decomp) if v is not None]
+    supply_known = sum(known) if len(known) == 3 else None
+    implied_netting = (dealer_gross - supply_known) if (dealer_gross and supply_known) else None
+    # sourced cleared-interdealer proxies (FLOW basis: GCF 2018 ADV + FICC DVP daily activity,
+    # which for overnight books approximates outstanding)
+    interdealer_proxy = (gcf or 0) + (dvp or 0)
+    gap = (implied_netting - interdealer_proxy) if (implied_netting is not None and interdealer_proxy) else None
+    # handoff-literal residual: ambient = external demand - MMF - GSE
+    residual_ambient = (dealer_gross - interdealer_proxy - (mmf_repo or 0) - (gse or 0)) \
+        if (dealer_gross and interdealer_proxy) else None
+
     res["repo_cash"] = {
-        "formula": ("handoff §6.2 as implemented: dealer-complex external cash need "
-                    "(N31 gross repo 'securities out' minus interdealer GCF one side) "
-                    "= MMF + GSE + AMBIENT(residual). N21's borrowing is intermediated "
-                    "THROUGH dealer books (reverse repo), so it is inside N31 gross, not "
-                    "added again; the Fed foreign repo pool is cash AT the Fed, excluded "
-                    "from dealer funding. Deviation from the handoff's literal formula is "
-                    "documented in DECISIONS.md D9."),
-        "dealer_gross_repo_usd_bn": dealer_gross,
-        "interdealer_gcf_netted_usd_bn": interdealer,
-        "external_demand_usd_bn": demand,
-        "mmf_repo_lent_usd_bn": mmf_repo,
-        "gse_lent_usd_bn": gse,
-        "ambient_residual_usd_bn": round(residual, 1) if residual is not None else None,
+        "formula": ("Three-way reconciliation (bases labeled; see DECISIONS.md D9): "
+                    "(1) dealer external funding need = FR2004 gross repo (stock, 9/11) minus "
+                    "interdealer volumes (GCF 2018 ADV + FICC DVP daily activity — flow basis; "
+                    "overnight books make flow~stock); (2) external suppliers = MMF (N-MFP/Crane "
+                    "8/31 stock) + GSE (10-Q interpolated) + AMBIENT (residual per handoff, "
+                    "bracket [200,500]); (3) STUB-AMBIENT's independent Z.1 decomposition "
+                    "cross-checks the residual. N21's borrowing sits inside dealer gross "
+                    "reverse-repo (intermediated) and is NOT added to demand; the Fed foreign "
+                    "repo pool is cash AT the Fed, excluded."),
+        "dealer_gross_repo_stock_usd_bn_20190911": dealer_gross,
+        "dealer_gross_reverse_repo_stock_usd_bn_20190911": dealer_reverse,
+        "dealer_net_financing_usd_bn": (round(dealer_gross - dealer_reverse, 1)
+                                        if dealer_gross and dealer_reverse else None),
+        "interdealer_proxy_flow_usd_bn": {"GCF_adv_2018": gcf, "FICC_DVP_daily": dvp,
+                                          "total": interdealer_proxy,
+                                          "memo_sponsored_inside_DVP": sponsored},
+        "supply_mmf_usd_bn_aug31": mmf_repo,
+        "supply_gse_usd_bn_t0interp": gse,
+        "ambient_residual_usd_bn_handoff_formula": (round(residual_ambient, 1)
+                                                    if residual_ambient is not None else None),
         "ambient_bracket_usd_bn": [200, 500],
         "ambient_independent_decomposition_usd_bn": ambient_decomp,
-        "residual_within_bracket": (None if residual is None else bool(200 <= residual <= 500)),
-        "hf_borrowing_via_dealers_usd_bn_memo": hf_borrow,
-        "status": ("UNRESOLVED-INPUTS" if residual is None else
-                   ("OK" if 200 <= residual <= 500 else "OUT-OF-BRACKET — investigate upstream")),
+        "residual_vs_decomposition_gap_usd_bn": (round(residual_ambient - ambient_decomp, 1)
+                                                 if (residual_ambient is not None and
+                                                     ambient_decomp is not None) else None),
+        "implied_total_netting_usd_bn": (round(implied_netting, 1)
+                                         if implied_netting is not None else None),
+        "netting_gap_vs_sourced_proxies_usd_bn": (round(gap, 1) if gap is not None else None),
+        "residual_within_bracket": (None if residual_ambient is None
+                                    else bool(200 <= residual_ambient <= 500)),
+        "status": ("UNRESOLVED-INPUTS" if residual_ambient is None else
+                   ("OK" if 200 <= residual_ambient <= 500
+                    else "OUT-OF-BRACKET — investigate upstream")),
+        "caveats": ("Stock (FR2004, N-MFP) vs flow (GCF/DVP activity) bases are mixed where no "
+                    "stock measure exists pre-2022 (FR2004 segment split starts Jan 2022 — see "
+                    "N31 open questions); MMF figure is Aug-31 month-end (Crane/N-MFP) vs Z.1 "
+                    "Q3 1,172.5 (vintage conflict logged); treat the closure as "
+                    "order-consistency, not penny accounting."),
     }
 
     # --- fed funds ---
@@ -480,17 +537,29 @@ def conservation(nodes, edges, fred):
     for r in rt["effr_daily"]:
         if r["date"] == T0:
             ff_vol = r.get("volume_usd_bn")
-    fhlb_lend = edge_stock(edges, family="E05", frm="N15_fhlb")
-    fbo_borrow = edge_stock(edges, family="E05", to="N12_fbo")
+    fhlb_share, _ = find_field(nodes, "N15", r"fed_funds_market_share_pct")
+    fhlb_stock, _ = find_field(nodes, "N15", r"fed_funds_sold_q2_2019")
+    fbo_borrow, _ = find_field(nodes, "N12", r"implied_fbo_fed_funds_borrowing_volume")
+    implied_fhlb = round(ff_vol * (fhlb_share or 90) / 100.0, 1) if ff_vol else None
     res["fed_funds"] = {
-        "formula": "EFFR-eligible volume (NY Fed, t0) vs FHLB lending vs FBO+bank borrowing",
+        "formula": ("EFFR-eligible volume (NY Fed, t0 = 53bn/day, flow) vs implied FHLB lending "
+                    "(share x volume) vs FHLB balance-sheet fed-funds-sold stock (Q2, includes "
+                    "term - must be >= overnight flow) vs N12's implied FBO borrowing."),
         "effr_volume_t0_usd_bn": ff_vol,
-        "fhlb_lending_usd_bn": fhlb_lend,
-        "fbo_borrowing_usd_bn": fbo_borrow,
-        "residual_usd_bn": (round(ff_vol - fhlb_lend, 1)
-                            if (ff_vol is not None and fhlb_lend is not None) else None),
-        "status": "OK" if (ff_vol and fhlb_lend and abs(ff_vol - fhlb_lend) <= 0.5 * ff_vol)
-                  else "REVIEW",
+        "fhlb_share_pct": fhlb_share,
+        "implied_fhlb_lending_usd_bn": implied_fhlb,
+        "fhlb_fed_funds_sold_stock_q2_usd_bn": fhlb_stock,
+        "fbo_implied_borrowing_usd_bn": fbo_borrow,
+        "consistency": {
+            "fhlb_stock_covers_implied_flow": (None if (fhlb_stock is None or implied_fhlb is None)
+                                               else bool(fhlb_stock >= implied_fhlb)),
+            "fbo_share_of_volume": (round(fbo_borrow / ff_vol, 3)
+                                    if (fbo_borrow and ff_vol) else None),
+        },
+        "status": ("OK" if (ff_vol and fhlb_stock and implied_fhlb
+                            and fhlb_stock >= implied_fhlb
+                            and fbo_borrow and 0.5 <= fbo_borrow / ff_vol <= 1.0)
+                   else "REVIEW"),
     }
 
     # --- reserves (H.4.1 identity, Wed 9/11) ---
@@ -499,12 +568,14 @@ def conservation(nodes, edges, fred):
         return fred_val(f, sid, "2019-09-11")
     walcl = gv("WALCL")               # USD_mn
     resv = gv("WRBWFRBL")             # USD_mn
-    cur = gv("WCURCIR")               # USD_bn
-    tga = gv("WTREGEN")               # USD_bn
+    cur = gv("WCURCIR")               # USD_mn
+    tga = gv("WTREGEN")               # USD_mn
     frp = gv("WLRRAFOIAL")            # USD_mn
     other = None
     if None not in (walcl, resv, cur, tga, frp):
-        other = walcl / 1000.0 - (resv / 1000.0 + cur + tga + frp / 1000.0)
+        other = (walcl - resv - cur - tga - frp) / 1000.0
+    cur = round(cur / 1000.0, 1) if cur is not None else None
+    tga = round(tga / 1000.0, 1) if tga is not None else None
     res["reserves"] = {
         "formula": ("H.4.1 Wed 2019-09-11: total assets = reserves + currency + TGA + "
                     "foreign repo pool + OTHER (ON RRP w/ others, other deposits, capital, misc). "
@@ -574,8 +645,11 @@ def build(run_dir=None):
             conflicts.append({"where": f"{nid} (researcher-reported)", "detail": c})
         for q in st.get("open_questions", []):
             open_qs.append({"node": nid, "question": q})
+    # build-mechanics notes (canonicalization etc.) are meta, not data holes
+    note_counts = {}
     for p in problems:
-        open_qs.append({"node": "BUILD", "question": p})
+        note_counts[p] = note_counts.get(p, 0) + 1
+    build_notes = [f"{p}" + (f" (x{n})" if n > 1 else "") for p, n in sorted(note_counts.items())]
 
     # QA spot-check corpus (auto: central pulls vs brief anchors)
     def rate_of(tbl, date, key="rate_pct"):
@@ -605,8 +679,11 @@ def build(run_dir=None):
             spot[4]["verified"] = v
             spot[4]["pass"] = abs(v - 53.15) < 0.01
     rv = fred_val(fred, "WRBWFRBL", "2019-09-18")
-    spot[5]["pass"] = (rv is not None and abs(rv / 1000.0 - 1.39e3 / 1e3 * 1000) < 20) if rv else None
     spot[5]["pass"] = (rv is not None and abs(rv - 1_390_000) < 20_000)
+    # full orchestrator spot-check table (qa_checks.py output), if present
+    qa_path = os.path.join(PRIMARY, "qa_spot_checks.json")
+    if os.path.exists(qa_path):
+        spot = jload(qa_path) + [dict(s, node="AUTO-ANCHOR") for s in spot]
 
     coverage = {}
     for nid, st in nodes.items():
@@ -638,6 +715,7 @@ def build(run_dir=None):
                               "primary pulls by statepack/fetch_primary.py."),
             "readme_md": readme,
             "coverage": coverage,
+            "build_notes": build_notes,
         },
         "nodes": {nid: {
             "node_name": st.get("node_name"),
