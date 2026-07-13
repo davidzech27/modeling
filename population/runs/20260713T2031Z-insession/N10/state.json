@@ -1,0 +1,1105 @@
+{
+  "schema_version": "sept2019-v1",
+  "node_id": "N10",
+  "node_name": "Federal Reserve (SOMA + Desk + FOMC reaction function)",
+  "asof_target": "2019-09-13",
+  "ledger": [
+    {
+      "field": "target_range_upper_t0",
+      "value": 2.25,
+      "units": "percent",
+      "asof": "2019-09-13",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190731a1.htm"
+      ],
+      "notes": "Fed funds target range 2.00-2.25%, effective 2019-08-01, unchanged through 2019-09-18 (t0 value)."
+    },
+    {
+      "field": "target_range_lower_t0",
+      "value": 2.0,
+      "units": "percent",
+      "asof": "2019-09-13",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190731a1.htm"
+      ],
+      "notes": "See target_range_upper_t0."
+    },
+    {
+      "field": "ioer_rate_t0",
+      "value": 2.1,
+      "units": "percent",
+      "asof": "2019-09-13",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190731a1.htm"
+      ],
+      "notes": "Effective 2019-08-01; 15bp below top of range. Verified directly from Board implementation note."
+    },
+    {
+      "field": "on_rrp_offering_rate_t0",
+      "value": 2.0,
+      "units": "percent",
+      "asof": "2019-09-13",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190731a1.htm"
+      ],
+      "notes": "Per-counterparty daily limit $30bn, effective 2019-08-01."
+    },
+    {
+      "field": "primary_credit_rate_t0",
+      "value": 2.75,
+      "units": "percent",
+      "asof": "2019-09-13",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190731a1.htm"
+      ],
+      "notes": "Effective 2019-08-01."
+    },
+    {
+      "field": "soma_securities_held_outright_total",
+      "value": 3590.1,
+      "units": "USD_bn",
+      "asof": "2019-09-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/releases/h41/20190912/"
+      ],
+      "notes": "H.4.1 week ended 2019-09-11 (published 2019-09-12), nearest reporting date to t0. = UST + agency debt + MBS."
+    },
+    {
+      "field": "reserve_bank_credit_total",
+      "value": 3726.6,
+      "units": "USD_bn",
+      "asof": "2019-09-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/releases/h41/20190912/"
+      ],
+      "notes": "Broader than SOMA securities held outright; includes repo and other Reserve Bank assets."
+    },
+    {
+      "field": "ust_holdings_total",
+      "value": 2098.2,
+      "units": "USD_bn",
+      "asof": "2019-09-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/releases/h41/20190912/"
+      ],
+      "notes": "Treasury securities held outright, all maturities."
+    },
+    {
+      "field": "ust_bills_holdings",
+      "value": 3.0,
+      "units": "USD_bn",
+      "asof": "2019-09-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/releases/h41/20190912/"
+      ],
+      "notes": "Near-zero, as expected: SOMA held essentially no bills after runoff; bill purchases did not resume until mid-October 2019 (see edge E04-7 / oct11 bill purchase program)."
+    },
+    {
+      "field": "ust_notes_and_bonds_holdings",
+      "value": 2071.2,
+      "units": "USD_bn",
+      "asof": "2019-09-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/releases/h41/20190912/"
+      ],
+      "notes": "Bills + notes/bonds = 2074.2bn, about 24bn short of reported UST total (2098.2bn); residual likely TIPS inflation compensation / FRNs not separately captured in this pull -- see conflicts."
+    },
+    {
+      "field": "mbs_holdings",
+      "value": 1489.6,
+      "units": "USD_bn",
+      "asof": "2019-09-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/releases/h41/20190912/"
+      ],
+      "notes": "Agency mortgage-backed securities held outright."
+    },
+    {
+      "field": "reserve_balances_t0",
+      "value": 1456.8,
+      "units": "USD_bn",
+      "asof": "2019-09-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/releases/h41/20190912/"
+      ],
+      "notes": "Reserve balances with Federal Reserve Banks, nearest pre-crisis reading to t0."
+    },
+    {
+      "field": "reserve_balances_stress_trough",
+      "value": 1394.1,
+      "units": "USD_bn",
+      "asof": "2019-09-18",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/releases/h41/20190919/"
+      ],
+      "notes": "H.4.1 week ended 2019-09-18 (published 2019-09-19). Falls within task validation-anchor trough range of 1.39-1.45T."
+    },
+    {
+      "field": "currency_in_circulation",
+      "value": 1766.3,
+      "units": "USD_bn",
+      "asof": "2019-09-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/releases/h41/20190912/"
+      ],
+      "notes": "Fed's largest non-reserve liability; grows secularly, a driver of eventual 'organic' balance-sheet growth."
+    },
+    {
+      "field": "tga_balance_t0",
+      "value": 185.3,
+      "units": "USD_bn",
+      "asof": "2019-09-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/releases/h41/20190912/"
+      ],
+      "notes": "U.S. Treasury General Account, pre-tax-date reading."
+    },
+    {
+      "field": "tga_balance_post_tax_date",
+      "value": 250.2,
+      "units": "USD_bn",
+      "asof": "2019-09-18",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/releases/h41/20190919/"
+      ],
+      "notes": "+65bn versus the prior week, mechanically reflecting Sept 16 corporate tax receipts moving from private deposits/reserves into the TGA."
+    },
+    {
+      "field": "foreign_repo_pool_balance",
+      "value": 290.0,
+      "units": "USD_bn",
+      "asof": "2019-09-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/releases/h41/20190912/"
+      ],
+      "notes": "H.4.1 'reverse repurchase agreements -- foreign official and international accounts' line; ~99% of the combined RRP liability line at this date."
+    },
+    {
+      "field": "on_rrp_outstanding_domestic_counterparty",
+      "value": 2.0,
+      "units": "USD_bn",
+      "asof": "2019-09-11",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/releases/h41/20190912/"
+      ],
+      "notes": "Derived as residual: reported total reverse-repo liability (292.0bn) minus foreign official/international (290.0bn). Domestic ON RRP (MMFs/GSEs) take-up was minimal with rates well above zero lower bound."
+    },
+    {
+      "field": "runoff_end_date",
+      "value": "2019-08-01",
+      "units": "date",
+      "asof": "2019-08-01",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190731a1.htm",
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190320c.htm"
+      ],
+      "notes": "Originally slated to conclude around 2019-09-30 per the March 2019 balance sheet normalization principles; moved forward two months at the July 30-31, 2019 FOMC meeting."
+    },
+    {
+      "field": "ample_reserves_framework_adopted",
+      "value": "2019-01-30",
+      "units": "date",
+      "asof": "2019-01-30",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190130c.htm"
+      ],
+      "notes": "'Statement Regarding Monetary Policy Implementation and Balance Sheet Normalization': control via administered rates, not active reserve-quantity management."
+    },
+    {
+      "field": "srf_discussed_and_deferred",
+      "value": "2019-06-19",
+      "units": "date",
+      "asof": "2019-06-19",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/monetarypolicy/fomcminutes20190619.htm"
+      ],
+      "notes": "Standing repo facility briefed and discussed by FOMC; committee concluded 'additional work would be necessary'; no facility created before the crisis (SRF not actually established until July 2021)."
+    },
+    {
+      "field": "ioer_technical_adjustment_count_2018_2019",
+      "value": 5,
+      "units": "count",
+      "asof": "2019-09-19",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20180613a1.htm",
+        "https://www.cnbc.com/2018/12/19/fed-makes-key-adjustment-in-effort-to-keep-rates-in-line.html",
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190501a1.htm",
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190731a1.htm",
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a1.htm"
+      ],
+      "notes": "2018-06-14 (+20bp to 1.95%, vs +25bp range hike); 2018-12-20 (+20bp to 2.40%, vs +25bp hike); 2019-05-02 (-5bp to 2.35%, range UNCHANGED, pure technical); 2019-08-01 (-25bp to 2.10%, standard passthrough); 2019-09-19 (-30bp to 1.80%, vs -25bp cut). Spread of IOER below top of range widened from 0bp (pre-Jun-2018) to 20bp (post-Sep-2019)."
+    },
+    {
+      "field": "fomc_sept18_vote",
+      "value": "7-3 (Bullard dissent for -50bp to 1.50-1.75%; George and Rosengren dissent for no change)",
+      "units": "text",
+      "asof": "2019-09-18",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a.htm"
+      ],
+      "notes": ""
+    },
+    {
+      "field": "target_range_post_sep_cut",
+      "value": "1.75-2.00",
+      "units": "text",
+      "asof": "2019-09-19",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a.htm"
+      ],
+      "notes": "25bp cut decided 2019-09-18, effective 2019-09-19."
+    },
+    {
+      "field": "ioer_rate_post_sep_cut",
+      "value": 1.8,
+      "units": "percent",
+      "asof": "2019-09-19",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a1.htm"
+      ],
+      "notes": "30bp cut from 2.10% = 25bp pass-through + 5bp technical widening (spread to top of range: 15bp -> 20bp)."
+    },
+    {
+      "field": "on_rrp_rate_post_sep_cut",
+      "value": 1.7,
+      "units": "percent",
+      "asof": "2019-09-19",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a1.htm"
+      ],
+      "notes": "Verified verbatim from the implementation note. Notably sits 5bp BELOW the new target-range floor of 1.75% -- an unusual technical positioning, double-checked across two fetches of the primary source."
+    },
+    {
+      "field": "primary_credit_rate_post_sep_cut",
+      "value": 2.5,
+      "units": "percent",
+      "asof": "2019-09-19",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a1.htm"
+      ],
+      "notes": "25bp standard pass-through cut from 2.75%."
+    },
+    {
+      "field": "repo_op_20190917_offered",
+      "value": 75.0,
+      "units": "USD_bn",
+      "asof": "2019-09-17",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917"
+      ],
+      "notes": "First System repo operation since December 2008."
+    },
+    {
+      "field": "repo_op_20190917_accepted",
+      "value": 53.15,
+      "units": "USD_bn",
+      "asof": "2019-09-17",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market"
+      ],
+      "notes": "NY Fed's operational-results archive is a JS-rendered app not fetchable as static text in this pass; figure is secondary-corroborated (matches task validation anchor) rather than an independently re-verified tier-1 primary read."
+    },
+    {
+      "field": "sfos_aug2019_lowest_comfortable_level",
+      "value": 650,
+      "units": "USD_bn",
+      "asof": "2019-08-01",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/data/sfos/aug-2019-senior-financial-officer-survey.htm"
+      ],
+      "notes": "Most recent pre-crisis SFOS reading."
+    },
+    {
+      "field": "sfos_aug2019_actual_reserves_held_by_respondents",
+      "value": 1150,
+      "units": "USD_bn",
+      "asof": "2019-08-01",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/data/sfos/aug-2019-senior-financial-officer-survey.htm"
+      ],
+      "notes": ""
+    },
+    {
+      "field": "primary_dealer_count",
+      "value": 24,
+      "units": "count",
+      "asof": "2019-07-01",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/markets/primarydealers"
+      ],
+      "notes": "Count reached 24 in July 2019; sole OMO/repo counterparty class."
+    },
+    {
+      "field": "last_regular_repo_operation_era",
+      "value": "pre-December 2008",
+      "units": "text",
+      "asof": "2019-09-13",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market",
+        "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917"
+      ],
+      "notes": "Desk had not conducted a routine System repo operation in roughly a decade before September 2019 (occasional test operations aside)."
+    },
+    {
+      "field": "bill_purchase_program_pace",
+      "value": 60,
+      "units": "USD_bn",
+      "asof": "2019-10-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/markets/opolicy/operating_policy_191011",
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20191011a.htm"
+      ],
+      "notes": "~$60bn/month starting mid-October 2019 through at least Q2 2020; explicitly a 'purely technical' reserve-management measure."
+    },
+    {
+      "field": "oct11_overnight_repo_min_daily_size",
+      "value": 75,
+      "units": "USD_bn",
+      "asof": "2019-10-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/markets/opolicy/operating_policy_191011"
+      ],
+      "notes": "Daily, at least through January 2020."
+    },
+    {
+      "field": "oct11_term_repo_min_size_per_op",
+      "value": 35,
+      "units": "USD_bn",
+      "asof": "2019-10-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/markets/opolicy/operating_policy_191011"
+      ],
+      "notes": "Twice weekly, at least through January 2020."
+    },
+    {
+      "field": "oct4_2019_unscheduled_fomc_meeting",
+      "value": "2019-10-04",
+      "units": "date",
+      "asof": "2019-10-04",
+      "tier": 4,
+      "retrospective": true,
+      "sources": [
+        "https://fraser.stlouisfed.org/title/federal-open-market-committee-meeting-minutes-transcripts-documents-677/meeting-october-4-2019-unscheduled-584542"
+      ],
+      "notes": "Confirmed to exist via FRASER meeting catalog; statement/minutes content not located in this research pass -- see open_questions."
+    },
+    {
+      "field": "discount_window_usage_precrisis",
+      "value": null,
+      "units": "USD_bn",
+      "asof": "2019-09-13",
+      "tier": 3,
+      "retrospective": true,
+      "sources": [
+        "https://libertystreeteconomics.newyorkfed.org/2025/01/discount-window-stigma-after-the-global-financial-crisis/",
+        "https://www.richmondfed.org/publications/research/economic_brief/2020/eb_20-04"
+      ],
+      "notes": "Qualitatively near-zero pre-crisis (well-documented stigma effect: <0.1% of fed funds transactions priced above primary credit rate pre-COVID). Precise H.4.1 'loans' dollar figure not extracted in this pass; left null per instructions rather than invented."
+    }
+  ],
+  "dist": [
+    {
+      "dimension": "Primary dealer counterparties by parent-institution type (2019)",
+      "partitions": [
+        {
+          "name": "US bank/broker-dealer affiliated",
+          "value": 6,
+          "units": "count",
+          "notes": "e.g. BofA Securities, Citigroup Global Markets, Goldman Sachs & Co, JPMorgan Securities, Morgan Stanley & Co, Wells Fargo Securities."
+        },
+        {
+          "name": "Foreign-banking-organization (FBO) affiliated",
+          "value": 15,
+          "units": "count",
+          "notes": "e.g. Barclays, BNP Paribas, BMO, Bank of Nova Scotia, Daiwa, Deutsche Bank, HSBC, Mizuho, NatWest/RBS, Nomura, RBC, Santander, TD, UBS -- a majority of the list."
+        },
+        {
+          "name": "Independent / non-bank-affiliated",
+          "value": 3,
+          "units": "count",
+          "notes": "e.g. Cantor Fitzgerald, Jefferies, ASL Capital Markets."
+        }
+      ],
+      "tier": 3,
+      "sources": [
+        "https://www.newyorkfed.org/markets/primarydealers"
+      ],
+      "notes": "This node's own classification of the public 2019 primary-dealer list by parent-institution nationality; the Fed does not publish this categorization directly. Total approximates the confirmed count of 24. Relevant because FBO-affiliated dealers dominating the OMO counterparty pipe means a large share of the Fed's only repo-injection channel runs through non-US bank balance sheets."
+    },
+    {
+      "dimension": "Reserve balance concentration by bank tier (retrospective, ~Q2 2019)",
+      "partitions": [
+        {
+          "name": "Top-4 US G-SIBs (JPMorgan, BofA, Citigroup, Wells Fargo)",
+          "value": 377,
+          "units": "USD_bn",
+          "notes": "~25% of aggregate reserve balances; same four banks held >50% of bank-sector UST holdings -- a concentration mismatch flagged in post-mortems as amplifying the crisis (these banks became the marginal repo lender, per BIS)."
+        },
+        {
+          "name": "All other depository institutions & FBOs (residual)",
+          "value": 1080,
+          "units": "USD_bn",
+          "notes": "Residual of aggregate reserves (~1456.8bn at 2019-09-11) minus the top-4 figure; spread across several thousand other institutions."
+        }
+      ],
+      "tier": 2,
+      "sources": [
+        "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm"
+      ],
+      "notes": "Retrospective analytical synthesis (BIS Quarterly Review, Dec 2019, and secondary press synthesis of Fed data), not a real-time Fed publication."
+    },
+    {
+      "dimension": "SFOS: lowest comfortable reserve level vs. actual holdings (survey respondents)",
+      "partitions": [
+        {
+          "name": "Feb 2019 survey - lowest comfortable level",
+          "value": 700,
+          "units": "USD_bn",
+          "notes": ""
+        },
+        {
+          "name": "Feb 2019 survey - actual reserves held",
+          "value": 1200,
+          "units": "USD_bn",
+          "notes": ""
+        },
+        {
+          "name": "Aug 2019 survey - lowest comfortable level",
+          "value": 650,
+          "units": "USD_bn",
+          "notes": "Most recent pre-crisis reading."
+        },
+        {
+          "name": "Aug 2019 survey - actual reserves held",
+          "value": 1150,
+          "units": "USD_bn",
+          "notes": "Most recent pre-crisis reading."
+        }
+      ],
+      "tier": 1,
+      "sources": [
+        "https://www.federalreserve.gov/data/sfos/feb-2019-senior-financial-officer-survey.htm",
+        "https://www.federalreserve.gov/data/sfos/aug-2019-senior-financial-officer-survey.htm"
+      ],
+      "notes": "Direct Fed survey data. Shows a large apparent aggregate cushion above self-reported comfort floors even as the cushion had been narrowing survey-over-survey through 2019."
+    },
+    {
+      "dimension": "SOMA UST holdings by maturity bucket (2019-09-11)",
+      "partitions": [
+        {
+          "name": "Bills",
+          "value": 3.0,
+          "units": "USD_bn",
+          "notes": "~0.1% of UST portfolio; essentially zero post-runoff. Bill purchases did not resume until mid-October 2019."
+        },
+        {
+          "name": "Notes & bonds",
+          "value": 2071.2,
+          "units": "USD_bn",
+          "notes": "~98.7% of UST portfolio."
+        },
+        {
+          "name": "Other (TIPS / FRN, residual)",
+          "value": 24.0,
+          "units": "USD_bn",
+          "notes": "Derived as reported UST total minus bills minus notes/bonds; not a directly reported single H.4.1 line in this pull -- see ledger note on ust_notes_and_bonds_holdings."
+        }
+      ],
+      "tier": 1,
+      "sources": [
+        "https://www.federalreserve.gov/releases/h41/20190912/"
+      ],
+      "notes": "Directly evidences the task's flagged fact: SOMA held ~zero bills after runoff, a structural precondition for why the Fed had no bill-holdings buffer to informally lean on ahead of the October 2019 bill-purchase program."
+    }
+  ],
+  "edges": [
+    {
+      "edge_family": "E02",
+      "segment": "aggregate reserve balances (pre-stress)",
+      "from_class": "Federal Reserve (N10) SOMA/reserve accounts",
+      "to_class": "Depository institutions & FBOs (aggregate)",
+      "stock_value": 1456.8,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": 2.1,
+        "haircut_pct": null,
+        "tenor": null
+      },
+      "asof": "2019-09-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/releases/h41/20190912/"
+      ],
+      "notes": "IOER-bearing balances. See dist for concentration (~25% held by 4 largest US G-SIBs)."
+    },
+    {
+      "edge_family": "E02",
+      "segment": "aggregate reserve balances (stress-week trough)",
+      "from_class": "Federal Reserve (N10) SOMA/reserve accounts",
+      "to_class": "Depository institutions & FBOs (aggregate)",
+      "stock_value": 1394.1,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": 2.1,
+        "haircut_pct": null,
+        "tenor": null
+      },
+      "asof": "2019-09-18",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/releases/h41/20190919/"
+      ],
+      "notes": "Within task validation-anchor trough range (1.39-1.45T). Rate still 2.10% (old IOER) as of this Wednesday snapshot; cut to 1.80% effective the next day."
+    },
+    {
+      "edge_family": "E04",
+      "segment": "discount window (primary credit)",
+      "from_class": "Federal Reserve (N10)",
+      "to_class": "Depository institutions (all, primary-credit-eligible)",
+      "stock_value": null,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": 2.75,
+        "haircut_pct": null,
+        "tenor": "ON (renewable; term also available)"
+      },
+      "asof": "2019-09-13",
+      "tier": 3,
+      "retrospective": true,
+      "sources": [
+        "https://libertystreeteconomics.newyorkfed.org/2025/01/discount-window-stigma-after-the-global-financial-crisis/",
+        "https://www.richmondfed.org/publications/research/economic_brief/2020/eb_20-04"
+      ],
+      "notes": "Near-nil usage pre-crisis due to well-documented stigma effect; exact H.4.1 'loans' figure not pulled this pass, left null rather than invented (see open_questions)."
+    },
+    {
+      "edge_family": "E04",
+      "segment": "foreign repo pool (pooled O/N RRP for FIMA account holders)",
+      "from_class": "Federal Reserve (N10)",
+      "to_class": "Foreign official & international monetary authorities (RoW official sector)",
+      "stock_value": 290.0,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": 2.0,
+        "haircut_pct": null,
+        "tenor": "ON"
+      },
+      "asof": "2019-09-11",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/releases/h41/20190912/",
+        "https://www.newyorkfed.org/markets/central-bank-and-international-account-services"
+      ],
+      "notes": "Rate shown assumes parity with the ON RRP offering rate; 2019-specific mechanics not fully confirmed (see open_questions). IMPORTANT: distinct from the FIMA Repo Facility, a COVID-era creation of March 2020 that did NOT exist in September 2019 -- do not conflate the two."
+    },
+    {
+      "edge_family": "E04",
+      "segment": "ON RRP facility (domestic counterparties: MMFs/GSEs/banks)",
+      "from_class": "Federal Reserve (N10)",
+      "to_class": "Money market funds, GSEs & other eligible RRP counterparties",
+      "stock_value": 2.0,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": 2.0,
+        "haircut_pct": null,
+        "tenor": "ON"
+      },
+      "asof": "2019-09-11",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/releases/h41/20190912/"
+      ],
+      "notes": "Tiny take-up given the rate was well above money funds' opportunity cost at this point in the cycle; per-counterparty cap $30bn/day."
+    },
+    {
+      "edge_family": "E04",
+      "segment": "emergency overnight repo operation 2019-09-17",
+      "from_class": "Federal Reserve (N10) Desk",
+      "to_class": "Primary Dealers (24)",
+      "stock_value": 53.15,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": 2.1,
+        "haircut_pct": null,
+        "tenor": "ON"
+      },
+      "asof": "2019-09-17",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917",
+        "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market"
+      ],
+      "notes": "$75bn offered; first System repo operation since December 2008. Announced shortly after 9:00am ET; scheduled 9:30-9:45am ET window delayed by technical difficulties to 9:55-10:10am ET (per NY Fed statement). Collateral: Treasury, agency debt, agency MBS; counterparty cap $10bn/proposition, 2 propositions/collateral type."
+    },
+    {
+      "edge_family": "E04",
+      "segment": "overnight repo operation 2019-09-18 (settled 2019-09-19)",
+      "from_class": "Federal Reserve (N10) Desk",
+      "to_class": "Primary Dealers (24)",
+      "stock_value": 75.0,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": 1.8,
+        "haircut_pct": null,
+        "tenor": "ON"
+      },
+      "asof": "2019-09-18",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/markets/opolicy/operating_policy_190918",
+        "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market"
+      ],
+      "notes": "Fully subscribed (~$80bn+ in bids per task validation anchor); min bid rate anchored to the new IOER effective the settlement date. Execution window standardized to 8:15-8:30am ET, the cadence maintained through mid-October."
+    },
+    {
+      "edge_family": "E04",
+      "segment": "daily overnight + 3x 14-day term repo operations, 2019-09-23 to 2019-10-10",
+      "from_class": "Federal Reserve (N10) Desk",
+      "to_class": "Primary Dealers (24)",
+      "stock_value": null,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": 1.8,
+        "haircut_pct": null,
+        "tenor": "ON + 14-day term"
+      },
+      "asof": "2019-09-20",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/markets/opolicy/operating_policy_190920"
+      ],
+      "notes": "Structure per NY Fed 2019-09-20 statement: overnight ops >= $75bn/day through 2019-10-10, plus three 14-day term operations of >= $30bn each on 9/24, 9/26 and 9/27 -- explicitly timed to bridge the September 30 quarter-end. Aggregate sizes/results are a central-pull item; this entry documents structure/announcement only."
+    },
+    {
+      "edge_family": "E04",
+      "segment": "standing repo program + Treasury bill purchases from 2019-10-11",
+      "from_class": "Federal Reserve (N10) Desk",
+      "to_class": "Primary Dealers (repo) / market (bill purchases)",
+      "stock_value": null,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": "ON + term repo; outright bill purchases"
+      },
+      "asof": "2019-10-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.newyorkfed.org/markets/opolicy/operating_policy_191011",
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20191011a.htm"
+      ],
+      "notes": "Components: overnight repo >= $75bn/day; term repo (2x/week) >= $35bn/operation; both at least through January 2020. Treasury bill purchases ~$60bn/month from mid-October 2019 through at least Q2 2020, to rebuild reserves at/above the early-September 'ample' level. Explicitly described as purely technical, not a stance change."
+    },
+    {
+      "edge_family": "OTHER",
+      "segment": "Treasury General Account",
+      "from_class": "U.S. Treasury",
+      "to_class": "Federal Reserve (N10)",
+      "stock_value": 185.3,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": null
+      },
+      "asof": "2019-09-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.federalreserve.gov/releases/h41/20190912/"
+      ],
+      "notes": "Rose to $250.2bn by 2019-09-18 (+$65bn in one week) on corporate tax receipts -- the primary Fed-exogenous driver of the reserve drain. Fed does not control TGA level/timing; must treat it as a forecasting input."
+    }
+  ],
+  "charter_md": "# N10 -- Federal Reserve (SOMA + Desk + FOMC)\n\n## Identity and mandate\n\nThis node represents the Federal Reserve System as a single composite agent with three operating faces: (1) the Board of Governors, which sets administered rates (IOER, ON RRP offering rate, primary credit rate) and votes on balance-sheet directives; (2) the Open Market Trading Desk at the New York Fed, which executes open-market operations and holds whatever operational/technical capacity (or lack thereof) exists to act quickly; and (3) the FOMC as a committee, whose reaction function is keyed to keeping the effective federal funds rate (EFFR) inside its announced target range. The statutory mandate is dual (maximum employment, stable prices) plus a general financial-stability responsibility; the *operational* mandate relevant to this simulation is narrower and mechanical: keep EFFR -- and, by extension, SOFR and repo rates, which the Fed monitors but does not target directly -- inside the target range, using the \"ample reserves\" framework adopted January 30, 2019. Under that framework, control runs through administered interest rates, not active management of the quantity of reserves.\n\n## Hard constraints\n\n| Constraint | Detail |\n|---|---|\n| OMO counterparties | Primary Dealers only (24 as of mid-2019) -- no direct repo channel to banks/FBOs |\n| OMO collateral | Treasury securities, agency debt, agency MBS only |\n| Reserve remuneration | IOER paid passively to all depository institutions holding balances; the Fed cannot select who holds reserves |\n| Standing backstop facility | None exists as of September 2019 (a Standing Repo Facility was considered in June 2019 and deferred; not actually created until July 2021) |\n| Operational muscle memory | The Desk had not run a routine System repo operation since December 2008 |\n| Discount window | Open to all depository institutions at the primary credit rate, but stigma suppresses usage to near-zero |\n| Balance-sheet runoff | Ended August 1, 2019 (moved forward two months from a planned end near September 30, 2019) |\n| Rate-setting cadence | Target-range changes, and administered-rate \"technical adjustments,\" require a Board/FOMC vote at a scheduled or unscheduled meeting -- not a unilateral Desk decision |\n| Information lag | SOFR for day T is not published until roughly 8:00am ET on day T+1; EFFR publishes the same evening, after markets close |\n\n## Behavioral priors / reaction function\n\nKeep EFFR inside the target range primarily via the spread of IOER below the top of the range (adjusted periodically through \"technical adjustments\" since mid-2018), backstopped by the ON RRP facility near the bottom of the range, with discretionary open-market operations available in principle but essentially unused for a decade under the ample-reserves regime. The Fed's real-time information set is thin: reference rates arrive with a lag (SOFR next-morning), there is no direct visibility into individual banks' reserve-lending decisions on a given day, and the Desk relies on market intelligence from primary-dealer conversations plus the infrequent (two-to-three-times-per-year) Senior Financial Officer Survey (SFOS) as its only structured proxy for where banks' own \"lowest comfortable level of reserves\" sits. As of the August 2019 SFOS, banks reported a comfort floor around $650bn against roughly $1.15T actually held -- a large apparent cushion that anchored the Fed's working assumption that reserves remained \"ample\" even as the aggregate had fallen to multi-year lows.\n\n## Scar tissue\n\nTwo threads of prior experience are directly relevant. First, the December 31, 2018 repo-rate spike, which the Fed and market largely attributed at the time to dealers' regulatory-reporting-date balance-sheet \"window dressing\" rather than to underlying reserve scarcity -- a comparatively benign diagnosis that, in hindsight, undersold a genuine scarcity dynamic already building. Second, a sequence of five IOER \"technical adjustments\" between June 2018 and September 2019: 2018-06-14 (+20bp to 1.95%, versus a +25bp range hike); 2018-12-20 (+20bp to 2.40%, versus a +25bp hike); 2019-05-02 (-5bp to 2.35%, target range left UNCHANGED -- a pure technical move with no rate decision attached); 2019-08-01 (-25bp to 2.10%, a standard pass-through); and 2019-09-19 (-30bp to 1.80%, versus a -25bp cut). Together these show the Fed repeatedly patching a slow, persistent upward creep of EFFR relative to IOER for well over a year before September 2019 -- the pressure was visible and being actively managed at the margin long before the crisis, without ever triggering a structural fix such as a standing facility.\n\n## Decision style\n\nStrategic/structural decisions (such as whether to build a standing repo facility) move at FOMC-meeting pace, by consensus, and were still unresolved in September 2019 -- the June 2019 minutes record that the SRF concept \"needs more work\" and was shelved. Tactical/operational decisions (whether to run a repo operation on a given morning, and at what size) are delegated to the Desk under standing directive language authorizing operations \"as necessary to maintain the federal funds rate in the target range,\" and can be executed within roughly an hour of detecting stress, as shown on September 17. Execution quality that day was constrained by atrophied operational readiness (the technical delay pushing the operation from its scheduled 9:30-9:45am ET window to 9:55-10:10am ET) rather than by any slowness in the decision to act.\n\n## Calibration notes (retrospective -- informed by the released September 17-18, 2019 FOMC transcript and post-crisis research; NOT knowable to the Fed as modeled on 2019-09-13)\n\nThe released transcript shows money-market volatility was already a live, real-time topic during the meeting itself, not just beforehand, and that the Desk ran a second operation on the morning of September 18 (day two of the meeting) because EFFR had printed 5bp above the (old) target-range ceiling despite the prior day's intervention. Governor Brainard's remarks flagged heterogeneity across large banks in liquid-asset composition and in behavioral response to the stress, undercutting any simple \"big banks failed to lend\" narrative. Both the Fed's own post-mortem (Anbil, Anderson & Senyuz, \"What Happened in Money Markets in September 2019?\", Feb. 2020) and the New York Fed's 2021 Economic Policy Review retrospective (Afonso, Kovner & Schoar-style market-events analysis) converge on a \"confluence\" diagnosis: reserve scarcity concentrated at particular institutions, interbank frictions preventing efficient reallocation across banks, and a pullback by money-market funds from bank- and FICC-sponsored-repo lending that raised dealer intermediation costs -- rather than any single dominant cause. Market pricing of the September rate cut itself rose from roughly 50% (at the July meeting) to roughly 90% by meeting time, per the September FOMC minutes -- a more precise retrospective quantification of what was directionally already understood before the meeting (see outlook_md for the pre-9/13 evidence base).",
+  "outlook_md": "# Outlook as of 2019-09-13\n\nA 25-basis-point cut at the September 17-18 FOMC meeting was widely expected. The Fed's own July 31, 2019 easing -- framed as insurance \"to insure against downside risks to the outlook from weak global growth and trade tensions... and promote a faster return of inflation to 2 percent\" (Board implementation note and accompanying press conference, https://www.federalreserve.gov/newsevents/pressreleases/monetary20190731a1.htm) -- left an explicit easing bias in place. Chair Powell's August 23, 2019 Jackson Hole remarks on \"Challenges for Monetary Policy\" (https://www.federalreserve.gov/newsevents/speech/powell20190823a.htm) continued to frame trade-policy uncertainty and softening global growth as material considerations for the Committee. Fed funds futures pricing had been building toward a high-confidence expectation of a September cut over the intermeeting period; this node treats the precise probability figure later reported in the September FOMC minutes as retrospective (the minutes were not published until October 9, 2019, after t0) and relies here only on the qualitative, contemporaneously-observable expectation.\n\nOn the balance sheet, runoff of SOMA securities had just concluded on August 1, 2019 -- itself brought forward two months from a previously announced end date near September 30, 2019 (https://www.federalreserve.gov/newsevents/pressreleases/monetary20190320c.htm; https://www.federalreserve.gov/newsevents/pressreleases/monetary20190731a1.htm). Fed communications dating to the January 30, 2019 \"ample reserves\" statement and Chair Powell's press conference that day (https://www.federalreserve.gov/newsevents/pressreleases/monetary20190130c.htm) had already signaled that, in the longer run, the balance sheet would need to resume growing -- organically, in line with trend growth in currency in circulation and other non-reserve Federal Reserve liabilities -- once reserves settled at a durable \"ample\" level plus a buffer. As of September 13, however, no specific date or purchase program for resuming asset growth had been announced; that step (Treasury bill purchases, announced October 11) sits outside this outlook's information set.\n\nOn funding-market conditions specifically, the pre-crisis picture was more ambiguous than the rates outlook. The Fed's own June 2019 FOMC discussion of a standing repo facility (minutes published in July 2019, well before September 13: https://www.federalreserve.gov/monetarypolicy/fomcminutes20190619.htm) shows some participants were already thinking seriously about backstops against \"unusual spikes in the federal funds rate and other money market rates,\" and market/dealer commentary had generally noted a recurring pattern of quarter- and year-end repo-rate pressure (most visibly at year-end 2018) tied to record primary-dealer Treasury financing needs against a shrinking reserve base. The corporate tax date (September 16) and a sizable Treasury coupon settlement landing in the same window were calendar events generically understood to draw down reserves and tighten funding at the margin, consistent with that broader pattern. That said, nothing located in the contemporaneous record reviewed for this node anticipated the specific magnitude of what followed (SOFR above 5%, EFFR breaching the target-range ceiling): the SRF discussion had concluded that \"additional work\" was needed, and no such facility existed as of September 13. The Fed's most recent survey evidence, the August 2019 Senior Financial Officer Survey (https://www.federalreserve.gov/data/sfos/aug-2019-senior-financial-officer-survey.htm), still showed banks holding roughly $1.15 trillion in reserves against a self-reported \"lowest comfortable level\" of about $650 billion -- a large aggregate cushion that, as of September 13, supported the working assumption that the system remained comfortably in \"ample\" territory despite reserves having fallen substantially from their 2014 peak.",
+  "relationship_memos": [
+    {
+      "counterparty": "Primary Dealers (24 firms, as of mid-2019)",
+      "memo_md": "The Desk's sole operational counterparty channel for open-market repo, reverse-repo, and outright operations. Twenty-four firms as of July 2019, skewed toward US broker-dealer subsidiaries/branches of foreign banking organizations (an estimated ~15 of 24; see dist). This is the *only* channel through which the Fed can inject reserves via repo -- depository institutions and FBO bank entities cannot access Desk repo operations directly (they reach the Fed only passively via IOER, or via the discount window). This is a structural bottleneck: the Fed's repo channel delivers cash TO dealers, who must then separately choose whether and how to re-distribute it (e.g. via further lending), rather than reaching bank cash-hoarders directly. If dealers are themselves balance-sheet- or leverage-ratio-constrained (elevated UST inventories in 2019 were near record highs), the transmission from Fed operation to system-wide rate relief is neither instant nor complete."
+    },
+    {
+      "counterparty": "Depository institutions & FBOs (reserve holders / IOER counterparties)",
+      "memo_md": "Several thousand US depository institutions plus US branches/agencies of foreign banking organizations hold reserve balances directly at the Fed and earn IOER passively -- the Fed's only 'retail' (bank-level) channel, and a one-way, passive one: the Fed sets the rate, but banks choose how much to hold based on IOER, regulatory ratios (LCR, leverage), and internal liquidity risk appetite. Concentration is material: roughly four large US G-SIBs hold about a quarter of aggregate system reserves (retrospective estimate, ~$377bn of ~$1,457bn as of Q2 2019). The Fed's only direct, structured window into these institutions' internal reserve-comfort thresholds is the infrequent (2-3x/year) SFOS survey; it has no real-time visibility into any individual bank's willingness to re-lend reserves into repo or fed funds markets on a given morning, and cannot distinguish a bank that is unable to lend from one that is choosing not to."
+    },
+    {
+      "counterparty": "Foreign official & international monetary authorities (foreign repo pool)",
+      "memo_md": "Roughly 200-plus official-sector account holders (foreign central banks, sovereign entities, international organizations) can place overnight USD cash in a pooled reverse-repo vehicle at the New York Fed, collateralized by Treasuries held in the SOMA portfolio -- about $290bn outstanding as of 2019-09-11, roughly 99% of the combined 'reverse repurchase agreements' H.4.1 liability line (dwarfing the ~$2bn used by the domestic/counterparty ON RRP facility in this rate environment). This pool is a large, comparatively stable liability for the Fed -- a passive parking facility the Fed does not actively manage day to day -- and it must NOT be confused with the FIMA Repo Facility, a COVID-era creation of March 2020 that did not exist in September 2019."
+    },
+    {
+      "counterparty": "U.S. Treasury (Treasury General Account)",
+      "memo_md": "The Treasury's operating cash account at the Fed is a highly volatile, Fed-exogenous swing factor in reserve supply -- it rose roughly $65bn in the single week spanning the September 16 tax date (from $185.3bn on 2019-09-11 to $250.2bn on 2019-09-18), mechanically draining an equivalent amount from bank reserves as corporate tax payments moved from private deposits into the TGA. The Fed does not control the TGA's level or timing (that is Treasury's debt- and cash-management prerogative) and can only treat its swings as a forecasting input -- a core source of exactly the reserve-supply volatility the 'ample reserves' buffer was supposed to absorb, and which it failed to absorb in mid-September 2019."
+    }
+  ],
+  "intraday_clock": [
+    {
+      "time_et": "08:00",
+      "event": "Standing daily convention: NY Fed publishes the prior business day's EFFR, SOFR and other reference rates (~8:00am ET). This next-morning lag means neither the Desk nor the FOMC observes same-day stress in the key overnight reference rates until the following morning -- a structural constraint on the reaction function's information set, in effect every day of the simulation window."
+    },
+    {
+      "time_et": "09:00",
+      "event": "2019-09-17: Money markets already trading at sharply elevated repo rates as the session opens; NY Fed Desk moves to announce an overnight repo operation -- the first since December 2008. Contemporaneous press accounts place the announcement 'shortly after 9:00am ET'; the precise minute is not stated in the NY Fed's own statement (see open_questions on the 9:11am claim)."
+    },
+    {
+      "time_et": "09:30",
+      "event": "2019-09-17 (as scheduled): Repo operation originally set to run 9:30-9:45am ET, per NY Fed statement."
+    },
+    {
+      "time_et": "09:55",
+      "event": "2019-09-17 (as actually executed): Due to technical difficulties, execution was delayed and the operation actually ran 9:55-10:10am ET. Result: $75bn offered, ~$53.15bn accepted, minimum bid rate 2.10 percent."
+    },
+    {
+      "time_et": "08:15",
+      "event": "2019-09-18 onward: Daily overnight repo operation window standardized to 8:15-8:30am ET, the cadence maintained through the October 10 stopgap period and into the October 11+ standing program."
+    },
+    {
+      "time_et": "14:00",
+      "event": "2019-09-18: FOMC policy statement released -- target range cut 25bp to 1.75-2.00 percent (vote 7-3; Bullard dissented for a 50bp cut, George and Rosengren dissented for no change)."
+    },
+    {
+      "time_et": "14:00",
+      "event": "2019-09-18: Implementation note released alongside the statement -- IOER to 1.80%, ON RRP offering rate to 1.70%, primary credit rate to 2.50%, all effective the next day (2019-09-19)."
+    },
+    {
+      "time_et": "11:00",
+      "event": "2019-10-11: Federal Reserve Board and NY Fed Desk statements released announcing Treasury bill purchases (~$60bn/month from mid-October) and continuation of repo operations at least into January 2020, explicitly framed as a purely technical reserve-management action, not a change in policy stance."
+    }
+  ],
+  "validation_anchors": [
+    {
+      "metric": "Aggregate reserve balances, stress-week trough",
+      "expected": "1.39-1.45 USD_tn (task anchor); this node's direct H.4.1 read for week ended 2019-09-18 = 1,394.1 USD_bn, within range",
+      "date": "2019-09-18",
+      "sources": [
+        "https://www.federalreserve.gov/releases/h41/20190919/"
+      ]
+    },
+    {
+      "metric": "Repo operation accepted amount, 2019-09-17",
+      "expected": "$53.15bn accepted of $75bn offered",
+      "date": "2019-09-17",
+      "sources": [
+        "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market",
+        "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917"
+      ]
+    },
+    {
+      "metric": "Repo operation subscription, 2019-09-18",
+      "expected": "$75bn offered, fully subscribed, ~$80bn+ in bids",
+      "date": "2019-09-18",
+      "sources": [
+        "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market",
+        "https://www.newyorkfed.org/markets/opolicy/operating_policy_190918"
+      ]
+    },
+    {
+      "metric": "IOER cut to 1.80%",
+      "expected": "Announced 2019-09-18, effective 2019-09-19 (confirmed verbatim from primary source)",
+      "date": "2019-09-18",
+      "sources": [
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a1.htm"
+      ]
+    },
+    {
+      "metric": "Treasury bill purchase program + repo operations into 2020",
+      "expected": "~$60bn/month bill purchases from mid-October 2019; repo operations continued at least into January 2020",
+      "date": "2019-10-11",
+      "sources": [
+        "https://www.newyorkfed.org/markets/opolicy/operating_policy_191011",
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20191011a.htm"
+      ]
+    }
+  ],
+  "open_questions": [
+    "Precise to-the-minute timestamp of the September 17, 2019 announcement: the task brief references 9:11am ET; the primary NY Fed statement carries no timestamp, and press accounts reviewed here only support 'shortly after 9:00am ET'.",
+    "Exact accepted amounts for the 9/17 and 9/18 operations could not be independently re-pulled from the NY Fed's dynamic operational-results archive (a JavaScript-rendered tool not fetchable as static text in this pass); figures used are secondary-sourced and match the task's validation anchors but are tier 2, not a re-verified tier-1 primary read.",
+    "Content of the FOMC's unscheduled October 4, 2019 conference call: confirmed to exist via the FRASER meeting catalog, but no statement or minutes content was located in this research pass.",
+    "Precise remuneration-rate mechanics of the foreign repo pool specifically in September 2019 (whether it was pegged exactly to the ON RRP rate at that time, as later NY Fed language describes, or followed a different schedule pre-dating that alignment).",
+    "Exact H.4.1 'Loans' (discount-window/primary-credit outstanding) dollar figure for September 2019 was not extracted in this pass; near-zero is well supported qualitatively (stigma literature) but not pinned to a specific figure here.",
+    "The breakdown of the 24 primary dealers by parent-institution nationality presented in dist is this agent's own classification of the public dealer list, not sourced to an official Fed publication that categorizes them that way."
+  ],
+  "conflicts": [
+    "One secondary summarization of the Anbil-Anderson-Senyuz FEDS note ('What Happened in Money Markets in September 2019?') initially rendered the reserve trough as '$1.34 trillion, the lowest level since 2012'. This could not be corroborated and conflicts with both the task's own validation-anchor range (1.39-1.45T) and this node's direct tier-1 H.4.1 read for the week ended 2019-09-18 ($1,394.1bn / ~$1.39T). The H.4.1 primary figure is treated as authoritative in this state pack; the '$1.34T, since 2012' figure is flagged as likely erroneous (probable summarization artifact).",
+    "Minor reconciliation gap in the H.4.1 Treasury-securities breakdown for the week ended 2019-09-11: bills ($3.0bn) + notes/bonds ($2,071.2bn) = $2,074.2bn, about $24bn short of the reported UST total ($2,098.2bn). The residual most likely reflects TIPS inflation compensation and/or floating-rate notes not separately captured in the two line items pulled in this pass -- not treated as a substantive conflict, but flagged for reconciliation."
+  ],
+  "sources_master": [
+    {
+      "title": "Implementation Note issued September 18, 2019",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a1.htm",
+      "publisher": "Federal Reserve Board",
+      "used_for": "IOER/ON RRP/primary credit rate cuts effective 9/19; admin rate table (post-cut)."
+    },
+    {
+      "title": "FOMC Statement, September 18, 2019",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a.htm",
+      "publisher": "Federal Reserve Board",
+      "used_for": "25bp target-range cut, vote/dissents, economic rationale."
+    },
+    {
+      "title": "H.4.1 Release, week ended September 11, 2019",
+      "url": "https://www.federalreserve.gov/releases/h41/20190912/",
+      "publisher": "Federal Reserve Board",
+      "used_for": "SOMA/UST/MBS holdings, reserve balances, currency, TGA, foreign repo pool -- primary t0 ledger reading."
+    },
+    {
+      "title": "H.4.1 Release, week ended September 18, 2019",
+      "url": "https://www.federalreserve.gov/releases/h41/20190919/",
+      "publisher": "Federal Reserve Board",
+      "used_for": "Stress-week trough reserve balances, TGA post-tax-date, Fed repo-lending asset line."
+    },
+    {
+      "title": "Statement Regarding Repurchase Operation, September 17, 2019",
+      "url": "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "9/17 operation terms, technical-delay timeline."
+    },
+    {
+      "title": "Statement Regarding Repurchase Operation, September 18, 2019",
+      "url": "https://www.newyorkfed.org/markets/opolicy/operating_policy_190918",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "9/18-dated operation terms (settled 9/19), min bid rate 1.80%."
+    },
+    {
+      "title": "Statement Regarding Repurchase Operations, September 20, 2019",
+      "url": "https://www.newyorkfed.org/markets/opolicy/operating_policy_190920",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "Forward schedule of daily overnight + 14-day term operations bridging quarter-end."
+    },
+    {
+      "title": "Statement Regarding Treasury Bill Purchases and Repurchase Operations, October 11, 2019",
+      "url": "https://www.newyorkfed.org/markets/opolicy/operating_policy_191011",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "Standing repo program structure + bill purchase program."
+    },
+    {
+      "title": "Statement Regarding Monetary Policy Implementation, October 11, 2019",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20191011a.htm",
+      "publisher": "Federal Reserve Board",
+      "used_for": "Board-level confirmation of the October 11 program."
+    },
+    {
+      "title": "Statement Regarding Monetary Policy Implementation and Balance Sheet Normalization, January 30, 2019",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190130c.htm",
+      "publisher": "Federal Reserve Board",
+      "used_for": "Ample-reserves framework adoption; charter identity/mandate."
+    },
+    {
+      "title": "Balance Sheet Normalization Principles and Plans, March 20, 2019",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190320c.htm",
+      "publisher": "Federal Reserve Board",
+      "used_for": "Original runoff glidepath / planned end date."
+    },
+    {
+      "title": "FOMC Minutes, June 18-19, 2019",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20190619.htm",
+      "publisher": "Federal Reserve Board",
+      "used_for": "Standing Repo Facility discussion, considered and deferred."
+    },
+    {
+      "title": "August 2019 Senior Financial Officer Survey",
+      "url": "https://www.federalreserve.gov/data/sfos/aug-2019-senior-financial-officer-survey.htm",
+      "publisher": "Federal Reserve Board",
+      "used_for": "Lowest comfortable reserve level vs. actual holdings, most recent pre-crisis reading."
+    },
+    {
+      "title": "February 2019 Senior Financial Officer Survey",
+      "url": "https://www.federalreserve.gov/data/sfos/feb-2019-senior-financial-officer-survey.htm",
+      "publisher": "Federal Reserve Board",
+      "used_for": "SFOS trend comparison."
+    },
+    {
+      "title": "Implementation Note issued July 31, 2019",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190731a1.htm",
+      "publisher": "Federal Reserve Board",
+      "used_for": "t0 admin rate table (target range, IOER, ON RRP, primary credit); runoff end date."
+    },
+    {
+      "title": "Implementation Note issued June 13, 2018",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20180613a1.htm",
+      "publisher": "Federal Reserve Board",
+      "used_for": "First IOER technical adjustment (scar tissue)."
+    },
+    {
+      "title": "Fed makes key adjustment in effort to keep rates in line",
+      "url": "https://www.cnbc.com/2018/12/19/fed-makes-key-adjustment-in-effort-to-keep-rates-in-line.html",
+      "publisher": "CNBC",
+      "used_for": "December 2018 IOER technical adjustment (secondary corroboration)."
+    },
+    {
+      "title": "Implementation Note issued May 1, 2019",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190501a1.htm",
+      "publisher": "Federal Reserve Board",
+      "used_for": "May 2019 pure-technical IOER cut (scar tissue)."
+    },
+    {
+      "title": "What Happened in Money Markets in September 2019?",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
+      "publisher": "Federal Reserve Board (FEDS Notes)",
+      "used_for": "Post-mortem causal narrative (retrospective); reserve trough context."
+    },
+    {
+      "title": "September stress in dollar repo markets: passing or structural?",
+      "url": "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
+      "publisher": "Bank for International Settlements, Quarterly Review Dec. 2019",
+      "used_for": "Reserve/repo-market concentration among big-4 banks (retrospective)."
+    },
+    {
+      "title": "September 2019 events in the U.S. repo market",
+      "url": "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market",
+      "publisher": "Wikipedia",
+      "used_for": "Secondary corroboration of operation accepted amounts and SOFR/EFFR daily values."
+    },
+    {
+      "title": "The Market Events of Mid-September 2019",
+      "url": "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso.html",
+      "publisher": "Federal Reserve Bank of New York, Economic Policy Review",
+      "used_for": "Retrospective academic diagnosis (reserve scarcity + interbank frictions + dealer intermediation costs)."
+    },
+    {
+      "title": "Primary Dealers",
+      "url": "https://www.newyorkfed.org/markets/primarydealers",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "2019 primary dealer list and count (24)."
+    },
+    {
+      "title": "Meeting of the Federal Open Market Committee, September 17-18, 2019 (transcript)",
+      "url": "https://www.federalreserve.gov/monetarypolicy/files/FOMC20190918meeting.pdf",
+      "publisher": "Federal Reserve Board",
+      "used_for": "Retrospective calibration notes (released ~2025)."
+    },
+    {
+      "title": "Speech by Chair Powell on challenges for monetary policy (Jackson Hole)",
+      "url": "https://www.federalreserve.gov/newsevents/speech/powell20190823a.htm",
+      "publisher": "Federal Reserve Board",
+      "used_for": "Pre-9/13 outlook: rate-cut expectation context."
+    },
+    {
+      "title": "Chairman Powell's Press Conference, January 30, 2019",
+      "url": "https://www.federalreserve.gov/mediacenter/files/fomcpresconf20190130.pdf",
+      "publisher": "Federal Reserve Board",
+      "used_for": "Balance-sheet 'driven by demand for liabilities' framing (outlook/charter)."
+    },
+    {
+      "title": "Chair Powell's Press Conference, July 31, 2019",
+      "url": "https://www.federalreserve.gov/mediacenter/files/fomcpresconf20190731.pdf",
+      "publisher": "Federal Reserve Board",
+      "used_for": "July cut rationale ('insurance' framing) for outlook."
+    },
+    {
+      "title": "Observations on Implementing Monetary Policy in an Ample-Reserves Regime",
+      "url": "https://www.newyorkfed.org/newsevents/speeches/2019/log190417",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "Background on ample-reserves operational framework (not directly quoted)."
+    },
+    {
+      "title": "Central Bank & International Account Services",
+      "url": "https://www.newyorkfed.org/markets/central-bank-and-international-account-services",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "Foreign repo pool mechanics."
+    },
+    {
+      "title": "FOMC Minutes, September 17-18, 2019",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20190918.htm",
+      "publisher": "Federal Reserve Board",
+      "used_for": "Retrospective quantification of rate-cut market pricing (calibration notes only, not outlook)."
+    },
+    {
+      "title": "FRASER catalog entry: Meeting, October 4, 2019 (Unscheduled)",
+      "url": "https://fraser.stlouisfed.org/title/federal-open-market-committee-meeting-minutes-transcripts-documents-677/meeting-october-4-2019-unscheduled-584542",
+      "publisher": "FRASER, Federal Reserve Bank of St. Louis",
+      "used_for": "Confirming existence of the unscheduled October 4, 2019 FOMC meeting."
+    },
+    {
+      "title": "Discount Window Stigma After the Global Financial Crisis",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2025/01/discount-window-stigma-after-the-global-financial-crisis/",
+      "publisher": "Liberty Street Economics, Federal Reserve Bank of New York",
+      "used_for": "Discount window stigma / near-nil pre-crisis usage."
+    },
+    {
+      "title": "Understanding Discount Window Stigma",
+      "url": "https://www.richmondfed.org/publications/research/economic_brief/2020/eb_20-04",
+      "publisher": "Federal Reserve Bank of Richmond",
+      "used_for": "Discount window stigma corroboration."
+    }
+  ]
+}

@@ -215,6 +215,8 @@ def inject_central(nodes, conflicts):
     NYF_RATES = "https://markets.newyorkfed.org/api/rates/{k}/{c}/search.json"
 
     def add(nid, field, value, units, asof, sources, notes, tier=1, retro=True):
+        if nid not in nodes:
+            return
         entry = {"field": field, "value": value, "units": units, "asof": asof, "tier": tier,
                  "retrospective": retro, "sources": sources,
                  "notes": f"[central-pull] {notes}"}
@@ -289,7 +291,8 @@ def inject_central(nodes, conflicts):
              "notes": "[central-pull] DTS Federal Reserve Account closing balance; value = t0; "
                       "key dates: " + ", ".join(f"{d}={tga.get(d)}" for d in key_dates),
              "daily_series": [{"date": d, "close_usd_bn": v} for d, v in sorted(tga.items())]}
-    nodes["N06"]["ledger"].append(entry)
+    if "N06" in nodes:
+        nodes["N06"]["ledger"].append(entry)
 
     tax16, tax17 = 0.0, 0.0
     for r in deps:
@@ -318,7 +321,8 @@ def inject_central(nodes, conflicts):
         "(~$54bn commonly cited; maturing amount is researcher-side)")
 
     # ---- N31: auction takedown + op usage
-    nodes["N31"]["ledger"].append({
+    if "N31" in nodes:
+        nodes["N31"]["ledger"].append({
         "field": "auction_takedown_2019_09_16", "value": round(pd_take, 2), "units": "USD_bn",
         "asof": "2019-09-16", "tier": 1, "retrospective": True, "sources": [td_url],
         "notes": "[central-pull] primaryDealerAccepted across the three coupons settling 9/16 "

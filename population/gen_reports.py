@@ -57,8 +57,10 @@ for nid in NODE_IDS:
                 for s in st["sources_master"]:
                     lines.append(f"- [{s.get('title', '?')}]({s.get('url', '')}) — "
                                  f"{s.get('publisher', '')} ({s.get('used_for', '')})")
-            with open(os.path.join(run_dir, nid, "report.md"), "w", encoding="utf-8") as f:
-                f.write("\n".join(lines) + "\n")
+            rp = os.path.join(run_dir, nid, "report.md")
+            if not os.path.exists(rp):  # don't clobber agent-authored reports
+                with open(rp, "w", encoding="utf-8") as f:
+                    f.write("\n".join(lines) + "\n")
         except json.JSONDecodeError as e:
             status = {"ok": False, "error": f"parse: {e}"}
     manifest["nodes"][nid] = status
