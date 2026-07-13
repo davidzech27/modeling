@@ -1,0 +1,912 @@
+{
+  "schema_version": "sept2019-v1",
+  "node_id": "N06",
+  "node_name": "U.S. Treasury \u2014 Cash & Debt Management (Office of Debt Management / TGA)",
+  "asof_target": "2019-09-13",
+  "ledger": [
+    {
+      "field": "tga_balance_2019-09-13",
+      "value": 215.579,
+      "units": "USD_bn",
+      "asof": "2019-09-13",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance"
+      ],
+      "notes": "TGA = 'Federal Reserve Account' close_today_bal from DTS Table I (Deposits/Withdrawals of Operating Cash dataset, operating_cash_balance table). t0 close-of-day balance (opening balance for the weekend heading into the stress window was $195.302bn on 9/12)."
+    },
+    {
+      "field": "tga_balance_2019-09-16",
+      "value": 298.755,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance"
+      ],
+      "notes": "TGA = 'Federal Reserve Account' close_today_bal from DTS Table I (Deposits/Withdrawals of Operating Cash dataset, operating_cash_balance table). First stress-day settlement: TGA rose +$83.176bn intraday (open 215.579 -> close 298.755) on the day the $78bn coupon settlement + $74.3bn in tax receipts hit, partly offset by ordinary outlays."
+    },
+    {
+      "field": "tga_balance_2019-09-17",
+      "value": 307.731,
+      "units": "USD_bn",
+      "asof": "2019-09-17",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance"
+      ],
+      "notes": "TGA = 'Federal Reserve Account' close_today_bal from DTS Table I (Deposits/Withdrawals of Operating Cash dataset, operating_cash_balance table). Day of NY Fed's first emergency overnight repo operation; TGA continued rising as tax season inflows persisted (individual estimated taxes were still settling)."
+    },
+    {
+      "field": "tga_balance_2019-09-18",
+      "value": 303.057,
+      "units": "USD_bn",
+      "asof": "2019-09-18",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance"
+      ],
+      "notes": "TGA = 'Federal Reserve Account' close_today_bal from DTS Table I (Deposits/Withdrawals of Operating Cash dataset, operating_cash_balance table). Small pullback (-$4.674bn) as ordinary daily outlays continued; no major auction settlement this day."
+    },
+    {
+      "field": "tga_balance_2019-09-30",
+      "value": 382.483,
+      "units": "USD_bn",
+      "asof": "2019-09-30",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance"
+      ],
+      "notes": "TGA = 'Federal Reserve Account' close_today_bal from DTS Table I (Deposits/Withdrawals of Operating Cash dataset, operating_cash_balance table). Quarter-end: 2y/5y/7y note settlement ($124.7bn total accepted incl. SOMA add-on) pushed TGA to its post-rebuild high, exceeding the $350bn end-Sept target Treasury had announced on 2019-07-29."
+    },
+    {
+      "field": "tga_balance_2019-10-11",
+      "value": 308.479,
+      "units": "USD_bn",
+      "asof": "2019-10-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance"
+      ],
+      "notes": "TGA = 'Federal Reserve Account' close_today_bal from DTS Table I (Deposits/Withdrawals of Operating Cash dataset, operating_cash_balance table). End of simulation window; TGA had given back some of the quarter-end spike as October outlays and the Oct 1 start-of-FY2020 flows occurred."
+    },
+    {
+      "field": "tga_balance_daily_path_2019-09-03_to_2019-10-11",
+      "value": null,
+      "units": "text",
+      "asof": "2019-10-11",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance"
+      ],
+      "notes": "Full daily close_today_bal array ($USD_bn), Federal Reserve Account, business days only: {\"2019-09-03\": 177.181, \"2019-09-04\": 174.779, \"2019-09-05\": 184.901, \"2019-09-06\": 181.508, \"2019-09-09\": 190.398, \"2019-09-10\": 193.989, \"2019-09-11\": 183.581, \"2019-09-12\": 195.302, \"2019-09-13\": 215.579, \"2019-09-16\": 298.755, \"2019-09-17\": 307.731, \"2019-09-18\": 303.057, \"2019-09-19\": 313.799, \"2019-09-20\": 310.506, \"2019-09-23\": 324.733, \"2019-09-24\": 323.46, \"2019-09-25\": 305.81, \"2019-09-26\": 309.38, \"2019-09-27\": 330.276, \"2019-09-30\": 382.483, \"2019-10-01\": 328.321, \"2019-10-02\": 335.185, \"2019-10-03\": 321.728, \"2019-10-04\": 321.687, \"2019-10-07\": 330.055, \"2019-10-08\": 313.105, \"2019-10-09\": 297.389, \"2019-10-10\": 307.701, \"2019-10-11\": 308.479}"
+    },
+    {
+      "field": "tga_rebuild_target_end_sept_2019",
+      "value": 350.0,
+      "units": "USD_bn",
+      "asof": "2019-07-29",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://home.treasury.gov/news/press-releases/sm743",
+        "https://home.treasury.gov/news/press-releases/sm745"
+      ],
+      "notes": "Treasury's own planning assumption: end-of-September 2019 operating cash balance of $350bn, published in 'Treasury Announces Marketable Borrowing Estimates' (2019-07-29) and reaffirmed in the Aug 2019 Refunding Statement. This is the post-debt-ceiling TGA rebuild target referenced in the task brief's '$350B zone.' Actual outcome: TGA closed 9/30/2019 at $382.483bn, ~$32.5bn above target (financing came in a bit larger / outlays a bit smaller than the July forecast assumed)."
+    },
+    {
+      "field": "tga_rebuild_target_end_dec_2019",
+      "value": 410.0,
+      "units": "USD_bn",
+      "asof": "2019-07-29",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://home.treasury.gov/news/press-releases/sm743"
+      ],
+      "notes": "Treasury's planning assumption for end-of-December 2019 cash balance, from the same 2019-07-29 marketable borrowing estimate release. Outside the simulation window (through 10/11) but the forward policy anchor guiding the pace of Q4 bill issuance."
+    },
+    {
+      "field": "tga_prudential_minimum_floor",
+      "value": 150.0,
+      "units": "USD_bn",
+      "asof": "2019-07-31",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://home.treasury.gov/news/press-releases/sm745"
+      ],
+      "notes": "Standing Treasury cash-balance policy since 2015: maintain cash generally sufficient to cover about one week of outflows, subject to a minimum balance of $150bn. Stated explicitly in the Aug 2019 Quarterly Refunding Statement as the framework Treasury was working to restore after the debt-limit impasse suppressed the TGA below this floor for much of mid-2019."
+    },
+    {
+      "field": "debt_ceiling_suspended_date",
+      "value": "2019-08-02",
+      "units": "date",
+      "asof": "2019-08-02",
+      "tier": 2,
+      "retrospective": false,
+      "sources": [
+        "https://www.congress.gov/bill/116th-congress/house-bill/3877",
+        "https://abcnews.com/Politics/house-passes-trumps-bipartisan-deal-lift-budget-spending/story?id=64573914"
+      ],
+      "notes": "Bipartisan Budget Act of 2019 (H.R. 3877) signed by President Trump on 2019-08-02, suspending the debt limit through 2021-07-31. Prior to suspension Treasury was within ~$25 million of the limit (as of 2019-07-22) and using extraordinary measures; the suspension is the precondition that allowed the TGA rebuild via net new borrowing. Sourced via secondary/news + Congress.gov bill text rather than a Treasury primary release, hence tier 2."
+    },
+    {
+      "field": "sept16_ftd_tax_deposits",
+      "value": 70.581,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
+      ],
+      "notes": "DTS Table II line 'Cash FTD's Received (Table IV)' for record_date 2019-09-16. This line is a rollup of Federal Tax Deposits (predominantly Q3 corporate estimated tax payments plus ongoing withheld income/employment taxes via EFTPS); the fiscaldata deposits/withdrawals endpoint does not further split corporate-vs-withheld within this line at tier-1 granularity (see open_questions). 2019-09-15 (statutory corporate estimated-tax deadline) fell on a Sunday, so the deadline rolled to Monday 2019-09-16."
+    },
+    {
+      "field": "sept16_individual_estimated_tax",
+      "value": 3.752,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
+      ],
+      "notes": "DTS line 'Individual Income and Employment Taxes, Not Withheld' for 2019-09-16 \u2014 individual/self-employed Q3 estimated tax payments, reported separately from the FTD line."
+    },
+    {
+      "field": "sept17_ftd_tax_deposits",
+      "value": 6.753,
+      "units": "USD_bn",
+      "asof": "2019-09-17",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
+      ],
+      "notes": "DTS 'Cash FTD's Received (Table IV)' for 2019-09-17 \u2014 spillover processing of tax-deadline deposits a day after the 9/16 statutory date."
+    },
+    {
+      "field": "sept17_individual_estimated_tax",
+      "value": 9.174,
+      "units": "USD_bn",
+      "asof": "2019-09-17",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
+      ],
+      "notes": "DTS 'Individual Income and Employment Taxes, Not Withheld' for 2019-09-17; combined with the 9/16 figure this reflects settlement lag in EFTPS/bank processing of the quarterly deadline."
+    },
+    {
+      "field": "tax_receipts_combined_sept16_17",
+      "value": 90.26,
+      "units": "USD_bn",
+      "asof": "2019-09-17",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
+      ],
+      "notes": "Sum of the four lines above (70.581+3.752+6.753+9.174 = 90.260). Falls within the validation-anchor range of $70-100bn for the combined 9/16-9/17 tax take."
+    },
+    {
+      "field": "sept16_3y_note_settlement",
+      "value": 38.0,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search?cusip=912828YF1"
+      ],
+      "notes": "CUSIP 912828YF1, 3-Year Note. Announced 2019-09-05, auctioned 2019-09-10, issued/settled 2019-09-16, matures 2022-09-15. Offering $38.000bn = total accepted $38.000bn (incl. $0.033bn noncompetitive + $0.050bn FIMA add-on within competitive-accepted of $37.917bn). High yield 1.573%, bid-to-cover 2.42."
+    },
+    {
+      "field": "sept16_10y_reopening_settlement",
+      "value": 24.0,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search?cusip=912828YB0"
+      ],
+      "notes": "CUSIP 912828YB0, 10-Year Note reopening (9y11m). Auctioned 2019-09-11, issued/settled 2019-09-16, matures 2029-08-15. Offering/accepted $24.000bn. High yield 1.739%, bid-to-cover 2.46. (August 2019's new 10-year had been $27bn; the September reopening was sized smaller, consistent with the 'no size change to the quarterly pattern' guidance \u2014 reopenings of an already-refunded quarter are typically smaller than the initial new-issue month.)"
+    },
+    {
+      "field": "sept16_30y_reopening_settlement",
+      "value": 16.0,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search?cusip=912810SJ8"
+      ],
+      "notes": "CUSIP 912810SJ8, 30-Year Bond reopening (29y11m). Auctioned 2019-09-12, issued/settled 2019-09-16, matures 2049-08-15. Offering/accepted $16.000bn. High yield 2.270%, bid-to-cover 2.22."
+    },
+    {
+      "field": "sept16_coupon_gross_issuance",
+      "value": 78.0,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search",
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
+      ],
+      "notes": "Sum of the three 9/16-settling coupon auctions: 38+24+16=$78.000bn. Cross-validates almost exactly against the independent DTS Table III-B 'Public Debt Cash Issues' line for 9/16 of $78.411bn (the ~$0.4bn gap is other/nonmarketable instruments, e.g. SLGS, settling the same day)."
+    },
+    {
+      "field": "sept16_coupon_maturing_refunded",
+      "value": 24.0,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search"
+      ],
+      "notes": "'estimatedAmountOfPubliclyHeldMaturingSecuritiesByType' field, identical ($24.000bn) across all three of the 9/16-settling auction records \u2014 this is Treasury's own figure for total privately-held marketable debt maturing/refunded on the 2019-09-16 settlement date, used in its own new-cash arithmetic (not tenor-specific despite the field name)."
+    },
+    {
+      "field": "sept16_coupon_net_new_cash",
+      "value": 54.0,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search",
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
+      ],
+      "notes": "DECOMPOSITION: gross issuance $78.000bn (3y $38bn + 10y reopening $24bn + 30y reopening $16bn) minus privately-held maturing/refunded $24.000bn = $54.000bn net new cash. This matches the widely-cited '~$54 billion' figure exactly and was derived here from primary TreasuryDirect auction data, not from retrospective commentary. Broader DTS Table III-B (all instruments/holders) shows gross issues $78.411bn vs gross redemptions $59.838bn = +$18.573bn net that day; the wider redemption figure includes categories (e.g. intragovernmental, SOMA rollovers, bills) outside the 'privately held' refunding calc, which is why it differs from the $24bn figure."
+    },
+    {
+      "field": "sept16_bidder_class_aggregate_primary_dealer",
+      "value": 24.259,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search"
+      ],
+      "notes": "Sum of primaryDealerAccepted across the three 9/16 auctions (14.123+5.920+4.216). ~31.1% of the $78.000bn aggregate accepted."
+    },
+    {
+      "field": "sept16_bidder_class_aggregate_direct",
+      "value": 11.46,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search"
+      ],
+      "notes": "Sum of directBidderAccepted across the three 9/16 auctions (6.281+3.052+2.127). ~14.7% of aggregate."
+    },
+    {
+      "field": "sept16_bidder_class_aggregate_indirect",
+      "value": 42.177,
+      "units": "USD_bn",
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search"
+      ],
+      "notes": "Sum of indirectBidderAccepted across the three 9/16 auctions (17.512+15.026+9.639). ~54.1% of aggregate \u2014 indirect bidders (proxy for foreign official + institutional/fund demand routed through dealers) took the majority of the coupon supply that settled into the stress window."
+    },
+    {
+      "field": "sept30_2y_note_settlement",
+      "value": 44.155,
+      "units": "USD_bn",
+      "asof": "2019-09-30",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search?cusip=912828YJ3"
+      ],
+      "notes": "CUSIP 912828YJ3, 2-Year Note. Auctioned 2019-09-24, settled 2019-09-30, matures 2021-09-30. Public offering $40.000bn; total accepted $44.155bn (includes $4.155bn SOMA add-on \u2014 Fed rolling its own maturing holdings, over and above the public offering amount). High yield 1.612%, bid-to-cover 2.64."
+    },
+    {
+      "field": "sept30_5y_note_settlement",
+      "value": 45.259,
+      "units": "USD_bn",
+      "asof": "2019-09-30",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search?cusip=912828YH7"
+      ],
+      "notes": "CUSIP 912828YH7, 5-Year Note. Auctioned 2019-09-25, settled 2019-09-30, matures 2024-09-30. Public offering $41.000bn; total accepted $45.259bn (incl. $4.259bn SOMA add-on). High yield 1.600%, bid-to-cover 2.32."
+    },
+    {
+      "field": "sept30_7y_note_settlement",
+      "value": 35.324,
+      "units": "USD_bn",
+      "asof": "2019-09-30",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search?cusip=912828YG9"
+      ],
+      "notes": "CUSIP 912828YG9, 7-Year Note. Auctioned 2019-09-26, settled 2019-09-30, matures 2026-09-30. Public offering $32.000bn; total accepted $35.324bn (incl. $3.324bn SOMA add-on). High yield 1.633%, bid-to-cover 2.49."
+    },
+    {
+      "field": "sept30_coupon_maturing_refunded",
+      "value": 80.25,
+      "units": "USD_bn",
+      "asof": "2019-09-30",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search"
+      ],
+      "notes": "'estimatedAmountOfPubliclyHeldMaturingSecuritiesByType' field, identical ($80.250bn) across all three 9/30-settling auctions \u2014 total privately-held marketable debt maturing/refunded at the quarter-end settlement."
+    },
+    {
+      "field": "sept30_coupon_net_new_cash_public_offering_basis",
+      "value": 32.75,
+      "units": "USD_bn",
+      "asof": "2019-09-30",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search"
+      ],
+      "notes": "Public offering basis: (40+41+32=113.000bn public offering) - (80.250bn maturing) = $32.750bn net new cash raised from the public. On a total-accepted basis (including SOMA add-ons, 124.738bn), the figure would be $44.488bn, but the SOMA portion is a like-for-like rollover of the Fed's own holdings and arguably shouldn't be counted as new financing drawn from the private market."
+    },
+    {
+      "field": "bill_stock_outstanding_2019-07-31",
+      "value": 2205.897,
+      "units": "USD_bn",
+      "asof": "2019-07-31",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_1"
+      ],
+      "notes": "MSPD Table 1, 'Bills' total outstanding (maturity value) at month-end, pre-ramp baseline (debt ceiling bound until 8/2)."
+    },
+    {
+      "field": "bill_stock_outstanding_2019-08-31",
+      "value": 2331.915,
+      "units": "USD_bn",
+      "asof": "2019-08-31",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_1"
+      ],
+      "notes": "MSPD Table 1, 'Bills' total outstanding. Net +$126.018bn vs 7/31 \u2014 the first full month of the post-debt-ceiling bill ramp described in the Aug 2019 refunding statement."
+    },
+    {
+      "field": "bill_stock_outstanding_2019-09-30",
+      "value": 2376.958,
+      "units": "USD_bn",
+      "asof": "2019-09-30",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_1"
+      ],
+      "notes": "MSPD Table 1, 'Bills' total outstanding. Net +$45.043bn vs 8/31 (smaller increment than August; consistent with TGA already approaching the $350bn end-Sept target by quarter-end)."
+    },
+    {
+      "field": "bill_stock_outstanding_2019-10-31",
+      "value": 2456.075,
+      "units": "USD_bn",
+      "asof": "2019-10-31",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_1"
+      ],
+      "notes": "MSPD Table 1, 'Bills' total outstanding. Net +$79.117bn vs 9/30, continuing the ramp toward the $410bn end-Dec target; also the month the NY Fed began its own separate reserve-management bill purchases (from 2019-10-15), a Fed (not Treasury) balance-sheet action outside this node's remit."
+    },
+    {
+      "field": "q3_2019_privately_held_net_marketable_borrowing_estimate",
+      "value": 433.0,
+      "units": "USD_bn",
+      "asof": "2019-07-29",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://home.treasury.gov/news/press-releases/sm743"
+      ],
+      "notes": "Treasury's Jul-Sep 2019 privately-held net marketable borrowing estimate, published 2019-07-29, ASSUMING a $350bn end-of-September cash balance. $274bn higher than the April 2019 estimate for the same quarter, driven by the cash-balance assumption change (debt-ceiling rebuild), not a change in the underlying deficit."
+    },
+    {
+      "field": "q4_2019_privately_held_net_marketable_borrowing_estimate",
+      "value": 381.0,
+      "units": "USD_bn",
+      "asof": "2019-07-29",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://home.treasury.gov/news/press-releases/sm743"
+      ],
+      "notes": "Treasury's Oct-Dec 2019 privately-held net marketable borrowing estimate, published 2019-07-29, assuming a $410bn end-of-December cash balance."
+    },
+    {
+      "field": "q3_2019_refunding_total_offering_aug",
+      "value": 84.0,
+      "units": "USD_bn",
+      "asof": "2019-07-31",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://home.treasury.gov/news/press-releases/sm745"
+      ],
+      "notes": "August 2019 mid-month refunding (3y $38bn/8-6, 10y $27bn/8-7, 30y $19bn/8-8) totaled $84bn, refunding ~$57.3bn maturing and raising ~$26.7bn new cash. This is the immediately-preceding month's operation that set the pattern/glide-path the smaller September reopenings (38/24/16) followed."
+    },
+    {
+      "field": "debt_management_regular_and_predictable_doctrine",
+      "value": "regular_and_predictable",
+      "units": "text",
+      "asof": "2019-07-31",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://home.treasury.gov/news/press-releases/po3149",
+        "https://home.treasury.gov/news/press-releases/jy2460",
+        "https://www.newyorkfed.org/research/epr/2017/epr_2017_treasury_glasserman"
+      ],
+      "notes": "Standing Treasury debt-management principle (multi-decade, reaffirmed in Treasury's own policy reviews): finance the government at the lowest cost over time via (1) a broad/diverse investor base, (2) 'regular and predictable' issuance on a fixed, pre-announced calendar, and (3) planning for a range of fiscal outcomes. Coupon (note/bond) sizes are changed gradually on the quarterly cycle; bills are the flexible/marginal instrument. Directly relevant to why the Sept 2019 TGA rebuild was executed almost entirely through bills rather than surprise coupon increases."
+    }
+  ],
+  "dist": [],
+  "edges": [
+    {
+      "edge_family": "E10",
+      "segment": null,
+      "from_class": "US Treasury (issuer)",
+      "to_class": "Primary Dealers",
+      "stock_value": 14.123,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": "3-Year Note (912828YF1)"
+      },
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search"
+      ],
+      "notes": "Competitive award to primary-dealer bidder class, 3-Year Note (912828YF1), settling 9/16."
+    },
+    {
+      "edge_family": "E10",
+      "segment": null,
+      "from_class": "US Treasury (issuer)",
+      "to_class": "Direct Bidders (non-dealer institutional, bid in own name)",
+      "stock_value": 6.281,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": "3-Year Note (912828YF1)"
+      },
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search"
+      ],
+      "notes": "Competitive award to direct-bidder class, 3-Year Note (912828YF1), settling 9/16."
+    },
+    {
+      "edge_family": "E10",
+      "segment": null,
+      "from_class": "US Treasury (issuer)",
+      "to_class": "Indirect Bidders (incl. foreign official via dealers)",
+      "stock_value": 17.512,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": "3-Year Note (912828YF1)"
+      },
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search"
+      ],
+      "notes": "Competitive award to indirect-bidder class, 3-Year Note (912828YF1), settling 9/16."
+    },
+    {
+      "edge_family": "E10",
+      "segment": null,
+      "from_class": "US Treasury (issuer)",
+      "to_class": "Primary Dealers",
+      "stock_value": 5.92,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": "10-Year Note reopening (912828YB0)"
+      },
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search"
+      ],
+      "notes": "Competitive award to primary-dealer bidder class, 10-Year Note reopening (912828YB0), settling 9/16."
+    },
+    {
+      "edge_family": "E10",
+      "segment": null,
+      "from_class": "US Treasury (issuer)",
+      "to_class": "Direct Bidders (non-dealer institutional, bid in own name)",
+      "stock_value": 3.052,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": "10-Year Note reopening (912828YB0)"
+      },
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search"
+      ],
+      "notes": "Competitive award to direct-bidder class, 10-Year Note reopening (912828YB0), settling 9/16."
+    },
+    {
+      "edge_family": "E10",
+      "segment": null,
+      "from_class": "US Treasury (issuer)",
+      "to_class": "Indirect Bidders (incl. foreign official via dealers)",
+      "stock_value": 15.026,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": "10-Year Note reopening (912828YB0)"
+      },
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search"
+      ],
+      "notes": "Competitive award to indirect-bidder class, 10-Year Note reopening (912828YB0), settling 9/16."
+    },
+    {
+      "edge_family": "E10",
+      "segment": null,
+      "from_class": "US Treasury (issuer)",
+      "to_class": "Primary Dealers",
+      "stock_value": 4.216,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": "30-Year Bond reopening (912810SJ8)"
+      },
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search"
+      ],
+      "notes": "Competitive award to primary-dealer bidder class, 30-Year Bond reopening (912810SJ8), settling 9/16."
+    },
+    {
+      "edge_family": "E10",
+      "segment": null,
+      "from_class": "US Treasury (issuer)",
+      "to_class": "Direct Bidders (non-dealer institutional, bid in own name)",
+      "stock_value": 2.127,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": "30-Year Bond reopening (912810SJ8)"
+      },
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search"
+      ],
+      "notes": "Competitive award to direct-bidder class, 30-Year Bond reopening (912810SJ8), settling 9/16."
+    },
+    {
+      "edge_family": "E10",
+      "segment": null,
+      "from_class": "US Treasury (issuer)",
+      "to_class": "Indirect Bidders (incl. foreign official via dealers)",
+      "stock_value": 9.639,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": "30-Year Bond reopening (912810SJ8)"
+      },
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search"
+      ],
+      "notes": "Competitive award to indirect-bidder class, 30-Year Bond reopening (912810SJ8), settling 9/16."
+    },
+    {
+      "edge_family": "OTHER",
+      "segment": null,
+      "from_class": "Corporations / business taxpayers (via Federal Tax Deposit/EFTPS system)",
+      "to_class": "US Treasury TGA",
+      "stock_value": 70.581,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": null
+      },
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
+      ],
+      "notes": "DTS 'Cash FTD's Received (Table IV)' \u2014 dominated by Q3 corporate estimated tax payments plus ordinary withheld payroll taxes, not separately split at this data tier."
+    },
+    {
+      "edge_family": "OTHER",
+      "segment": null,
+      "from_class": "Individuals / self-employed taxpayers (estimated, not withheld)",
+      "to_class": "US Treasury TGA",
+      "stock_value": 3.752,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": null
+      },
+      "asof": "2019-09-16",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
+      ],
+      "notes": "DTS 'Individual Income and Employment Taxes, Not Withheld' line for 9/16."
+    },
+    {
+      "edge_family": "OTHER",
+      "segment": null,
+      "from_class": "Corporations / business taxpayers (via Federal Tax Deposit/EFTPS system)",
+      "to_class": "US Treasury TGA",
+      "stock_value": 6.753,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": null
+      },
+      "asof": "2019-09-17",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
+      ],
+      "notes": "DTS 'Cash FTD's Received (Table IV)' for 9/17 \u2014 spillover of the 9/16 deadline."
+    },
+    {
+      "edge_family": "OTHER",
+      "segment": null,
+      "from_class": "Individuals / self-employed taxpayers (estimated, not withheld)",
+      "to_class": "US Treasury TGA",
+      "stock_value": 9.174,
+      "units": "USD_bn",
+      "terms": {
+        "rate_pct": null,
+        "haircut_pct": null,
+        "tenor": null
+      },
+      "asof": "2019-09-17",
+      "tier": 1,
+      "retrospective": false,
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
+      ],
+      "notes": "DTS 'Individual Income and Employment Taxes, Not Withheld' line for 9/17."
+    }
+  ],
+  "charter_md": "## Mission\nThe U.S. Treasury's Office of Debt Management (ODM), within the Office of the Under Secretary for Domestic Finance / Assistant Secretary for Financial Markets, manages the federal government's cash position (the Treasury General Account, TGA, held at the Federal Reserve Bank of New York) and issues marketable debt to fund the government at the **lowest cost over time**. This node represents that function as of September 2019.\n\n## Three Governing Principles (Treasury's own framing)\n1. **Broad and diverse investor base** \u2014 cultivate the deepest, most liquid government securities market in the world so that cost of funding stays low across cycles.\n2. **Regular and predictable issuance** \u2014 securities are auctioned on a fixed, pre-announced calendar (bills weekly; 2/3/5/7-year notes monthly; 10-year and 30-year new issues quarterly with monthly reopenings; TIPS and FRNs at set intervals). Auction sizes are changed gradually and are pre-signaled at the quarterly refunding, explicitly to avoid surprising the market. This is a decades-old doctrine, reaffirmed in Treasury policy reviews and studied extensively by the NY Fed (Garbade 2007; Glasserman, Sirohi & Zhang 2017), which find the cost of this \"smoothness\" discipline is well under 1bp of yield.\n3. **Plan for a range of fiscal outcomes** \u2014 maintain enough flexibility (chiefly via bills) to absorb forecast error in receipts, outlays, and financing needs without disrupting the coupon calendar.\n\n## Cash-Balance (TGA) Policy\nSince 2015, Treasury's stated policy is to hold operating cash generally sufficient to cover about **one week of outflows**, subject to a **minimum balance floor of $150 billion**. This buffer exists specifically so a hypothetical days-long disruption in market access (e.g., around a debt-limit deadline) does not force a missed payment. Through mid-2019 the debt-limit impasse forced the TGA well below this prudential level; the Bipartisan Budget Act of 2019 (signed 2019-08-02) suspended the ceiling through July 2021 and triggered an explicit, pre-announced rebuild glide path: ~$350bn by end-September 2019, ~$410bn by end-December 2019 (Treasury, 2019-07-29 borrowing estimate).\n\n## Bills as the Shock Absorber\nTreasury deliberately concentrates financing flexibility in Treasury bills rather than coupons. When the cash balance must move quickly \u2014 as in the post-debt-ceiling rebuild \u2014 nearly all of the adjustment is programmed into bill issuance (bills rose ~$126bn in August 2019 alone), while note/bond auction sizes for the same weeks are held to the pre-announced, gradually-changing pattern. This is a deliberate design choice to keep the coupon market's cost-minimizing predictability intact even during large, lumpy cash-management operations.\n\n## No Coordination with the Federal Reserve on Reserve Effects\nTreasury's debt-management decisions are made independently of the Federal Reserve's monetary-policy and reserve-management functions; this separation is a longstanding, near-statutory norm (see e.g. Brookings, \"Debt management \u2014 how much should the Fed and Treasury coordinate?\"). ODM's mandate is cost-minimization for the taxpayer, full stop \u2014 it does not size or time issuance to manage the level of bank reserves or repo-market liquidity, and it did not do so in 2019. The FRBNY acts only as Treasury's *fiscal agent*, mechanically operating the auction process; it is institutionally walled off from using that role to inform the separate monetary-policy desk. Practically, this meant the Sept 2019 tax-and-settlement drain proceeded exactly on the calendar Treasury had pre-announced months earlier, and it fell to the Federal Reserve alone \u2014 with no advance joint planning \u2014 to recognize the reserve-scarcity consequence and respond via repo operations starting 9/17 and later outright reserve-management bill purchases.\n\n## Governance\nAuction sizes and the broader financing plan are set by Treasury after receiving (non-binding) advice from the Treasury Borrowing Advisory Committee (TBAC), a private-sector body (banks, dealers, asset managers, hedge funds, insurers) that meets ahead of each quarterly refunding. TBAC's charge questions and presentations from this period reportedly covered bill share of debt outstanding and repo-market functioning, but the specific August 2019 TBAC charge document could not be located within this research pass (see open_questions).",
+  "outlook_md": "*(Strictly as knowable/published on or before 2019-09-13. Nothing below reflects the repo-rate spike, EFFR breach, or Fed operations that began 2019-09-17 \u2014 those are outside this vintage.)*\n\n## What is already on the calendar as of Friday 9/13\n- **Auctions for the 9/16 settlement are already conducted and public.** The 3-year note ($38bn, 1.573% high yield, 2.42 bid-to-cover) was auctioned Tue 9/10; the 10-year reopening ($24bn, 1.739%, 2.46x) Wed 9/11; the 30-year reopening ($16bn, 2.270%, 2.22x) Thu 9/12. Their combined $78bn settlement against the Treasury's own $24bn \"privately-held maturing\" figure \u2014 i.e. roughly $54bn of net new coupon cash \u2014 is fully locked in and known to every dealer as of 9/13; only the settlement/financing mechanics (Monday 9/16) are still to come.\n- **The corporate/individual Q3 estimated-tax deadline is a fixed calendar fact.** 9/15 (statutory deadline) falls on a Sunday in 2019, so the deadline rolls to Monday 9/16 \u2014 the same day as the coupon settlement. This coincidence of the two largest, most predictable cash-drain events on the Treasury/dealer balance sheet calendar is knowable years in advance and was widely flagged by money-market desks ahead of time as a \"big settlement day.\"\n- **The TGA rebuild path and its target are public and quantified.** Treasury announced on 2019-07-29 (reaffirmed at the 7/31 refunding) that it expects $433bn of Q3 privately-held net marketable borrowing assuming a **$350bn end-of-September cash balance**, and $381bn in Q4 assuming a **$410bn end-of-December balance**. The stated mechanism is \"primarily...sizable increases in Treasury bill issuance,\" not coupon-size changes \u2014 consistent with bills already up ~$126bn in August alone.\n- **Debt-ceiling overhang.** The Bipartisan Budget Act of 2019, signed 8/2, suspended the debt limit through 7/31/2021, ending a spring/summer period in which Treasury cash had been run down toward the $150bn prudential floor (and briefly below levels Treasury considers comfortable) to avoid breaching the prior ceiling.\n- **Short/intermediate coupons for late September are not yet fixed as of 9/13.** The 2-year, 5-year, and 7-year note auction sizes for the 9/24-9/26 auctions (settling quarter-end 9/30) had not yet been individually announced as of this date \u2014 Treasury's practice is to confirm each such auction's size roughly a week ahead via its own press release. Market expectation, absent contrary signal from the August refunding (which flagged \"no size increases\" for the immediate quarter's benchmark coupons), was continuity with recently prevailing sizes.\n\n## What this implies going into the stress window (forward-looking only, no hindsight)\nA market participant on 9/13 reading only the above would conclude: a large, fully-anticipated fiscal drain (~$54bn net coupon cash + a corporate/individual tax deadline historically worth tens of billions) lands on Monday 9/16, at a moment when reserves are already being run down by the TGA rebuild (bills up ~$126bn in August, more planned). Treasury's own communications frame this purely as routine, pre-announced debt/cash management \u2014 there is no signal in Treasury's public output that it is monitoring, or would adjust for, any resulting money-market tightness; that is understood (per longstanding practice) to be the Federal Reserve's problem to solve if it materializes, not something ODM would internalize into its issuance calendar.",
+  "relationship_memos": [
+    {
+      "counterparty": "Primary Dealers (as a class)",
+      "memo_md": "Primary dealers are obligated bidders at every Treasury auction and are the mechanical conduit for takedown: in the 9/16 settlement they were awarded a combined ~$24.26bn (~31% of the $78bn accepted) directly, and typically warehouse a much larger share temporarily even when the ultimate buyer is indirect, financing the inventory in the repo market until it is redistributed. Treasury does not manage dealer balance-sheet capacity as a variable in its issuance decisions \u2014 auction size is set from Treasury's own financing need and the pre-announced calendar, and dealers are expected to absorb whatever is auctioned. This structurally transmits any settlement-day repo-financing strain from Treasury's operations onto dealer balance sheets, which is exactly the channel that mattered on 9/16-9/17."
+    },
+    {
+      "counterparty": "Federal Reserve Bank of New York (as fiscal agent)",
+      "memo_md": "FRBNY runs the mechanical auction and Fedwire-securities settlement process on Treasury's behalf ('fiscal agent' role) \u2014 a purely operational function, institutionally separate from the New York Fed's Open Market Trading Desk, which conducts monetary policy and (from 9/17) the emergency repo operations. Treasury's ODM does not direct or receive advance notice of the Desk's reserve-management decisions, and the Desk does not have input into Treasury's auction calendar. The two functions share a building and a settlement rail but not a mandate."
+    },
+    {
+      "counterparty": "Treasury Borrowing Advisory Committee (TBAC)",
+      "memo_md": "TBAC (dealers, banks, asset managers, hedge funds, insurers) meets ahead of each quarterly refunding and provided the analytical backdrop for the August 2019 financing plan, including (per public reporting patterns in adjacent quarters) views on bill share of outstanding debt and repo-market functioning. Its advice is non-binding and its specific August 2019 charge/minutes text was not recovered in this research pass \u2014 flagged in open_questions."
+    },
+    {
+      "counterparty": "Corporate and individual taxpayers (via EFTPS / Federal Tax Deposit system)",
+      "memo_md": "The single largest and most calendar-predictable non-debt inflow to the TGA. The Q3 estimated-tax deadline (statutorily 9/15, rolled to Monday 9/16 in 2019) delivered $70.581bn (FTD line) + $3.752bn (individual not-withheld) on 9/16 and a further $6.753bn + $9.174bn of spillover processing on 9/17 \u2014 a combined $90.26bn over the two days, drawn down from bank reserve accounts and MMF balances into the TGA, mechanically identical in its reserve-drain effect to the debt settlement occurring the same week."
+    }
+  ],
+  "intraday_clock": [
+    {
+      "time_et": "09:00",
+      "event": "Fedwire Securities Service opens; new-issue settlement (issue date) for that day's maturing coupon auctions is processed \u2014 cash is debited from awarded bidders'/dealers' accounts and credited to the TGA at the Fed. (Standing Fedwire operating convention; not separately re-sourced for this specific date.)"
+    },
+    {
+      "time_et": "09:00-11:00",
+      "event": "Federal Tax Deposits (FTD/EFTPS) and other same-day ACH/Fedwire tax remittances post to the TGA; on 9/16 this is the corporate Q3 estimated-tax deadline (rolled from Sun 9/15), landing the same morning as the coupon settlement debits above."
+    },
+    {
+      "time_et": "~13:00",
+      "event": "Auction results for that day's Treasury bill/note/bond auction (if any) are released via TreasuryDirect press release, including bidder-class breakdown (primary dealer/direct/indirect) and high yield."
+    },
+    {
+      "time_et": "16:00 (next business day)",
+      "event": "Bureau of the Fiscal Service publishes the Daily Treasury Statement (DTS) for the prior business day via fiscaldata.treasury.gov, giving the market its first official, itemized look at that day's deposits/withdrawals and TGA closing balance (i.e., 9/16 detail becomes visible ~4pm on 9/17)."
+    }
+  ],
+  "validation_anchors": [
+    {
+      "metric": "TGA balance in the zone around t0, rising toward the post-debt-ceiling rebuild target",
+      "expected": "~$184bn zone around t0, target ~$350bn",
+      "date": "2019-09-13",
+      "found": "Directly sourced DTS series: close-of-day TGA was $183.581bn on 9/11 and $195.302bn on 9/12 (very close to the ~$184bn anchor), but $215.579bn on 9/13 itself (t0). Target confirmed exactly: Treasury's own 2019-07-29 release states a $350bn assumed end-of-September cash balance; actual 9/30 close came in higher, at $382.483bn.",
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance",
+        "https://home.treasury.gov/news/press-releases/sm743"
+      ]
+    },
+    {
+      "metric": "9/16 net coupon settlement",
+      "expected": "~$54 billion",
+      "date": "2019-09-16",
+      "found": "Confirmed and fully decomposed from primary TreasuryDirect auction data: gross $78.000bn (3y $38bn + 10y reopening $24bn + 30y reopening $16bn) minus $24.000bn privately-held maturing = $54.000bn net new cash. Exact match to the commonly-cited figure.",
+      "sources": [
+        "https://www.treasurydirect.gov/TA_WS/securities/search?cusip=912828YF1",
+        "https://www.treasurydirect.gov/TA_WS/securities/search?cusip=912828YB0",
+        "https://www.treasurydirect.gov/TA_WS/securities/search?cusip=912810SJ8"
+      ]
+    },
+    {
+      "metric": "9/16-9/17 combined tax take visible in DTS",
+      "expected": "$70-100 billion",
+      "date": "2019-09-17",
+      "found": "Confirmed: $90.260bn combined (9/16: $70.581bn FTD + $3.752bn individual; 9/17: $6.753bn FTD + $9.174bn individual), squarely within the anchor range.",
+      "sources": [
+        "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
+      ]
+    }
+  ],
+  "open_questions": [
+    "The specific August 2019 TBAC charge questions and committee minutes/responses (as opposed to TBAC's general quarterly role) were not located within the research budget; home.treasury.gov's TBAC archive page did not surface the 2019 document via search, and direct URL-guessing (following the /system/files/276/... and /221/... naming patterns seen for other years) did not succeed. This limits tier-1 sourcing on 'what TBAC specifically advised re: bill share / reserve effects' ahead of the crisis.",
+    "DTS's deposits_withdrawals_operating_cash endpoint (Table II) does not decompose 'Cash FTD's Received (Table IV)' into corporate-income-tax-only vs. ordinary-withheld-payroll-tax components; a true corporate-only estimated-tax figure for 9/16 could not be isolated at tier 1 from this dataset (a more granular Table IV/III breakdown may exist in the published DTS PDF but was not retrieved).",
+    "Exact weekly (auction-by-auction) bill issuance sizes for every week of Aug-Oct 2019 were not individually itemized; MSPD month-end stock changes (a tier-1, but coarser, proxy) were used instead: +$126.0bn (Aug), +$45.0bn (Sep), +$79.1bn (Oct).",
+    "Intraday_clock timings are standing Fedwire/DTS operational convention (tier 4 judgment), not independently re-sourced/timestamped for 9/16-9/17, 2019 specifically."
+  ],
+  "conflicts": [
+    "Task's validation anchor cites 'TGA ~$184bn zone around t0.' My directly-sourced DTS figure for t0 itself (9/13 close) is $215.579bn \u2014 the ~$184bn level is a better match to 9/11 ($183.581bn), i.e., roughly two business days earlier. Logged rather than forced to match; likely the anchor's 'zone' language was intended loosely rather than as an exact 9/13 read.",
+    "WebFetch-summarized retrieval of the Aug 2019 refunding statement produced a slightly ambiguous description of the bill-ramp pace ('comparable to summer 2018' in one sentence, 'comparable to levels last seen in May [2019]' in another) \u2014 both may be accurate statements about different aspects of the plan, but this was not independently re-verified against the verbatim source text within budget; it does not affect any quantitative ledger figure, all of which come from the raw TreasuryDirect/fiscaldata APIs rather than the summarized fetch.",
+    "The Office of Financial Research working paper PDF ('Anatomy of the Repo Rate Spikes in September 2019') could not be parsed by the fetch tool (returned corrupted/binary text); its widely-quoted $54bn and reserve-decline figures were instead independently reconstructed here from primary Treasury data rather than relied upon directly, and happen to match."
+  ],
+  "sources_master": [
+    {
+      "title": "Daily Treasury Statement (DTS) \u2014 Deposits and Withdrawals of Operating Cash",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash",
+      "publisher": "U.S. Treasury Fiscal Data / Bureau of the Fiscal Service",
+      "used_for": "9/16 and 9/17 tax deposit lines (FTD, individual not-withheld); DTS Table III-B gross debt issues/redemptions cross-check"
+    },
+    {
+      "title": "Daily Treasury Statement (DTS) \u2014 Operating Cash Balance (Table I)",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance",
+      "publisher": "U.S. Treasury Fiscal Data / Bureau of the Fiscal Service",
+      "used_for": "Full daily TGA (Federal Reserve Account) balance path 9/3-10/11 2019"
+    },
+    {
+      "title": "Monthly Statement of the Public Debt (MSPD) \u2014 Table 1 summary of Treasury securities outstanding",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_1",
+      "publisher": "U.S. Treasury Fiscal Data / Bureau of the Fiscal Service",
+      "used_for": "Month-end bill stock outstanding Jul-Oct 2019, to quantify the bill issuance ramp"
+    },
+    {
+      "title": "TreasuryDirect TA_WS Securities Search API (per-CUSIP auction detail)",
+      "url": "https://www.treasurydirect.gov/TA_WS/securities/search",
+      "publisher": "TreasuryDirect / Bureau of the Fiscal Service",
+      "used_for": "3y/10y/30y (9/16 settlement) and 2y/5y/7y (9/30 settlement) auction sizes, bidder-class breakdown, maturing amounts, yields, bid-to-cover"
+    },
+    {
+      "title": "Quarterly Refunding Statement of Deputy Assistant Secretary for Federal Finance Brian Smith (Aug 2019)",
+      "url": "https://home.treasury.gov/news/press-releases/sm745",
+      "publisher": "U.S. Department of the Treasury",
+      "used_for": "Cash balance policy (1-week/$150bn floor), post-debt-ceiling bill ramp rationale, Q3 2019 refunding auction sizes, TIPS calendar"
+    },
+    {
+      "title": "Treasury Announces Marketable Borrowing Estimates (July 29, 2019)",
+      "url": "https://home.treasury.gov/news/press-releases/sm743",
+      "publisher": "U.S. Department of the Treasury",
+      "used_for": "Q3/Q4 2019 privately-held net marketable borrowing estimates and the $350bn/$410bn end-of-quarter cash balance targets"
+    },
+    {
+      "title": "A Review of Treasury's Debt Management Policy",
+      "url": "https://home.treasury.gov/news/press-releases/po3149",
+      "publisher": "U.S. Department of the Treasury",
+      "used_for": "Charter: lowest-cost-over-time objective and three governing principles"
+    },
+    {
+      "title": "Remarks by Assistant Secretary for Financial Markets Joshua Frost on Principles of U.S. Debt Management Policy",
+      "url": "https://home.treasury.gov/news/press-releases/jy2460",
+      "publisher": "U.S. Department of the Treasury",
+      "used_for": "Charter: regular-and-predictable doctrine articulation"
+    },
+    {
+      "title": "The Effect of 'Regular and Predictable' Issuance on Treasury Bill Financing",
+      "url": "https://www.newyorkfed.org/research/epr/2017/epr_2017_treasury_glasserman",
+      "publisher": "Federal Reserve Bank of New York",
+      "used_for": "Charter: cost/benefit of the regular-and-predictable doctrine"
+    },
+    {
+      "title": "Debt management \u2014 (how much) should the Fed and Treasury coordinate?",
+      "url": "https://www.brookings.edu/articles/debt-management-how-much-should-the-fed-and-treasury-coordinate/",
+      "publisher": "Brookings Institution",
+      "used_for": "Charter: Treasury/Fed institutional separation on reserve effects"
+    },
+    {
+      "title": "Treasury Borrowing Advisory Committee (TBAC) overview",
+      "url": "https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding/treasury-borrowing-advisory-committee-tbac",
+      "publisher": "U.S. Department of the Treasury",
+      "used_for": "TBAC role/governance; specific Aug 2019 charge document not found (see open_questions)"
+    },
+    {
+      "title": "What Happened in Money Markets in September 2019?",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
+      "publisher": "Board of Governors of the Federal Reserve System (FEDS Notes)",
+      "used_for": "Context/cross-check only (retrospective) \u2014 reserve decline magnitude, general narrative"
+    },
+    {
+      "title": "Anatomy of the Repo Rate Spikes in September 2019",
+      "url": "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf",
+      "publisher": "Office of Financial Research",
+      "used_for": "Attempted for context/cross-check; PDF extraction failed (corrupted text), not relied upon for any ledger value"
+    },
+    {
+      "title": "September 2019 events in the U.S. repo market",
+      "url": "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market",
+      "publisher": "Wikipedia",
+      "used_for": "Context/narrative cross-check only, not relied upon for tier-1 ledger values"
+    },
+    {
+      "title": "H.R.3877 - Bipartisan Budget Act of 2019",
+      "url": "https://www.congress.gov/bill/116th-congress/house-bill/3877",
+      "publisher": "Library of Congress / Congress.gov",
+      "used_for": "Debt ceiling suspension date and terms"
+    },
+    {
+      "title": "House passes Trump's bipartisan deal to lift budget spending caps, suspend debt limit for 2 years",
+      "url": "https://abcnews.com/Politics/house-passes-trumps-bipartisan-deal-lift-budget-spending/story?id=64573914",
+      "publisher": "ABC News",
+      "used_for": "Debt ceiling context, extraordinary-measures timeline"
+    }
+  ]
+}

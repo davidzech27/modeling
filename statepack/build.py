@@ -1,0 +1,771 @@
+#!/usr/bin/env python3
+"""
+build.py — Phase-2 reconciliation: population state.json files + central primary pulls
+  -> the single deliverable statepack/t0_state_pack.json (+ per-node intermediates).
+
+Steps (handoff §6, as amended):
+  1. Load & schema-validate every population/runs/<run>/<NODE>/state.json.
+  2. Normalize entries (defaults, class-name canonicalization) and inject central-pull
+     tier-1 ledger entries into N10/N06/N31/MH-REPO/MH-FF where the researcher deferred
+     to the orchestrator's pulls.
+  3. Global edge dedupe: same (family, segment, from, to) cell reported from both
+     endpoints -> keep the lower tier; both tier-1 and >10% apart -> conflicts entry,
+     resolved by source hierarchy (Fed/NYFed/Treasury > SEC/FFIEC/DTCC/CFTC > OFR/ICI
+     > post-mortems/academic > press), loser recorded in resolution_note.
+  4. Conservation closures (repo cash, fed funds, reserves) with STUB-AMBIENT as the
+     repo residual — residual outside its bracket is REPORTED, never forced.
+  5. line_matrix (Aug-31 realized, headroom note, Sep-30 kept aside for validation).
+  6. Emit statepack/t0_state_pack.json per the amended single-file structure, plus
+     per-node intermediates under statepack/t0_state_pack/nodes/, conflicts.md,
+     population/QA.md support data.
+
+Honesty rules enforced here: entries with a non-null value but no sources are
+downgraded to tier 4 with an open question; tiers never improve during merge;
+every dedupe decision is logged.
+"""
+import argparse
+import datetime as dt
+import glob
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+PRIMARY = os.path.join(HERE, "primary")
+POP_RUNS = os.path.join(ROOT, "population", "runs")
+OUT_JSON = os.path.join(HERE, "t0_state_pack.json")
+OUT_NODES = os.path.join(HERE, "t0_state_pack", "nodes")
+
+NODE_IDS = ["N10", "N06", "N11", "N12", "N15", "N16", "N17", "N31", "N21", "N02",
+            "N14", "N46", "MH-REPO", "MH-FF", "MH-UST", "STUB-ROW", "STUB-AMBIENT", "TAPE"]
+
+REQUIRED_KEYS = ["schema_version", "node_id", "node_name", "asof_target", "ledger", "dist",
+                 "edges", "charter_md", "outlook_md", "relationship_memos", "intraday_clock",
+                 "validation_anchors", "open_questions", "conflicts", "sources_master"]
+
+T0, WINDOW_END = "2019-09-13", "2019-10-11"
+
+# --------------------------------------------------------------------------- utils
+
+def jload(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def now_utc():
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+
+# Source hierarchy for tier-1 vs tier-1 conflicts (lower rank wins).
+HIERARCHY = [
+    (0, r"federalreserve\.gov|newyorkfed\.org|treasurydirect\.gov|fiscaldata\.treasury\.gov|home\.treasury\.gov|treasury\.gov"),
+    (1, r"sec\.gov|ffiec\.gov|dtcc\.com|cftc\.gov|fhlb-of\.com|fhfa\.gov"),
+    (2, r"ofr\.treasury\.gov|financialresearch\.gov|ici\.org|fred\.stlouisfed\.org|stlouisfed\.org"),
+    (3, r"bis\.org|imf\.org|nber\.org|ssrn\.com|\.edu"),
+]
+
+
+def source_rank(urls):
+    best = 9
+    for u in urls or []:
+        for rank, pat in HIERARCHY:
+            if re.search(pat, u or "", re.I):
+                best = min(best, rank)
+                break
+        else:
+            best = min(best, 4)  # press/other
+    return best
+
+
+# Canonical counterparty classes for edge cells.
+CLASS_RULES = [
+    ("N10_fed",        r"\bfed(eral reserve)?\b|\bfrb\b|\bsoma\b|central bank(?!s of)|\bdesk\b"),
+    ("N06_treasury",   r"treasur(y|ies) general|us treasury(?! (bill|note|bond|securit))|\btga\b|fiscal"),
+    ("N11_banks",      r"commercial bank|domestic bank|\bbanks?\b(?! holding)|g-?sib|depositor"),
+    ("N12_fbo",        r"\bfbo\b|foreign bank|branches.*foreign|foreign.*branch"),
+    ("N15_fhlb",       r"fhlb|home loan"),
+    ("N16_gse",        r"\bgse\b|fannie|freddie|housing.*enterprise"),
+    ("N17_mmf",        r"\bmmfs?\b|money market fund|money fund|govt fund|prime fund"),
+    ("N31_dealers",    r"primary dealer|\bdealers?\b|broker-?dealer"),
+    ("N21_hf",         r"hedge fund|\bhfs?\b|leveraged fund|relative.?value|basis fund"),
+    ("N02_corp",       r"corporate treasur|corporations?\b|nonfinancial corp|tax ?payer"),
+    ("N14_bny",        r"\bbny\b|bank of new york|tri-?party agent|clearing bank"),
+    ("N46_ficc",       r"\bficc\b|\bccp\b|clearing corp|\bdtcc\b"),
+    ("ROW_foreign",    r"foreign official|foreign central|\brow\b|rest of world|foreign account"),
+    ("AMBIENT_cash",   r"ambient|sec(urities)? ?lend|muni|lgip|other cash|corporates?.direct"),
+    ("ALL_agents",     r"all.?agents|public|market participants"),
+]
+
+
+def canon_class(raw):
+    if raw is None:
+        return "UNMAPPED", None
+    s = str(raw).strip().lower()
+    for cid, pat in CLASS_RULES:
+        if re.search(pat, s, re.I):
+            return cid, raw
+    return "UNMAPPED", raw
+
+
+SEG_MAP = {
+    "triparty": "triparty", "tri-party": "triparty", "tri_party": "triparty",
+    "gcf": "GCF", "ficc_dvp": "FICC_DVP", "dvp": "FICC_DVP", "ficc dvp": "FICC_DVP",
+    "sponsored": "sponsored", "uncleared_bilateral": "uncleared_bilateral",
+    "bilateral": "uncleared_bilateral", "uncleared bilateral": "uncleared_bilateral",
+    "fed_funds": "fed_funds", "fedfunds": "fed_funds", "ff": "fed_funds",
+    None: None, "": None, "null": None, "none": None,
+}
+
+
+def canon_seg(raw):
+    if raw is None:
+        return None
+    return SEG_MAP.get(str(raw).strip().lower(), str(raw).strip())
+
+
+# --------------------------------------------------------------------------- load
+
+def latest_run_dir():
+    runs = sorted(glob.glob(os.path.join(POP_RUNS, "*")))
+    if not runs:
+        sys.exit("no population runs found")
+    return runs[-1]
+
+
+def load_nodes(run_dir, problems):
+    nodes, missing = {}, []
+    for nid in NODE_IDS:
+        path = os.path.join(run_dir, nid, "state.json")
+        if not os.path.exists(path):
+            missing.append(nid)
+            continue
+        try:
+            st = jload(path)
+        except json.JSONDecodeError as e:
+            problems.append(f"{nid}: state.json parse error: {e}")
+            missing.append(nid)
+            continue
+        for k in REQUIRED_KEYS:
+            if k not in st:
+                problems.append(f"{nid}: missing top-level key '{k}' (defaulted)")
+                st[k] = [] if k.endswith(("s", "clock")) or k in ("ledger", "dist", "edges") else ""
+        st["node_id"] = nid
+        nodes[nid] = st
+    return nodes, missing
+
+
+def normalize_entries(nodes, problems, open_qs):
+    """Defaults + honesty enforcement (value w/o source -> tier 4 + open question)."""
+    for nid, st in nodes.items():
+        for section in ("ledger", "edges"):
+            for e in st.get(section, []):
+                e.setdefault("retrospective", False)
+                e.setdefault("notes", "")
+                e.setdefault("sources", [])
+                e.setdefault("tier", 4)
+                try:
+                    e["tier"] = int(e["tier"])
+                except (TypeError, ValueError):
+                    e["tier"] = 4
+                val = e.get("value", e.get("stock_value"))
+                if val is not None and not e["sources"]:
+                    e["tier"] = 4
+                    e["notes"] = (e["notes"] + " | AUTO-DOWNGRADED to tier 4: no source URL").strip(" |")
+                    open_qs.append({"node": nid, "question":
+                                    f"{section} entry '{e.get('field', e.get('edge_family'))}' had a value but no source; downgraded to tier 4"})
+        for e in st.get("edges", []):
+            e["segment"] = canon_seg(e.get("segment"))
+            fc, fr = canon_class(e.get("from_class"))
+            tc, tr = canon_class(e.get("to_class"))
+            e["from_class_canonical"], e["to_class_canonical"] = fc, tc
+            if fc == "UNMAPPED" or tc == "UNMAPPED":
+                problems.append(f"{nid}: unmapped edge class from='{e.get('from_class')}' to='{e.get('to_class')}'")
+
+
+# --------------------------------------------------------------------------- central-pull injection
+
+def fnum(x):
+    try:
+        return None if x is None else float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def fred_val(fred, sid, date):
+    for o in fred.get(sid, {}).get("window_obs", []):
+        if o["date"] == date:
+            return o["value"]
+    return None
+
+
+def inject_central(nodes, conflicts):
+    """Add orchestrator tier-1 entries; where the researcher also reported the same
+    field, keep both reconciled: agreement -> keep researcher entry (note cross-check);
+    disagreement >1% -> central pull wins, conflict logged."""
+    fred = jload(os.path.join(PRIMARY, "fred_series.json"))
+    rates = jload(os.path.join(PRIMARY, "rate_tables.json"))
+    ops = jload(os.path.join(PRIMARY, "nyfed_repo_ops.json"))["operations"]
+    dts = jload(os.path.join(PRIMARY, "dts_cash_balance.json"))["data"]
+    deps = jload(os.path.join(PRIMARY, "dts_deposits_sep12_20.json"))["data"]
+    auc = jload(os.path.join(PRIMARY, "treasurydirect_auctions.json"))["data"]
+
+    FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
+    NYF_RATES = "https://markets.newyorkfed.org/api/rates/{k}/{c}/search.json"
+
+    def add(nid, field, value, units, asof, sources, notes, tier=1, retro=True):
+        entry = {"field": field, "value": value, "units": units, "asof": asof, "tier": tier,
+                 "retrospective": retro, "sources": sources,
+                 "notes": f"[central-pull] {notes}"}
+        led = nodes[nid]["ledger"]
+        for existing in led:
+            if existing.get("field") == field:
+                ev, nv = fnum(existing.get("value")), fnum(value)
+                if ev is not None and nv is not None and nv != 0 and abs(ev - nv) / abs(nv) > 0.01:
+                    conflicts.append({
+                        "where": f"{nid}.ledger.{field}",
+                        "value_a": ev, "sources_a": existing.get("sources", []),
+                        "value_b": nv, "sources_b": sources,
+                        "resolution": "central primary pull wins (direct API read-off)",
+                        "loser_recorded": f"researcher value {ev} kept in notes",
+                    })
+                    existing["notes"] = (existing.get("notes", "") +
+                                         f" | SUPERSEDED by central pull {nv} ({asof}); researcher value {ev} retained here for audit").strip(" |")
+                    existing["value"], existing["asof"] = value, asof
+                    existing["tier"] = 1
+                    existing["sources"] = list(dict.fromkeys(existing.get("sources", []) + sources))
+                else:
+                    existing["notes"] = (existing.get("notes", "") +
+                                         f" | cross-checked vs central pull ({value} @ {asof}): agree").strip(" |")
+                return
+        led.append(entry)
+
+    # ---- N10: H.4.1 / admin-rate backbone (Wed 9/11 pre-t0 level + 9/18 trough week)
+    for sid, field, units, note in [
+        ("WRBWFRBL", "reserve_balances_wed_level", "USD_mn", "H.4.1 reserve balances, Wednesday level"),
+        ("WALCL", "fed_total_assets_wed_level", "USD_mn", "H.4.1 total assets"),
+        ("TREAST", "soma_ust_holdings_wed_level", "USD_mn", "SOMA UST held outright"),
+        ("WSHOMCB", "soma_mbs_holdings_wed_level", "USD_mn", "SOMA MBS held outright"),
+        ("WTREGEN", "tga_wed_level", "USD_bn", "TGA Wednesday level"),
+        ("WLRRAFOIAL", "foreign_repo_pool_wed_level", "USD_mn", "reverse RP w/ foreign official accts"),
+        ("WCURCIR", "currency_in_circulation_wed_level", "USD_bn", "currency in circulation"),
+    ]:
+        v = fred_val(fred, sid, "2019-09-11")
+        if v is not None:
+            add("N10", field, v, units, "2019-09-11", [FRED_URL.format(sid=sid)],
+                f"{note}; nearest Wednesday BEFORE t0. 9/18 value: {fred_val(fred, sid, '2019-09-18')}")
+    for sid, field in [("IOER", "ioer_rate"), ("DFEDTARU", "target_range_upper"),
+                       ("DFEDTARL", "target_range_lower"), ("DPCREDIT", "discount_window_primary_credit")]:
+        v = fred_val(fred, sid, T0)
+        if v is not None:
+            add("N10", field, v, "percent", T0, [FRED_URL.format(sid=sid)], "admin rate at t0", retro=False)
+    rrp_t0 = fred_val(fred, "RRPONTSYD", T0)
+    add("N10", "on_rrp_takeup_t0", rrp_t0, "USD_bn", T0,
+        [FRED_URL.format(sid="RRPONTSYD")], "ON RRP takeup on t0 (daily)")
+
+    repo_ops = [o for o in ops if o.get("operationType") == "Repo"]
+    tot_repo = sum(fnum(o.get("totalAmtAccepted")) or 0 for o in repo_ops) / 1e9
+    add("N10", "repo_ops_window_summary",
+        round(tot_repo, 2), "USD_bn", WINDOW_END,
+        ["https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2019-09-17&endDate=2019-10-11"],
+        f"{len(repo_ops)} repo operations 9/17-10/11, total accepted (ON+term, gross across days); "
+        f"9/17: {[fnum(o.get('totalAmtAccepted'))/1e9 for o in repo_ops if o.get('operationDate')=='2019-09-17']}; "
+        "full per-op detail in statepack/primary/nyfed_repo_ops.json")
+
+    # ---- N06: TGA daily path + tax receipts + settlement
+    tga = {}
+    for r in dts:
+        if "Federal Reserve Account" in (r.get("account_type") or ""):
+            d = r.get("record_date")
+            v = fnum(r.get("close_today_bal") or r.get("open_today_bal"))
+            if d and v is not None:
+                tga[d] = v / 1000.0  # USD_mn -> USD_bn
+    key_dates = ["2019-09-13", "2019-09-16", "2019-09-17", "2019-09-18", "2019-09-30", "2019-10-11"]
+    dts_url = ("https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/"
+               "operating_cash_balance?filter=record_date:gte:2019-09-03,record_date:lte:2019-10-11")
+    entry = {"field": "tga_closing_balance_daily", "value": tga.get(T0), "units": "USD_bn",
+             "asof": T0, "tier": 1, "retrospective": True, "sources": [dts_url],
+             "notes": "[central-pull] DTS Federal Reserve Account closing balance; value = t0; "
+                      "key dates: " + ", ".join(f"{d}={tga.get(d)}" for d in key_dates),
+             "daily_series": [{"date": d, "close_usd_bn": v} for d, v in sorted(tga.items())]}
+    nodes["N06"]["ledger"].append(entry)
+
+    tax16, tax17 = 0.0, 0.0
+    for r in deps:
+        if (r.get("transaction_type") or "").lower() != "deposits":
+            continue
+        cat = (r.get("transaction_catg") or "") + " " + (r.get("transaction_catg_desc") or "")
+        if re.search(r"tax", cat, re.I):
+            amt = (fnum(r.get("transaction_today_amt")) or 0) / 1000.0
+            if r.get("record_date") == "2019-09-16":
+                tax16 += amt
+            elif r.get("record_date") == "2019-09-17":
+                tax17 += amt
+    dep_url = ("https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/"
+               "deposits_withdrawals_operating_cash?filter=record_date:gte:2019-09-12,record_date:lte:2019-09-20")
+    add("N06", "tax_deposits_2019_09_16", round(tax16, 2), "USD_bn", "2019-09-16", [dep_url],
+        f"sum of DTS deposit lines matching 'tax' on 9/16; 9/17 companion: {round(tax17, 2)}")
+
+    settling = [a for a in auc if (a.get("issueDate") or "").startswith("2019-09-16")]
+    gross = sum((fnum(a.get("totalAccepted")) or 0) for a in settling) / 1e9
+    pd_take = sum((fnum(a.get("primaryDealerAccepted")) or 0) for a in settling) / 1e9
+    td_url = ("https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01"
+              "&endDate=2019-10-11&dateFieldName=auctionDate&format=json")
+    add("N06", "coupon_settlement_2019_09_16_gross", round(gross, 2), "USD_bn", "2019-09-16", [td_url],
+        "3y ($38.0) + 10y reopen ($24.0) + 30y reopen ($16.0) issued 9/16; "
+        f"primary-dealer takedown {round(pd_take, 2)}bn; net-new-cash = gross minus maturing "
+        "(~$54bn commonly cited; maturing amount is researcher-side)")
+
+    # ---- N31: auction takedown + op usage
+    nodes["N31"]["ledger"].append({
+        "field": "auction_takedown_2019_09_16", "value": round(pd_take, 2), "units": "USD_bn",
+        "asof": "2019-09-16", "tier": 1, "retrospective": True, "sources": [td_url],
+        "notes": "[central-pull] primaryDealerAccepted across the three coupons settling 9/16 "
+                 f"(gross issuance {round(gross, 2)}bn); dealers also absorb bill settlements same day"})
+
+    # ---- MH-REPO / MH-FF: headline prints from the rate tables (tables themselves are top-level)
+    def find_rate(tbl, date):
+        for r in rates[tbl]:
+            if r["date"] == date:
+                return r
+        return {}
+    s13, s16, s17 = (find_rate("sofr_daily", d) for d in (T0, "2019-09-16", "2019-09-17"))
+    add("MH-REPO", "sofr_t0", s13.get("rate_pct"), "percent", T0,
+        [NYF_RATES.format(k="secured", c="sofr")],
+        f"t0 print (published next bus. day); p99={s13.get('p99')}, vol={s13.get('volume_usd_bn')}bn. "
+        f"9/16: {s16.get('rate_pct')} (p99 {s16.get('p99')}); 9/17: {s17.get('rate_pct')} (p99 {s17.get('p99')}). "
+        "Full daily table with percentiles: top-level rate_tables.sofr_daily", retro=False)
+    e13, e17 = (find_rate("effr_daily", d) for d in (T0, "2019-09-17"))
+    add("MH-FF", "effr_t0", e13.get("rate_pct"), "percent", T0,
+        [NYF_RATES.format(k="unsecured", c="effr")],
+        f"t0 print; vol={e13.get('volume_usd_bn')}bn. 9/17 breach print: {e17.get('rate_pct')} vs target "
+        f"{e17.get('target_range_low')}-{e17.get('target_range_high')}. Full table: rate_tables.effr_daily",
+        retro=False)
+    return rates
+
+
+# --------------------------------------------------------------------------- edge dedupe
+
+def dedupe_edges(nodes, conflicts):
+    cells = {}
+    order = []
+    for nid, st in nodes.items():
+        for e in st.get("edges", []):
+            key = (e.get("edge_family"), e.get("segment"),
+                   e.get("from_class_canonical"), e.get("to_class_canonical"))
+            e2 = dict(e)
+            e2["reported_by"] = [nid]
+            if key not in cells:
+                cells[key] = e2
+                order.append(key)
+                continue
+            keep = cells[key]
+            keep["reported_by"] = sorted(set(keep["reported_by"] + [nid]))
+            a, b = keep, e2
+            va, vb = fnum(a.get("stock_value")), fnum(b.get("stock_value"))
+            # tape documents & null-stock cells: merge sources only
+            if a.get("edge_family") == "E38" or (va is None and vb is None):
+                a["sources"] = list(dict.fromkeys(a.get("sources", []) + b.get("sources", [])))
+                continue
+            if va is None or vb is None:
+                winner, loser = (a, b) if vb is None else (b, a)
+                note = "kept the endpoint with a populated stock_value"
+            elif a["tier"] != b["tier"]:
+                winner, loser = (a, b) if a["tier"] < b["tier"] else (b, a)
+                note = f"lower tier wins (t{winner['tier']} over t{loser['tier']})"
+            elif abs(va - vb) <= 0.10 * max(abs(va), abs(vb), 1e-9):
+                winner, loser = (a, b) if source_rank(a.get("sources")) <= source_rank(b.get("sources")) else (b, a)
+                note = f"values within 10% ({va} vs {vb}); source hierarchy tiebreak"
+            else:
+                ra, rb = source_rank(a.get("sources")), source_rank(b.get("sources"))
+                winner, loser = (a, b) if ra <= rb else (b, a)
+                note = "tier-tie >10% apart: source hierarchy decides"
+                conflicts.append({
+                    "where": f"edge {key}",
+                    "value_a": va, "sources_a": a.get("sources", []), "reporter_a": a["reported_by"],
+                    "value_b": vb, "sources_b": b.get("sources", []), "reporter_b": [nid],
+                    "resolution": f"hierarchy rank {min(ra, rb)} wins ({'a' if winner is a else 'b'})",
+                    "loser_recorded": f"losing value {fnum(loser.get('stock_value'))} in resolution_note",
+                })
+            winner["sources"] = list(dict.fromkeys(winner.get("sources", []) + loser.get("sources", [])))
+            winner["reported_by"] = keep["reported_by"]
+            winner["resolution_note"] = (
+                f"deduped from {keep['reported_by']}; {note}; "
+                f"other side reported {fnum(loser.get('stock_value'))} "
+                f"(tier {loser.get('tier')}) with notes: {str(loser.get('notes'))[:200]}")
+            cells[key] = winner
+    return [cells[k] for k in order]
+
+
+# --------------------------------------------------------------------------- conservation
+
+def first_ledger(nodes, nid, *fields, contains=None):
+    for e in nodes.get(nid, {}).get("ledger", []):
+        f = e.get("field", "")
+        if f in fields or (contains and contains in f):
+            v = fnum(e.get("value"))
+            if v is not None:
+                return v, e
+    return None, None
+
+
+def edge_stock(edges, family=None, seg=None, frm=None, to=None):
+    tot, found = 0.0, False
+    for e in edges:
+        if family and e.get("edge_family") != family:
+            continue
+        if seg and e.get("segment") != seg:
+            continue
+        if frm and e.get("from_class_canonical") != frm:
+            continue
+        if to and e.get("to_class_canonical") != to:
+            continue
+        v = fnum(e.get("stock_value"))
+        if v is not None:
+            tot += v
+            found = True
+    return (tot if found else None)
+
+
+def conservation(nodes, edges, fred):
+    res = {}
+
+    # --- repo cash: lenders vs dealer-complex external need ---
+    mmf_repo = edge_stock(edges, family="E06", frm="N17_mmf") or \
+        first_ledger(nodes, "N17", "repo_total", contains="repo")[0]
+    gse = edge_stock(edges, family="E06", frm="N16_gse") or \
+        first_ledger(nodes, "N16", contains="repo")[0]
+    ambient_decomp = first_ledger(nodes, "STUB-AMBIENT", "ambient_total", contains="total")[0]
+    dealer_gross, _ = first_ledger(nodes, "N31", "gross_repo_financing",
+                                   contains="repo")  # securities-out
+    interdealer = edge_stock(edges, family="E06", seg="GCF") or 0.0
+    hf_borrow = edge_stock(edges, family="E06", frm="N31_dealers", to="N21_hf") or \
+        first_ledger(nodes, "N21", contains="repo_borrow")[0]
+
+    demand = None
+    if dealer_gross is not None:
+        demand = dealer_gross - (interdealer or 0.0)
+    supply_known = sum(v for v in (mmf_repo, gse) if v is not None)
+    residual = (demand - supply_known) if (demand is not None and supply_known) else None
+    res["repo_cash"] = {
+        "formula": ("handoff §6.2 as implemented: dealer-complex external cash need "
+                    "(N31 gross repo 'securities out' minus interdealer GCF one side) "
+                    "= MMF + GSE + AMBIENT(residual). N21's borrowing is intermediated "
+                    "THROUGH dealer books (reverse repo), so it is inside N31 gross, not "
+                    "added again; the Fed foreign repo pool is cash AT the Fed, excluded "
+                    "from dealer funding. Deviation from the handoff's literal formula is "
+                    "documented in DECISIONS.md D9."),
+        "dealer_gross_repo_usd_bn": dealer_gross,
+        "interdealer_gcf_netted_usd_bn": interdealer,
+        "external_demand_usd_bn": demand,
+        "mmf_repo_lent_usd_bn": mmf_repo,
+        "gse_lent_usd_bn": gse,
+        "ambient_residual_usd_bn": round(residual, 1) if residual is not None else None,
+        "ambient_bracket_usd_bn": [200, 500],
+        "ambient_independent_decomposition_usd_bn": ambient_decomp,
+        "residual_within_bracket": (None if residual is None else bool(200 <= residual <= 500)),
+        "hf_borrowing_via_dealers_usd_bn_memo": hf_borrow,
+        "status": ("UNRESOLVED-INPUTS" if residual is None else
+                   ("OK" if 200 <= residual <= 500 else "OUT-OF-BRACKET — investigate upstream")),
+    }
+
+    # --- fed funds ---
+    ff_vol = None
+    rt = jload(os.path.join(PRIMARY, "rate_tables.json"))
+    for r in rt["effr_daily"]:
+        if r["date"] == T0:
+            ff_vol = r.get("volume_usd_bn")
+    fhlb_lend = edge_stock(edges, family="E05", frm="N15_fhlb")
+    fbo_borrow = edge_stock(edges, family="E05", to="N12_fbo")
+    res["fed_funds"] = {
+        "formula": "EFFR-eligible volume (NY Fed, t0) vs FHLB lending vs FBO+bank borrowing",
+        "effr_volume_t0_usd_bn": ff_vol,
+        "fhlb_lending_usd_bn": fhlb_lend,
+        "fbo_borrowing_usd_bn": fbo_borrow,
+        "residual_usd_bn": (round(ff_vol - fhlb_lend, 1)
+                            if (ff_vol is not None and fhlb_lend is not None) else None),
+        "status": "OK" if (ff_vol and fhlb_lend and abs(ff_vol - fhlb_lend) <= 0.5 * ff_vol)
+                  else "REVIEW",
+    }
+
+    # --- reserves (H.4.1 identity, Wed 9/11) ---
+    f = fred
+    def gv(sid):
+        return fred_val(f, sid, "2019-09-11")
+    walcl = gv("WALCL")               # USD_mn
+    resv = gv("WRBWFRBL")             # USD_mn
+    cur = gv("WCURCIR")               # USD_bn
+    tga = gv("WTREGEN")               # USD_bn
+    frp = gv("WLRRAFOIAL")            # USD_mn
+    other = None
+    if None not in (walcl, resv, cur, tga, frp):
+        other = walcl / 1000.0 - (resv / 1000.0 + cur + tga + frp / 1000.0)
+    res["reserves"] = {
+        "formula": ("H.4.1 Wed 2019-09-11: total assets = reserves + currency + TGA + "
+                    "foreign repo pool + OTHER (ON RRP w/ others, other deposits, capital, misc). "
+                    "OTHER is the computed residual — sanity band [50, 250] USD_bn."),
+        "fed_total_assets_usd_bn": round(walcl / 1000.0, 1) if walcl else None,
+        "reserves_usd_bn": round(resv / 1000.0, 1) if resv else None,
+        "currency_usd_bn": cur, "tga_usd_bn": tga,
+        "foreign_repo_pool_usd_bn": round(frp / 1000.0, 1) if frp else None,
+        "other_residual_usd_bn": round(other, 1) if other is not None else None,
+        "status": ("OK" if other is not None and 50 <= other <= 250 else "REVIEW"),
+    }
+    return res
+
+
+# --------------------------------------------------------------------------- line matrix
+
+def line_matrix(nodes):
+    n17 = nodes.get("N17", {})
+    aug31, sep30 = [], []
+    for e in n17.get("edges", []):
+        if e.get("edge_family") != "E06":
+            continue
+        cell = {"from": e.get("from_class"), "to_dealer": e.get("to_class"),
+                "segment": e.get("segment"), "stock_usd_bn": fnum(e.get("stock_value")),
+                "tier": e.get("tier"), "sources": e.get("sources", []), "notes": e.get("notes", "")}
+        asof = e.get("asof") or ""
+        if asof.startswith("2019-08"):
+            aug31.append(cell)
+        elif asof.startswith("2019-09-3") or asof.startswith("2019-10"):
+            sep30.append(cell)
+    return {
+        "aug31_realized": aug31,
+        "headroom_note": ("Line caps for simulation = Aug-31 realized exposure x headroom_mult "
+                          "(dial: default 1.5, bounds [1.1, 2.5], per handoff §6.5). Realized "
+                          "month-end usage is tier-1 from N-MFP; the headroom above it is tier-3 "
+                          "judgment — 2a-7 counterparty diversification and board-approved line "
+                          "policies imply caps somewhat above normal usage."),
+        "sep30_realized_for_validation": sep30,
+        "sep30_warning": ("Sep-30 matrix is POST-EVENT data retained for validation only; the "
+                          "handoff's hindsight firewall requires keeping it out of anything "
+                          "agents can see before 2019-09-30."),
+    }
+
+
+# --------------------------------------------------------------------------- assemble
+
+def build(run_dir=None):
+    problems, conflicts, open_qs = [], [], []
+    run_dir = run_dir or latest_run_dir()
+    nodes, missing = load_nodes(run_dir, problems)
+    print(f"run dir: {run_dir}\nnodes loaded: {len(nodes)}/18; missing: {missing or 'none'}")
+
+    normalize_entries(nodes, problems, open_qs)
+    inject_central(nodes, conflicts)
+    fred = jload(os.path.join(PRIMARY, "fred_series.json"))
+    rates = jload(os.path.join(PRIMARY, "rate_tables.json"))
+
+    edges = dedupe_edges(nodes, conflicts)
+    tape_index = [e for e in edges if e.get("edge_family") == "E38"]
+    edges_fin = [e for e in edges if e.get("edge_family") != "E38"]
+    cons = conservation(nodes, edges_fin, fred)
+    lm = line_matrix(nodes)
+
+    # node conflicts/open questions roll up
+    for nid, st in nodes.items():
+        for c in st.get("conflicts", []):
+            conflicts.append({"where": f"{nid} (researcher-reported)", "detail": c})
+        for q in st.get("open_questions", []):
+            open_qs.append({"node": nid, "question": q})
+    for p in problems:
+        open_qs.append({"node": "BUILD", "question": p})
+
+    # QA spot-check corpus (auto: central pulls vs brief anchors)
+    def rate_of(tbl, date, key="rate_pct"):
+        for r in rates[tbl]:
+            if r["date"] == date:
+                return r.get(key)
+        return None
+    spot = [
+        {"check": "SOFR 2019-09-17 print", "claimed": 5.25, "verified": rate_of("sofr_daily", "2019-09-17"),
+         "source": "NY Fed API", "pass": rate_of("sofr_daily", "2019-09-17") == 5.25},
+        {"check": "SOFR p99 2019-09-17", "claimed": 9.0, "verified": rate_of("sofr_daily", "2019-09-17", "p99"),
+         "source": "NY Fed API", "pass": rate_of("sofr_daily", "2019-09-17", "p99") == 9.0},
+        {"check": "SOFR 2019-09-16", "claimed": 2.43, "verified": rate_of("sofr_daily", "2019-09-16"),
+         "source": "NY Fed API", "pass": rate_of("sofr_daily", "2019-09-16") == 2.43},
+        {"check": "EFFR 2019-09-17 breach", "claimed": 2.30, "verified": rate_of("effr_daily", "2019-09-17"),
+         "source": "NY Fed API", "pass": abs((rate_of("effr_daily", "2019-09-17") or 0) - 2.30) < 1e-9},
+        {"check": "Fed repo op 9/17 accepted USD_bn", "claimed": 53.15,
+         "verified": None, "source": "NY Fed RP results API", "pass": None},
+        {"check": "Reserves Wed 9/18 USD_bn", "claimed": "~1390 (brief: trough ~1.39T)",
+         "verified": fred_val(fred, "WRBWFRBL", "2019-09-18"),
+         "source": "FRED WRBWFRBL", "pass": None},
+    ]
+    ops = jload(os.path.join(PRIMARY, "nyfed_repo_ops.json"))["operations"]
+    for o in ops:
+        if o.get("operationDate") == "2019-09-17" and o.get("operationType") == "Repo":
+            v = (fnum(o.get("totalAmtAccepted")) or 0) / 1e9
+            spot[4]["verified"] = v
+            spot[4]["pass"] = abs(v - 53.15) < 0.01
+    rv = fred_val(fred, "WRBWFRBL", "2019-09-18")
+    spot[5]["pass"] = (rv is not None and abs(rv / 1000.0 - 1.39e3 / 1e3 * 1000) < 20) if rv else None
+    spot[5]["pass"] = (rv is not None and abs(rv - 1_390_000) < 20_000)
+
+    coverage = {}
+    for nid, st in nodes.items():
+        tiers = {}
+        for section in ("ledger", "edges"):
+            for e in st.get(section, []):
+                t = f"tier{e.get('tier', '?')}"
+                tiers[t] = tiers.get(t, 0) + 1
+        coverage[nid] = {
+            "ledger_fields": len(st.get("ledger", [])),
+            "dist_blocks": len(st.get("dist", [])),
+            "edges_reported": len(st.get("edges", [])),
+            "charter_words": len(str(st.get("charter_md", "")).split()),
+            "outlook_words": len(str(st.get("outlook_md", "")).split()),
+            "open_questions": len(st.get("open_questions", [])),
+            "tier_distribution": dict(sorted(tiers.items())),
+        }
+
+    readme = build_readme(coverage, cons, missing)
+
+    pack = {
+        "meta": {
+            "schema_version": "sept2019-statepack-v1",
+            "t0": T0, "window_end": WINDOW_END,
+            "build_timestamp": now_utc(),
+            "population_run_ids": [os.path.basename(run_dir)],
+            "executor_note": ("Population executed in-session by Claude Code research subagents "
+                              "(no ANTHROPIC_API_KEY in env — see DECISIONS.md D3); central "
+                              "primary pulls by statepack/fetch_primary.py."),
+            "readme_md": readme,
+            "coverage": coverage,
+        },
+        "nodes": {nid: {
+            "node_name": st.get("node_name"),
+            "ledger": st.get("ledger", []),
+            "dist": st.get("dist", []),
+            "charter_md": st.get("charter_md", ""),
+            "outlook_md": st.get("outlook_md", ""),
+            "relationship_memos": st.get("relationship_memos", []),
+            "intraday_clock": st.get("intraday_clock", []),
+            "validation_anchors": st.get("validation_anchors", []),
+            "open_questions": st.get("open_questions", []),
+        } for nid, st in nodes.items()},
+        "edges": edges_fin,
+        "line_matrix": lm,
+        "rate_tables": {k: rates[k] for k in ("sofr_daily", "effr_daily", "bgcr_tgcr_daily", "obfr_daily")}
+                        | {"meta": rates["meta"]},
+        "tape_index": tape_index,
+        "conflicts": conflicts,
+        "open_questions_rollup": open_qs,
+        "qa": {"spot_checks": spot, "conservation_residuals": cons},
+    }
+
+    os.makedirs(OUT_NODES, exist_ok=True)
+    for nid, st in nodes.items():
+        with open(os.path.join(OUT_NODES, f"{nid}.json"), "w", encoding="utf-8") as f:
+            json.dump(st, f, indent=1, ensure_ascii=False)
+    with open(OUT_JSON, "w", encoding="utf-8") as f:
+        json.dump(pack, f, indent=1, ensure_ascii=False)
+
+    # conflicts.md mirror
+    with open(os.path.join(HERE, "conflicts.md"), "w", encoding="utf-8") as f:
+        f.write("# conflicts.md — full log (mirrored in t0_state_pack.json .conflicts)\n\n")
+        for c in conflicts:
+            f.write(f"- **{c.get('where', '?')}**: " + json.dumps(
+                {k: v for k, v in c.items() if k != "where"}, default=str) + "\n")
+
+    validate(pack)
+    return pack
+
+
+def build_readme(coverage, cons, missing):
+    lines = [
+        "# t0 State Pack — September 2019 Repo Crisis (t0 = 2019-09-13)",
+        "",
+        "Single-file deliverable per the 2026-07-13 scope amendments: the populated,",
+        "reconciled, tiered, sourced node-and-edge state for the Sept-2019 repo-crisis",
+        "module of the US financial-system simulation. Phases 3-7 (engine, agents,",
+        "calibration, validation) were cancelled; this file is the terminal artifact.",
+        "",
+        "## Schema",
+        "- `meta` — build metadata, this README, per-node coverage + tier distribution.",
+        "- `nodes.<ID>` — per-node state: `ledger[]` (field/value/units/asof/tier/",
+        "  retrospective/sources/notes; some entries carry `daily_series`), `dist[]`",
+        "  (partition vectors), `charter_md`, `outlook_md` (vintage-disciplined: only",
+        "  what was knowable 2019-09-13), `relationship_memos[]`, `intraday_clock[]`,",
+        "  `validation_anchors[]`, `open_questions[]`.",
+        "- `edges[]` — GLOBAL deduped edge cells: edge_family (E02 reserves, E04",
+        "  facilities, E05 fed funds, E06 repo, E08 FHLB advances, E10 UST, E23 fund",
+        "  shares, E26 futures, E33 margin), segment (triparty|GCF|FICC_DVP|sponsored|",
+        "  uncleared_bilateral|fed_funds), canonical from/to classes, stock_value",
+        "  (USD_bn), terms, asof, tier, sources, reported_by, resolution_note.",
+        "- `line_matrix` — MMF-complex -> dealer repo exposures: `aug31_realized` (the",
+        "  simulation's line-cap base), `sep30_realized_for_validation` (POST-EVENT —",
+        "  keep behind the hindsight firewall).",
+        "- `rate_tables` — NY Fed official daily series 2019-09-03..2019-10-11 with",
+        "  volume-weighted percentiles and volumes: `sofr_daily`, `effr_daily`,",
+        "  `bgcr_tgcr_daily`, `obfr_daily`. These are MH-REPO / MH-FF market state AND",
+        "  the grading key. Rates publish next business day (~8am secured / ~9am",
+        "  unsecured) — vintage matters.",
+        "- `tape_index[]` — the E38 document catalog (dated stubs with citations; no",
+        "  full text, per amendment).",
+        "- `conflicts[]` — every dedupe/cross-check disagreement with both values, both",
+        "  sources, and the resolution.",
+        "- `open_questions_rollup[]` — every hole, with the node that reported it.",
+        "- `qa` — spot-check table + conservation residuals (repo_cash, fed_funds,",
+        "  reserves).",
+        "",
+        "## Tier legend",
+        "1 = read directly off an authoritative primary source; 2 = triangulated to",
+        "first digit; 3 = order-of-magnitude / residual inference (arithmetic shown in",
+        "notes); 4 = judgment parameter (reasoning stated). `retrospective: true` means",
+        "the SOURCE postdates the window — allowed for ledger reconstruction, forbidden",
+        "inside outlook_md beliefs.",
+        "",
+        "## Provenance",
+        "Population: 18 research jobs executed in-session by Claude Code subagents",
+        "(same contract as population/populate_sept2019_nodes.py; no ANTHROPIC_API_KEY",
+        "was available — DECISIONS.md D3). Central tier-1 pulls: statepack/",
+        "fetch_primary.py (NY Fed markets API, FRED, Treasury FiscalData,",
+        "TreasuryDirect). Reconciliation: statepack/build.py (edge dedupe rule and",
+        "source hierarchy per handoff §6).",
+        "",
+    ]
+    if missing:
+        lines.append(f"## KNOWN GAPS: population missing for {missing}")
+    lines.append("## Coverage snapshot")
+    for nid, c in coverage.items():
+        lines.append(f"- {nid}: {c['ledger_fields']} ledger / {c['edges_reported']} edges / "
+                     f"charter {c['charter_words']}w / tiers {c['tier_distribution']}")
+    lines.append("")
+    lines.append("## Conservation status")
+    for k, v in cons.items():
+        lines.append(f"- {k}: {v.get('status')}")
+    return "\n".join(lines)
+
+
+def validate(pack=None):
+    if pack is None:
+        pack = jload(OUT_JSON)
+    size = os.path.getsize(OUT_JSON)
+    print(f"\n=== t0_state_pack.json: {size:,} bytes ===")
+    print(f"nodes: {len(pack['nodes'])}")
+    print(f"edges (global, deduped, ex-tape): {len(pack['edges'])}")
+    print(f"tape_index entries: {len(pack['tape_index'])}")
+    print(f"rate_tables: " + ", ".join(f"{k}={len(v)}" for k, v in pack["rate_tables"].items()
+                                       if isinstance(v, list)))
+    print(f"line_matrix: aug31={len(pack['line_matrix']['aug31_realized'])} cells, "
+          f"sep30={len(pack['line_matrix']['sep30_realized_for_validation'])} cells")
+    print(f"conflicts: {len(pack['conflicts'])}")
+    print(f"open_questions_rollup: {len(pack['open_questions_rollup'])}")
+    print(f"qa spot_checks: {len(pack['qa']['spot_checks'])}")
+    for k, v in pack["qa"]["conservation_residuals"].items():
+        print(f"conservation.{k}: {v.get('status')}")
+    return True
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run-dir", default=None)
+    ap.add_argument("--validate-only", action="store_true")
+    a = ap.parse_args()
+    if a.validate_only:
+        validate()
+    else:
+        build(a.run_dir)
