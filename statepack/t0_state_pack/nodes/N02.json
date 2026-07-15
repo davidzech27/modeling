@@ -237,7 +237,7 @@
   },
   {
    "edge_family": "E23",
-   "segment": "institutional (government+prime blend; government-only breakout not obtained)",
+   "segment": null,
    "from_class": "Money market funds (N17)",
    "to_class": "Corporate treasurers (N02)",
    "stock_value": -3.7,
@@ -254,13 +254,13 @@
     "https://fred.stlouisfed.org/series/WIMFNS",
     "https://fred.stlouisfed.org/series/WIMFSL"
    ],
-   "notes": "stock_value = NET weekly change in the FRED/H.6 (ICI-sourced) institutional MMF total net assets series (NSA), Monday-dated, over the week spanning the stress days (label 2019-09-16 -> 2019-09-23). This is a NET figure across ALL institutional MMF activity that week (redemptions net of ordinary subscriptions), NOT a gross tax-specific redemption figure. A trend-adjusted, tier-3 inference of the tax-specific gross/net redemption effect is ~$10-30bn (see ledger field 'inferred_mmf_funded_share_of_tax_payment'). The seasonally-adjusted version of the same underlying series shows +15.4bn for the same week (opposite sign) — flagged as a conflict, likely because X-12-ARIMA seasonal factors partly net out this recurring quarterly pattern. Could not access ICI's own native weekly release (ici.org archive pages returned 404) to obtain a government-only (vs government+prime blended) breakout — see open_questions. Retail MMFs (WRMFNS) show +7.0bn the same week, i.e. no redemption pressure, supporting the interpretation that this is an institutional/corporate-driven effect.",
+   "notes": "[label:institutional (government+prime blend; government-only breakout not obtained)] stock_value = NET weekly change in the FRED/H.6 (ICI-sourced) institutional MMF total net assets series (NSA), Monday-dated, over the week spanning the stress days (label 2019-09-16 -> 2019-09-23). This is a NET figure across ALL institutional MMF activity that week (redemptions net of ordinary subscriptions), NOT a gross tax-specific redemption figure. A trend-adjusted, tier-3 inference of the tax-specific gross/net redemption effect is ~$10-30bn (see ledger field 'inferred_mmf_funded_share_of_tax_payment'). The seasonally-adjusted version of the same underlying series shows +15.4bn for the same week (opposite sign) — flagged as a conflict, likely because X-12-ARIMA seasonal factors partly net out this recurring quarterly pattern. Could not access ICI's own native weekly release (ici.org archive pages returned 404) to obtain a government-only (vs government+prime blended) breakout — see open_questions. Retail MMFs (WRMFNS) show +7.0bn the same week, i.e. no redemption pressure, supporting the interpretation that this is an institutional/corporate-driven effect.",
    "from_class_canonical": "N17_mmf",
    "to_class_canonical": "N02_corp"
   },
   {
    "edge_family": "E03",
-   "segment": "large/operating corporate deposits (not separately observable at weekly frequency)",
+   "segment": null,
    "from_class": "Commercial banks / deposit base (N11)",
    "to_class": "Corporate treasurers (N02)",
    "stock_value": null,
@@ -277,7 +277,7 @@
     "https://fred.stlouisfed.org/series/DPSACBW027SBOG",
     "https://www.federalreserve.gov/releases/z1/20190920/html/b103.htm"
    ],
-   "notes": "H.8 aggregate total deposits (all commercial banks, ALL depositor types) ROSE +41.6bn over 2019-09-11->09-18 and +67.9bn over 09-18->09-25 (SA) — a $12.9 TRILLION base too broad/noisy to isolate a corporate-specific drawdown, so stock_value is left null rather than reporting the misleading system-wide aggregate as if it were the corporate-specific signal. Tier-3 RESIDUAL estimate (conservation logic, not a direct measurement): combined tax bill ($70-100bn DTS-anchored range, midpoint ~85) minus the inferred MMF-funded share (~10-30bn, midpoint ~20) implies a deposit-funded residual on the order of $45-90bn (midpoint ~65 — see ledger field 'inferred_deposit_funded_share_of_tax_payment'). This is directionally consistent with the corporate cash stock mix: Z.1 B.103 (Q2 2019) implies bank deposits are ~71.5% vs MMF ~28.5% of the combined liquid-asset bucket for the nonfinancial corporate sector, i.e. deposits are the larger stock base treasurers could draw from, even though the AFP 2019 survey's narrower 'short-term investment portfolio' framing shows a less deposit-heavy split (~46% deposits).",
+   "notes": "[label:large/operating corporate deposits (not separately observable at weekly frequency)] H.8 aggregate total deposits (all commercial banks, ALL depositor types) ROSE +41.6bn over 2019-09-11->09-18 and +67.9bn over 09-18->09-25 (SA) — a $12.9 TRILLION base too broad/noisy to isolate a corporate-specific drawdown, so stock_value is left null rather than reporting the misleading system-wide aggregate as if it were the corporate-specific signal. Tier-3 RESIDUAL estimate (conservation logic, not a direct measurement): combined tax bill ($70-100bn DTS-anchored range, midpoint ~85) minus the inferred MMF-funded share (~10-30bn, midpoint ~20) implies a deposit-funded residual on the order of $45-90bn (midpoint ~65 — see ledger field 'inferred_deposit_funded_share_of_tax_payment'). This is directionally consistent with the corporate cash stock mix: Z.1 B.103 (Q2 2019) implies bank deposits are ~71.5% vs MMF ~28.5% of the combined liquid-asset bucket for the nonfinancial corporate sector, i.e. deposits are the larger stock base treasurers could draw from, even though the AFP 2019 survey's narrower 'short-term investment portfolio' framing shows a less deposit-heavy split (~46% deposits).",
    "from_class_canonical": "N11_banks",
    "to_class_canonical": "N02_corp"
   }

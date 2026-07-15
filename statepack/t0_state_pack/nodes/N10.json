@@ -743,7 +743,7 @@
  "edges": [
   {
    "edge_family": "E02",
-   "segment": "aggregate reserve balances (pre-stress)",
+   "segment": null,
    "from_class": "Federal Reserve (N10) SOMA/reserve accounts",
    "to_class": "Depository institutions & FBOs (aggregate)",
    "stock_value": 1456.8,
@@ -759,13 +759,13 @@
    "sources": [
     "https://www.federalreserve.gov/releases/h41/20190912/"
    ],
-   "notes": "IOER-bearing balances. See dist for concentration (~25% held by 4 largest US G-SIBs).",
+   "notes": "[label:aggregate reserve balances (pre-stress)] IOER-bearing balances. See dist for concentration (~25% held by 4 largest US G-SIBs).",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N11_banks"
   },
   {
    "edge_family": "E02",
-   "segment": "aggregate reserve balances (stress-week trough)",
+   "segment": null,
    "from_class": "Federal Reserve (N10) SOMA/reserve accounts",
    "to_class": "Depository institutions & FBOs (aggregate)",
    "stock_value": 1394.1,
@@ -781,13 +781,13 @@
    "sources": [
     "https://www.federalreserve.gov/releases/h41/20190919/"
    ],
-   "notes": "Within task validation-anchor trough range (1.39-1.45T). Rate still 2.10% (old IOER) as of this Wednesday snapshot; cut to 1.80% effective the next day.",
+   "notes": "[label:aggregate reserve balances (stress-week trough)] Within task validation-anchor trough range (1.39-1.45T). Rate still 2.10% (old IOER) as of this Wednesday snapshot; cut to 1.80% effective the next day.",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N11_banks"
   },
   {
    "edge_family": "E04",
-   "segment": "discount window (primary credit)",
+   "segment": null,
    "from_class": "Federal Reserve (N10)",
    "to_class": "Depository institutions (all, primary-credit-eligible)",
    "stock_value": null,
@@ -804,13 +804,13 @@
     "https://libertystreeteconomics.newyorkfed.org/2025/01/discount-window-stigma-after-the-global-financial-crisis/",
     "https://www.richmondfed.org/publications/research/economic_brief/2020/eb_20-04"
    ],
-   "notes": "Near-nil usage pre-crisis due to well-documented stigma effect; exact H.4.1 'loans' figure not pulled this pass, left null rather than invented (see open_questions).",
+   "notes": "[label:discount window (primary credit)] Near-nil usage pre-crisis due to well-documented stigma effect; exact H.4.1 'loans' figure not pulled this pass, left null rather than invented (see open_questions).",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N11_banks"
   },
   {
    "edge_family": "E04",
-   "segment": "foreign repo pool (pooled O/N RRP for FIMA account holders)",
+   "segment": null,
    "from_class": "Federal Reserve (N10)",
    "to_class": "Foreign official & international monetary authorities (RoW official sector)",
    "stock_value": 290.0,
@@ -827,13 +827,13 @@
     "https://www.federalreserve.gov/releases/h41/20190912/",
     "https://www.newyorkfed.org/markets/central-bank-and-international-account-services"
    ],
-   "notes": "Rate shown assumes parity with the ON RRP offering rate; 2019-specific mechanics not fully confirmed (see open_questions). IMPORTANT: distinct from the FIMA Repo Facility, a COVID-era creation of March 2020 that did NOT exist in September 2019 -- do not conflate the two.",
+   "notes": "[label:foreign repo pool (pooled O/N RRP for FIMA account holders)] Rate shown assumes parity with the ON RRP offering rate; 2019-specific mechanics not fully confirmed (see open_questions). IMPORTANT: distinct from the FIMA Repo Facility, a COVID-era creation of March 2020 that did NOT exist in September 2019 -- do not conflate the two.",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "ROW_foreign"
   },
   {
    "edge_family": "E04",
-   "segment": "ON RRP facility (domestic counterparties: MMFs/GSEs/banks)",
+   "segment": null,
    "from_class": "Federal Reserve (N10)",
    "to_class": "Money market funds, GSEs & other eligible RRP counterparties",
    "stock_value": 2.0,
@@ -849,13 +849,13 @@
    "sources": [
     "https://www.federalreserve.gov/releases/h41/20190912/"
    ],
-   "notes": "Tiny take-up given the rate was well above money funds' opportunity cost at this point in the cycle; per-counterparty cap $30bn/day.",
+   "notes": "[label:ON RRP facility (domestic counterparties: MMFs/GSEs/banks)] Tiny take-up given the rate was well above money funds' opportunity cost at this point in the cycle; per-counterparty cap $30bn/day.",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N17_mmf"
   },
   {
    "edge_family": "E04",
-   "segment": "emergency overnight repo operation 2019-09-17",
+   "segment": null,
    "from_class": "Federal Reserve (N10) Desk",
    "to_class": "Primary Dealers (24)",
    "stock_value": 53.15,
@@ -872,13 +872,13 @@
     "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917",
     "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market"
    ],
-   "notes": "$75bn offered; first System repo operation since December 2008. Announced shortly after 9:00am ET; scheduled 9:30-9:45am ET window delayed by technical difficulties to 9:55-10:10am ET (per NY Fed statement). Collateral: Treasury, agency debt, agency MBS; counterparty cap $10bn/proposition, 2 propositions/collateral type.",
+   "notes": "[label:emergency overnight repo operation 2019-09-17] $75bn offered; first System repo operation since December 2008. Announced shortly after 9:00am ET; scheduled 9:30-9:45am ET window delayed by technical difficulties to 9:55-10:10am ET (per NY Fed statement). Collateral: Treasury, agency debt, agency MBS; counterparty cap $10bn/proposition, 2 propositions/collateral type.",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N31_dealers"
   },
   {
    "edge_family": "E04",
-   "segment": "overnight repo operation 2019-09-18 (settled 2019-09-19)",
+   "segment": null,
    "from_class": "Federal Reserve (N10) Desk",
    "to_class": "Primary Dealers (24)",
    "stock_value": 75.0,
@@ -895,13 +895,13 @@
     "https://www.newyorkfed.org/markets/opolicy/operating_policy_190918",
     "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market"
    ],
-   "notes": "Fully subscribed (~$80bn+ in bids per task validation anchor); min bid rate anchored to the new IOER effective the settlement date. Execution window standardized to 8:15-8:30am ET, the cadence maintained through mid-October.",
+   "notes": "[label:overnight repo operation 2019-09-18 (settled 2019-09-19)] Fully subscribed (~$80bn+ in bids per task validation anchor); min bid rate anchored to the new IOER effective the settlement date. Execution window standardized to 8:15-8:30am ET, the cadence maintained through mid-October.",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N31_dealers"
   },
   {
    "edge_family": "E04",
-   "segment": "daily overnight + 3x 14-day term repo operations, 2019-09-23 to 2019-10-10",
+   "segment": null,
    "from_class": "Federal Reserve (N10) Desk",
    "to_class": "Primary Dealers (24)",
    "stock_value": null,
@@ -917,13 +917,13 @@
    "sources": [
     "https://www.newyorkfed.org/markets/opolicy/operating_policy_190920"
    ],
-   "notes": "Structure per NY Fed 2019-09-20 statement: overnight ops >= $75bn/day through 2019-10-10, plus three 14-day term operations of >= $30bn each on 9/24, 9/26 and 9/27 -- explicitly timed to bridge the September 30 quarter-end. Aggregate sizes/results are a central-pull item; this entry documents structure/announcement only.",
+   "notes": "[label:daily overnight + 3x 14-day term repo operations, 2019-09-23 to 2019-10-10] Structure per NY Fed 2019-09-20 statement: overnight ops >= $75bn/day through 2019-10-10, plus three 14-day term operations of >= $30bn each on 9/24, 9/26 and 9/27 -- explicitly timed to bridge the September 30 quarter-end. Aggregate sizes/results are a central-pull item; this entry documents structure/announcement only.",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N31_dealers"
   },
   {
    "edge_family": "E04",
-   "segment": "standing repo program + Treasury bill purchases from 2019-10-11",
+   "segment": null,
    "from_class": "Federal Reserve (N10) Desk",
    "to_class": "Primary Dealers (repo) / market (bill purchases)",
    "stock_value": null,
@@ -940,13 +940,13 @@
     "https://www.newyorkfed.org/markets/opolicy/operating_policy_191011",
     "https://www.federalreserve.gov/newsevents/pressreleases/monetary20191011a.htm"
    ],
-   "notes": "Components: overnight repo >= $75bn/day; term repo (2x/week) >= $35bn/operation; both at least through January 2020. Treasury bill purchases ~$60bn/month from mid-October 2019 through at least Q2 2020, to rebuild reserves at/above the early-September 'ample' level. Explicitly described as purely technical, not a stance change.",
+   "notes": "[label:standing repo program + Treasury bill purchases from 2019-10-11] Components: overnight repo >= $75bn/day; term repo (2x/week) >= $35bn/operation; both at least through January 2020. Treasury bill purchases ~$60bn/month from mid-October 2019 through at least Q2 2020, to rebuild reserves at/above the early-September 'ample' level. Explicitly described as purely technical, not a stance change.",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N31_dealers"
   },
   {
    "edge_family": "OTHER",
-   "segment": "Treasury General Account",
+   "segment": null,
    "from_class": "U.S. Treasury",
    "to_class": "Federal Reserve (N10)",
    "stock_value": 185.3,
@@ -962,7 +962,7 @@
    "sources": [
     "https://www.federalreserve.gov/releases/h41/20190912/"
    ],
-   "notes": "Rose to $250.2bn by 2019-09-18 (+$65bn in one week) on corporate tax receipts -- the primary Fed-exogenous driver of the reserve drain. Fed does not control TGA level/timing; must treat it as a forecasting input.",
+   "notes": "[label:Treasury General Account] Rose to $250.2bn by 2019-09-18 (+$65bn in one week) on corporate tax receipts -- the primary Fed-exogenous driver of the reserve drain. Fed does not control TGA level/timing; must treat it as a forecasting input.",
    "from_class_canonical": "N06_treasury",
    "to_class_canonical": "N10_fed"
   }

@@ -838,7 +838,7 @@
  "edges": [
   {
    "edge_family": "E02",
-   "segment": "reserves_held_TierA",
+   "segment": null,
    "from_class": "Federal Reserve System (System Open Market Account / Reserve Master Accounts)",
    "to_class": "N11-TierA (JPM, BAC, C, WFC)",
    "stock_value": 377.0,
@@ -855,13 +855,13 @@
     "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
     "https://www.fool.com/earnings/call-transcripts/2019/10/16/jpmorgan-chase-jpm-q3-2019-earnings-call-transcrip.aspx"
    ],
-   "notes": "Judgment-triangulated true Fed-reserve stock per dist[] above (BIS 25%-of-system anchor + JPM Dimon disclosure cross-check). rate_pct = IOER (recalled, tier 3, not independently re-verified — see ledger). Reserves are on-demand balances, not term claims, so 'tenor' is left null rather than forcing an ON/term label.",
+   "notes": "[label:reserves_held_TierA] Judgment-triangulated true Fed-reserve stock per dist[] above (BIS 25%-of-system anchor + JPM Dimon disclosure cross-check). rate_pct = IOER (recalled, tier 3, not independently re-verified — see ledger). Reserves are on-demand balances, not term claims, so 'tenor' is left null rather than forcing an ON/term label.",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N11_banks"
   },
   {
    "edge_family": "E02",
-   "segment": "reserves_held_TierB",
+   "segment": null,
    "from_class": "Federal Reserve System (System Open Market Account / Reserve Master Accounts)",
    "to_class": "N11-TierB (all other ~4,700 US commercial banks/BHCs)",
    "stock_value": 1075.0,
@@ -877,13 +877,13 @@
    "sources": [
     "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm"
    ],
-   "notes": "Residual = system total (~$1.45-1.5tn pre-drain, tier-2 estimate) minus Tier A true-reserve estimate (~$377bn). NOT computed by subtracting the raw 10-Q proxy (which would be methodologically wrong — see dist[] notes on proxy vs. true-reserve gap).",
+   "notes": "[label:reserves_held_TierB] Residual = system total (~$1.45-1.5tn pre-drain, tier-2 estimate) minus Tier A true-reserve estimate (~$377bn). NOT computed by subtracting the raw 10-Q proxy (which would be methodologically wrong — see dist[] notes on proxy vs. true-reserve gap).",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N11_banks"
   },
   {
    "edge_family": "E06",
-   "segment": "repo_lending_capacity_via_affiliated_dealers",
+   "segment": null,
    "from_class": "N11-TierA (JPM, BAC, C, WFC) — bank entity",
    "to_class": "Primary dealers / tri-party & GCF repo market (incl. own affiliated broker-dealer)",
    "stock_value": 300.0,
@@ -900,13 +900,13 @@
     "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
     "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
    ],
-   "notes": "BIS QR Dec 2019: big-4 net repo lending position ~$300bn by end-June 2019, replacing MMFs as marginal cash suppliers ('turned into the marginal lender'). rate_pct left null because it is the variable/spiking rate itself (GC repo ranged ~2% pre-crisis to 10% intraday peak on 9/17 — see ledger SOFR entries); haircut_pct = typical ~2% for UST general collateral. Afonso et al. corroborate: GSIBs 'stepped in' to replace MMF sponsored-repo withdrawal, notably on 9/16-9/17, at rising intermediation cost since MMF-vacated capacity could not be netted the way affiliate flows could.",
+   "notes": "[label:repo_lending_capacity_via_affiliated_dealers] BIS QR Dec 2019: big-4 net repo lending position ~$300bn by end-June 2019, replacing MMFs as marginal cash suppliers ('turned into the marginal lender'). rate_pct left null because it is the variable/spiking rate itself (GC repo ranged ~2% pre-crisis to 10% intraday peak on 9/17 — see ledger SOFR entries); haircut_pct = typical ~2% for UST general collateral. Afonso et al. corroborate: GSIBs 'stepped in' to replace MMF sponsored-repo withdrawal, notably on 9/16-9/17, at rising intermediation cost since MMF-vacated capacity could not be netted the way affiliate flows could.",
    "from_class_canonical": "N11_banks",
    "to_class_canonical": "N31_dealers"
   },
   {
    "edge_family": "E08",
-   "segment": "FHLB_advances_borrowed",
+   "segment": null,
    "from_class": "Federal Home Loan Bank System",
    "to_class": "N11 (US commercial banks; concentrated in Tier B)",
    "stock_value": null,
@@ -923,13 +923,13 @@
     "https://www.regreport.info/2019/05/24/large-banks-would-be-comfortable-with-40-less-reserve-balances-survey-finds/",
     "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
    ],
-   "notes": "No verified system-wide FHLB-advances aggregate located this session (open question) — stock_value left null rather than invented. Qualitative behavior well-sourced: (1) SFOS Feb-2019 found ~75% of domestic bank respondents would likely increase FHLB borrowing to replenish reserves after a shock; (2) Afonso et al. document FHLBs shifting from fed-funds lending toward repo lending on 9/16-9/17, reducing fed-funds supply and contributing to the EFFR ceiling breach. Tier B banks are understood to be proportionally more FHLB-advance-dependent than Tier A (Tier A has direct capital-markets/Fed access), consistent with FHLBs' traditional role as 'lender of next-to-last resort' for regional/community banks.",
+   "notes": "[label:FHLB_advances_borrowed] No verified system-wide FHLB-advances aggregate located this session (open question) — stock_value left null rather than invented. Qualitative behavior well-sourced: (1) SFOS Feb-2019 found ~75% of domestic bank respondents would likely increase FHLB borrowing to replenish reserves after a shock; (2) Afonso et al. document FHLBs shifting from fed-funds lending toward repo lending on 9/16-9/17, reducing fed-funds supply and contributing to the EFFR ceiling breach. Tier B banks are understood to be proportionally more FHLB-advance-dependent than Tier A (Tier A has direct capital-markets/Fed access), consistent with FHLBs' traditional role as 'lender of next-to-last resort' for regional/community banks.",
    "from_class_canonical": "N11_banks",
    "to_class_canonical": "N11_banks"
   },
   {
    "edge_family": "E04",
-   "segment": "discount_window_capacity",
+   "segment": null,
    "from_class": "Federal Reserve Discount Window (primary credit)",
    "to_class": "N11 (US commercial banks, both tiers)",
    "stock_value": null,
@@ -946,7 +946,7 @@
     "https://www.richmondfed.org/publications/research/economic_brief/2020/eb_20-04",
     "https://libertystreeteconomics.newyorkfed.org/2025/01/discount-window-stigma-after-the-global-financial-crisis/"
    ],
-   "notes": "Aggregate pre-positioned/pledged collateral capacity at the DW is not publicly disclosed at bank-level granularity; no figure located this session — logged as open_question, stock_value null rather than invented. Primary credit rate recalled as ~3.00% (50bp above top of 2.00-2.25% target range per standard Fed formula) — tier 4, not independently re-verified. Behaviorally the DW was essentially UNUSED during the Sept 16-20 stress despite the rate spike vastly exceeding the DW rate, because of stigma (signaling risk to supervisors/counterparties/markets/rating agencies) — a core charter behavioral prior for this node.",
+   "notes": "[label:discount_window_capacity] Aggregate pre-positioned/pledged collateral capacity at the DW is not publicly disclosed at bank-level granularity; no figure located this session — logged as open_question, stock_value null rather than invented. Primary credit rate recalled as ~3.00% (50bp above top of 2.00-2.25% target range per standard Fed formula) — tier 4, not independently re-verified. Behaviorally the DW was essentially UNUSED during the Sept 16-20 stress despite the rate spike vastly exceeding the DW rate, because of stigma (signaling risk to supervisors/counterparties/markets/rating agencies) — a core charter behavioral prior for this node.",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N11_banks"
   }

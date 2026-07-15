@@ -305,7 +305,7 @@
  "edges": [
   {
    "edge_family": "E10",
-   "segment": "yield_snapshot_4wk",
+   "segment": null,
    "from_class": "UST_bill_market",
    "to_class": "money_market",
    "stock_value": null,
@@ -321,13 +321,13 @@
    "sources": [
     "https://fred.stlouisfed.org/series/DTB4WK"
    ],
-   "notes": "4-week bill secondary-market discount rate snapshot at t0. Level-only cell, no stock/flow.",
+   "notes": "[label:yield_snapshot_4wk] 4-week bill secondary-market discount rate snapshot at t0. Level-only cell, no stock/flow.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED"
   },
   {
    "edge_family": "E10",
-   "segment": "yield_snapshot_3m",
+   "segment": null,
    "from_class": "UST_bill_market",
    "to_class": "money_market",
    "stock_value": null,
@@ -343,13 +343,13 @@
    "sources": [
     "https://fred.stlouisfed.org/series/DTB3"
    ],
-   "notes": "3-month bill secondary-market discount rate snapshot at t0. Primary validation-anchor rate.",
+   "notes": "[label:yield_snapshot_3m] 3-month bill secondary-market discount rate snapshot at t0. Primary validation-anchor rate.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED"
   },
   {
    "edge_family": "E10",
-   "segment": "yield_snapshot_2y",
+   "segment": null,
    "from_class": "UST_note_market",
    "to_class": "money_market",
    "stock_value": null,
@@ -365,13 +365,13 @@
    "sources": [
     "https://fred.stlouisfed.org/series/DGS2"
    ],
-   "notes": "2-year constant-maturity par yield snapshot at t0 (level context only; no curve dynamics per node scope).",
+   "notes": "[label:yield_snapshot_2y] 2-year constant-maturity par yield snapshot at t0 (level context only; no curve dynamics per node scope).",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED"
   },
   {
    "edge_family": "E10",
-   "segment": "yield_snapshot_10y",
+   "segment": null,
    "from_class": "UST_note_market",
    "to_class": "money_market",
    "stock_value": null,
@@ -387,13 +387,13 @@
    "sources": [
     "https://fred.stlouisfed.org/series/DGS10"
    ],
-   "notes": "10-year constant-maturity par yield snapshot at t0 (level context only; no curve dynamics per node scope).",
+   "notes": "[label:yield_snapshot_10y] 10-year constant-maturity par yield snapshot at t0 (level context only; no curve dynamics per node scope).",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED"
   },
   {
    "edge_family": "E10",
-   "segment": "bills_net_supply_aug_oct2019",
+   "segment": null,
    "from_class": "US_Treasury",
    "to_class": "primary_dealers_and_market",
    "stock_value": 235.0,
@@ -409,13 +409,13 @@
    "sources": [
     "https://home.treasury.gov/news/press-releases/sm810"
    ],
-   "notes": "Treasury's own tracked net bill-supply increase since the Aug 2019 refunding announcement, per the Nov 2019 (10/30/2019-dated) refunding statement. Window runs ~3 weeks past this simulation's 10/11 end date -- see ledger entry and conflicts for the resulting tension with the brief's $250-300bn anchor.",
+   "notes": "[label:bills_net_supply_aug_oct2019] Treasury's own tracked net bill-supply increase since the Aug 2019 refunding announcement, per the Nov 2019 (10/30/2019-dated) refunding statement. Window runs ~3 weeks past this simulation's 10/11 end date -- see ledger entry and conflicts for the resulting tension with the brief's $250-300bn anchor.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED"
   },
   {
    "edge_family": "E10",
-   "segment": "bills_gross_issuance_aug2_oct15",
+   "segment": null,
    "from_class": "US_Treasury",
    "to_class": "primary_dealers_and_market",
    "stock_value": 1952.0,
@@ -431,13 +431,13 @@
    "sources": [
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
-   "notes": "Author's own arithmetic: gross bill offeringAmount summed across 46 auctions, issue dates 8/2-10/15/2019. GROSS not net -- see ledger entry for full breakdown and the explicit caveat that this mechanically overstates net new supply (dominated by same-tenor rollover).",
+   "notes": "[label:bills_gross_issuance_aug2_oct15] Author's own arithmetic: gross bill offeringAmount summed across 46 auctions, issue dates 8/2-10/15/2019. GROSS not net -- see ledger entry for full breakdown and the explicit caveat that this mechanically overstates net new supply (dominated by same-tenor rollover).",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED"
   },
   {
    "edge_family": "E10",
-   "segment": "coupon_settlement_0916",
+   "segment": null,
    "from_class": "US_Treasury",
    "to_class": "primary_dealers",
    "stock_value": 78.0,
@@ -453,13 +453,13 @@
    "sources": [
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
-   "notes": "New 3-year note ($38.0bn) + 10-year reopening ($24.0bn) + 30-year reopening ($16.0bn), all auctioned 9/10-9/12 (i.e. known by t0). Mirrors N06 at lower detail. Zero SOMA add-on this settlement. See ledger entry for the $54bn-vs-$78bn secondary-source discrepancy.",
+   "notes": "[label:coupon_settlement_0916] New 3-year note ($38.0bn) + 10-year reopening ($24.0bn) + 30-year reopening ($16.0bn), all auctioned 9/10-9/12 (i.e. known by t0). Mirrors N06 at lower detail. Zero SOMA add-on this settlement. See ledger entry for the $54bn-vs-$78bn secondary-source discrepancy.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED"
   },
   {
    "edge_family": "E10",
-   "segment": "coupon_settlement_0930_public",
+   "segment": null,
    "from_class": "US_Treasury",
    "to_class": "primary_dealers",
    "stock_value": 125.0,
@@ -475,13 +475,13 @@
    "sources": [
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
-   "notes": "2-year ($40.0bn) + 5-year ($41.0bn) + 7-year ($32.0bn) + 10-year TIPS reopening ($12.0bn) public offeringAmount, quarter-end echo settlement. Auctioned 9/19-9/26, i.e. not known at t0. Mirrors N06/N31 at lower detail.",
+   "notes": "[label:coupon_settlement_0930_public] 2-year ($40.0bn) + 5-year ($41.0bn) + 7-year ($32.0bn) + 10-year TIPS reopening ($12.0bn) public offeringAmount, quarter-end echo settlement. Auctioned 9/19-9/26, i.e. not known at t0. Mirrors N06/N31 at lower detail.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED"
   },
   {
    "edge_family": "E10",
-   "segment": "coupon_settlement_0930_soma_addon",
+   "segment": null,
    "from_class": "US_Treasury",
    "to_class": "federal_reserve_soma",
    "stock_value": 12.985,
@@ -497,13 +497,13 @@
    "sources": [
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
-   "notes": "Non-competitive Fed SOMA add-on on top of the $125.0bn public offering for the same four 9/30 auctions -- the Fed rolling over its own maturing holdings; not a private-market financing need. Kept as a separate edge so it is not double-counted with the public offering edge.",
+   "notes": "[label:coupon_settlement_0930_soma_addon] Non-competitive Fed SOMA add-on on top of the $125.0bn public offering for the same four 9/30 auctions -- the Fed rolling over its own maturing holdings; not a private-market financing need. Kept as a separate edge so it is not double-counted with the public offering edge.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED"
   },
   {
    "edge_family": "E10",
-   "segment": "frn_2y_reopening_0927",
+   "segment": null,
    "from_class": "US_Treasury",
    "to_class": "primary_dealers",
    "stock_value": 18.0,
@@ -519,13 +519,13 @@
    "sources": [
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
-   "notes": "2-year FRN reopening, auctioned 9/25, settled 9/27 -- NOT 9/30 as the brief's framing suggested; ordinary T+2 settlement lands 3 days before the 2y/5y/7y month-end cluster. See ledger correction note.",
+   "notes": "[label:frn_2y_reopening_0927] 2-year FRN reopening, auctioned 9/25, settled 9/27 -- NOT 9/30 as the brief's framing suggested; ordinary T+2 settlement lands 3 days before the 2y/5y/7y month-end cluster. See ledger correction note.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED"
   },
   {
    "edge_family": "E10",
-   "segment": "cmb_45day_0802",
+   "segment": null,
    "from_class": "US_Treasury",
    "to_class": "primary_dealers_and_market",
    "stock_value": 35.0,
@@ -541,13 +541,13 @@
    "sources": [
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
-   "notes": "Only CMB in the window; issued 8/2/2019 (day after the debt-ceiling-suspension signing), matures 9/16/2019 -- the day of peak stress, stacking on top of the $78bn coupon settlement that same day.",
+   "notes": "[label:cmb_45day_0802] Only CMB in the window; issued 8/2/2019 (day after the debt-ceiling-suspension signing), matures 9/16/2019 -- the day of peak stress, stacking on top of the $78bn coupon settlement that same day.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED"
   },
   {
    "edge_family": "E10",
-   "segment": "weekly_bill_rhythm",
+   "segment": null,
    "from_class": "US_Treasury",
    "to_class": "primary_dealers_and_market",
    "stock_value": null,
@@ -563,7 +563,7 @@
    "sources": [
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
-   "notes": "Standing settlement-calendar protocol (verified directly on the Aug-Oct 2019 data): 4-week/8-week bills auctioned Thursday, settle the following Tuesday; 13-week/26-week/52-week bills auctioned Monday (Tuesday around holidays), settle the following Thursday. By mid-Sept, weekly Tuesday bill settlement (4w+8w) ran ~$90-95bn/week and weekly Thursday settlement (13w+26w, +52w every 4th week) ran ~$87-115bn/week.",
+   "notes": "[label:weekly_bill_rhythm] Standing settlement-calendar protocol (verified directly on the Aug-Oct 2019 data): 4-week/8-week bills auctioned Thursday, settle the following Tuesday; 13-week/26-week/52-week bills auctioned Monday (Tuesday around holidays), settle the following Thursday. By mid-Sept, weekly Tuesday bill settlement (4w+8w) ran ~$90-95bn/week and weekly Thursday settlement (13w+26w, +52w every 4th week) ran ~$87-115bn/week.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED"
   }

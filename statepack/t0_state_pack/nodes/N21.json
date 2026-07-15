@@ -486,7 +486,7 @@
  "edges": [
   {
    "edge_family": "E26",
-   "segment": "UST_futures_short_leg_aggregate",
+   "segment": null,
    "from_class": "N21_basis_hedge_funds",
    "to_class": "CME_UST_futures_market_CBOT",
    "stock_value": 525.7,
@@ -504,13 +504,13 @@
     "https://www.cftc.gov/files/dea/history/fut_fin_txt_2019.zip",
     "https://www.cftc.gov/files/dea/history/com_fin_txt_2019.zip"
    ],
-   "notes": "Aggregate net-short notional across TU/FV/TY/US/UB/TN (see dist[] for per-contract breakdown and arithmetic). 'tenor: term' reflects that UST futures expire quarterly (Mar/Jun/Sep/Dec); the Sept-2019 contract's roll into Dec-2019 falls within/just after this module's window (exact 2019 roll calendar not verified this pass -- see open_questions). No repo-style rate/haircut terms apply to a futures position; variation/initial margin mechanics are captured separately under E33.",
+   "notes": "[label:UST_futures_short_leg_aggregate] Aggregate net-short notional across TU/FV/TY/US/UB/TN (see dist[] for per-contract breakdown and arithmetic). 'tenor: term' reflects that UST futures expire quarterly (Mar/Jun/Sep/Dec); the Sept-2019 contract's roll into Dec-2019 falls within/just after this module's window (exact 2019 roll calendar not verified this pass -- see open_questions). No repo-style rate/haircut terms apply to a futures position; variation/initial margin mechanics are captured separately under E33.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED"
   },
   {
    "edge_family": "E26",
-   "segment": "UST_futures_short_leg_aggregate",
+   "segment": null,
    "from_class": "N21_basis_hedge_funds",
    "to_class": "CME_UST_futures_market_CBOT",
    "stock_value": 497.3,
@@ -528,7 +528,7 @@
     "https://www.cftc.gov/files/dea/history/fut_fin_txt_2019.zip",
     "https://www.cftc.gov/files/dea/history/com_fin_txt_2019.zip"
    ],
-   "notes": "Mid-stress-week comparison point (report released 2019-09-20, after t0); not the initial-state value -- see the 2019-09-10 entry above for that. Provided so the reconciliation build can see both the t0 state and how it moved by the peak-stress TFF print.",
+   "notes": "[label:UST_futures_short_leg_aggregate] Mid-stress-week comparison point (report released 2019-09-20, after t0); not the initial-state value -- see the 2019-09-10 entry above for that. Provided so the reconciliation build can see both the t0 state and how it moved by the peak-stress TFF print.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED"
   },

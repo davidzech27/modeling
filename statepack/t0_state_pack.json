@@ -3,12 +3,12 @@
   "schema_version": "sept2019-statepack-v1",
   "t0": "2019-09-13",
   "window_end": "2019-10-11",
-  "build_timestamp": "2026-07-13T21:17:56+00:00",
+  "build_timestamp": "2026-07-15T18:49:39+00:00",
   "population_run_ids": [
    "20260713T2031Z-insession"
   ],
   "executor_note": "Population executed in-session by Claude Code research subagents (no ANTHROPIC_API_KEY in env — see DECISIONS.md D3); central primary pulls by statepack/fetch_primary.py.",
-  "readme_md": "# t0 State Pack — September 2019 Repo Crisis (t0 = 2019-09-13)\n\nSingle-file deliverable per the 2026-07-13 scope amendments: the populated,\nreconciled, tiered, sourced node-and-edge state for the Sept-2019 repo-crisis\nmodule of the US financial-system simulation. Phases 3-7 (engine, agents,\ncalibration, validation) were cancelled; this file is the terminal artifact.\n\n## Schema\n- `meta` — build metadata, this README, per-node coverage + tier distribution.\n- `nodes.<ID>` — per-node state: `ledger[]` (field/value/units/asof/tier/\n  retrospective/sources/notes; some entries carry `daily_series`), `dist[]`\n  (partition vectors), `charter_md`, `outlook_md` (vintage-disciplined: only\n  what was knowable 2019-09-13), `relationship_memos[]`, `intraday_clock[]`,\n  `validation_anchors[]`, `open_questions[]`.\n- `edges[]` — GLOBAL deduped edge cells: edge_family (E02 reserves, E04\n  facilities, E05 fed funds, E06 repo, E08 FHLB advances, E10 UST, E23 fund\n  shares, E26 futures, E33 margin), segment (triparty|GCF|FICC_DVP|sponsored|\n  uncleared_bilateral|fed_funds), canonical from/to classes, stock_value\n  (USD_bn), terms, asof, tier, sources, reported_by, resolution_note.\n- `line_matrix` — MMF-complex -> dealer repo exposures: `aug31_realized` (the\n  simulation's line-cap base), `sep30_realized_for_validation` (POST-EVENT —\n  keep behind the hindsight firewall).\n- `rate_tables` — NY Fed official daily series 2019-09-03..2019-10-11 with\n  volume-weighted percentiles and volumes: `sofr_daily`, `effr_daily`,\n  `bgcr_tgcr_daily`, `obfr_daily`. These are MH-REPO / MH-FF market state AND\n  the grading key. Rates publish next business day (~8am secured / ~9am\n  unsecured) — vintage matters.\n- `tape_index[]` — the E38 document catalog (dated stubs with citations; no\n  full text, per amendment).\n- `conflicts[]` — every dedupe/cross-check disagreement with both values, both\n  sources, and the resolution.\n- `open_questions_rollup[]` — every hole, with the node that reported it.\n- `qa` — spot-check table + conservation residuals (repo_cash, fed_funds,\n  reserves).\n\n## Tier legend\n1 = read directly off an authoritative primary source; 2 = triangulated to\nfirst digit; 3 = order-of-magnitude / residual inference (arithmetic shown in\nnotes); 4 = judgment parameter (reasoning stated). `retrospective: true` means\nthe SOURCE postdates the window — allowed for ledger reconstruction, forbidden\ninside outlook_md beliefs.\n\n## Provenance\nPopulation: 18 research jobs executed in-session by Claude Code subagents\n(same contract as population/populate_sept2019_nodes.py; no ANTHROPIC_API_KEY\nwas available — DECISIONS.md D3). Central tier-1 pulls: statepack/\nfetch_primary.py (NY Fed markets API, FRED, Treasury FiscalData,\nTreasuryDirect). Reconciliation: statepack/build.py (edge dedupe rule and\nsource hierarchy per handoff §6).\n\n## Coverage snapshot\n- N10: 51 ledger / 10 edges / charter 1085w / tiers {'tier1': 50, 'tier2': 8, 'tier3': 2, 'tier4': 1}\n- N06: 41 ledger / 13 edges / charter 644w / tiers {'tier1': 53, 'tier2': 1}\n- N11: 53 ledger / 5 edges / charter 917w / tiers {'tier1': 29, 'tier2': 17, 'tier3': 8, 'tier4': 4}\n- N12: 38 ledger / 4 edges / charter 731w / tiers {'tier1': 27, 'tier2': 10, 'tier3': 4, 'tier4': 1}\n- N15: 23 ledger / 6 edges / charter 906w / tiers {'tier1': 26, 'tier2': 1, 'tier3': 1, 'tier4': 1}\n- N16: 24 ledger / 3 edges / charter 540w / tiers {'tier1': 14, 'tier2': 8, 'tier3': 4, 'tier4': 1}\n- N17: 74 ledger / 24 edges / charter 1037w / tiers {'tier1': 59, 'tier2': 30, 'tier3': 8, 'tier4': 1}\n- N31: 42 ledger / 7 edges / charter 1336w / tiers {'tier1': 37, 'tier2': 10, 'tier3': 1, 'tier4': 1}\n- N21: 28 ledger / 5 edges / charter 1060w / tiers {'tier1': 7, 'tier2': 14, 'tier3': 5, 'tier4': 7}\n- N02: 17 ledger / 3 edges / charter 720w / tiers {'tier1': 8, 'tier2': 6, 'tier3': 4, 'tier4': 2}\n- N14: 38 ledger / 8 edges / charter 1831w / tiers {'tier1': 41, 'tier2': 3, 'tier3': 2}\n- N46: 30 ledger / 3 edges / charter 1194w / tiers {'tier1': 27, 'tier2': 3, 'tier3': 3}\n- MH-REPO: 37 ledger / 6 edges / charter 1459w / tiers {'tier1': 23, 'tier2': 14, 'tier3': 6}\n- MH-FF: 26 ledger / 2 edges / charter 1608w / tiers {'tier1': 16, 'tier2': 6, 'tier3': 6}\n- MH-UST: 18 ledger / 12 edges / charter 909w / tiers {'tier1': 25, 'tier2': 1, 'tier3': 2, 'tier4': 2}\n- STUB-ROW: 10 ledger / 4 edges / charter 1328w / tiers {'tier1': 9, 'tier2': 2, 'tier3': 2, 'tier4': 1}\n- STUB-AMBIENT: 23 ledger / 1 edges / charter 1593w / tiers {'tier1': 12, 'tier2': 8, 'tier3': 4}\n- TAPE: 0 ledger / 38 edges / charter 610w / tiers {'tier1': 22, 'tier2': 16}\n\n## Conservation status\n- repo_cash: OK\n- fed_funds: OK\n- reserves: OK",
+  "readme_md": "# t0 State Pack — September 2019 Repo Crisis (t0 = 2019-09-13)\n\nSingle-file deliverable per the 2026-07-13 scope amendments: the populated,\nreconciled, tiered, sourced node-and-edge state for the Sept-2019 repo-crisis\nmodule of the US financial-system simulation. Phases 3-7 (engine, agents,\ncalibration, validation) were cancelled; this file is the terminal artifact.\n\n## Schema\n- `meta` — build metadata, this README, per-node coverage + tier distribution.\n- `nodes.<ID>` — per-node state: `ledger[]` (field/value/units/asof/tier/\n  retrospective/sources/notes; some entries carry `daily_series`), `dist[]`\n  (partition vectors), `charter_md`, `outlook_md` (vintage-disciplined: only\n  what was knowable 2019-09-13), `relationship_memos[]`, `intraday_clock[]`,\n  `validation_anchors[]`, `open_questions[]`.\n- `edges[]` — GLOBAL deduped edge cells: edge_family (E02 reserves, E04\n  facilities, E05 fed funds, E06 repo, E08 FHLB advances, E10 UST, E23 fund\n  shares, E26 futures, E33 margin), segment (triparty|GCF|FICC_DVP|sponsored|\n  uncleared_bilateral|fed_funds), canonical from/to classes, stock_value\n  (USD_bn), terms, asof, tier, sources, reported_by, resolution_note.\n- `line_matrix` — MMF-complex -> dealer repo exposures: `aug31_realized` (the\n  simulation's line-cap base), `sep30_realized_for_validation` (POST-EVENT —\n  keep behind the hindsight firewall).\n- `rate_tables` — NY Fed official daily series 2019-09-03..2019-10-11 with\n  volume-weighted percentiles and volumes: `sofr_daily`, `effr_daily`,\n  `bgcr_tgcr_daily`, `obfr_daily`. These are MH-REPO / MH-FF market state AND\n  the grading key. Rates publish next business day (~8am secured / ~9am\n  unsecured) — vintage matters.\n- `tape_index[]` — the E38 document catalog (dated stubs with citations; no\n  full text, per amendment).\n- `conflicts[]` — every dedupe/cross-check disagreement with both values, both\n  sources, and the resolution.\n- `open_questions_rollup[]` — every hole, with the node that reported it.\n- `qa` — spot-check table + conservation residuals (repo_cash, fed_funds,\n  reserves).\n\n## Consumption notes\n- Some nodes repeat a ledger `field` name at different `asof` dates (Q2/Q3\n  brackets, daily series) — always key on **(field, asof)**, never field alone.\n- Where a researcher's `outlook_md`/`charter_md` contained meta-references to\n  post-t0 events (even as disclaimers), they were surgically removed at build\n  time; the exact removed text is preserved per-node in `vintage_redactions`.\n- Stock vs flow bases are labeled in notes wherever both exist (FR2004 stocks\n  vs GCF/DVP daily activity; tri-party collateral stock vs daily UST activity).\n\n## Tier legend\n1 = read directly off an authoritative primary source; 2 = triangulated to\nfirst digit; 3 = order-of-magnitude / residual inference (arithmetic shown in\nnotes); 4 = judgment parameter (reasoning stated). `retrospective: true` means\nthe SOURCE postdates the window — allowed for ledger reconstruction, forbidden\ninside outlook_md beliefs.\n\n## Provenance\nPopulation: 18 research jobs executed in-session by Claude Code subagents\n(same contract as population/populate_sept2019_nodes.py; no ANTHROPIC_API_KEY\nwas available — DECISIONS.md D3). Central tier-1 pulls: statepack/\nfetch_primary.py (NY Fed markets API, FRED, Treasury FiscalData,\nTreasuryDirect). Reconciliation: statepack/build.py (edge dedupe rule and\nsource hierarchy per handoff §6).\n\n## Coverage snapshot\n- N10: 51 ledger / 10 edges / charter 1085w / tiers {'tier1': 50, 'tier2': 8, 'tier3': 2, 'tier4': 1}\n- N06: 41 ledger / 13 edges / charter 644w / tiers {'tier1': 53, 'tier2': 1}\n- N11: 53 ledger / 5 edges / charter 917w / tiers {'tier1': 29, 'tier2': 17, 'tier3': 8, 'tier4': 4}\n- N12: 38 ledger / 4 edges / charter 731w / tiers {'tier1': 27, 'tier2': 10, 'tier3': 4, 'tier4': 1}\n- N15: 23 ledger / 6 edges / charter 906w / tiers {'tier1': 26, 'tier2': 1, 'tier3': 1, 'tier4': 1}\n- N16: 24 ledger / 3 edges / charter 540w / tiers {'tier1': 14, 'tier2': 8, 'tier3': 4, 'tier4': 1}\n- N17: 74 ledger / 24 edges / charter 1037w / tiers {'tier1': 59, 'tier2': 30, 'tier3': 8, 'tier4': 1}\n- N31: 42 ledger / 7 edges / charter 1336w / tiers {'tier1': 37, 'tier2': 10, 'tier3': 1, 'tier4': 1}\n- N21: 28 ledger / 5 edges / charter 1060w / tiers {'tier1': 7, 'tier2': 14, 'tier3': 5, 'tier4': 7}\n- N02: 17 ledger / 3 edges / charter 720w / tiers {'tier1': 8, 'tier2': 6, 'tier3': 4, 'tier4': 2}\n- N14: 38 ledger / 8 edges / charter 1831w / tiers {'tier1': 41, 'tier2': 3, 'tier3': 2}\n- N46: 30 ledger / 3 edges / charter 1194w / tiers {'tier1': 27, 'tier2': 3, 'tier3': 3}\n- MH-REPO: 37 ledger / 6 edges / charter 1459w / tiers {'tier1': 23, 'tier2': 14, 'tier3': 6}\n- MH-FF: 26 ledger / 2 edges / charter 1608w / tiers {'tier1': 16, 'tier2': 6, 'tier3': 6}\n- MH-UST: 18 ledger / 12 edges / charter 909w / tiers {'tier1': 25, 'tier2': 1, 'tier3': 2, 'tier4': 2}\n- STUB-ROW: 10 ledger / 4 edges / charter 1328w / tiers {'tier1': 9, 'tier2': 2, 'tier3': 2, 'tier4': 1}\n- STUB-AMBIENT: 23 ledger / 1 edges / charter 1593w / tiers {'tier1': 12, 'tier2': 8, 'tier3': 4}\n- TAPE: 0 ledger / 38 edges / charter 610w / tiers {'tier1': 22, 'tier2': 16}\n\n## Conservation status\n- repo_cash: OK\n- fed_funds: OK\n- reserves: OK",
   "coverage": {
    "N10": {
     "ledger_fields": 51,
@@ -10521,7 +10521,7 @@
  "edges": [
   {
    "edge_family": "E02",
-   "segment": "aggregate reserve balances (pre-stress)",
+   "segment": null,
    "from_class": "Federal Reserve (N10) SOMA/reserve accounts",
    "to_class": "Depository institutions & FBOs (aggregate)",
    "stock_value": 1456.8,
@@ -10537,7 +10537,7 @@
    "sources": [
     "https://www.federalreserve.gov/releases/h41/20190912/"
    ],
-   "notes": "IOER-bearing balances. See dist for concentration (~25% held by 4 largest US G-SIBs).",
+   "notes": "[label:aggregate reserve balances (pre-stress)] IOER-bearing balances. See dist for concentration (~25% held by 4 largest US G-SIBs).",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N11_banks",
    "reported_by": [
@@ -10546,7 +10546,7 @@
   },
   {
    "edge_family": "E02",
-   "segment": "aggregate reserve balances (stress-week trough)",
+   "segment": null,
    "from_class": "Federal Reserve (N10) SOMA/reserve accounts",
    "to_class": "Depository institutions & FBOs (aggregate)",
    "stock_value": 1394.1,
@@ -10562,7 +10562,7 @@
    "sources": [
     "https://www.federalreserve.gov/releases/h41/20190919/"
    ],
-   "notes": "Within task validation-anchor trough range (1.39-1.45T). Rate still 2.10% (old IOER) as of this Wednesday snapshot; cut to 1.80% effective the next day.",
+   "notes": "[label:aggregate reserve balances (stress-week trough)] Within task validation-anchor trough range (1.39-1.45T). Rate still 2.10% (old IOER) as of this Wednesday snapshot; cut to 1.80% effective the next day.",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N11_banks",
    "reported_by": [
@@ -10571,7 +10571,7 @@
   },
   {
    "edge_family": "E04",
-   "segment": "discount window (primary credit)",
+   "segment": null,
    "from_class": "Federal Reserve (N10)",
    "to_class": "Depository institutions (all, primary-credit-eligible)",
    "stock_value": null,
@@ -10588,7 +10588,7 @@
     "https://libertystreeteconomics.newyorkfed.org/2025/01/discount-window-stigma-after-the-global-financial-crisis/",
     "https://www.richmondfed.org/publications/research/economic_brief/2020/eb_20-04"
    ],
-   "notes": "Near-nil usage pre-crisis due to well-documented stigma effect; exact H.4.1 'loans' figure not pulled this pass, left null rather than invented (see open_questions).",
+   "notes": "[label:discount window (primary credit)] Near-nil usage pre-crisis due to well-documented stigma effect; exact H.4.1 'loans' figure not pulled this pass, left null rather than invented (see open_questions).",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N11_banks",
    "reported_by": [
@@ -10597,7 +10597,7 @@
   },
   {
    "edge_family": "E04",
-   "segment": "foreign repo pool (pooled O/N RRP for FIMA account holders)",
+   "segment": null,
    "from_class": "Federal Reserve (N10)",
    "to_class": "Foreign official & international monetary authorities (RoW official sector)",
    "stock_value": 290.0,
@@ -10614,7 +10614,7 @@
     "https://www.federalreserve.gov/releases/h41/20190912/",
     "https://www.newyorkfed.org/markets/central-bank-and-international-account-services"
    ],
-   "notes": "Rate shown assumes parity with the ON RRP offering rate; 2019-specific mechanics not fully confirmed (see open_questions). IMPORTANT: distinct from the FIMA Repo Facility, a COVID-era creation of March 2020 that did NOT exist in September 2019 -- do not conflate the two.",
+   "notes": "[label:foreign repo pool (pooled O/N RRP for FIMA account holders)] Rate shown assumes parity with the ON RRP offering rate; 2019-specific mechanics not fully confirmed (see open_questions). IMPORTANT: distinct from the FIMA Repo Facility, a COVID-era creation of March 2020 that did NOT exist in September 2019 -- do not conflate the two.",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "ROW_foreign",
    "reported_by": [
@@ -10623,7 +10623,7 @@
   },
   {
    "edge_family": "E04",
-   "segment": "ON RRP facility (domestic counterparties: MMFs/GSEs/banks)",
+   "segment": null,
    "from_class": "Federal Reserve (N10)",
    "to_class": "Money market funds, GSEs & other eligible RRP counterparties",
    "stock_value": 2.0,
@@ -10639,7 +10639,7 @@
    "sources": [
     "https://www.federalreserve.gov/releases/h41/20190912/"
    ],
-   "notes": "Tiny take-up given the rate was well above money funds' opportunity cost at this point in the cycle; per-counterparty cap $30bn/day.",
+   "notes": "[label:ON RRP facility (domestic counterparties: MMFs/GSEs/banks)] Tiny take-up given the rate was well above money funds' opportunity cost at this point in the cycle; per-counterparty cap $30bn/day.",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N17_mmf",
    "reported_by": [
@@ -10648,7 +10648,7 @@
   },
   {
    "edge_family": "E04",
-   "segment": "emergency overnight repo operation 2019-09-17",
+   "segment": null,
    "from_class": "Federal Reserve (N10) Desk",
    "to_class": "Primary Dealers (24)",
    "stock_value": 53.15,
@@ -10665,7 +10665,7 @@
     "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917",
     "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market"
    ],
-   "notes": "$75bn offered; first System repo operation since December 2008. Announced shortly after 9:00am ET; scheduled 9:30-9:45am ET window delayed by technical difficulties to 9:55-10:10am ET (per NY Fed statement). Collateral: Treasury, agency debt, agency MBS; counterparty cap $10bn/proposition, 2 propositions/collateral type.",
+   "notes": "[label:emergency overnight repo operation 2019-09-17] $75bn offered; first System repo operation since December 2008. Announced shortly after 9:00am ET; scheduled 9:30-9:45am ET window delayed by technical difficulties to 9:55-10:10am ET (per NY Fed statement). Collateral: Treasury, agency debt, agency MBS; counterparty cap $10bn/proposition, 2 propositions/collateral type.",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N31_dealers",
    "reported_by": [
@@ -10674,7 +10674,7 @@
   },
   {
    "edge_family": "E04",
-   "segment": "overnight repo operation 2019-09-18 (settled 2019-09-19)",
+   "segment": null,
    "from_class": "Federal Reserve (N10) Desk",
    "to_class": "Primary Dealers (24)",
    "stock_value": 75.0,
@@ -10691,7 +10691,7 @@
     "https://www.newyorkfed.org/markets/opolicy/operating_policy_190918",
     "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market"
    ],
-   "notes": "Fully subscribed (~$80bn+ in bids per task validation anchor); min bid rate anchored to the new IOER effective the settlement date. Execution window standardized to 8:15-8:30am ET, the cadence maintained through mid-October.",
+   "notes": "[label:overnight repo operation 2019-09-18 (settled 2019-09-19)] Fully subscribed (~$80bn+ in bids per task validation anchor); min bid rate anchored to the new IOER effective the settlement date. Execution window standardized to 8:15-8:30am ET, the cadence maintained through mid-October.",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N31_dealers",
    "reported_by": [
@@ -10700,7 +10700,7 @@
   },
   {
    "edge_family": "E04",
-   "segment": "daily overnight + 3x 14-day term repo operations, 2019-09-23 to 2019-10-10",
+   "segment": null,
    "from_class": "Federal Reserve (N10) Desk",
    "to_class": "Primary Dealers (24)",
    "stock_value": null,
@@ -10716,7 +10716,7 @@
    "sources": [
     "https://www.newyorkfed.org/markets/opolicy/operating_policy_190920"
    ],
-   "notes": "Structure per NY Fed 2019-09-20 statement: overnight ops >= $75bn/day through 2019-10-10, plus three 14-day term operations of >= $30bn each on 9/24, 9/26 and 9/27 -- explicitly timed to bridge the September 30 quarter-end. Aggregate sizes/results are a central-pull item; this entry documents structure/announcement only.",
+   "notes": "[label:daily overnight + 3x 14-day term repo operations, 2019-09-23 to 2019-10-10] Structure per NY Fed 2019-09-20 statement: overnight ops >= $75bn/day through 2019-10-10, plus three 14-day term operations of >= $30bn each on 9/24, 9/26 and 9/27 -- explicitly timed to bridge the September 30 quarter-end. Aggregate sizes/results are a central-pull item; this entry documents structure/announcement only.",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N31_dealers",
    "reported_by": [
@@ -10725,7 +10725,7 @@
   },
   {
    "edge_family": "E04",
-   "segment": "standing repo program + Treasury bill purchases from 2019-10-11",
+   "segment": null,
    "from_class": "Federal Reserve (N10) Desk",
    "to_class": "Primary Dealers (repo) / market (bill purchases)",
    "stock_value": null,
@@ -10742,7 +10742,7 @@
     "https://www.newyorkfed.org/markets/opolicy/operating_policy_191011",
     "https://www.federalreserve.gov/newsevents/pressreleases/monetary20191011a.htm"
    ],
-   "notes": "Components: overnight repo >= $75bn/day; term repo (2x/week) >= $35bn/operation; both at least through January 2020. Treasury bill purchases ~$60bn/month from mid-October 2019 through at least Q2 2020, to rebuild reserves at/above the early-September 'ample' level. Explicitly described as purely technical, not a stance change.",
+   "notes": "[label:standing repo program + Treasury bill purchases from 2019-10-11] Components: overnight repo >= $75bn/day; term repo (2x/week) >= $35bn/operation; both at least through January 2020. Treasury bill purchases ~$60bn/month from mid-October 2019 through at least Q2 2020, to rebuild reserves at/above the early-September 'ample' level. Explicitly described as purely technical, not a stance change.",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N31_dealers",
    "reported_by": [
@@ -10751,7 +10751,7 @@
   },
   {
    "edge_family": "OTHER",
-   "segment": "Treasury General Account",
+   "segment": null,
    "from_class": "U.S. Treasury",
    "to_class": "Federal Reserve (N10)",
    "stock_value": 185.3,
@@ -10767,7 +10767,7 @@
    "sources": [
     "https://www.federalreserve.gov/releases/h41/20190912/"
    ],
-   "notes": "Rose to $250.2bn by 2019-09-18 (+$65bn in one week) on corporate tax receipts -- the primary Fed-exogenous driver of the reserve drain. Fed does not control TGA level/timing; must treat it as a forecasting input.",
+   "notes": "[label:Treasury General Account] Rose to $250.2bn by 2019-09-18 (+$65bn in one week) on corporate tax receipts -- the primary Fed-exogenous driver of the reserve drain. Fed does not control TGA level/timing; must treat it as a forecasting input.",
    "from_class_canonical": "N06_treasury",
    "to_class_canonical": "N10_fed",
    "reported_by": [
@@ -10802,7 +10802,207 @@
     "N06",
     "N31"
    ],
-   "resolution_note": "deduped from ['N06', 'N31']; tier-tie >10% apart: source hierarchy decides; other side reported 24.259 (tier 1) with notes: Primary-dealer competitive takedown of the 3 coupon auctions (3Y/10Y/30Y) settling 2019-09-16, i.e. new UST inventory primary dealers had to fund/warehouse starting settlement day, compounding with th"
+   "resolution_note": "cross-endpoint dedupe ['N06', 'N31']; tier-tie >10% apart: source hierarchy decides; other side reported 24.259 (tier 1, asof 2019-09-16) with notes: Primary-dealer competitive takedown of the 3 coupon auctions (3Y/10Y/30Y) settling 2019-09-16, i.e. new UST inventory primary dealers had to fund/warehouse starting settlement day, compounding with th"
+  },
+  {
+   "edge_family": "E10",
+   "segment": null,
+   "from_class": "US Treasury (issuer)",
+   "to_class": "Direct Bidders (non-dealer institutional, bid in own name)",
+   "stock_value": 6.281,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "3-Year Note (912828YF1)"
+   },
+   "asof": "2019-09-16",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.treasurydirect.gov/TA_WS/securities/search"
+   ],
+   "notes": "Competitive award to direct-bidder class, 3-Year Note (912828YF1), settling 9/16.",
+   "from_class_canonical": "N06_treasury",
+   "to_class_canonical": "N31_dealers",
+   "reported_by": [
+    "N06"
+   ]
+  },
+  {
+   "edge_family": "E10",
+   "segment": null,
+   "from_class": "US Treasury (issuer)",
+   "to_class": "Indirect Bidders (incl. foreign official via dealers)",
+   "stock_value": 17.512,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "3-Year Note (912828YF1)"
+   },
+   "asof": "2019-09-16",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.treasurydirect.gov/TA_WS/securities/search"
+   ],
+   "notes": "Competitive award to indirect-bidder class, 3-Year Note (912828YF1), settling 9/16.",
+   "from_class_canonical": "N06_treasury",
+   "to_class_canonical": "N31_dealers",
+   "reported_by": [
+    "N06"
+   ]
+  },
+  {
+   "edge_family": "E10",
+   "segment": null,
+   "from_class": "US Treasury (issuer)",
+   "to_class": "Primary Dealers",
+   "stock_value": 5.92,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "10-Year Note reopening (912828YB0)"
+   },
+   "asof": "2019-09-16",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.treasurydirect.gov/TA_WS/securities/search"
+   ],
+   "notes": "Competitive award to primary-dealer bidder class, 10-Year Note reopening (912828YB0), settling 9/16.",
+   "from_class_canonical": "N06_treasury",
+   "to_class_canonical": "N31_dealers",
+   "reported_by": [
+    "N06"
+   ]
+  },
+  {
+   "edge_family": "E10",
+   "segment": null,
+   "from_class": "US Treasury (issuer)",
+   "to_class": "Direct Bidders (non-dealer institutional, bid in own name)",
+   "stock_value": 3.052,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "10-Year Note reopening (912828YB0)"
+   },
+   "asof": "2019-09-16",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.treasurydirect.gov/TA_WS/securities/search"
+   ],
+   "notes": "Competitive award to direct-bidder class, 10-Year Note reopening (912828YB0), settling 9/16.",
+   "from_class_canonical": "N06_treasury",
+   "to_class_canonical": "N31_dealers",
+   "reported_by": [
+    "N06"
+   ]
+  },
+  {
+   "edge_family": "E10",
+   "segment": null,
+   "from_class": "US Treasury (issuer)",
+   "to_class": "Indirect Bidders (incl. foreign official via dealers)",
+   "stock_value": 15.026,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "10-Year Note reopening (912828YB0)"
+   },
+   "asof": "2019-09-16",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.treasurydirect.gov/TA_WS/securities/search"
+   ],
+   "notes": "Competitive award to indirect-bidder class, 10-Year Note reopening (912828YB0), settling 9/16.",
+   "from_class_canonical": "N06_treasury",
+   "to_class_canonical": "N31_dealers",
+   "reported_by": [
+    "N06"
+   ]
+  },
+  {
+   "edge_family": "E10",
+   "segment": null,
+   "from_class": "US Treasury (issuer)",
+   "to_class": "Primary Dealers",
+   "stock_value": 4.216,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "30-Year Bond reopening (912810SJ8)"
+   },
+   "asof": "2019-09-16",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.treasurydirect.gov/TA_WS/securities/search"
+   ],
+   "notes": "Competitive award to primary-dealer bidder class, 30-Year Bond reopening (912810SJ8), settling 9/16.",
+   "from_class_canonical": "N06_treasury",
+   "to_class_canonical": "N31_dealers",
+   "reported_by": [
+    "N06"
+   ]
+  },
+  {
+   "edge_family": "E10",
+   "segment": null,
+   "from_class": "US Treasury (issuer)",
+   "to_class": "Direct Bidders (non-dealer institutional, bid in own name)",
+   "stock_value": 2.127,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "30-Year Bond reopening (912810SJ8)"
+   },
+   "asof": "2019-09-16",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.treasurydirect.gov/TA_WS/securities/search"
+   ],
+   "notes": "Competitive award to direct-bidder class, 30-Year Bond reopening (912810SJ8), settling 9/16.",
+   "from_class_canonical": "N06_treasury",
+   "to_class_canonical": "N31_dealers",
+   "reported_by": [
+    "N06"
+   ]
+  },
+  {
+   "edge_family": "E10",
+   "segment": null,
+   "from_class": "US Treasury (issuer)",
+   "to_class": "Indirect Bidders (incl. foreign official via dealers)",
+   "stock_value": 9.639,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "30-Year Bond reopening (912810SJ8)"
+   },
+   "asof": "2019-09-16",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.treasurydirect.gov/TA_WS/securities/search"
+   ],
+   "notes": "Competitive award to indirect-bidder class, 30-Year Bond reopening (912810SJ8), settling 9/16.",
+   "from_class_canonical": "N06_treasury",
+   "to_class_canonical": "N31_dealers",
+   "reported_by": [
+    "N06"
+   ]
   },
   {
    "edge_family": "OTHER",
@@ -10827,12 +11027,86 @@
    "to_class_canonical": "N06_treasury",
    "reported_by": [
     "N06"
+   ]
+  },
+  {
+   "edge_family": "OTHER",
+   "segment": null,
+   "from_class": "Individuals / self-employed taxpayers (estimated, not withheld)",
+   "to_class": "US Treasury TGA",
+   "stock_value": 3.752,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": null
+   },
+   "asof": "2019-09-16",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
    ],
-   "resolution_note": "deduped from ['N06']; tier-tie >10% apart: source hierarchy decides; other side reported 9.174 (tier 1) with notes: DTS 'Individual Income and Employment Taxes, Not Withheld' line for 9/17."
+   "notes": "DTS 'Individual Income and Employment Taxes, Not Withheld' line for 9/16.",
+   "from_class_canonical": "N02_corp",
+   "to_class_canonical": "N06_treasury",
+   "reported_by": [
+    "N06"
+   ]
+  },
+  {
+   "edge_family": "OTHER",
+   "segment": null,
+   "from_class": "Corporations / business taxpayers (via Federal Tax Deposit/EFTPS system)",
+   "to_class": "US Treasury TGA",
+   "stock_value": 6.753,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": null
+   },
+   "asof": "2019-09-17",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
+   ],
+   "notes": "DTS 'Cash FTD's Received (Table IV)' for 9/17 — spillover of the 9/16 deadline.",
+   "from_class_canonical": "N02_corp",
+   "to_class_canonical": "N06_treasury",
+   "reported_by": [
+    "N06"
+   ]
+  },
+  {
+   "edge_family": "OTHER",
+   "segment": null,
+   "from_class": "Individuals / self-employed taxpayers (estimated, not withheld)",
+   "to_class": "US Treasury TGA",
+   "stock_value": 9.174,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": null
+   },
+   "asof": "2019-09-17",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
+   ],
+   "notes": "DTS 'Individual Income and Employment Taxes, Not Withheld' line for 9/17.",
+   "from_class_canonical": "N02_corp",
+   "to_class_canonical": "N06_treasury",
+   "reported_by": [
+    "N06"
+   ]
   },
   {
    "edge_family": "E02",
-   "segment": "reserves_held_TierA",
+   "segment": null,
    "from_class": "Federal Reserve System (System Open Market Account / Reserve Master Accounts)",
    "to_class": "N11-TierA (JPM, BAC, C, WFC)",
    "stock_value": 377.0,
@@ -10849,7 +11123,7 @@
     "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
     "https://www.fool.com/earnings/call-transcripts/2019/10/16/jpmorgan-chase-jpm-q3-2019-earnings-call-transcrip.aspx"
    ],
-   "notes": "Judgment-triangulated true Fed-reserve stock per dist[] above (BIS 25%-of-system anchor + JPM Dimon disclosure cross-check). rate_pct = IOER (recalled, tier 3, not independently re-verified — see ledger). Reserves are on-demand balances, not term claims, so 'tenor' is left null rather than forcing an ON/term label.",
+   "notes": "[label:reserves_held_TierA] Judgment-triangulated true Fed-reserve stock per dist[] above (BIS 25%-of-system anchor + JPM Dimon disclosure cross-check). rate_pct = IOER (recalled, tier 3, not independently re-verified — see ledger). Reserves are on-demand balances, not term claims, so 'tenor' is left null rather than forcing an ON/term label.",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N11_banks",
    "reported_by": [
@@ -10858,7 +11132,7 @@
   },
   {
    "edge_family": "E02",
-   "segment": "reserves_held_TierB",
+   "segment": null,
    "from_class": "Federal Reserve System (System Open Market Account / Reserve Master Accounts)",
    "to_class": "N11-TierB (all other ~4,700 US commercial banks/BHCs)",
    "stock_value": 1075.0,
@@ -10874,7 +11148,7 @@
    "sources": [
     "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm"
    ],
-   "notes": "Residual = system total (~$1.45-1.5tn pre-drain, tier-2 estimate) minus Tier A true-reserve estimate (~$377bn). NOT computed by subtracting the raw 10-Q proxy (which would be methodologically wrong — see dist[] notes on proxy vs. true-reserve gap).",
+   "notes": "[label:reserves_held_TierB] Residual = system total (~$1.45-1.5tn pre-drain, tier-2 estimate) minus Tier A true-reserve estimate (~$377bn). NOT computed by subtracting the raw 10-Q proxy (which would be methodologically wrong — see dist[] notes on proxy vs. true-reserve gap).",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N11_banks",
    "reported_by": [
@@ -10883,7 +11157,7 @@
   },
   {
    "edge_family": "E06",
-   "segment": "repo_lending_capacity_via_affiliated_dealers",
+   "segment": null,
    "from_class": "N11-TierA (JPM, BAC, C, WFC) — bank entity",
    "to_class": "Primary dealers / tri-party & GCF repo market (incl. own affiliated broker-dealer)",
    "stock_value": 300.0,
@@ -10900,7 +11174,7 @@
     "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
     "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
    ],
-   "notes": "BIS QR Dec 2019: big-4 net repo lending position ~$300bn by end-June 2019, replacing MMFs as marginal cash suppliers ('turned into the marginal lender'). rate_pct left null because it is the variable/spiking rate itself (GC repo ranged ~2% pre-crisis to 10% intraday peak on 9/17 — see ledger SOFR entries); haircut_pct = typical ~2% for UST general collateral. Afonso et al. corroborate: GSIBs 'stepped in' to replace MMF sponsored-repo withdrawal, notably on 9/16-9/17, at rising intermediation cost since MMF-vacated capacity could not be netted the way affiliate flows could.",
+   "notes": "[label:repo_lending_capacity_via_affiliated_dealers] BIS QR Dec 2019: big-4 net repo lending position ~$300bn by end-June 2019, replacing MMFs as marginal cash suppliers ('turned into the marginal lender'). rate_pct left null because it is the variable/spiking rate itself (GC repo ranged ~2% pre-crisis to 10% intraday peak on 9/17 — see ledger SOFR entries); haircut_pct = typical ~2% for UST general collateral. Afonso et al. corroborate: GSIBs 'stepped in' to replace MMF sponsored-repo withdrawal, notably on 9/16-9/17, at rising intermediation cost since MMF-vacated capacity could not be netted the way affiliate flows could.",
    "from_class_canonical": "N11_banks",
    "to_class_canonical": "N31_dealers",
    "reported_by": [
@@ -10909,7 +11183,7 @@
   },
   {
    "edge_family": "E08",
-   "segment": "FHLB_advances_borrowed",
+   "segment": null,
    "from_class": "Federal Home Loan Bank System",
    "to_class": "N11 (US commercial banks; concentrated in Tier B)",
    "stock_value": null,
@@ -10926,7 +11200,7 @@
     "https://www.regreport.info/2019/05/24/large-banks-would-be-comfortable-with-40-less-reserve-balances-survey-finds/",
     "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
    ],
-   "notes": "No verified system-wide FHLB-advances aggregate located this session (open question) — stock_value left null rather than invented. Qualitative behavior well-sourced: (1) SFOS Feb-2019 found ~75% of domestic bank respondents would likely increase FHLB borrowing to replenish reserves after a shock; (2) Afonso et al. document FHLBs shifting from fed-funds lending toward repo lending on 9/16-9/17, reducing fed-funds supply and contributing to the EFFR ceiling breach. Tier B banks are understood to be proportionally more FHLB-advance-dependent than Tier A (Tier A has direct capital-markets/Fed access), consistent with FHLBs' traditional role as 'lender of next-to-last resort' for regional/community banks.",
+   "notes": "[label:FHLB_advances_borrowed] No verified system-wide FHLB-advances aggregate located this session (open question) — stock_value left null rather than invented. Qualitative behavior well-sourced: (1) SFOS Feb-2019 found ~75% of domestic bank respondents would likely increase FHLB borrowing to replenish reserves after a shock; (2) Afonso et al. document FHLBs shifting from fed-funds lending toward repo lending on 9/16-9/17, reducing fed-funds supply and contributing to the EFFR ceiling breach. Tier B banks are understood to be proportionally more FHLB-advance-dependent than Tier A (Tier A has direct capital-markets/Fed access), consistent with FHLBs' traditional role as 'lender of next-to-last resort' for regional/community banks.",
    "from_class_canonical": "N11_banks",
    "to_class_canonical": "N11_banks",
    "reported_by": [
@@ -10935,7 +11209,7 @@
   },
   {
    "edge_family": "E04",
-   "segment": "discount_window_capacity",
+   "segment": null,
    "from_class": "Federal Reserve Discount Window (primary credit)",
    "to_class": "N11 (US commercial banks, both tiers)",
    "stock_value": null,
@@ -10952,7 +11226,7 @@
     "https://www.richmondfed.org/publications/research/economic_brief/2020/eb_20-04",
     "https://libertystreeteconomics.newyorkfed.org/2025/01/discount-window-stigma-after-the-global-financial-crisis/"
    ],
-   "notes": "Aggregate pre-positioned/pledged collateral capacity at the DW is not publicly disclosed at bank-level granularity; no figure located this session — logged as open_question, stock_value null rather than invented. Primary credit rate recalled as ~3.00% (50bp above top of 2.00-2.25% target range per standard Fed formula) — tier 4, not independently re-verified. Behaviorally the DW was essentially UNUSED during the Sept 16-20 stress despite the rate spike vastly exceeding the DW rate, because of stigma (signaling risk to supervisors/counterparties/markets/rating agencies) — a core charter behavioral prior for this node.",
+   "notes": "[label:discount_window_capacity] Aggregate pre-positioned/pledged collateral capacity at the DW is not publicly disclosed at bank-level granularity; no figure located this session — logged as open_question, stock_value null rather than invented. Primary credit rate recalled as ~3.00% (50bp above top of 2.00-2.25% target range per standard Fed formula) — tier 4, not independently re-verified. Behaviorally the DW was essentially UNUSED during the Sept 16-20 stress despite the rate spike vastly exceeding the DW rate, because of stigma (signaling risk to supervisors/counterparties/markets/rating agencies) — a core charter behavioral prior for this node.",
    "from_class_canonical": "N10_fed",
    "to_class_canonical": "N11_banks",
    "reported_by": [
@@ -10983,8 +11257,32 @@
    "to_class_canonical": "N10_fed",
    "reported_by": [
     "N12"
+   ]
+  },
+  {
+   "edge_family": "E02",
+   "segment": null,
+   "from_class": "Foreign Banking Organizations (US branches/agencies)",
+   "to_class": "Federal Reserve (reserve accounts / IOER)",
+   "stock_value": 548.636,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": 2.1,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-18",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://fred.stlouisfed.org/series/CASFRIW027NBOG"
    ],
-   "resolution_note": "deduped from ['N12']; values within 10% (534.912 vs 548.636); source hierarchy tiebreak; other side reported 548.636 (tier 1) with notes: Stress-week Wednesday value (post first Fed repo operations 9/17-9/18). Rate remained 2.10% through 9/18 (IOER cut to 1.80% did not take effect until 9/19). Marked retrospective because interpreting t"
+   "notes": "Stress-week Wednesday value (post first Fed repo operations 9/17-9/18). Rate remained 2.10% through 9/18 (IOER cut to 1.80% did not take effect until 9/19). Marked retrospective because interpreting this print as 'the crisis response' requires hindsight; the raw number itself was of course observable in real time via bank internal treasury systems (only the H.8 public release lagged to 9/27).",
+   "from_class_canonical": "N12_fbo",
+   "to_class_canonical": "N10_fed",
+   "reported_by": [
+    "N12"
+   ]
   },
   {
    "edge_family": "E05",
@@ -11004,16 +11302,64 @@
    "sources": [
     "https://fred.stlouisfed.org/series/EFFRVOL",
     "https://libertystreeteconomics.newyorkfed.org/2023/10/whos-borrowing-and-lending-in-the-fed-funds-market-today/",
-    "https://libertystreeteconomics.newyorkfed.org/2013/12/whos-borrowing-in-the-fed-funds-market/",
-    "https://www.federalreserve.gov/econres/notes/feds-notes/what-happens-on-quarter-ends-in-the-repo-market-20250606.html"
+    "https://libertystreeteconomics.newyorkfed.org/2013/12/whos-borrowing-in-the-fed-funds-market/"
    ],
    "notes": "stock_value is DERIVED (tier 3): total fed funds market volume on 9/13 was $53bn (EFFRVOL, tier 1); FBOs are documented as 85-95% of borrowing volume in the 2018-2019 period (tier 2 literature), implying ~$45-50bn (midpoint $47bn) of FHLB->FBO-type borrowing. rate_pct 2.08 is a JUDGMENT estimate ('IOER minus a few bp', per mission and per mechanism literature: FHLBs are not IOER-eligible and are price-insensitive marginal suppliers, so the FHLB->FBO leg is believed to clear slightly BELOW IOER (2.10%) even on days -- like 9/13 -- when the aggregate volume-weighted EFFR median printed slightly ABOVE IOER (2.14%) due to other, non-arbitrage segments of the heterogeneous fed-funds market. No source directly observed/reported the FHLB-FBO-specific rate for this date; flagged as an open question.",
    "from_class_canonical": "N11_banks",
    "to_class_canonical": "N12_fbo",
    "reported_by": [
     "N12"
+   ]
+  },
+  {
+   "edge_family": "E05",
+   "segment": "fed_funds",
+   "from_class": "Federal Home Loan Banks (FHLB System)",
+   "to_class": "Foreign Banking Organizations (US branches/agencies)",
+   "stock_value": null,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 4,
+   "retrospective": true,
+   "sources": [
+    "https://www.federalreserve.gov/econres/notes/feds-notes/what-happens-on-quarter-ends-in-the-repo-market-20250606.html"
    ],
-   "resolution_note": "deduped from ['N12']; kept the endpoint with a populated stock_value; other side reported None (tier 4) with notes: Quarter-end value intentionally left null: no direct FBO-specific fed-funds borrowing figure for 2019-09-30 was found. Literature (Fed FEDS Note 2025) indicates repo/FF-adjacent borrowing by 'a few la"
+   "notes": "Quarter-end value intentionally left null: no direct FBO-specific fed-funds borrowing figure for 2019-09-30 was found. Literature (Fed FEDS Note 2025) indicates repo/FF-adjacent borrowing by 'a few large foreign dealers' is the main driver of quarter-end contractions generally, and that rate/quantity dislocations at quarter-ends 'grew noticeably larger in late 2018 through September 2019 before diminishing as the Federal Reserve injected reserves' -- but gives no 2019-09-30-specific number. Apply the fbo_reserve_contraction_at_quarter_end_pct (~20%, tier 3) ledger parameter as the best available behavioral proxy, net against the offsetting effect of active Fed repo operations at this exact date (see conflicts).",
+   "from_class_canonical": "N11_banks",
+   "to_class_canonical": "N12_fbo",
+   "reported_by": [
+    "N12"
+   ]
+  },
+  {
+   "edge_family": "E05",
+   "segment": "fed_funds",
+   "from_class": "N15",
+   "to_class": "MH-FF",
+   "stock_value": 74.827,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-06-30",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+   ],
+   "notes": "Fed funds sold, Q2 2019 Combined Financial Report, routed here through the fed-funds hub (MH-FF). Ultimate counterparties are predominantly branches/agencies of foreign banking organizations (N12), per Federal Reserve market-structure research, with a remainder to domestic banks (N11); the exact split was not quantified in sources reviewed (see open_questions). Per the ~90% validation anchor, FHLBs are the dominant supplier into this market.",
+   "from_class_canonical": "N15_fhlb",
+   "to_class_canonical": "MHFF_hub",
+   "reported_by": [
+    "N15"
+   ]
   },
   {
    "edge_family": "E05",
@@ -11039,8 +11385,7 @@
    "to_class_canonical": "MHFF_hub",
    "reported_by": [
     "N15"
-   ],
-   "resolution_note": "deduped from ['N15']; tier-tie >10% apart: source hierarchy decides; other side reported 74.827 (tier 1) with notes: Fed funds sold, Q2 2019 Combined Financial Report, routed here through the fed-funds hub (MH-FF). Ultimate counterparties are predominantly branches/agencies of foreign banking organizations (N12), pe"
+   ]
   },
   {
    "edge_family": "E06",
@@ -11065,8 +11410,32 @@
    "to_class_canonical": "MHREPO_hub",
    "reported_by": [
     "N15"
+   ]
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N15",
+   "to_class": "MH-REPO",
+   "stock_value": 52.597,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
    ],
-   "resolution_note": "deduped from ['N15']; tier-tie >10% apart: source hierarchy decides; other side reported 52.597 (tier 1) with notes: Q3 2019 Combined Financial Report. Also declined vs Q2 (not just fed funds sold), so the quarter-end snapshot shows overall investment-book shrinkage rather than a clean venue substitution; the substi"
+   "notes": "Q3 2019 Combined Financial Report. Also declined vs Q2 (not just fed funds sold), so the quarter-end snapshot shows overall investment-book shrinkage rather than a clean venue substitution; the substitution narrative in SR918 is specifically about 2019-09-16 (a single day), not the quarter as a whole.",
+   "from_class_canonical": "N15_fhlb",
+   "to_class_canonical": "MHREPO_hub",
+   "reported_by": [
+    "N15"
+   ]
   },
   {
    "edge_family": "E08",
@@ -11092,8 +11461,32 @@
    "to_class_canonical": "N11_banks",
    "reported_by": [
     "N15"
+   ]
+  },
+  {
+   "edge_family": "E08",
+   "segment": null,
+   "from_class": "N15",
+   "to_class": "N11",
+   "stock_value": 658.756,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "term"
+   },
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
    ],
-   "resolution_note": "deduped from ['N15']; values within 10% (689.384 vs 658.756); source hierarchy tiebreak; other side reported 658.756 (tier 1) with notes: Q3 2019 Combined Financial Report; ~4.4% decline from Q2 despite the advances-first mandate -- most plausibly ordinary member-level demand/prepayment/refinancing dynamics rather than FHLB-side rationi"
+   "notes": "Q3 2019 Combined Financial Report; ~4.4% decline from Q2 despite the advances-first mandate -- most plausibly ordinary member-level demand/prepayment/refinancing dynamics rather than FHLB-side rationing (FHLBs do not choose to shrink advances), but the specific driver of the QoQ decline was not researched further here. Flagged in open_questions/conflicts relative to the task's $680-730bn validation anchor.",
+   "from_class_canonical": "N15_fhlb",
+   "to_class_canonical": "N11_banks",
+   "reported_by": [
+    "N15"
+   ]
   },
   {
    "edge_family": "E06",
@@ -11113,17 +11506,41 @@
    "sources": [
     "https://www.sec.gov/Archives/edgar/data/310522/000031052219000254/fanniemaeq20630201910q.htm",
     "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000054/a20192q10q.htm",
-    "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf",
-    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000385/fanniemaeq30930201910q.htm",
-    "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000078/a20193q10q.htm"
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
    ],
    "notes": "Combined FNMA + FMCC 'fed funds sold / securities purchased under agreements to resell' balance-sheet stock (tier 1 for the underlying number), reinterpreted here as the cash-placement edge into the repo hub (tier 2 for that interpretive step, since the 10-Qs report a quarter-end STOCK, not a flow, and do not disclose venue). Routed to MH-REPO (triparty segment) rather than MH-FF because (a) per Liberty Street Economics 2013 (cross-checked against sibling node N15/MH-FF), Fannie/Freddie exited direct fed-funds lending by ~2011-2012, and (b) OFR WP 23-04 explicitly places 'government-sponsored enterprises (GSEs)' as GCF-segment participants alongside 'dealers, banks' -- GCF is handled within MH-REPO per the master spec. rate_pct of 2.20 is an illustrative pre-stress GC repo/SOFR-adjacent level for a normal week in Sept 2019 (order-of-magnitude, not a GSE-specific quoted rate); haircut not documented for GSE reverse-repo placement in sources reviewed -- left null.",
    "from_class_canonical": "N16_gse",
    "to_class_canonical": "MHREPO_hub",
    "reported_by": [
     "N16"
+   ]
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N16",
+   "to_class": "MH-REPO",
+   "stock_value": 74.363,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 2,
+   "retrospective": true,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/310522/000031052219000385/fanniemaeq30930201910q.htm",
+    "https://www.sec.gov/Archives/edgar/data/1026214/000102621419000078/a20193q10q.htm",
+    "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
    ],
-   "resolution_note": "deduped from ['N16']; values within 10% (72.26 vs 74.363); source hierarchy tiebreak; other side reported 74.363 (tier 2) with notes: Same construction as the 6/30 edge, using Q3 2019 10-Q balance-sheet stocks. Rate left null: by quarter-end (9/30/2019, the quarter-end 'echo' stress date noted in the task brief), repo rates were aga"
+   "notes": "Same construction as the 6/30 edge, using Q3 2019 10-Q balance-sheet stocks. Rate left null: by quarter-end (9/30/2019, the quarter-end 'echo' stress date noted in the task brief), repo rates were again elevated and a single representative rate is not meaningful without intraday granularity this node cannot supply -- see MH-REPO for the rate tape.",
+   "from_class_canonical": "N16_gse",
+   "to_class_canonical": "MHREPO_hub",
+   "reported_by": [
+    "N16"
+   ]
   },
   {
    "edge_family": "E05",
@@ -11166,16 +11583,14 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://cranedata.com/archives/all-articles/7869/",
-    "https://cranedata.com/archives/all-articles/7911/"
+    "https://cranedata.com/archives/all-articles/7869/"
    ],
    "notes": "PRIMARY AUG-31 MATRIX, rank #1 of 10, 15.8% of total MMF repo. All MMF exposure to FICC is via the sponsored-repo program (MMFs are not direct FICC/GCF members). Structurally a CCP exposure, not bilateral dealer credit.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
     "N17"
-   ],
-   "resolution_note": "deduped from ['N17']; values within 10% (204.8 vs 201.5); source hierarchy tiebreak; other side reported 201.5 (tier 1) with notes: POST-EVENT VALIDATION MATRIX, rank #1, 16.6% (share ROSE despite total repo falling -- GSIBs, not the sponsored program, absorbed most of the MMF pullback per NY Fed SR918)."
+   ]
   },
   {
    "edge_family": "E06",
@@ -11193,16 +11608,14 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://cranedata.com/archives/all-articles/7869/",
-    "https://cranedata.com/archives/all-articles/7911/"
+    "https://cranedata.com/archives/all-articles/7869/"
    ],
    "notes": "PRIMARY AUG-31 MATRIX, rank #2, 9.6%. Likely maps to a European-G-SIB-dealer class node.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
     "N17"
-   ],
-   "resolution_note": "deduped from ['N17']; values within 10% (124.1 vs 125.0); source hierarchy tiebreak; other side reported 125.0 (tier 1) with notes: POST-EVENT VALIDATION, rank #2, 10.3% -- essentially flat vs Aug-31 ($124.1bn), share rose as total repo shrank."
+   ]
   },
   {
    "edge_family": "E06",
@@ -11220,16 +11633,14 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://cranedata.com/archives/all-articles/7869/",
-    "https://cranedata.com/archives/all-articles/7911/"
+    "https://cranedata.com/archives/all-articles/7869/"
    ],
    "notes": "PRIMARY AUG-31 MATRIX, rank #3, 7.2%. Likely maps to a Canadian-bank-dealer class node.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
     "N17"
-   ],
-   "resolution_note": "deduped from ['N17']; tier-tie >10% apart: source hierarchy decides; other side reported 106.3 (tier 1) with notes: POST-EVENT VALIDATION, rank #3, 8.7% -- grew from $93.6bn."
+   ]
   },
   {
    "edge_family": "E06",
@@ -11247,16 +11658,14 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://cranedata.com/archives/all-articles/7869/",
-    "https://cranedata.com/archives/all-articles/7911/"
+    "https://cranedata.com/archives/all-articles/7869/"
    ],
    "notes": "PRIMARY AUG-31 MATRIX, rank #4, 6.1%. Likely maps to US-G-SIB-dealer class node. Note JPMorgan CEO later stated (Oct 15, 2019 earnings call) internal reserve limits prevented JPM from lending more into repo during the stress -- a scar-tissue-relevant fact for the dealer-side node, cross-referenced here.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
     "N17"
-   ],
-   "resolution_note": "deduped from ['N17']; tier-tie >10% apart: source hierarchy decides; other side reported 91.6 (tier 1) with notes: POST-EVENT VALIDATION, rank #4, 7.5% -- grew from $79.3bn, consistent with GSIBs stepping in post-crisis."
+   ]
   },
   {
    "edge_family": "E06",
@@ -11274,16 +11683,14 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://cranedata.com/archives/all-articles/7869/",
-    "https://cranedata.com/archives/all-articles/7911/"
+    "https://cranedata.com/archives/all-articles/7869/"
    ],
    "notes": "PRIMARY AUG-31 MATRIX, rank #5, 5.5%.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
     "N17"
-   ],
-   "resolution_note": "deduped from ['N17']; tier-tie >10% apart: source hierarchy decides; other side reported 44.8 (tier 1) with notes: POST-EVENT VALIDATION, rank #6, 3.7% -- fell sharply from $71.7bn (Aug-31 rank #5), one of the larger relative decliners."
+   ]
   },
   {
    "edge_family": "E06",
@@ -11301,16 +11708,14 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://cranedata.com/archives/all-articles/7869/",
-    "https://cranedata.com/archives/all-articles/7911/"
+    "https://cranedata.com/archives/all-articles/7869/"
    ],
    "notes": "PRIMARY AUG-31 MATRIX, rank #6, 5.1%.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
     "N17"
-   ],
-   "resolution_note": "deduped from ['N17']; values within 10% (66.4 vs 68.2); source hierarchy tiebreak; other side reported 68.2 (tier 1) with notes: POST-EVENT VALIDATION, rank #5, 5.6%, rose to overtake Barclays."
+   ]
   },
   {
    "edge_family": "E06",
@@ -11378,16 +11783,14 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://cranedata.com/archives/all-articles/7869/",
-    "https://cranedata.com/archives/all-articles/7911/"
+    "https://cranedata.com/archives/all-articles/7869/"
    ],
    "notes": "PRIMARY AUG-31 MATRIX, rank #9, 3.5%.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
     "N17"
-   ],
-   "resolution_note": "deduped from ['N17']; values within 10% (45.3 vs 44.0); source hierarchy tiebreak; other side reported 44.0 (tier 1) with notes: POST-EVENT VALIDATION, rank #7, 3.6% -- roughly flat."
+   ]
   },
   {
    "edge_family": "E06",
@@ -11405,16 +11808,14 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://cranedata.com/archives/all-articles/7869/",
-    "https://cranedata.com/archives/all-articles/7911/"
+    "https://cranedata.com/archives/all-articles/7869/"
    ],
    "notes": "PRIMARY AUG-31 MATRIX, rank #10, 3.0%.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
     "N17"
-   ],
-   "resolution_note": "deduped from ['N17']; values within 10% (38.6 vs 37.9); source hierarchy tiebreak; other side reported 37.9 (tier 1) with notes: POST-EVENT VALIDATION, rank #9, 3.1% -- roughly flat."
+   ]
   },
   {
    "edge_family": "E06",
@@ -11432,16 +11833,189 @@
    "tier": 3,
    "retrospective": false,
    "sources": [
-    "https://cranedata.com/archives/all-articles/7869/",
-    "https://cranedata.com/archives/all-articles/7911/"
+    "https://cranedata.com/archives/all-articles/7869/"
    ],
    "notes": "Residual: total repo ($1293bn) minus named top-10 ($824.2bn) = $468.8bn (36.4%) spread across an estimated ~35-45 smaller/non-top-10 dealers. Order-of-magnitude inference, not itemized.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
     "N17"
+   ]
+  },
+  {
+   "edge_family": "E06",
+   "segment": "sponsored",
+   "from_class": "N17_MMF",
+   "to_class": "FICC_CCP_sponsored_repo",
+   "stock_value": 201.5,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
    ],
-   "resolution_note": "deduped from ['N17']; tier-tie >10% apart: source hierarchy decides; other side reported 419.6 (tier 3) with notes: POST-EVENT VALIDATION residual: $1216bn total - $796.4bn named top-10 = $419.6bn (34.5%)."
+   "notes": "POST-EVENT VALIDATION MATRIX, rank #1, 16.6% (share ROSE despite total repo falling -- GSIBs, not the sponsored program, absorbed most of the MMF pullback per NY Fed SR918).",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED",
+   "reported_by": [
+    "N17"
+   ]
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_BNP_Paribas",
+   "stock_value": 125.0,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION, rank #2, 10.3% -- essentially flat vs Aug-31 ($124.1bn), share rose as total repo shrank.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED",
+   "reported_by": [
+    "N17"
+   ]
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_RBC",
+   "stock_value": 106.3,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION, rank #3, 8.7% -- grew from $93.6bn.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED",
+   "reported_by": [
+    "N17"
+   ]
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_JPMorgan",
+   "stock_value": 91.6,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION, rank #4, 7.5% -- grew from $79.3bn, consistent with GSIBs stepping in post-crisis.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED",
+   "reported_by": [
+    "N17"
+   ]
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_Wells_Fargo",
+   "stock_value": 68.2,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION, rank #5, 5.6%, rose to overtake Barclays.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED",
+   "reported_by": [
+    "N17"
+   ]
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_Barclays",
+   "stock_value": 44.8,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION, rank #6, 3.7% -- fell sharply from $71.7bn (Aug-31 rank #5), one of the larger relative decliners.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED",
+   "reported_by": [
+    "N17"
+   ]
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "dealer_MUFG",
+   "stock_value": 44.0,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION, rank #7, 3.6% -- roughly flat.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED",
+   "reported_by": [
+    "N17"
+   ]
   },
   {
    "edge_family": "E06",
@@ -11472,6 +12046,31 @@
    "edge_family": "E06",
    "segment": "triparty",
    "from_class": "N17_MMF",
+   "to_class": "dealer_HSBC",
+   "stock_value": 37.9,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION, rank #9, 3.1% -- roughly flat.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED",
+   "reported_by": [
+    "N17"
+   ]
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
    "to_class": "dealer_Nomura",
    "stock_value": 36.2,
    "units": "USD_bn",
@@ -11487,6 +12086,31 @@
     "https://cranedata.com/archives/all-articles/7911/"
    ],
    "notes": "POST-EVENT VALIDATION, rank #10, 3.0% -- NEW ENTRANT (Nomura not in Aug-31 top-10); Credit Agricole and Societe Generale (Aug-31 ranks #7,#8) both fell OUT of the top-10 -- clearest single reallocation signal in the whole dataset.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED",
+   "reported_by": [
+    "N17"
+   ]
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "N17_MMF",
+   "to_class": "residual_other_dealers",
+   "stock_value": 419.6,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-30",
+   "tier": 3,
+   "retrospective": true,
+   "sources": [
+    "https://cranedata.com/archives/all-articles/7911/"
+   ],
+   "notes": "POST-EVENT VALIDATION residual: $1216bn total - $796.4bn named top-10 = $419.6bn (34.5%).",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
@@ -11567,8 +12191,32 @@
    "to_class_canonical": "N31_dealers",
    "reported_by": [
     "N31"
+   ]
+  },
+  {
+   "edge_family": "E06",
+   "segment": null,
+   "from_class": "MMF/GSE/bank cash lenders (ambient market)",
+   "to_class": "N31 Primary Dealers",
+   "stock_value": 2617.44,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-18",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://markets.newyorkfed.org/api/pd/get/*TOT.json (9 collateral-type series summed)"
    ],
-   "resolution_note": "deduped from ['N31']; values within 10% (2636.37 vs 2617.44); source hierarchy tiebreak; other side reported 2617.44 (tier 1) with notes: Same construction as the 09-11 E06 entry, first post-stress-peak Wednesday print. UST-only subset = $1,767.55bn."
+   "notes": "Same construction as the 09-11 E06 entry, first post-stress-peak Wednesday print. UST-only subset = $1,767.55bn.",
+   "from_class_canonical": "N11_banks",
+   "to_class_canonical": "N31_dealers",
+   "reported_by": [
+    "N31"
+   ]
   },
   {
    "edge_family": "E06",
@@ -11672,7 +12320,7 @@
   },
   {
    "edge_family": "E26",
-   "segment": "UST_futures_short_leg_aggregate",
+   "segment": null,
    "from_class": "N21_basis_hedge_funds",
    "to_class": "CME_UST_futures_market_CBOT",
    "stock_value": 525.7,
@@ -11690,13 +12338,39 @@
     "https://www.cftc.gov/files/dea/history/fut_fin_txt_2019.zip",
     "https://www.cftc.gov/files/dea/history/com_fin_txt_2019.zip"
    ],
-   "notes": "Aggregate net-short notional across TU/FV/TY/US/UB/TN (see dist[] for per-contract breakdown and arithmetic). 'tenor: term' reflects that UST futures expire quarterly (Mar/Jun/Sep/Dec); the Sept-2019 contract's roll into Dec-2019 falls within/just after this module's window (exact 2019 roll calendar not verified this pass -- see open_questions). No repo-style rate/haircut terms apply to a futures position; variation/initial margin mechanics are captured separately under E33.",
+   "notes": "[label:UST_futures_short_leg_aggregate] Aggregate net-short notional across TU/FV/TY/US/UB/TN (see dist[] for per-contract breakdown and arithmetic). 'tenor: term' reflects that UST futures expire quarterly (Mar/Jun/Sep/Dec); the Sept-2019 contract's roll into Dec-2019 falls within/just after this module's window (exact 2019 roll calendar not verified this pass -- see open_questions). No repo-style rate/haircut terms apply to a futures position; variation/initial margin mechanics are captured separately under E33.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
     "N21"
+   ]
+  },
+  {
+   "edge_family": "E26",
+   "segment": null,
+   "from_class": "N21_basis_hedge_funds",
+   "to_class": "CME_UST_futures_market_CBOT",
+   "stock_value": 497.3,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "term"
+   },
+   "asof": "2019-09-17",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm",
+    "https://www.cftc.gov/files/dea/history/fut_fin_txt_2019.zip",
+    "https://www.cftc.gov/files/dea/history/com_fin_txt_2019.zip"
    ],
-   "resolution_note": "deduped from ['N21']; values within 10% (525.7 vs 497.3); source hierarchy tiebreak; other side reported 497.3 (tier 1) with notes: Mid-stress-week comparison point (report released 2019-09-20, after t0); not the initial-state value -- see the 2019-09-10 entry above for that. Provided so the reconciliation build can see both the t"
+   "notes": "[label:UST_futures_short_leg_aggregate] Mid-stress-week comparison point (report released 2019-09-20, after t0); not the initial-state value -- see the 2019-09-10 entry above for that. Provided so the reconciliation build can see both the t0 state and how it moved by the peak-stress TFF print.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "UNMAPPED",
+   "reported_by": [
+    "N21"
+   ]
   },
   {
    "edge_family": "E06",
@@ -11808,7 +12482,7 @@
   },
   {
    "edge_family": "E23",
-   "segment": "institutional (government+prime blend; government-only breakout not obtained)",
+   "segment": null,
    "from_class": "Money market funds (N17)",
    "to_class": "Corporate treasurers (N02)",
    "stock_value": -3.7,
@@ -11825,7 +12499,7 @@
     "https://fred.stlouisfed.org/series/WIMFNS",
     "https://fred.stlouisfed.org/series/WIMFSL"
    ],
-   "notes": "stock_value = NET weekly change in the FRED/H.6 (ICI-sourced) institutional MMF total net assets series (NSA), Monday-dated, over the week spanning the stress days (label 2019-09-16 -> 2019-09-23). This is a NET figure across ALL institutional MMF activity that week (redemptions net of ordinary subscriptions), NOT a gross tax-specific redemption figure. A trend-adjusted, tier-3 inference of the tax-specific gross/net redemption effect is ~$10-30bn (see ledger field 'inferred_mmf_funded_share_of_tax_payment'). The seasonally-adjusted version of the same underlying series shows +15.4bn for the same week (opposite sign) — flagged as a conflict, likely because X-12-ARIMA seasonal factors partly net out this recurring quarterly pattern. Could not access ICI's own native weekly release (ici.org archive pages returned 404) to obtain a government-only (vs government+prime blended) breakout — see open_questions. Retail MMFs (WRMFNS) show +7.0bn the same week, i.e. no redemption pressure, supporting the interpretation that this is an institutional/corporate-driven effect.",
+   "notes": "[label:institutional (government+prime blend; government-only breakout not obtained)] stock_value = NET weekly change in the FRED/H.6 (ICI-sourced) institutional MMF total net assets series (NSA), Monday-dated, over the week spanning the stress days (label 2019-09-16 -> 2019-09-23). This is a NET figure across ALL institutional MMF activity that week (redemptions net of ordinary subscriptions), NOT a gross tax-specific redemption figure. A trend-adjusted, tier-3 inference of the tax-specific gross/net redemption effect is ~$10-30bn (see ledger field 'inferred_mmf_funded_share_of_tax_payment'). The seasonally-adjusted version of the same underlying series shows +15.4bn for the same week (opposite sign) — flagged as a conflict, likely because X-12-ARIMA seasonal factors partly net out this recurring quarterly pattern. Could not access ICI's own native weekly release (ici.org archive pages returned 404) to obtain a government-only (vs government+prime blended) breakout — see open_questions. Retail MMFs (WRMFNS) show +7.0bn the same week, i.e. no redemption pressure, supporting the interpretation that this is an institutional/corporate-driven effect.",
    "from_class_canonical": "N17_mmf",
    "to_class_canonical": "N02_corp",
    "reported_by": [
@@ -11834,7 +12508,7 @@
   },
   {
    "edge_family": "E03",
-   "segment": "large/operating corporate deposits (not separately observable at weekly frequency)",
+   "segment": null,
    "from_class": "Commercial banks / deposit base (N11)",
    "to_class": "Corporate treasurers (N02)",
    "stock_value": null,
@@ -11851,7 +12525,7 @@
     "https://fred.stlouisfed.org/series/DPSACBW027SBOG",
     "https://www.federalreserve.gov/releases/z1/20190920/html/b103.htm"
    ],
-   "notes": "H.8 aggregate total deposits (all commercial banks, ALL depositor types) ROSE +41.6bn over 2019-09-11->09-18 and +67.9bn over 09-18->09-25 (SA) — a $12.9 TRILLION base too broad/noisy to isolate a corporate-specific drawdown, so stock_value is left null rather than reporting the misleading system-wide aggregate as if it were the corporate-specific signal. Tier-3 RESIDUAL estimate (conservation logic, not a direct measurement): combined tax bill ($70-100bn DTS-anchored range, midpoint ~85) minus the inferred MMF-funded share (~10-30bn, midpoint ~20) implies a deposit-funded residual on the order of $45-90bn (midpoint ~65 — see ledger field 'inferred_deposit_funded_share_of_tax_payment'). This is directionally consistent with the corporate cash stock mix: Z.1 B.103 (Q2 2019) implies bank deposits are ~71.5% vs MMF ~28.5% of the combined liquid-asset bucket for the nonfinancial corporate sector, i.e. deposits are the larger stock base treasurers could draw from, even though the AFP 2019 survey's narrower 'short-term investment portfolio' framing shows a less deposit-heavy split (~46% deposits).",
+   "notes": "[label:large/operating corporate deposits (not separately observable at weekly frequency)] H.8 aggregate total deposits (all commercial banks, ALL depositor types) ROSE +41.6bn over 2019-09-11->09-18 and +67.9bn over 09-18->09-25 (SA) — a $12.9 TRILLION base too broad/noisy to isolate a corporate-specific drawdown, so stock_value is left null rather than reporting the misleading system-wide aggregate as if it were the corporate-specific signal. Tier-3 RESIDUAL estimate (conservation logic, not a direct measurement): combined tax bill ($70-100bn DTS-anchored range, midpoint ~85) minus the inferred MMF-funded share (~10-30bn, midpoint ~20) implies a deposit-funded residual on the order of $45-90bn (midpoint ~65 — see ledger field 'inferred_deposit_funded_share_of_tax_payment'). This is directionally consistent with the corporate cash stock mix: Z.1 B.103 (Q2 2019) implies bank deposits are ~71.5% vs MMF ~28.5% of the combined liquid-asset bucket for the nonfinancial corporate sector, i.e. deposits are the larger stock base treasurers could draw from, even though the AFP 2019 survey's narrower 'short-term investment portfolio' framing shows a less deposit-heavy split (~46% deposits).",
    "from_class_canonical": "N11_banks",
    "to_class_canonical": "N02_corp",
    "reported_by": [
@@ -11881,8 +12555,182 @@
    "to_class_canonical": "N31_dealers",
    "reported_by": [
     "N14"
+   ]
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "cash_investors",
+   "to_class": "dealers",
+   "stock_value": 792.52,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": 2.0,
+    "tenor": null
+   },
+   "asof": "2019-08-09",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
    ],
-   "resolution_note": "deduped from ['N14']; tier-tie >10% apart: source hierarchy decides; other side reported 321.6 (tier 1) with notes: Supplementary/retrospective. Collateral class: 'other' (Total Non-Fedwire-eligible rollup)."
+   "notes": "Operational/platform cell, not principal. Collateral class: agency MBS + agency CMOs. Median haircut 2.0% (Agency MBS sub-line, ~92% of the cell by value); Agency CMO sub-line (~$65bn) carries a higher median haircut of 4.0%. Aug 2019 snapshot.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "N31_dealers",
+   "reported_by": [
+    "N14"
+   ]
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "cash_investors",
+   "to_class": "dealers",
+   "stock_value": 27.0,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": 2.0,
+    "tenor": null
+   },
+   "asof": "2019-08-09",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "Operational/platform cell, not principal. Collateral class: agency debentures & strips. Median haircut 2.0%. Aug 2019 snapshot.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "N31_dealers",
+   "reported_by": [
+    "N14"
+   ]
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "cash_investors",
+   "to_class": "dealers",
+   "stock_value": 322.66,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": null
+   },
+   "asof": "2019-08-09",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "Operational/platform cell, not principal. Collateral class: 'other' (equities, corporates, ABS, private-label CMO, muni, money market, international) -- official 'Total Non-Fedwire-eligible' rollup. Haircut heterogeneous by sub-class (5%-20%+); left null rather than inventing a blended figure. Aug 2019 snapshot.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "N31_dealers",
+   "reported_by": [
+    "N14"
+   ]
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "cash_investors",
+   "to_class": "dealers",
+   "stock_value": 1273.35,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": 2.0,
+    "tenor": null
+   },
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "Supplementary/retrospective (published ~2019-10-11, not knowable earlier). Collateral class: UST (incl. strips). Same structure/caveats as the Aug-2019 UST cell.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "N31_dealers",
+   "reported_by": [
+    "N14"
+   ]
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "cash_investors",
+   "to_class": "dealers",
+   "stock_value": 818.06,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": 2.0,
+    "tenor": null
+   },
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "Supplementary/retrospective. Collateral class: agency MBS + agency CMOs.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "N31_dealers",
+   "reported_by": [
+    "N14"
+   ]
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "cash_investors",
+   "to_class": "dealers",
+   "stock_value": 33.11,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": 2.0,
+    "tenor": null
+   },
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "Supplementary/retrospective. Collateral class: agency debentures & strips.",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "N31_dealers",
+   "reported_by": [
+    "N14"
+   ]
+  },
+  {
+   "edge_family": "E06",
+   "segment": "triparty",
+   "from_class": "cash_investors",
+   "to_class": "dealers",
+   "stock_value": 321.6,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": null
+   },
+   "asof": "2019-09-11",
+   "tier": 1,
+   "retrospective": true,
+   "sources": [
+    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
+   ],
+   "notes": "Supplementary/retrospective. Collateral class: 'other' (Total Non-Fedwire-eligible rollup).",
+   "from_class_canonical": "UNMAPPED",
+   "to_class_canonical": "N31_dealers",
+   "reported_by": [
+    "N14"
+   ]
   },
   {
    "edge_family": "E06",
@@ -12169,7 +13017,7 @@
   },
   {
    "edge_family": "E10",
-   "segment": "yield_snapshot_4wk",
+   "segment": null,
    "from_class": "UST_bill_market",
    "to_class": "money_market",
    "stock_value": null,
@@ -12185,7 +13033,7 @@
    "sources": [
     "https://fred.stlouisfed.org/series/DTB4WK"
    ],
-   "notes": "4-week bill secondary-market discount rate snapshot at t0. Level-only cell, no stock/flow.",
+   "notes": "[label:yield_snapshot_4wk] 4-week bill secondary-market discount rate snapshot at t0. Level-only cell, no stock/flow.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
@@ -12194,7 +13042,7 @@
   },
   {
    "edge_family": "E10",
-   "segment": "yield_snapshot_3m",
+   "segment": null,
    "from_class": "UST_bill_market",
    "to_class": "money_market",
    "stock_value": null,
@@ -12210,7 +13058,7 @@
    "sources": [
     "https://fred.stlouisfed.org/series/DTB3"
    ],
-   "notes": "3-month bill secondary-market discount rate snapshot at t0. Primary validation-anchor rate.",
+   "notes": "[label:yield_snapshot_3m] 3-month bill secondary-market discount rate snapshot at t0. Primary validation-anchor rate.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
@@ -12219,7 +13067,7 @@
   },
   {
    "edge_family": "E10",
-   "segment": "yield_snapshot_2y",
+   "segment": null,
    "from_class": "UST_note_market",
    "to_class": "money_market",
    "stock_value": null,
@@ -12235,7 +13083,7 @@
    "sources": [
     "https://fred.stlouisfed.org/series/DGS2"
    ],
-   "notes": "2-year constant-maturity par yield snapshot at t0 (level context only; no curve dynamics per node scope).",
+   "notes": "[label:yield_snapshot_2y] 2-year constant-maturity par yield snapshot at t0 (level context only; no curve dynamics per node scope).",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
@@ -12244,7 +13092,7 @@
   },
   {
    "edge_family": "E10",
-   "segment": "yield_snapshot_10y",
+   "segment": null,
    "from_class": "UST_note_market",
    "to_class": "money_market",
    "stock_value": null,
@@ -12260,7 +13108,7 @@
    "sources": [
     "https://fred.stlouisfed.org/series/DGS10"
    ],
-   "notes": "10-year constant-maturity par yield snapshot at t0 (level context only; no curve dynamics per node scope).",
+   "notes": "[label:yield_snapshot_10y] 10-year constant-maturity par yield snapshot at t0 (level context only; no curve dynamics per node scope).",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
@@ -12269,7 +13117,7 @@
   },
   {
    "edge_family": "E10",
-   "segment": "bills_net_supply_aug_oct2019",
+   "segment": null,
    "from_class": "US_Treasury",
    "to_class": "primary_dealers_and_market",
    "stock_value": 235.0,
@@ -12285,7 +13133,7 @@
    "sources": [
     "https://home.treasury.gov/news/press-releases/sm810"
    ],
-   "notes": "Treasury's own tracked net bill-supply increase since the Aug 2019 refunding announcement, per the Nov 2019 (10/30/2019-dated) refunding statement. Window runs ~3 weeks past this simulation's 10/11 end date -- see ledger entry and conflicts for the resulting tension with the brief's $250-300bn anchor.",
+   "notes": "[label:bills_net_supply_aug_oct2019] Treasury's own tracked net bill-supply increase since the Aug 2019 refunding announcement, per the Nov 2019 (10/30/2019-dated) refunding statement. Window runs ~3 weeks past this simulation's 10/11 end date -- see ledger entry and conflicts for the resulting tension with the brief's $250-300bn anchor.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
@@ -12294,7 +13142,7 @@
   },
   {
    "edge_family": "E10",
-   "segment": "bills_gross_issuance_aug2_oct15",
+   "segment": null,
    "from_class": "US_Treasury",
    "to_class": "primary_dealers_and_market",
    "stock_value": 1952.0,
@@ -12310,7 +13158,7 @@
    "sources": [
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
-   "notes": "Author's own arithmetic: gross bill offeringAmount summed across 46 auctions, issue dates 8/2-10/15/2019. GROSS not net -- see ledger entry for full breakdown and the explicit caveat that this mechanically overstates net new supply (dominated by same-tenor rollover).",
+   "notes": "[label:bills_gross_issuance_aug2_oct15] Author's own arithmetic: gross bill offeringAmount summed across 46 auctions, issue dates 8/2-10/15/2019. GROSS not net -- see ledger entry for full breakdown and the explicit caveat that this mechanically overstates net new supply (dominated by same-tenor rollover).",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
@@ -12319,7 +13167,7 @@
   },
   {
    "edge_family": "E10",
-   "segment": "coupon_settlement_0916",
+   "segment": null,
    "from_class": "US_Treasury",
    "to_class": "primary_dealers",
    "stock_value": 78.0,
@@ -12335,7 +13183,7 @@
    "sources": [
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
-   "notes": "New 3-year note ($38.0bn) + 10-year reopening ($24.0bn) + 30-year reopening ($16.0bn), all auctioned 9/10-9/12 (i.e. known by t0). Mirrors N06 at lower detail. Zero SOMA add-on this settlement. See ledger entry for the $54bn-vs-$78bn secondary-source discrepancy.",
+   "notes": "[label:coupon_settlement_0916] New 3-year note ($38.0bn) + 10-year reopening ($24.0bn) + 30-year reopening ($16.0bn), all auctioned 9/10-9/12 (i.e. known by t0). Mirrors N06 at lower detail. Zero SOMA add-on this settlement. See ledger entry for the $54bn-vs-$78bn secondary-source discrepancy.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
@@ -12344,7 +13192,7 @@
   },
   {
    "edge_family": "E10",
-   "segment": "coupon_settlement_0930_public",
+   "segment": null,
    "from_class": "US_Treasury",
    "to_class": "primary_dealers",
    "stock_value": 125.0,
@@ -12360,7 +13208,7 @@
    "sources": [
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
-   "notes": "2-year ($40.0bn) + 5-year ($41.0bn) + 7-year ($32.0bn) + 10-year TIPS reopening ($12.0bn) public offeringAmount, quarter-end echo settlement. Auctioned 9/19-9/26, i.e. not known at t0. Mirrors N06/N31 at lower detail.",
+   "notes": "[label:coupon_settlement_0930_public] 2-year ($40.0bn) + 5-year ($41.0bn) + 7-year ($32.0bn) + 10-year TIPS reopening ($12.0bn) public offeringAmount, quarter-end echo settlement. Auctioned 9/19-9/26, i.e. not known at t0. Mirrors N06/N31 at lower detail.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
@@ -12369,7 +13217,7 @@
   },
   {
    "edge_family": "E10",
-   "segment": "coupon_settlement_0930_soma_addon",
+   "segment": null,
    "from_class": "US_Treasury",
    "to_class": "federal_reserve_soma",
    "stock_value": 12.985,
@@ -12385,7 +13233,7 @@
    "sources": [
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
-   "notes": "Non-competitive Fed SOMA add-on on top of the $125.0bn public offering for the same four 9/30 auctions -- the Fed rolling over its own maturing holdings; not a private-market financing need. Kept as a separate edge so it is not double-counted with the public offering edge.",
+   "notes": "[label:coupon_settlement_0930_soma_addon] Non-competitive Fed SOMA add-on on top of the $125.0bn public offering for the same four 9/30 auctions -- the Fed rolling over its own maturing holdings; not a private-market financing need. Kept as a separate edge so it is not double-counted with the public offering edge.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
@@ -12394,7 +13242,7 @@
   },
   {
    "edge_family": "E10",
-   "segment": "frn_2y_reopening_0927",
+   "segment": null,
    "from_class": "US_Treasury",
    "to_class": "primary_dealers",
    "stock_value": 18.0,
@@ -12410,7 +13258,7 @@
    "sources": [
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
-   "notes": "2-year FRN reopening, auctioned 9/25, settled 9/27 -- NOT 9/30 as the brief's framing suggested; ordinary T+2 settlement lands 3 days before the 2y/5y/7y month-end cluster. See ledger correction note.",
+   "notes": "[label:frn_2y_reopening_0927] 2-year FRN reopening, auctioned 9/25, settled 9/27 -- NOT 9/30 as the brief's framing suggested; ordinary T+2 settlement lands 3 days before the 2y/5y/7y month-end cluster. See ledger correction note.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
@@ -12419,7 +13267,7 @@
   },
   {
    "edge_family": "E10",
-   "segment": "cmb_45day_0802",
+   "segment": null,
    "from_class": "US_Treasury",
    "to_class": "primary_dealers_and_market",
    "stock_value": 35.0,
@@ -12435,7 +13283,7 @@
    "sources": [
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
-   "notes": "Only CMB in the window; issued 8/2/2019 (day after the debt-ceiling-suspension signing), matures 9/16/2019 -- the day of peak stress, stacking on top of the $78bn coupon settlement that same day.",
+   "notes": "[label:cmb_45day_0802] Only CMB in the window; issued 8/2/2019 (day after the debt-ceiling-suspension signing), matures 9/16/2019 -- the day of peak stress, stacking on top of the $78bn coupon settlement that same day.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
@@ -12444,7 +13292,7 @@
   },
   {
    "edge_family": "E10",
-   "segment": "weekly_bill_rhythm",
+   "segment": null,
    "from_class": "US_Treasury",
    "to_class": "primary_dealers_and_market",
    "stock_value": null,
@@ -12460,7 +13308,7 @@
    "sources": [
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
-   "notes": "Standing settlement-calendar protocol (verified directly on the Aug-Oct 2019 data): 4-week/8-week bills auctioned Thursday, settle the following Tuesday; 13-week/26-week/52-week bills auctioned Monday (Tuesday around holidays), settle the following Thursday. By mid-Sept, weekly Tuesday bill settlement (4w+8w) ran ~$90-95bn/week and weekly Thursday settlement (13w+26w, +52w every 4th week) ran ~$87-115bn/week.",
+   "notes": "[label:weekly_bill_rhythm] Standing settlement-calendar protocol (verified directly on the Aug-Oct 2019 data): 4-week/8-week bills auctioned Thursday, settle the following Tuesday; 13-week/26-week/52-week bills auctioned Monday (Tuesday around holidays), settle the following Thursday. By mid-Sept, weekly Tuesday bill settlement (4w+8w) ran ~$90-95bn/week and weekly Thursday settlement (13w+26w, +52w every 4th week) ran ~$87-115bn/week.",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
@@ -12491,8 +13339,57 @@
    "to_class_canonical": "N10_fed",
    "reported_by": [
     "STUB-ROW"
+   ]
+  },
+  {
+   "edge_family": "E04",
+   "segment": null,
+   "from_class": "Rest-of-World: foreign official & international monetary authorities (via NY Fed custody/pooled-investment program)",
+   "to_class": "Federal Reserve (System Open Market Account / H.4.1 reported liability)",
+   "stock_value": 306.208,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-09-18",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/WLRRAFOIAL"
    ],
-   "resolution_note": "deduped from ['STUB-ROW']; values within 10% (290.638 vs 285.564); source hierarchy tiebreak; other side reported 285.564 (tier 1) with notes: First Wednesday reading after the 9/30 quarter-end echo: the lowest print in the observed window, -$20.6bn vs the 9/18 stress-week peak. Directionally consistent with post-quarter-end normalization, b"
+   "notes": "First Wednesday reading falling inside the acute-stress week (9/16-9/20, peak 9/17): +$15.6bn vs the 9/11 reading. Weekly granularity only -- cannot attribute the move to specific days within the week; treat as suggestive, not conclusive (see charter_md response-function sketch 1).",
+   "from_class_canonical": "N10_fed",
+   "to_class_canonical": "N10_fed",
+   "reported_by": [
+    "STUB-ROW"
+   ]
+  },
+  {
+   "edge_family": "E04",
+   "segment": null,
+   "from_class": "Rest-of-World: foreign official & international monetary authorities (via NY Fed custody/pooled-investment program)",
+   "to_class": "Federal Reserve (System Open Market Account / H.4.1 reported liability)",
+   "stock_value": 285.564,
+   "units": "USD_bn",
+   "terms": {
+    "rate_pct": null,
+    "haircut_pct": null,
+    "tenor": "ON"
+   },
+   "asof": "2019-10-02",
+   "tier": 1,
+   "retrospective": false,
+   "sources": [
+    "https://fred.stlouisfed.org/series/WLRRAFOIAL"
+   ],
+   "notes": "First Wednesday reading after the 9/30 quarter-end echo: the lowest print in the observed window, -$20.6bn vs the 9/18 stress-week peak. Directionally consistent with post-quarter-end normalization, but causal attribution to quarter-end specifically (vs. other factors) is not established at weekly frequency -- open question.",
+   "from_class_canonical": "N10_fed",
+   "to_class_canonical": "N10_fed",
+   "reported_by": [
+    "STUB-ROW"
+   ]
   },
   {
    "edge_family": "E10",
@@ -15242,312 +16139,6 @@
    "reporter_a": [
     "N06"
    ],
-   "value_b": 6.281,
-   "sources_b": [
-    "https://www.treasurydirect.gov/TA_WS/securities/search"
-   ],
-   "reporter_b": [
-    "N06"
-   ],
-   "resolution": "hierarchy rank 0 wins (a)",
-   "loser_recorded": "losing value 6.281 in resolution_note"
-  },
-  {
-   "where": "edge ('E10', None, 'N06_treasury', 'N31_dealers')",
-   "value_a": 14.123,
-   "sources_a": [
-    "https://www.treasurydirect.gov/TA_WS/securities/search"
-   ],
-   "reporter_a": [
-    "N06"
-   ],
-   "value_b": 17.512,
-   "sources_b": [
-    "https://www.treasurydirect.gov/TA_WS/securities/search"
-   ],
-   "reporter_b": [
-    "N06"
-   ],
-   "resolution": "hierarchy rank 0 wins (a)",
-   "loser_recorded": "losing value 17.512 in resolution_note"
-  },
-  {
-   "where": "edge ('E10', None, 'N06_treasury', 'N31_dealers')",
-   "value_a": 14.123,
-   "sources_a": [
-    "https://www.treasurydirect.gov/TA_WS/securities/search"
-   ],
-   "reporter_a": [
-    "N06"
-   ],
-   "value_b": 5.92,
-   "sources_b": [
-    "https://www.treasurydirect.gov/TA_WS/securities/search"
-   ],
-   "reporter_b": [
-    "N06"
-   ],
-   "resolution": "hierarchy rank 0 wins (a)",
-   "loser_recorded": "losing value 5.92 in resolution_note"
-  },
-  {
-   "where": "edge ('E10', None, 'N06_treasury', 'N31_dealers')",
-   "value_a": 14.123,
-   "sources_a": [
-    "https://www.treasurydirect.gov/TA_WS/securities/search"
-   ],
-   "reporter_a": [
-    "N06"
-   ],
-   "value_b": 3.052,
-   "sources_b": [
-    "https://www.treasurydirect.gov/TA_WS/securities/search"
-   ],
-   "reporter_b": [
-    "N06"
-   ],
-   "resolution": "hierarchy rank 0 wins (a)",
-   "loser_recorded": "losing value 3.052 in resolution_note"
-  },
-  {
-   "where": "edge ('E10', None, 'N06_treasury', 'N31_dealers')",
-   "value_a": 14.123,
-   "sources_a": [
-    "https://www.treasurydirect.gov/TA_WS/securities/search"
-   ],
-   "reporter_a": [
-    "N06"
-   ],
-   "value_b": 4.216,
-   "sources_b": [
-    "https://www.treasurydirect.gov/TA_WS/securities/search"
-   ],
-   "reporter_b": [
-    "N06"
-   ],
-   "resolution": "hierarchy rank 0 wins (a)",
-   "loser_recorded": "losing value 4.216 in resolution_note"
-  },
-  {
-   "where": "edge ('E10', None, 'N06_treasury', 'N31_dealers')",
-   "value_a": 14.123,
-   "sources_a": [
-    "https://www.treasurydirect.gov/TA_WS/securities/search"
-   ],
-   "reporter_a": [
-    "N06"
-   ],
-   "value_b": 2.127,
-   "sources_b": [
-    "https://www.treasurydirect.gov/TA_WS/securities/search"
-   ],
-   "reporter_b": [
-    "N06"
-   ],
-   "resolution": "hierarchy rank 0 wins (a)",
-   "loser_recorded": "losing value 2.127 in resolution_note"
-  },
-  {
-   "where": "edge ('E10', None, 'N06_treasury', 'N31_dealers')",
-   "value_a": 14.123,
-   "sources_a": [
-    "https://www.treasurydirect.gov/TA_WS/securities/search"
-   ],
-   "reporter_a": [
-    "N06"
-   ],
-   "value_b": 9.639,
-   "sources_b": [
-    "https://www.treasurydirect.gov/TA_WS/securities/search"
-   ],
-   "reporter_b": [
-    "N06"
-   ],
-   "resolution": "hierarchy rank 0 wins (a)",
-   "loser_recorded": "losing value 9.639 in resolution_note"
-  },
-  {
-   "where": "edge ('OTHER', None, 'N02_corp', 'N06_treasury')",
-   "value_a": 70.581,
-   "sources_a": [
-    "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
-   ],
-   "reporter_a": [
-    "N06"
-   ],
-   "value_b": 3.752,
-   "sources_b": [
-    "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
-   ],
-   "reporter_b": [
-    "N06"
-   ],
-   "resolution": "hierarchy rank 0 wins (a)",
-   "loser_recorded": "losing value 3.752 in resolution_note"
-  },
-  {
-   "where": "edge ('OTHER', None, 'N02_corp', 'N06_treasury')",
-   "value_a": 70.581,
-   "sources_a": [
-    "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
-   ],
-   "reporter_a": [
-    "N06"
-   ],
-   "value_b": 6.753,
-   "sources_b": [
-    "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
-   ],
-   "reporter_b": [
-    "N06"
-   ],
-   "resolution": "hierarchy rank 0 wins (a)",
-   "loser_recorded": "losing value 6.753 in resolution_note"
-  },
-  {
-   "where": "edge ('OTHER', None, 'N02_corp', 'N06_treasury')",
-   "value_a": 70.581,
-   "sources_a": [
-    "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
-   ],
-   "reporter_a": [
-    "N06"
-   ],
-   "value_b": 9.174,
-   "sources_b": [
-    "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash"
-   ],
-   "reporter_b": [
-    "N06"
-   ],
-   "resolution": "hierarchy rank 0 wins (a)",
-   "loser_recorded": "losing value 9.174 in resolution_note"
-  },
-  {
-   "where": "edge ('E05', 'fed_funds', 'N15_fhlb', 'MHFF_hub')",
-   "value_a": 74.827,
-   "sources_a": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
-   ],
-   "reporter_a": [
-    "N15"
-   ],
-   "value_b": 55.944,
-   "sources_b": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36",
-    "https://www.newyorkfed.org/research/staff_reports/sr918.html"
-   ],
-   "reporter_b": [
-    "N15"
-   ],
-   "resolution": "hierarchy rank 0 wins (b)",
-   "loser_recorded": "losing value 74.827 in resolution_note"
-  },
-  {
-   "where": "edge ('E06', 'triparty', 'N15_fhlb', 'MHREPO_hub')",
-   "value_a": 58.465,
-   "sources_a": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
-   ],
-   "reporter_a": [
-    "N15"
-   ],
-   "value_b": 52.597,
-   "sources_b": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
-   ],
-   "reporter_b": [
-    "N15"
-   ],
-   "resolution": "hierarchy rank 1 wins (a)",
-   "loser_recorded": "losing value 52.597 in resolution_note"
-  },
-  {
-   "where": "edge ('E06', 'triparty', 'RAW:n17_mmf', 'RAW:dealer_rbc')",
-   "value_a": 93.6,
-   "sources_a": [
-    "https://cranedata.com/archives/all-articles/7869/"
-   ],
-   "reporter_a": [
-    "N17"
-   ],
-   "value_b": 106.3,
-   "sources_b": [
-    "https://cranedata.com/archives/all-articles/7911/"
-   ],
-   "reporter_b": [
-    "N17"
-   ],
-   "resolution": "hierarchy rank 4 wins (a)",
-   "loser_recorded": "losing value 106.3 in resolution_note"
-  },
-  {
-   "where": "edge ('E06', 'triparty', 'RAW:n17_mmf', 'RAW:dealer_jpmorgan')",
-   "value_a": 79.3,
-   "sources_a": [
-    "https://cranedata.com/archives/all-articles/7869/"
-   ],
-   "reporter_a": [
-    "N17"
-   ],
-   "value_b": 91.6,
-   "sources_b": [
-    "https://cranedata.com/archives/all-articles/7911/"
-   ],
-   "reporter_b": [
-    "N17"
-   ],
-   "resolution": "hierarchy rank 4 wins (a)",
-   "loser_recorded": "losing value 91.6 in resolution_note"
-  },
-  {
-   "where": "edge ('E06', 'triparty', 'RAW:n17_mmf', 'RAW:dealer_barclays')",
-   "value_a": 71.7,
-   "sources_a": [
-    "https://cranedata.com/archives/all-articles/7869/"
-   ],
-   "reporter_a": [
-    "N17"
-   ],
-   "value_b": 44.8,
-   "sources_b": [
-    "https://cranedata.com/archives/all-articles/7911/"
-   ],
-   "reporter_b": [
-    "N17"
-   ],
-   "resolution": "hierarchy rank 4 wins (a)",
-   "loser_recorded": "losing value 44.8 in resolution_note"
-  },
-  {
-   "where": "edge ('E06', 'triparty', 'RAW:n17_mmf', 'RAW:residual_other_dealers')",
-   "value_a": 468.8,
-   "sources_a": [
-    "https://cranedata.com/archives/all-articles/7869/"
-   ],
-   "reporter_a": [
-    "N17"
-   ],
-   "value_b": 419.6,
-   "sources_b": [
-    "https://cranedata.com/archives/all-articles/7911/"
-   ],
-   "reporter_b": [
-    "N17"
-   ],
-   "resolution": "hierarchy rank 4 wins (a)",
-   "loser_recorded": "losing value 419.6 in resolution_note"
-  },
-  {
-   "where": "edge ('E10', None, 'N06_treasury', 'N31_dealers')",
-   "value_a": 14.123,
-   "sources_a": [
-    "https://www.treasurydirect.gov/TA_WS/securities/search"
-   ],
-   "reporter_a": [
-    "N06",
-    "N31"
-   ],
    "value_b": 24.259,
    "sources_b": [
     "https://www.treasurydirect.gov/TA_WS/securities/search?cusip=912828YF1",
@@ -15557,122 +16148,8 @@
    "reporter_b": [
     "N31"
    ],
-   "resolution": "hierarchy rank 0 wins (a)",
+   "resolution": "hierarchy rank 0 wins",
    "loser_recorded": "losing value 24.259 in resolution_note"
-  },
-  {
-   "where": "edge ('E06', 'triparty', 'RAW:cash_investors', 'N31_dealers')",
-   "value_a": 1323.29,
-   "sources_a": [
-    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
-   ],
-   "reporter_a": [
-    "N14"
-   ],
-   "value_b": 792.52,
-   "sources_b": [
-    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
-   ],
-   "reporter_b": [
-    "N14"
-   ],
-   "resolution": "hierarchy rank 0 wins (a)",
-   "loser_recorded": "losing value 792.52 in resolution_note"
-  },
-  {
-   "where": "edge ('E06', 'triparty', 'RAW:cash_investors', 'N31_dealers')",
-   "value_a": 1323.29,
-   "sources_a": [
-    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
-   ],
-   "reporter_a": [
-    "N14"
-   ],
-   "value_b": 27.0,
-   "sources_b": [
-    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
-   ],
-   "reporter_b": [
-    "N14"
-   ],
-   "resolution": "hierarchy rank 0 wins (a)",
-   "loser_recorded": "losing value 27.0 in resolution_note"
-  },
-  {
-   "where": "edge ('E06', 'triparty', 'RAW:cash_investors', 'N31_dealers')",
-   "value_a": 1323.29,
-   "sources_a": [
-    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
-   ],
-   "reporter_a": [
-    "N14"
-   ],
-   "value_b": 322.66,
-   "sources_b": [
-    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
-   ],
-   "reporter_b": [
-    "N14"
-   ],
-   "resolution": "hierarchy rank 0 wins (a)",
-   "loser_recorded": "losing value 322.66 in resolution_note"
-  },
-  {
-   "where": "edge ('E06', 'triparty', 'RAW:cash_investors', 'N31_dealers')",
-   "value_a": 1323.29,
-   "sources_a": [
-    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
-   ],
-   "reporter_a": [
-    "N14"
-   ],
-   "value_b": 818.06,
-   "sources_b": [
-    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
-   ],
-   "reporter_b": [
-    "N14"
-   ],
-   "resolution": "hierarchy rank 0 wins (a)",
-   "loser_recorded": "losing value 818.06 in resolution_note"
-  },
-  {
-   "where": "edge ('E06', 'triparty', 'RAW:cash_investors', 'N31_dealers')",
-   "value_a": 1323.29,
-   "sources_a": [
-    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
-   ],
-   "reporter_a": [
-    "N14"
-   ],
-   "value_b": 33.11,
-   "sources_b": [
-    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
-   ],
-   "reporter_b": [
-    "N14"
-   ],
-   "resolution": "hierarchy rank 0 wins (a)",
-   "loser_recorded": "losing value 33.11 in resolution_note"
-  },
-  {
-   "where": "edge ('E06', 'triparty', 'RAW:cash_investors', 'N31_dealers')",
-   "value_a": 1323.29,
-   "sources_a": [
-    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
-   ],
-   "reporter_a": [
-    "N14"
-   ],
-   "value_b": 321.6,
-   "sources_b": [
-    "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/tri-party-repo/tri-party-repo-preNov25_data"
-   ],
-   "reporter_b": [
-    "N14"
-   ],
-   "resolution": "hierarchy rank 0 wins (a)",
-   "loser_recorded": "losing value 321.6 in resolution_note"
   },
   {
    "where": "N10 (researcher-reported)",

@@ -409,68 +409,93 @@ def inject_central(nodes, conflicts):
 
 # --------------------------------------------------------------------------- edge dedupe
 
+def _parse_asof(a):
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", str(a or ""))
+    if not m:
+        return None
+    try:
+        return dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    except ValueError:
+        return None
+
+
 def dedupe_edges(nodes, conflicts):
-    cells = {}
-    order = []
+    """Two-stage dedupe.
+
+    The handoff's rule targets CROSS-ENDPOINT duplicates: the same economic cell
+    (family, segment, from, to) reported by BOTH endpoints. It must NOT collapse one
+    reporter's distinct observations (three different auctions settling the same day;
+    the Aug-31 vs Sep-30 line matrices). So a merge fires only when:
+      - same (family, segment, canonical from, canonical to), AND
+      - different reporting node, AND
+      - both stock values non-null, AND
+      - asof dates within 45 days (same observable, different reporting date) or equal.
+    Everything else stays a distinct cell. Tape (E38) entries never merge.
+    """
     def side_key(e, side):
         c = e.get(f"{side}_class_canonical")
         if c and c != "UNMAPPED":
             return c
-        # preserve distinct raw counterparties (e.g. per-dealer line-matrix cells)
         return "RAW:" + re.sub(r"\s+", " ", str(e.get(f"{side}_class", "")).strip().lower())
 
-    tape_seq = 0
+    out = []
+    index = {}  # base_key -> list of positions in out
+
+    def merge(keep, new, nid, base_key):
+        va, vb = fnum(keep.get("stock_value")), fnum(new.get("stock_value"))
+        a, b = keep, new
+        if a["tier"] != b["tier"]:
+            winner, loser = (a, b) if a["tier"] < b["tier"] else (b, a)
+            note = f"lower tier wins (t{winner['tier']} over t{loser['tier']})"
+        elif abs(va - vb) <= 0.10 * max(abs(va), abs(vb), 1e-9):
+            winner, loser = (a, b) if source_rank(a.get("sources")) <= source_rank(b.get("sources")) else (b, a)
+            note = f"values within 10% ({va} vs {vb}); source hierarchy tiebreak"
+        else:
+            ra, rb = source_rank(a.get("sources")), source_rank(b.get("sources"))
+            winner, loser = (a, b) if ra <= rb else (b, a)
+            note = "tier-tie >10% apart: source hierarchy decides"
+            conflicts.append({
+                "where": f"edge {base_key}",
+                "value_a": va, "sources_a": a.get("sources", []), "reporter_a": a["reported_by"],
+                "value_b": vb, "sources_b": b.get("sources", []), "reporter_b": [nid],
+                "resolution": f"hierarchy rank {min(ra, rb)} wins",
+                "loser_recorded": f"losing value {fnum(loser.get('stock_value'))} in resolution_note",
+            })
+        winner["sources"] = list(dict.fromkeys(winner.get("sources", []) + loser.get("sources", [])))
+        winner["reported_by"] = sorted(set(keep["reported_by"] + [nid]))
+        winner["resolution_note"] = (
+            f"cross-endpoint dedupe {winner['reported_by']}; {note}; "
+            f"other side reported {fnum(loser.get('stock_value'))} (tier {loser.get('tier')}, "
+            f"asof {loser.get('asof')}) with notes: {str(loser.get('notes'))[:200]}")
+        return winner
+
     for nid, st in nodes.items():
         for e in st.get("edges", []):
-            if e.get("edge_family") == "E38":
-                # tape documents are each unique — never dedupe
-                tape_seq += 1
-                key = ("E38", e.get("asof"), tape_seq, nid)
-            else:
-                key = (e.get("edge_family"), e.get("segment"),
-                       side_key(e, "from"), side_key(e, "to"))
             e2 = dict(e)
             e2["reported_by"] = [nid]
-            if key not in cells:
-                cells[key] = e2
-                order.append(key)
+            if e.get("edge_family") == "E38":
+                out.append(e2)
                 continue
-            keep = cells[key]
-            keep["reported_by"] = sorted(set(keep["reported_by"] + [nid]))
-            a, b = keep, e2
-            va, vb = fnum(a.get("stock_value")), fnum(b.get("stock_value"))
-            # tape documents & null-stock cells: merge sources only
-            if a.get("edge_family") == "E38" or (va is None and vb is None):
-                a["sources"] = list(dict.fromkeys(a.get("sources", []) + b.get("sources", [])))
-                continue
-            if va is None or vb is None:
-                winner, loser = (a, b) if vb is None else (b, a)
-                note = "kept the endpoint with a populated stock_value"
-            elif a["tier"] != b["tier"]:
-                winner, loser = (a, b) if a["tier"] < b["tier"] else (b, a)
-                note = f"lower tier wins (t{winner['tier']} over t{loser['tier']})"
-            elif abs(va - vb) <= 0.10 * max(abs(va), abs(vb), 1e-9):
-                winner, loser = (a, b) if source_rank(a.get("sources")) <= source_rank(b.get("sources")) else (b, a)
-                note = f"values within 10% ({va} vs {vb}); source hierarchy tiebreak"
-            else:
-                ra, rb = source_rank(a.get("sources")), source_rank(b.get("sources"))
-                winner, loser = (a, b) if ra <= rb else (b, a)
-                note = "tier-tie >10% apart: source hierarchy decides"
-                conflicts.append({
-                    "where": f"edge {key}",
-                    "value_a": va, "sources_a": a.get("sources", []), "reporter_a": a["reported_by"],
-                    "value_b": vb, "sources_b": b.get("sources", []), "reporter_b": [nid],
-                    "resolution": f"hierarchy rank {min(ra, rb)} wins ({'a' if winner is a else 'b'})",
-                    "loser_recorded": f"losing value {fnum(loser.get('stock_value'))} in resolution_note",
-                })
-            winner["sources"] = list(dict.fromkeys(winner.get("sources", []) + loser.get("sources", [])))
-            winner["reported_by"] = keep["reported_by"]
-            winner["resolution_note"] = (
-                f"deduped from {keep['reported_by']}; {note}; "
-                f"other side reported {fnum(loser.get('stock_value'))} "
-                f"(tier {loser.get('tier')}) with notes: {str(loser.get('notes'))[:200]}")
-            cells[key] = winner
-    return [cells[k] for k in order]
+            base_key = (e.get("edge_family"), e.get("segment"),
+                        side_key(e, "from"), side_key(e, "to"))
+            merged = False
+            for pos in index.get(base_key, []):
+                keep = out[pos]
+                if nid in keep["reported_by"]:
+                    continue  # same reporter: distinct observation, never merge
+                va, vb = fnum(keep.get("stock_value")), fnum(e2.get("stock_value"))
+                if va is None or vb is None:
+                    continue  # descriptive/null cells stay separate
+                da, db = _parse_asof(keep.get("asof")), _parse_asof(e2.get("asof"))
+                if da and db and abs((da - db).days) > 45:
+                    continue  # different observation windows — keep both vintages
+                out[pos] = merge(keep, e2, nid, base_key)
+                merged = True
+                break
+            if not merged:
+                index.setdefault(base_key, []).append(len(out))
+                out.append(e2)
+    return out
 
 
 # --------------------------------------------------------------------------- conservation
