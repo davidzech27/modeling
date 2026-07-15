@@ -410,8 +410,8 @@
     "https://home.treasury.gov/news/press-releases/sm810"
    ],
    "notes": "[label:bills_net_supply_aug_oct2019] Treasury's own tracked net bill-supply increase since the Aug 2019 refunding announcement, per the Nov 2019 (10/30/2019-dated) refunding statement. Window runs ~3 weeks past this simulation's 10/11 end date -- see ledger entry and conflicts for the resulting tension with the brief's $250-300bn anchor.",
-   "from_class_canonical": "UNMAPPED",
-   "to_class_canonical": "UNMAPPED"
+   "from_class_canonical": "N06_treasury",
+   "to_class_canonical": "N31_dealers"
   },
   {
    "edge_family": "E10",
@@ -432,8 +432,8 @@
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
    "notes": "[label:bills_gross_issuance_aug2_oct15] Author's own arithmetic: gross bill offeringAmount summed across 46 auctions, issue dates 8/2-10/15/2019. GROSS not net -- see ledger entry for full breakdown and the explicit caveat that this mechanically overstates net new supply (dominated by same-tenor rollover).",
-   "from_class_canonical": "UNMAPPED",
-   "to_class_canonical": "UNMAPPED"
+   "from_class_canonical": "N06_treasury",
+   "to_class_canonical": "N31_dealers"
   },
   {
    "edge_family": "E10",
@@ -454,8 +454,8 @@
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
    "notes": "[label:coupon_settlement_0916] New 3-year note ($38.0bn) + 10-year reopening ($24.0bn) + 30-year reopening ($16.0bn), all auctioned 9/10-9/12 (i.e. known by t0). Mirrors N06 at lower detail. Zero SOMA add-on this settlement. See ledger entry for the $54bn-vs-$78bn secondary-source discrepancy.",
-   "from_class_canonical": "UNMAPPED",
-   "to_class_canonical": "UNMAPPED"
+   "from_class_canonical": "N06_treasury",
+   "to_class_canonical": "N31_dealers"
   },
   {
    "edge_family": "E10",
@@ -476,8 +476,8 @@
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
    "notes": "[label:coupon_settlement_0930_public] 2-year ($40.0bn) + 5-year ($41.0bn) + 7-year ($32.0bn) + 10-year TIPS reopening ($12.0bn) public offeringAmount, quarter-end echo settlement. Auctioned 9/19-9/26, i.e. not known at t0. Mirrors N06/N31 at lower detail.",
-   "from_class_canonical": "UNMAPPED",
-   "to_class_canonical": "UNMAPPED"
+   "from_class_canonical": "N06_treasury",
+   "to_class_canonical": "N31_dealers"
   },
   {
    "edge_family": "E10",
@@ -498,8 +498,8 @@
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
    "notes": "[label:coupon_settlement_0930_soma_addon] Non-competitive Fed SOMA add-on on top of the $125.0bn public offering for the same four 9/30 auctions -- the Fed rolling over its own maturing holdings; not a private-market financing need. Kept as a separate edge so it is not double-counted with the public offering edge.",
-   "from_class_canonical": "UNMAPPED",
-   "to_class_canonical": "UNMAPPED"
+   "from_class_canonical": "N06_treasury",
+   "to_class_canonical": "N10_fed"
   },
   {
    "edge_family": "E10",
@@ -520,8 +520,8 @@
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
    "notes": "[label:frn_2y_reopening_0927] 2-year FRN reopening, auctioned 9/25, settled 9/27 -- NOT 9/30 as the brief's framing suggested; ordinary T+2 settlement lands 3 days before the 2y/5y/7y month-end cluster. See ledger correction note.",
-   "from_class_canonical": "UNMAPPED",
-   "to_class_canonical": "UNMAPPED"
+   "from_class_canonical": "N06_treasury",
+   "to_class_canonical": "N31_dealers"
   },
   {
    "edge_family": "E10",
@@ -542,8 +542,8 @@
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
    "notes": "[label:cmb_45day_0802] Only CMB in the window; issued 8/2/2019 (day after the debt-ceiling-suspension signing), matures 9/16/2019 -- the day of peak stress, stacking on top of the $78bn coupon settlement that same day.",
-   "from_class_canonical": "UNMAPPED",
-   "to_class_canonical": "UNMAPPED"
+   "from_class_canonical": "N06_treasury",
+   "to_class_canonical": "N31_dealers"
   },
   {
    "edge_family": "E10",
@@ -564,8 +564,8 @@
     "https://www.treasurydirect.gov/TA_WS/securities/search?startDate=2019-08-01&endDate=2019-10-11&dateFieldName=auctionDate&format=json"
    ],
    "notes": "[label:weekly_bill_rhythm] Standing settlement-calendar protocol (verified directly on the Aug-Oct 2019 data): 4-week/8-week bills auctioned Thursday, settle the following Tuesday; 13-week/26-week/52-week bills auctioned Monday (Tuesday around holidays), settle the following Thursday. By mid-Sept, weekly Tuesday bill settlement (4w+8w) ran ~$90-95bn/week and weekly Thursday settlement (13w+26w, +52w every 4th week) ran ~$87-115bn/week.",
-   "from_class_canonical": "UNMAPPED",
-   "to_class_canonical": "UNMAPPED"
+   "from_class_canonical": "N06_treasury",
+   "to_class_canonical": "N31_dealers"
   }
  ],
  "charter_md": "# MH-UST -- UST Market Hub Protocol Charter (settlement-lite)\n\n## Scope and role\n\nThis hub is deliberately **settlement-lite**: it does not model UST curve dynamics, auction bidding behavior, or dealer P&L. Its job is to supply the rest of the simulation with (1) the **settlement calendar** -- when large blocks of new Treasury supply hit primary-dealer and end-investor balance sheets and must be financed, chiefly in repo -- and (2) **bill-supply-pressure context**, i.e. how much net new short-term paper the market had to absorb during the post-debt-ceiling 'deluge,' since that supply is the demand-side counterpart of the cash/collateral imbalance that produced the September 16-20, 2019 stress and the September 30 quarter-end echo. Detailed dealer inventory/balance-sheet stocks are owned by N31; detailed settlement-date mechanics for the 9/16 refunding cluster specifically are owned by N06 -- this hub carries a lighter-weight, cross-referencing version of the same settlement facts so it can stand alone as a market-state hub.\n\n## The macro backdrop: the post-debt-ceiling bill supply deluge\n\nThe Bipartisan Budget Act of 2019 suspended the statutory debt ceiling, and Treasury -- which had been running down its cash balance (TGA) while operating under the ceiling -- immediately began rebuilding it via a sharp step-up in bill issuance. Treasury's own July 31, 2019 refunding statement (see outlook_md) explicitly previewed this: bill supply would rise through end-September to a degree 'comparable to the increase in bill issuance that occurred in the summer of 2018,' with bills outstanding approaching levels 'last seen in May' (2019). The realized net increase, per Treasury's own November 2019 refunding statement, was **$235 billion 'since the August 2019 quarterly refunding announcement.'** This node's own arithmetic on the gross bill-auction data (summing public offering amounts across all 46 bill auctions in the Aug-Oct 2019 window: 4-week $540bn + 8-week $435bn + 13-week $441bn + 26-week $417bn + 52-week $84bn + one 45-day CMB $35bn = **$1,952bn gross**) shows the mechanical scale of the rollover machine this net figure sits inside -- gross issuance is roughly 8x the net figure because most of it is same-tenor bills replacing other maturing same-tenor bills week after week. The BIS's December 2019 Quarterly Review frames the cash-side mirror image of this: Treasury 'drain[ed] more than $120 billion of reserves in the 30 days between 14 August and 17 September alone, and half of this amount in the last week of that period' -- i.e. bill issuance pulled cash out of the banking system and into the TGA at the same time repo/fed-funds demand for that cash was rising.\n\n## Settlement calendar -- the two 'echo' dates in the stress window\n\n**September 16, 2019 (Monday) -- mid-month coupon refunding settlement.** New 3-year note ($38.0bn) + 10-year note reopening ($24.0bn) + 30-year bond reopening ($16.0bn) = **$78.0bn gross**, all auctioned 9/10-9/12 (so fully known by t0=9/13) and all with zero SOMA add-on. This is the single settlement event most post-mortems point to as the proximate trigger, landing on the same day as corporate quarterly estimated-tax payments. A ~$35bn 45-day cash management bill (auctioned 8/1/2019, the day before the debt-ceiling deal was signed) ALSO matured this same day, adding to the day's gross cash flows.\n\n**September 30, 2019 (Monday) -- month-end/quarter-end coupon settlement (the 'quarter-end echo').** 2-year note ($40.0bn) + 5-year note ($41.0bn) + 7-year note ($32.0bn) + 10-year TIPS reopening ($12.0bn) = **$125.0bn public offering** (plus a $12.985bn Fed SOMA add-on, $137.985bn total accepted), all auctioned 9/19-9/26 (i.e. NOT known at t0). Separately, the 2-year FRN reopening ($18.0bn) settled **September 27** -- three days before the 2/5/7-year cluster, not coincident with it, on ordinary T+2 settlement from its 9/25 auction.\n\n## Weekly bill rhythm (standing protocol, not itself a Sept-2019 discovery)\n\n- **4-week & 8-week bills:** auctioned every Thursday, settle the following Tuesday.\n- **13-week & 26-week bills:** auctioned every Monday (shifts to Tuesday around Monday holidays -- observed directly for the 9/3/2019 auction, shifted from Labor Day Monday 9/2), settle the following Thursday.\n- **52-week bills:** auctioned every 4th Tuesday, settle the following Thursday (coincides with a 13-week/26-week settlement).\n- **Coupon settlement convention:** 3-year/10-year/30-year settle the 15th of the refunding month (or next business day); 2-year/5-year/7-year settle the last calendar day of the month; 2-year FRN reopenings settle on ordinary T+2, a few days before month-end (NOT coincident with the 2/5/7-year date -- see the 9/27-vs-9/30 correction above).\n\n## Fails and specials (protocol mechanics)\n\nThe Treasury Market Practices Group (TMPG) 'Fails Charge Trading Practice' (in effect since May 2009, unchanged through 2019) imposes a daily charge on UST/agency-debt/agency-MBS settlement fails equal to **MAX(0%, 3% minus the reference rate) per annum**, where the reference rate is the FOMC's target rate or the **lower limit** of its target range. With the range at 2.00-2.25% (through 9/18), the charge = 3% - 2.00% = **1.00%/year**; after the 9/19 cut to 1.75-2.00%, it rises to **1.25%/year**. This node found no evidence of specific CUSIPs trading 'special' in repo during the window, nor a quantified fails uptick for 9/16-9/20 -- all sources reviewed (Fed FEDS Note, BIS QR Dec 2019) frame the episode as a general-collateral (GC) cash/reserve-scarcity story, not a specific-issue scarcity story; both are logged as open questions rather than asserted findings.\n\n## What this hub explicitly does NOT model\n\nCurve dynamics/duration risk, auction bidding mechanics (bid-to-cover, tailing, etc.), dealer balance-sheet capacity and inventory marks (-> N31), and the fine-grained cash-flow accounting of the 9/16 settlement specifically (-> N06). This hub's edges are market-state snapshots and settlement-date cells only.\n",

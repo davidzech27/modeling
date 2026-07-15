@@ -19,7 +19,7 @@ Orchestrator spot-checks: **34 PASS / 0 FAIL / 20 CITED-only** (PASS = value re-
 | N14 | 38 | 8 | 1:41, 2:3, 3:2 | 6 | 2/1/0 |
 | N46 | 30 | 3 | 1:27, 2:3, 3:3 | 6 | 2/1/0 |
 | MH-REPO | 37 | 6 | 1:23, 2:14, 3:6 | 6 | 3/0/0 |
-| MH-FF | 26 | 2 | 1:16, 2:6, 3:6 | 6 | 3/0/0 |
+| MH-FF | 26 | 2 | 1:15, 2:6, 3:7 | 6 | 3/0/0 |
 | MH-UST | 18 | 12 | 1:25, 2:1, 3:2, 4:2 | 5 | 2/1/0 |
 | STUB-ROW | 10 | 4 | 1:9, 2:2, 3:2, 4:1 | 5 | 1/2/0 |
 | STUB-AMBIENT | 23 | 1 | 1:12, 2:8, 3:4 | 6 | 1/2/0 |
@@ -76,7 +76,7 @@ Orchestrator spot-checks: **34 PASS / 0 FAIL / 20 CITED-only** (PASS = value re-
 - **[CITED] STUB-ROW** — custody total 9/11 = 3453.1 (UST 3011.7): claimed `3453.1`, verified `H.4.1 20190912 release citation` (citation check (H.4.1 memo items))
 - **[CITED] STUB-ROW** — ECB 9/12 package (depo -0.50, tiering, APP 20bn/mo from Nov 1): claimed `package`, verified `ECB press release fetched by agent (primary)` (citation check)
 - **[CITED] STUB-AMBIENT** — munis/LGIPs direct repo Q3 = 144.1 (Z.1 L.207): claimed `144.1`, verified `Z.1 Dec-2019 release citation; vintage conflict with Sept release (131.4) logged` (citation check + researcher-logged vintage conflict)
-- **[PASS] STUB-AMBIENT** — decomposition total 346.7 in [300,400] prior; residual closure 435.3 vs 346.7: claimed `346.7`, verified `435.3` (build conservation cross-check (independent decomposition vs handoff residual)) — gap 88.6 explained by flow-vs-stock interdealer proxies; inside [200,500] bracket
+- **[PASS] STUB-AMBIENT** — decomposition total 346.7 in [300,400] prior; residual closure order-consistency: claimed `346.7`, verified `as-built 435.3 / sponsored-corrected 640.1 (V4 red-team)` (build conservation cross-check (independent decomposition vs handoff residual)) — V4 red-team: sponsored double-subtraction makes the point estimate non-robust; closure downgraded to order-consistent range ~350-640 with full sensitivity disclosed in qa.conservation_residuals.repo_cash.caveats. The independent decomposition (346.7) remains inside its own [300,400] prior.
 - **[CITED] STUB-AMBIENT** — corporates direct repo Q3 = 11.0 (FRED SRPSABSNNCB) vs 9.7 (L.207 read): claimed `11.0`, verified `both values carried; conflict logged` (researcher-logged conflict preserved)
 - **[PASS] TAPE** — URL sample resolution (5 core docs): claimed `5/5 expected`, verified `5/5 HTTP 200` (HEAD checks)
 - **[CITED] TAPE** — NY Fed announcement sequence complete 9/17-10/11: claimed `9/17x2,9/18,9/19,9/20,9/23,10/4,10/11`, verified `verified against live archive index by agent` (agent verification vs archive)

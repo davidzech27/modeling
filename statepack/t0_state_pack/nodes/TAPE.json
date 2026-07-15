@@ -25,7 +25,7 @@
     "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917"
    ],
    "notes": "Statement Regarding Repurchase Operation | time_et=09:11 (per historical/press record; not independently timestamped on the page itself) | First emergency overnight repo operation announced: up to $75B vs Treasury/agency/agency-MBS collateral; window originally 9:30-9:45am ET, same-day rescheduled to 9:55-10:10am ET citing technical difficulties (no separate technical-difficulty page located; the reschedule note appears on this same statement) | published_time_confidence=approximate | url verified via WebFetch (200, content matches).",
-   "from_class_canonical": "UNMAPPED",
+   "from_class_canonical": "N10_fed",
    "to_class_canonical": "ALL_agents"
   },
   {
@@ -47,7 +47,7 @@
     "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917a"
    ],
    "notes": "Statement Regarding Repurchase Operation | date-only (issued later same day, exact publication clock time not confirmed) | Second 9/17 statement: announces next-day (9/18) overnight repo operation, up to $75B, window 8:15-8:30am ET -- this is the 'evening announcement of next-day op' pattern that recurs through the window | published_time_confidence=date-only | url verified via WebFetch (200, content matches).",
-   "from_class_canonical": "UNMAPPED",
+   "from_class_canonical": "N10_fed",
    "to_class_canonical": "ALL_agents"
   },
   {
@@ -69,7 +69,7 @@
     "https://www.newyorkfed.org/markets/opolicy/operating_policy_190918"
    ],
    "notes": "Statement Regarding Repurchase Operation | date-only (publication clock time not confirmed) | Announces next-day (9/19) overnight repo operation, up to $75B, window 8:15-8:30am ET | published_time_confidence=date-only | url verified via WebFetch (200, content matches).",
-   "from_class_canonical": "UNMAPPED",
+   "from_class_canonical": "N10_fed",
    "to_class_canonical": "ALL_agents"
   },
   {
@@ -91,7 +91,7 @@
     "https://www.newyorkfed.org/markets/opolicy/operating_policy_190919"
    ],
    "notes": "Statement Regarding Repurchase Operation | date-only | Presumed to announce next scheduled (9/20) overnight repo operation, consistent with the 190917a/190918 daily pattern | published_time_confidence=date-only | CAUTION: confirmed only via the rrp_op_policies archive-index listing (live page enumerates this URL), not individually opened/fetched in this pass -- flagged rather than independently verified line-by-line.",
-   "from_class_canonical": "UNMAPPED",
+   "from_class_canonical": "N10_fed",
    "to_class_canonical": "ALL_agents"
   },
   {
@@ -113,7 +113,7 @@
     "https://www.newyorkfed.org/markets/opolicy/operating_policy_190920"
    ],
    "notes": "Statement Regarding Repurchase Operations | date-only (Friday statement; publication clock time not confirmed) | KEY SCHEDULE STATEMENT: daily overnight repos >= $75B each, every business day through Thursday 10/10/2019; PLUS three 14-day term repo operations >= $30B each on 9/24, 9/26, 9/27 (maturing 10/8, 10/10, 10/11). This is the announcement that carries the operations through quarter-end and pre-announces the first term ops | published_time_confidence=date-only | url verified via WebFetch (200, content matches).",
-   "from_class_canonical": "UNMAPPED",
+   "from_class_canonical": "N10_fed",
    "to_class_canonical": "ALL_agents"
   },
   {
@@ -135,7 +135,7 @@
     "https://www.newyorkfed.org/markets/opolicy/operating_policy_190923"
    ],
    "notes": "Statement Regarding Repurchase Operations | date-only | Confirms 9/24 operations under the 9/20 schedule: overnight + FIRST 14-day term repo, window widened to 8:00-8:45am ET (vs. the 15-min overnight-only window) consistent with a term-operation auction being conducted alongside the overnight op -- this is the 'term-op announcement from 9/24' | published_time_confidence=date-only | url verified via WebFetch (200, content matches).",
-   "from_class_canonical": "UNMAPPED",
+   "from_class_canonical": "N10_fed",
    "to_class_canonical": "ALL_agents"
   },
   {
@@ -157,7 +157,7 @@
     "https://www.newyorkfed.org/markets/opolicy/operating_policy_191004"
    ],
    "notes": "Statement Regarding Repurchase Operations | date-only (Friday statement) | SCHEDULE EXTENSION: daily overnight repos >= $75B extended through Monday 11/4/2019; term repo operations continue through October with varying maturities (6-15 days) and amounts ($35B-$45B per operation) | published_time_confidence=date-only | url verified via WebFetch (200, content matches).",
-   "from_class_canonical": "UNMAPPED",
+   "from_class_canonical": "N10_fed",
    "to_class_canonical": "ALL_agents"
   },
   {
@@ -179,7 +179,7 @@
     "https://www.newyorkfed.org/markets/opolicy/operating_policy_191011"
    ],
    "notes": "Statement Regarding Treasury Bill Purchases and Repurchase Operations | date-only | REGIME CHANGE: Desk to purchase T-bills at initial pace of ~$60B/month starting mid-Oct through at least Q2 2020 (reserve management, explicitly distinguished from QE); repo operations continue at least through January 2020 -- term repos twice weekly >= $35B each, overnight repos daily >= $75B each | published_time_confidence=date-only | url verified via WebFetch (200, content matches). Companion Board-level statement catalogued separately under fomc class, same date.",
-   "from_class_canonical": "UNMAPPED",
+   "from_class_canonical": "N10_fed",
    "to_class_canonical": "ALL_agents"
   },
   {
@@ -202,7 +202,7 @@
     "https://markets.newyorkfed.org/static/docs/markets-api.html"
    ],
    "notes": "CENTRAL RESULTS POINTER (single catalog entry, per orchestrator instructions) | date-only | Every individual operation's RESULTS (amount submitted, amount awarded, stop-out rate) publish within minutes of that operation's close, continuously from 9/17 through 10/11 and beyond; results are pulled centrally by the orchestrator from the Markets Data API (example endpoint pattern: markets.newyorkfed.org/api/rp/all/all/results/lastTwoWeeks.json) rather than catalogued as one tape entry per operation | published_time_confidence=approximate | both URLs verified via WebFetch (200); API page loaded but returned sparse extractable text -- endpoint pattern corroborated by web-search snippet rather than directly read from the page body, flagged accordingly.",
-   "from_class_canonical": "UNMAPPED",
+   "from_class_canonical": "N10_fed",
    "to_class_canonical": "ALL_agents"
   },
   {

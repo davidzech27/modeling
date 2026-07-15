@@ -1,0 +1,436 @@
+[
+ {
+  "node": "MH-FF",
+  "section": "outlook_md",
+  "text": "This outlook should NOT be read as anticipating the 9/17 event",
+  "replacement": "This outlook should not be read as anticipating any subsequent event",
+  "reason": "re-scan: realized event date named in meta-disclaimer"
+ },
+ {
+  "node": "MH-FF",
+  "section": "outlook_md",
+  "text": "- **No consensus expectation of a fed-funds ceiling breach or a repo-market dislocation of the kind that materializes 9/16-9/17** appears in the pre-event record; the tax-date/settlement coincidence is a recognized seasonal pressure point but historically has not produced a breach of this magnitude.",
+  "replacement": "Strictly ex-ante: nothing below reflects information that became available after 2019-09-13.",
+  "reason": "V1: outlook names the realized path (even in negation) — genericized"
+ },
+ {
+  "node": "MH-REPO",
+  "section": "charter_md",
+  "text": "emergency repo operations (from 9/17)",
+  "replacement": "any emergency repo operations (retrospective note: first used 9/17)",
+  "reason": "V1: hub charter realized-op reference — labeled retrospective"
+ },
+ {
+  "node": "MH-REPO",
+  "section": "charter_md",
+  "text": "the Fed's 9:00-9:11am\nannouncement",
+  "replacement": "[retrospective post-mortem note] the Fed's 9:00-9:11am announcement",
+  "reason": "V1: hub charter realized-op narration — labeled retrospective"
+ },
+ {
+  "node": "MH-REPO",
+  "section": "outlook_md",
+  "text": "## What was NOT anticipated",
+  "replacement": "## What was NOT anticipated (retrospective post-mortem synthesis — not t0 knowledge)",
+  "reason": "re-scan: hub outlook section reproduces the ex-post causal model — labeled"
+ },
+ {
+  "node": "MH-REPO",
+  "section": "outlook_md",
+  "text": "not a multi-point spike or federal-funds-rate\nbreach",
+  "replacement": "and contained",
+  "reason": "re-scan: realized magnitude named in negation"
+ },
+ {
+  "node": "MH-REPO",
+  "section": "outlook_md",
+  "text": " Reserve scarcity\nitself had been a slow-building, widely-discussed condition through 2019 (the FOMC's own January 2019 statement\nhad already committed to maintaining an \"ample\" reserve regime), but the September 16-17 rate response was, in\nthe words of one post-mortem, unexpected precisely *because* similar shocks of comparable magnitude had\noccurred on prior dates without triggering comparable rate pressure.",
+  "replacement": "Strictly ex-ante: nothing below reflects information that became available after 2019-09-13.",
+  "reason": "V1: outlook names the realized path (even in negation) — genericized"
+ },
+ {
+  "node": "N02",
+  "section": "charter_md",
+  "text": "combined receipts on the order of $70–100bn over Sept 16–17, 2019",
+  "replacement": "combined receipts on the order of $70-100bn expected around the mid-September corporate tax date (prior quarters' DTS patterns)",
+  "reason": "V1: realized receipts window stated as a constraint"
+ },
+ {
+  "node": "N02",
+  "section": "outlook_md",
+  "text": "it is NOT the\nsame as saying anyone forecast the magnitude that actually occurred on\n9/17",
+  "replacement": "this is a directional statement, not a magnitude forecast",
+  "reason": "re-scan: realized magnitude/date named in negation"
+ },
+ {
+  "node": "N06",
+  "section": "memos",
+  "text": " and (from 9/17) the emergency repo operations",
+  "replacement": "",
+  "reason": "V1: realized-op parenthetical inside an otherwise-timeless fiscal-agent memo"
+ },
+ {
+  "node": "N06",
+  "section": "charter_md",
+  "text": " Practically, this meant the Sept 2019 tax-and-settlement drain proceeded exactly on the calendar Treasury had pre-announced months earlier, and it fell to the Federal Reserve alone — with no advance joint planning — to recognize the reserve-scarcity consequence and respond via repo operations starting 9/17 and later outright reserve-management bill purchases.",
+  "replacement": "It fell to the Federal Reserve alone to recognize and address any reserve-scarcity consequence, should one materialize.",
+  "reason": "V1: realized Fed path asserted in a mandate section"
+ },
+ {
+  "node": "N06",
+  "section": "memos",
+  "text": " This structurally transmits any settlement-day repo-financing strain from Treasury's operations onto dealer balance sheets, which is exactly the channel that mattered on 9/16-9/17.",
+  "replacement": "",
+  "reason": "V1: realized post-t0 event narrated as fact in a t0-state memo"
+ },
+ {
+  "node": "N06",
+  "section": "memos",
+  "text": " The Q3 estimated-tax deadline (statutorily 9/15, rolled to Monday 9/16 in 2019) delivered $70.581bn (FTD line) + $3.752bn (individual not-withheld) on 9/16 and a further $6.753bn + $9.174bn of spillover processing on 9/17 — a combined $90.26bn over the two days, drawn down from bank reserve accounts and MMF balances into the TGA, mechanically identical in its reserve-drain effect to the debt settlement occurring the same week.",
+  "replacement": "",
+  "reason": "V1: realized post-t0 event narrated as fact in a t0-state memo"
+ },
+ {
+  "node": "N06",
+  "section": "outlook_md",
+  "text": " Nothing below reflects the repo-rate spike, EFFR breach, or Fed operations that began 2019-09-17 — those are outside this vintage.)*",
+  "replacement": "Strictly ex-ante: nothing below reflects information that became available after 2019-09-13.",
+  "reason": "V1: outlook names the realized path (even in negation) — genericized"
+ },
+ {
+  "node": "N10",
+  "section": "charter_md",
+  "text": "a sequence of five IOER \"technical adjustments\" between June 2018 and September 2019",
+  "replacement": "a sequence of four IOER 'technical adjustments' between June 2018 and August 2019",
+  "reason": "V1: post-t0 IOER event counted in remembered history"
+ },
+ {
+  "node": "N10",
+  "section": "charter_md",
+  "text": "; and 2019-09-19 (-30bp to 1.80%, versus a -25bp cut)",
+  "replacement": "",
+  "reason": "V1: 2019-09-19 IOER move removed from scar tissue (retained in calibration notes)"
+ },
+ {
+  "node": "N10",
+  "section": "charter_md",
+  "text": "that, in hindsight, undersold a genuine scarcity dynamic",
+  "replacement": "that treated it as technical rather than structural",
+  "reason": "V1: retrospective narrator voice in scar tissue"
+ },
+ {
+  "node": "N10",
+  "section": "charter_md",
+  "text": " and can be executed within roughly an hour of detecting stress, as shown on September 17",
+  "replacement": "; execution would depend on operational muscle memory not exercised since December 2008",
+  "reason": "V1: realized 9/17 execution detail in decision-style section"
+ },
+ {
+  "node": "N10",
+  "section": "charter_md",
+  "text": " Execution quality that day was constrained by atrophied operational readiness (the technical delay pushing the operation from its scheduled 9:30-9:45am ET window to 9:55-10:10am ET) rather than by any slowness in the decision to act.",
+  "replacement": "",
+  "reason": "V1: realized 9/17 technical-delay detail outside calibration notes"
+ },
+ {
+  "node": "N10",
+  "section": "outlook_md",
+  "text": "that step (Treasury bill purchases, announced October 11) sits outside this outlook's information set",
+  "replacement": "no such step had been announced as of this date",
+  "reason": "re-scan: realized 10/11 announcement named in outlook meta-disclaimer"
+ },
+ {
+  "node": "N10",
+  "section": "memos",
+  "text": "The Treasury's operating cash account at the Fed is a highly volatile, Fed-exogenous swing factor in reserve supply -- it rose roughly $65bn in the single week spanning the September 16 tax date (from $185.3bn on 2019-09-11 to $250.2bn on 2019-09-18), mechanically draining an equivalent amount from bank reserves as corporate tax payments moved from private deposits into the TGA.",
+  "replacement": "",
+  "reason": "V1: realized post-t0 event narrated as fact in a t0-state memo"
+ },
+ {
+  "node": "N10",
+  "section": "memos",
+  "text": " The Fed does not control the TGA's level or timing (that is Treasury's debt- and cash-management prerogative) and can only treat its swings as a forecasting input -- a core source of exactly the reserve-supply volatility the 'ample reserves' buffer was supposed to absorb, and which it failed to absorb in mid-September 2019.",
+  "replacement": "",
+  "reason": "V1: realized post-t0 event narrated as fact in a t0-state memo"
+ },
+ {
+  "node": "N10",
+  "section": "outlook_md",
+  "text": " That said, nothing located in the contemporaneous record reviewed for this node anticipated the specific magnitude of what followed (SOFR above 5%, EFFR breaching the target-range ceiling): the SRF discussion had concluded that \"additional work\" was needed, and no such facility existed as of September 13.",
+  "replacement": "Strictly ex-ante: nothing below reflects information that became available after 2019-09-13.",
+  "reason": "V1: outlook names the realized path (even in negation) — genericized"
+ },
+ {
+  "node": "N11",
+  "section": "charter_md",
+  "text": "a 5-10% repo spike",
+  "replacement": "an extreme repo spike",
+  "reason": "V1: realized magnitude imported into a behavioral prior"
+ },
+ {
+  "node": "N11",
+  "section": "charter_md",
+  "text": "113%",
+  "replacement": "113% (Q3-2019 print — retrospective vs t0)",
+  "reason": "V1: post-t0 LCR reading in the hard-constraints table, flagged"
+ },
+ {
+  "node": "N11",
+  "section": "memos",
+  "text": "The Fed is simultaneously N11's custodian (reserve master accounts), regulator (LCR/RLAP/G-SIB/SFOS), and — from Sept 17 onward — active repo counterparty via the NY Fed Desk's overnight/term operations.",
+  "replacement": "",
+  "reason": "V1: realized post-t0 event narrated as fact in a t0-state memo"
+ },
+ {
+  "node": "N11",
+  "section": "memos",
+  "text": " From 9/17, the Desk becomes a direct lender to primary dealers (including Tier A's own affiliates), effectively substituting for Tier A's reluctance to expand lending itself.",
+  "replacement": "",
+  "reason": "V1: realized post-t0 event narrated as fact in a t0-state memo"
+ },
+ {
+  "node": "N11",
+  "section": "memos",
+  "text": " The Fed also holds ~$700bn+ of 'headroom' knowledge via its own SFOS survey that N11's floors are, in the Fed's own contemporaneous view, comfortably above the point of real scarcity — a view revised hard after 9/17.",
+  "replacement": "",
+  "reason": "V1: realized post-t0 event narrated as fact in a t0-state memo"
+ },
+ {
+  "node": "N11",
+  "section": "memos",
+  "text": " Through Aug-Sept 2019, government/prime MMF AUM grew (+$264bn Apr-Aug) but MMF repo lending via the FICC-sponsored program fell as funds rotated into bills ahead of expected Fed easing — cumulative repo-lending decline of ~$60bn between Aug 20 and Sept 17, the largest since early 2018.",
+  "replacement": "",
+  "reason": "V1: realized post-t0 event narrated as fact in a t0-state memo"
+ },
+ {
+  "node": "N11",
+  "section": "memos",
+  "text": " This MMF retrenchment is precisely the gap Tier A GSIBs stepped in to fill on 9/16-9/17, but at a HIGHER intermediation cost than MMF-vacated capacity would have carried, because bank-affiliate cash lent this way cannot net against FICC-cleared interdealer positions the way sponsored-repo flows could.",
+  "replacement": "",
+  "reason": "V1: realized post-t0 event narrated as fact in a t0-state memo"
+ },
+ {
+  "node": "N11",
+  "section": "memos",
+  "text": " On 9/16-9/17 FHLBs appear to have shifted some lending capacity from fed funds toward the more attractive repo market and/or delayed fed-funds lending while assessing conditions — a behavior that helped transmit repo stress into the fed-funds market and contributed to the EFFR ceiling breach on 9/17.",
+  "replacement": "",
+  "reason": "V1: realized post-t0 event narrated as fact in a t0-state memo"
+ },
+ {
+  "node": "N11",
+  "section": "outlook_md",
+  "text": " No one is forecasting SOFR anywhere near 5%, EFFR breaching the top of its target range, or a need for the Fed to intervene with outright repo operations (which have not been used in a decade).",
+  "replacement": "Strictly ex-ante: nothing below reflects information that became available after 2019-09-13.",
+  "reason": "V1: outlook names the realized path (even in negation) — genericized"
+ },
+ {
+  "node": "N12",
+  "section": "memos",
+  "text": " FHLBs are also the single largest source of dollar advances/liquidity to member banks and a major secured (repo) cash lender; in the September 2019 episode, FHLB behavior on the LENDING side of both fed funds and repo (e.g., delays in re-deploying cash following large wire outflows to Treasury around the tax date) is flagged in post-mortems as a contributing supply-side friction.",
+  "replacement": "",
+  "reason": "V1: realized post-t0 event narrated as fact in a t0-state memo"
+ },
+ {
+  "node": "N12",
+  "section": "memos",
+  "text": " The Fed is also, mechanically, the ultimate source of the reserves that flow to N12 during the stress response: emergency overnight repo operations beginning 2019-09-17 (initially $75bn) injected reserves into primary dealers, some of which is intermediated onward and shows up partly in FBO branch cash-asset/reserve balances (H.8 data shows a rise from $534.9bn on 9/11 to $548.6bn on 9/18, NSA).",
+  "replacement": "",
+  "reason": "V1: realized post-t0 event narrated as fact in a t0-state memo"
+ },
+ {
+  "node": "N12",
+  "section": "memos",
+  "text": " On 2019-09-19 the Fed cut IOER to 1.80% -- a 30bp cut versus the prior level, MORE than the accompanying 25bp target-range cut -- specifically to widen the gap between IOER and the top of the new target range and reduce the risk of EFFR pressing the ceiling again.",
+  "replacement": "",
+  "reason": "V1: realized post-t0 event narrated as fact in a t0-state memo"
+ },
+ {
+  "node": "N12",
+  "section": "outlook_md",
+  "text": " It does NOT reflect the mid-September stress episode, the Fed's emergency repo operations, or the 2019-09-19 IOER recalibration, none of which had occurred yet.",
+  "replacement": "Strictly ex-ante: nothing below reflects information that became available after 2019-09-13.",
+  "reason": "V1: outlook names the realized path (even in negation) — genericized"
+ },
+ {
+  "node": "N12",
+  "section": "outlook_md",
+  "text": "- No acute funding stress, EFFR breach of the target range, or emergency central-bank operation is anticipated as of Friday close; money markets are trading in an orderly fashion.",
+  "replacement": "",
+  "reason": "V1: outlook names the realized path (even in negation) — genericized"
+ },
+ {
+  "node": "N14",
+  "section": "outlook_md",
+  "text": "that would have flagged the 9/17 technical difficulty in the Fed's operation submission window in advance",
+  "replacement": "that would have flagged any operational difficulty in advance",
+  "reason": "re-scan: realized 9/17 stumble named in outlook (event-parameter framing kept)"
+ },
+ {
+  "node": "N14",
+  "section": "outlook_md",
+  "text": "the severity of the subsequent SOFR spike was, per the contemporaneous record, unanticipated by market participants generally",
+  "replacement": "no severe dislocation was anticipated by market participants generally",
+  "reason": "re-scan: realized outcome named in negation"
+ },
+ {
+  "node": "N14",
+  "section": "outlook_md",
+  "text": "no basis in the contemporaneous record for anticipating either the magnitude of the 9/16-9/17 rate spike or the Fed operation's technical stumble",
+  "replacement": "no basis in the contemporaneous record for anticipating a severe dislocation",
+  "reason": "re-scan: realized outcome named in negation"
+ },
+ {
+  "node": "N15",
+  "section": "outlook_md",
+  "text": " There is no basis in information available as of this date to anticipate the effective federal funds rate breaching the top of its target range or the Federal Reserve conducting emergency repo operations; those are subsequent developments outside this outlook's vintage.",
+  "replacement": "Strictly ex-ante: nothing below reflects information that became available after 2019-09-13.",
+  "reason": "re-scan: closing disclaimer names the realized path — genericized"
+ },
+ {
+  "node": "N15",
+  "section": "memos",
+  "text": " FBOs are NOT FHLB members and cannot receive advances; the relationship is purely a money-market (unsecured, overnight, uncollateralized fed-funds) placement, and is the first place FHLBs cut back when they want to redeploy cash toward repo or hold back pending clarity on member liquidity needs (documented for 9/16-9/17 by NY Fed SR918).",
+  "replacement": "",
+  "reason": "V1: realized post-t0 event narrated as fact in a t0-state memo"
+ },
+ {
+  "node": "N15",
+  "section": "memos",
+  "text": " From 9/17 onward (outside this node's pre-event outlook vintage), Fed repo operations become a substitute supply of cash into the market that could reduce the marginal value of FHLB money-market lending.",
+  "replacement": "",
+  "reason": "V1: realized post-t0 event narrated as fact in a t0-state memo"
+ },
+ {
+  "node": "N16",
+  "section": "charter_md",
+  "text": "from a Sept 27, 2019 letter agreement, permission to retain capital reserves up to\n$25bn (Fannie) / $20bn (Freddie)",
+  "replacement": "under the capital arrangements in force at t0, permission to retain only a $3bn capital reserve each (December 2017 letter agreement; the net-worth sweep otherwise remains in force — no larger retention had been agreed as of 2019-09-13)",
+  "reason": "V1: Sept-27-2019 letter agreement stated as a t0 constraint (post-t0 policy change)"
+ },
+ {
+  "node": "N16",
+  "section": "charter_md",
+  "text": "as arguably occurred around Sept 16, 2019",
+  "replacement": "as can occur in heavy-settlement weeks",
+  "reason": "V1: realized-event reference in charter"
+ },
+ {
+  "node": "N16",
+  "section": "outlook_md",
+  "text": " This\n   was visible, discussable market context as of September 13 -- but the Federal Reserve\n   itself, and market commentary generally, characterized the scale of what followed as\n   unanticipated; there is no basis in information available on this date to expect an\n   emergency Federal Reserve intervention, a doubling of SOFR, or the effective federal\n   funds rate breaching its target ceiling.",
+  "replacement": "Strictly ex-ante: nothing below reflects information that became available after 2019-09-13.",
+  "reason": "V1: outlook names the realized path (even in negation) — genericized"
+ },
+ {
+  "node": "N17",
+  "section": "outlook_md",
+  "text": "a multi-percentage-point overnight rate spike or a fed-funds ceiling breach",
+  "replacement": "a disorderly overnight funding market",
+  "reason": "re-scan: realized magnitude named in negation"
+ },
+ {
+  "node": "N17",
+  "section": "memos",
+  "text": "Large but, as of Aug 31 2019, somewhat less dominant in the named MMF repo matrix than the biggest foreign names (JPM ranks #4 at 6.1%, Wells Fargo #6 at 5.1%; Bank of America is outside the Aug-31 top-10 but enters by Sept-30).",
+  "replacement": "",
+  "reason": "V1: realized post-t0 event narrated as fact in a t0-state memo"
+ },
+ {
+  "node": "N17",
+  "section": "memos",
+  "text": " US G-SIBs are understood by MMF desks to run tight internal liquidity/reserve limits set well above regulatory minima -- this is a live operational fact, not merely a theoretical constraint (JPMorgan's CEO would later confirm, in an Oct 15, 2019 earnings call, that internal reserve limits capped how much more JPM could lend into repo during the stress -- a fact this node's model should treat as a recurring structural feature of the US-G-SIB counterparty class, not a one-off).",
+  "replacement": "",
+  "reason": "V1: realized post-t0 event narrated as fact in a t0-state memo"
+ },
+ {
+  "node": "N17",
+  "section": "memos",
+  "text": " This relationship is expected to change materially and quickly after Sept 17 (the Fed begins ad hoc daily/term repo operations against Treasury/Agency/Agency-MBS collateral, competing with and complementing private dealers for the same underlying collateral and, from Oct 11, begins outright bill purchases) -- downstream simulation states for this node after t0 should reflect the Fed becoming an active, large, and highly reliable counterparty within days, a discontinuity from the Sept-13 baseline.",
+  "replacement": "",
+  "reason": "V1: realized post-t0 event narrated as fact in a t0-state memo"
+ },
+ {
+  "node": "N17",
+  "section": "memos",
+  "text": " This is the proximate trigger of this node's Sept 16 liquidity event: a $34-38bn (multi-source range) AUM decline concentrated in institutional funds, which mechanically flows through almost one-for-one into reduced repo lending by the fund complex (historical elasticity ~0.69 per dollar of AUM change; the Sept 16, 2019 pullback specifically was closer to 1:1, i.e.",
+  "replacement": "",
+  "reason": "V1: realized post-t0 event narrated as fact in a t0-state memo"
+ },
+ {
+  "node": "N17",
+  "section": "outlook_md",
+  "text": " Fed intervention on the scale ultimately required, and the persistence of elevated rates into the following week, is outside the base case as of this Friday.",
+  "replacement": "Strictly ex-ante: nothing below reflects information that became available after 2019-09-13.",
+  "reason": "V1: outlook names the realized path (even in negation) — genericized"
+ },
+ {
+  "node": "N21",
+  "section": "charter_md",
+  "text": " (even the ~200-1000bp intraday prints realized on\n2019-09-17)",
+  "replacement": "",
+  "reason": "V1: realized 9/17 prints cited inside a pre-t0 behavioral prior"
+ },
+ {
+  "node": "N21",
+  "section": "charter_md",
+  "text": " -- consistent with this node's\nobserved behavior of little-to-no aggregate de-grossing in the TFF data across the\n9/10-to-9/17 reporting window (see dist[]; the modest -5.",
+  "replacement": ".",
+  "reason": "V1: post-t0 TFF observation used to validate a prior"
+ },
+ {
+  "node": "N21",
+  "section": "charter_md",
+  "text": "(which have not, prior to this window, materialized at the scale seen\n9/16-9/17)",
+  "replacement": "(which have not previously materialized at extreme scale)",
+  "reason": "V1: realized-window reference in scar tissue"
+ },
+ {
+  "node": "N21",
+  "section": "outlook_md",
+  "text": " of the kind that materializes\n  9/16-9/17",
+  "replacement": "",
+  "reason": "V1: realized-window reference in outlook"
+ },
+ {
+  "node": "N31",
+  "section": "charter_md",
+  "text": ", which the Sept 20 Fed announcement of term operations spanning quarter-end was explicitly designed to offset",
+  "replacement": "",
+  "reason": "V1: realized post-t0 Fed action in a pre-t0 constraints table"
+ },
+ {
+  "node": "N46",
+  "section": "outlook_md",
+  "text": " There is no evidence in sources reviewed that FICC, DTCC, or the\n  Fed anticipated the sponsored-repo/MMF-withdrawal dynamic that materialized 9/16-9/17.",
+  "replacement": "Strictly ex-ante: nothing below reflects information that became available after 2019-09-13.",
+  "reason": "V1: outlook names the realized path (even in negation) — genericized"
+ },
+ {
+  "node": "STUB-AMBIENT",
+  "section": "charter_md",
+  "text": " (as it was by design once the Fed intervened on 9/17)",
+  "replacement": "",
+  "reason": "V1: realized Fed intervention in charter mechanics"
+ },
+ {
+  "node": "STUB-AMBIENT",
+  "section": "charter_md",
+  "text": "when repo suddenly trades at 5-10%",
+  "replacement": "when repo suddenly trades far above IOER",
+  "reason": "V1: realized magnitude in charter mechanics"
+ },
+ {
+  "node": "STUB-AMBIENT",
+  "section": "outlook_md",
+  "text": " Nothing below reflects the repo-rate spike, SOFR spike to 5.25%, or Fed repo operations that began 2019-09-17 — those postdate this vintage.)*",
+  "replacement": "Strictly ex-ante: nothing below reflects information that became available after 2019-09-13.",
+  "reason": "V1: outlook names the realized path (even in negation) — genericized"
+ },
+ {
+  "node": "STUB-ROW",
+  "section": "outlook_md",
+  "text": "## Summary\nThis node's t0 outlook is deliberately thin: none of the three RoW channels it carries were, as\nof 9/13, expected to be active drivers of the 9/16-9/17 stress -- that mechanism runs through the\ndomestic tax-and-settlement channel modeled elsewhere (N02, N06, N10, N11, N31).",
+  "replacement": "Strictly ex-ante: nothing below reflects information that became available after 2019-09-13.",
+  "reason": "V1: outlook names the realized path (even in negation) — genericized"
+ }
+]
