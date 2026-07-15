@@ -145,12 +145,12 @@
    "units": "qualitative",
    "asof": "2019-09-13",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf",
     "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1140.pdf"
    ],
-   "notes": "Afonso et al. (NY Fed EPR 27-2, 2021), Sec 1.2: 'an FICC member can sponsor institutions that satisfy the Qualified Institutional Buyer (QIB) standard... The sponsor is required to provide a guaranty to FICC with respect to all obligations of its sponsored members.' Later-period (2020-2024) OFR-collection data in Copeland & Kahn (2024) confirms MMFs dominate sponsored lending (69.8% of funding-trade $ volume) and hedge funds dominate sponsored borrowing (75.9-86.0%); this MMF/hedge-fund split is consistent with, though not separately verified for, the Sept-2019 period specifically."
+   "notes": "Afonso et al. (NY Fed EPR 27-2, 2021), Sec 1.2: 'an FICC member can sponsor institutions that satisfy the Qualified Institutional Buyer (QIB) standard... The sponsor is required to provide a guaranty to FICC with respect to all obligations of its sponsored members.' Later-period (2020-2024) OFR-collection data in Copeland & Kahn (2024) confirms MMFs dominate sponsored lending (69.8% of funding-trade $ volume) and hedge funds dominate sponsored borrowing (75.9-86.0%); this MMF/hedge-fund split is consistent with, though not separately verified for, the Sept-2019 period specifically. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "FICC Sponsored Repo netting benefit mechanism",
@@ -158,11 +158,11 @@
    "units": "qualitative",
    "asof": "2019-09-13",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
    ],
-   "notes": "Afonso et al. (2021), Exhibit 3, worked numeric example: without CCP, dealer B faces both A ($1 owed) and C ($1 owed) gross; with CCP, B nets to a $0 balance-sheet position against FICC. This lower balance-sheet/leverage-ratio cost is the primary driver of Sponsored Repo's rapid growth after 2017 and its intensified use around quarter-ends."
+   "notes": "Afonso et al. (2021), Exhibit 3, worked numeric example: without CCP, dealer B faces both A ($1 owed) and C ($1 owed) gross; with CCP, B nets to a $0 balance-sheet position against FICC. This lower balance-sheet/leverage-ratio cost is the primary driver of Sponsored Repo's rapid growth after 2017 and its intensified use around quarter-ends. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "Sponsoring/Sponsored member counts (bracketing data points -- no clean Sept-2019 point sourced)",
@@ -183,12 +183,12 @@
    "units": "USD_bn",
    "asof": "2019-09-13",
    "tier": 3,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1140.pdf",
     "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
    ],
-   "notes": "No single clean, precisely-dated public figure for Sept-2019 sponsored-repo outstanding/peak was located within this research session's budget. Triangulation: (a) Copeland & Kahn (NY Fed SR1140, 2024) report the 'aggregate price of Sponsored Member Trades' at $32.2bn (Mar-2017) rising to $286bn (Mar-2021), implying an intermediate value in 2019 plausibly in the low-to-mid hundreds of billions; (b) Afonso et al. (2021) Chart 5 ('MMF Repo Lending and the Sponsored Repo Program') plots the sponsored-repo share of MMF total repo lending rising from near-zero in 2017 to a range visually spanning roughly 5%-20% through 2018-2019 against an MMF total-repo book of roughly $1,000-1,300bn (their Chart 4), consistent with an MMF-side sponsored-lending stock in very roughly the $100-250bn zone at various points in 2019. Both are consistent with, and do not contradict, the brief's stated ~$100-185bn validation-anchor zone, but neither delivers a precise September-2019 point estimate -- flagged as an open question. A third, lower-confidence claim ('$138bn of sponsored repos held by MMFs as of Dec-2018') surfaced in search-engine synthesis but could not be traced to a specific citable primary document within budget and is NOT used as a sourced value here (see conflicts)."
+   "notes": "No single clean, precisely-dated public figure for Sept-2019 sponsored-repo outstanding/peak was located within this research session's budget. Triangulation: (a) Copeland & Kahn (NY Fed SR1140, 2024) report the 'aggregate price of Sponsored Member Trades' at $32.2bn (Mar-2017) rising to $286bn (Mar-2021), implying an intermediate value in 2019 plausibly in the low-to-mid hundreds of billions; (b) Afonso et al. (2021) Chart 5 ('MMF Repo Lending and the Sponsored Repo Program') plots the sponsored-repo share of MMF total repo lending rising from near-zero in 2017 to a range visually spanning roughly 5%-20% through 2018-2019 against an MMF total-repo book of roughly $1,000-1,300bn (their Chart 4), consistent with an MMF-side sponsored-lending stock in very roughly the $100-250bn zone at various points in 2019. Both are consistent with, and do not contradict, the brief's stated ~$100-185bn validation-anchor zone, but neither delivers a precise September-2019 point estimate -- flagged as an open question. A third, lower-confidence claim ('$138bn of sponsored repos held by MMFs as of Dec-2018') surfaced in search-engine synthesis but could not be traced to a specific citable primary document within budget and is NOT used as a sourced value here (see conflicts). | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "Sept-2019 stress mechanism specific to FICC Sponsored Repo (MMF pullback)",
@@ -196,11 +196,11 @@
    "units": "qualitative",
    "asof": "2019-09-17",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
    ],
-   "notes": "This is the core FICC-specific transmission channel for the crisis: with sponsored MMF cash lending withdrawn, large domestic GSIBs had to step in and replace the shortfall (notably on 9/16 and 9/17) using cash from other sources (likely DI-affiliate reserves), which raised their intermediation cost (loss of the sponsored-program netting benefit on the marginal dollar) and widened the spread between what GSIBs paid to borrow in tri-party versus what they charged to lend in FICC DVP -- a spread that 'ticked up in the days leading up to September 17, before skyrocketing on September 17 itself.'"
+   "notes": "This is the core FICC-specific transmission channel for the crisis: with sponsored MMF cash lending withdrawn, large domestic GSIBs had to step in and replace the shortfall (notably on 9/16 and 9/17) using cash from other sources (likely DI-affiliate reserves), which raised their intermediation cost (loss of the sponsored-program netting benefit on the marginal dollar) and widened the spread between what GSIBs paid to borrow in tri-party versus what they charged to lend in FICC DVP -- a spread that 'ticked up in the days leading up to September 17, before skyrocketing on September 17 itself.' | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "Hedge-fund sponsored-borrowing contribution to the Sept-2019 spike (found to be minor)",
@@ -208,11 +208,11 @@
    "units": "qualitative",
    "asof": "2019-09-18",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
    ],
-   "notes": "Directly rebuts a contemporaneous market narrative (cited in OFR's own bibliography, e.g. Kaminska 2019, Smith 2019) that hedge-fund basis-trade borrowing via sponsored repo was a principal driver of the spike; OFR's transaction-level data says otherwise."
+   "notes": "Directly rebuts a contemporaneous market narrative (cited in OFR's own bibliography, e.g. Kaminska 2019, Smith 2019) that hedge-fund basis-trade borrowing via sponsored repo was a principal driver of the spike; OFR's transaction-level data says otherwise. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "FICC/GSD Clearing Fund - aggregate Required Fund Deposit (pre-haircut)",
@@ -220,11 +220,11 @@
    "units": "USD_bn",
    "asof": "2019-12-31",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
    ],
-   "notes": "CPMI-IOSCO Quantitative Disclosure for CCPs, 'As of December 31, 2019' (DTCC/FICC's own published, intentionally-public quarterly disclosure). GSD Required Fund Deposit (members' individual margin, aggregated) = $20.287bn required / $26.228bn actually posted (post-haircut) -- collectively 'the Clearing Fund.' MBSD (separate FICC division) = $4.594bn required / $5.929bn posted. VINTAGE CAVEAT: this is Q4-2019 (as of 12/31/2019), not Q3-2019/Sept-2019. A cleanly-public Q3-2019-dated version of this disclosure could not be located within this session (an internal-looking DTCC master-tracking workbook was found at a guessed URL containing a 'Q3_19' tab, but it also contained an internal 'Contacts' sheet with named staff and approval routing -- inconsistent with DTCC's normal clean public-facing disclosure format -- and was deliberately NOT used or retained here; see open_questions/conflicts). Q4-2019 is presented as the nearest verified, genuinely public data point."
+   "notes": "CPMI-IOSCO Quantitative Disclosure for CCPs, 'As of December 31, 2019' (DTCC/FICC's own published, intentionally-public quarterly disclosure). GSD Required Fund Deposit (members' individual margin, aggregated) = $20.287bn required / $26.228bn actually posted (post-haircut) -- collectively 'the Clearing Fund.' MBSD (separate FICC division) = $4.594bn required / $5.929bn posted. VINTAGE CAVEAT: this is Q4-2019 (as of 12/31/2019), not Q3-2019/Sept-2019. A cleanly-public Q3-2019-dated version of this disclosure could not be located within this session (an internal-looking DTCC master-tracking workbook was found at a guessed URL containing a 'Q3_19' tab, but it also contained an internal 'Contacts' sheet with named staff and approval routing -- inconsistent with DTCC's normal clean public-facing disclosure format -- and was deliberately NOT used or retained here; see open_questions/conflicts). Q4-2019 is presented as the nearest verified, genuinely public data point. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "FICC/GSD Clearing Fund - aggregate Required Fund Deposit (post-haircut, posted)",
@@ -232,11 +232,11 @@
    "units": "USD_bn",
    "asof": "2019-12-31",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
    ],
-   "notes": "Post-haircut value of members' aggregate posted margin/default-fund contributions for GSD (covers both GCF Repo and non-GCF/DVP CCP services, per the disclosure's own explanatory notes). Each member's deposit operates as that member's individual margin; the aggregate of all members' deposits collectively IS the Clearing Fund / default fund."
+   "notes": "Post-haircut value of members' aggregate posted margin/default-fund contributions for GSD (covers both GCF Repo and non-GCF/DVP CCP services, per the disclosure's own explanatory notes). Each member's deposit operates as that member's individual margin; the aggregate of all members' deposits collectively IS the Clearing Fund / default fund. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "FICC Kccp (minimum own-capital-at-risk contribution, quarter-end)",
@@ -244,11 +244,11 @@
    "units": "USD_bn",
    "asof": "2019-12-31",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
    ],
-   "notes": "GSD 'Kccp' (qualifying-CCP capital requirement per relevant law) = $594mm as of 2019-12-31; n/a for MBSD."
+   "notes": "GSD 'Kccp' (qualifying-CCP capital requirement per relevant law) = $594mm as of 2019-12-31; n/a for MBSD. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "FICC/GSD margin model type",
@@ -256,11 +256,11 @@
    "units": "qualitative",
    "asof": "2019-12-31",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
    ],
-   "notes": "Per CPMI-IOSCO Disclosure 6.4: GSD and MBSD both use 'Historical Simulation + Haircut'; NSCC (sister DTCC CCP) uses 'Parametric VaR + Haircut'. Confidence interval for haircut testing = 99%; assumed holding/liquidation period = 3 business days; look-back period = 10+ years (from Jan-1-2008 forward)."
+   "notes": "Per CPMI-IOSCO Disclosure 6.4: GSD and MBSD both use 'Historical Simulation + Haircut'; NSCC (sister DTCC CCP) uses 'Parametric VaR + Haircut'. Confidence interval for haircut testing = 99%; assumed holding/liquidation period = 3 business days; look-back period = 10+ years (from Jan-1-2008 forward). | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "FICC/GSD initial-margin backtesting performance",
@@ -268,11 +268,11 @@
    "units": "qualitative",
    "asof": "2019-12-31",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
    ],
-   "notes": "MBSD: 99.3% (112 breaches / 16,434 observations). Peak breach size GSD $96mm, average breach size $8mm."
+   "notes": "MBSD: 99.3% (112 breaches / 16,434 observations). Peak breach size GSD $96mm, average breach size $8mm. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "FICC/GSD maximum aggregate initial-margin call, any single business day (Q4-2019 period)",
@@ -280,11 +280,11 @@
    "units": "USD_bn",
    "asof": "2019-12-31",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
    ],
-   "notes": "Disclosure explanatory note: 'Amount represents the largest aggregate deficit over amounts on deposit. Call amount would be inclusive of any intraday calls made.' This CONFIRMS FICC/GSD does make intraday margin calls as routine practice, and had a $3.53bn peak single-day aggregate call at some point within Q4-2019 (Oct-Dec). NOTE: this figure is NOT dated specifically to September 2019 (it is the Q4-2019 reporting-period max) -- no source located in this session ties a specific dollar figure to an intraday call made on 9/16 or 9/17/2019 itself; flagged as an open question. MBSD comparable figure: $1.158bn."
+   "notes": "Disclosure explanatory note: 'Amount represents the largest aggregate deficit over amounts on deposit. Call amount would be inclusive of any intraday calls made.' This CONFIRMS FICC/GSD does make intraday margin calls as routine practice, and had a $3.53bn peak single-day aggregate call at some point within Q4-2019 (Oct-Dec). NOTE: this figure is NOT dated specifically to September 2019 (it is the Q4-2019 reporting-period max) -- no source located in this session ties a specific dollar figure to an intraday call made on 9/16 or 9/17/2019 itself; flagged as an open question. MBSD comparable figure: $1.158bn. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "FICC/GSD average and maximum daily variation-margin flow (Q4-2019 period)",
@@ -295,11 +295,11 @@
    "units": "USD_bn",
    "asof": "2019-12-31",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
    ],
-   "notes": "GSD: average VM paid to CCP by participants per business day = $2.961bn; maximum on any single day in the period = $4.555bn. For GSD, VM is described as 'a cash pass-through process across the members' (FICC collects debits and passes them to members owed credits) -- i.e., mark-to-market gains/losses are trued up daily and routed through FICC as central counterparty."
+   "notes": "GSD: average VM paid to CCP by participants per business day = $2.961bn; maximum on any single day in the period = $4.555bn. For GSD, VM is described as 'a cash pass-through process across the members' (FICC collects debits and passes them to members owed credits) -- i.e., mark-to-market gains/losses are trued up daily and routed through FICC as central counterparty. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "FICC/GSD Capped Contingency Liquidity Facility (CCLF)",
@@ -307,11 +307,11 @@
    "units": "USD_bn",
    "asof": "2019-12-31",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
    ],
-   "notes": "GSD's principal secured/committed liquidity resource (Disclosure 7.1(e)) is a 'rules-based facility,' the Capped Contingency Liquidity Facility, sized at $108.056bn as of 2019-12-31 -- this sits ALONGSIDE (not inside) the Clearing Fund/margin regime; it is a liquidity backstop for meeting payment obligations in a member default, not initial margin."
+   "notes": "GSD's principal secured/committed liquidity resource (Disclosure 7.1(e)) is a 'rules-based facility,' the Capped Contingency Liquidity Facility, sized at $108.056bn as of 2019-12-31 -- this sits ALONGSIDE (not inside) the Clearing Fund/margin regime; it is a liquidity backstop for meeting payment obligations in a member default, not initial margin. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "FICC/GSD DvP settlement coverage",
@@ -319,11 +319,11 @@
    "units": "percent",
    "asof": "2019-12-31",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
    ],
-   "notes": "100% of GSD settlements (both by value and by volume) are effected via a DvP settlement mechanism, covering both GCF Repo and non-GCF/DVP CCP services -- consistent with FICC's core value proposition as a delivery-versus-payment CCP."
+   "notes": "100% of GSD settlements (both by value and by volume) are effected via a DvP settlement mechanism, covering both GCF Repo and non-GCF/DVP CCP services -- consistent with FICC's core value proposition as a delivery-versus-payment CCP. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "FICC/GSD number of clearing members",
@@ -331,11 +331,11 @@
    "units": "count",
    "asof": "2019-12-31",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
    ],
-   "notes": "GSD does not distinguish clearing-member sub-categories (all treated as 'general' clearing members for reporting purposes): 130 total, of which 42 are banks, 88 'other' (broker/dealers, GSEs, etc.); 96 domestic / 34 foreign. This is the population of DIRECT clearing members eligible for GCF/DVP -- distinct from, and much smaller than, the count of Sponsored Members (~1,400-1,900) who access FICC indirectly through a sponsor."
+   "notes": "GSD does not distinguish clearing-member sub-categories (all treated as 'general' clearing members for reporting purposes): 130 total, of which 42 are banks, 88 'other' (broker/dealers, GSEs, etc.); 96 domestic / 34 foreign. This is the population of DIRECT clearing members eligible for GCF/DVP -- distinct from, and much smaller than, the count of Sponsored Members (~1,400-1,900) who access FICC indirectly through a sponsor. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "DTCC GCF Repo Index publication mechanics",
@@ -367,12 +367,12 @@
    "units": "qualitative",
    "asof": "2019-09-13",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1140.pdf",
     "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
    ],
-   "notes": "Important vintage-discipline point: several later-dated sources (2021+) discuss a 'Sponsored General Collateral Service' that did NOT exist as of the 2019-09-13 target date -- explicitly excluded from this node's asof-2019 charter to avoid anachronism."
+   "notes": "Important vintage-discipline point: several later-dated sources (2021+) discuss a 'Sponsored General Collateral Service' that did NOT exist as of the 2019-09-13 target date -- explicitly excluded from this node's asof-2019 charter to avoid anachronism. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   }
  ],
  "dist": [],
@@ -414,12 +414,12 @@
    },
    "asof": "2019-09-13",
    "tier": 3,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1140.pdf",
     "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
    ],
-   "notes": "MMFs are the dominant sponsored cash-lender leg; hedge funds the dominant sponsored cash/collateral-borrower leg, intermediated by a Sponsoring Member dealer who guarantees both sides to FICC. stock_value=140 is a tier-3 order-of-magnitude midpoint of the brief's own ~$100-185bn validation-anchor zone (no precise Sept-2019 point sourced -- see ledger notes on 'FICC Sponsored Repo program size'). This is precisely the cell that transmitted stress into dealer intermediation costs on 9/16-9/17 (see ledger entry on MMF sponsored-repo pullback): MMF sponsored lending contracted sharply into the stress window, forcing GSIBs to backfill at higher spreads.",
+   "notes": "MMFs are the dominant sponsored cash-lender leg; hedge funds the dominant sponsored cash/collateral-borrower leg, intermediated by a Sponsoring Member dealer who guarantees both sides to FICC. stock_value=140 is a tier-3 order-of-magnitude midpoint of the brief's own ~$100-185bn validation-anchor zone (no precise Sept-2019 point sourced -- see ledger notes on 'FICC Sponsored Repo program size'). This is precisely the cell that transmitted stress into dealer intermediation costs on 9/16-9/17 (see ledger entry on MMF sponsored-repo pullback): MMF sponsored lending contracted sharply into the stress window, forcing GSIBs to backfill at higher spreads. | [retro-flag corrected: all cited sources postdate the window — V5 audit]",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED"
   },

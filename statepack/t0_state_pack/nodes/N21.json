@@ -94,7 +94,7 @@
    "sources": [
     "https://www.federalreserve.gov/econres/notes/feds-notes/quantifying-treasury-cash-futures-basis-trades-20240308.html"
    ],
-   "notes": "Fed FEDS Note (Mar 2024, Baker/Haynes/et al.): 'between early 2018 and mid-2019, hedge funds' net repo grew to a peak of $598 billion.' This is the repo-financing (cash) side, dated 'mid-2019' (approx date used here: 2019-06-30, imprecise). Same methodology confirmation as this node's own approach: the note states notional is 'calculated as the number of positions multiplied by the size of the futures contract,' i.e. it validates the contracts x face-value arithmetic used throughout this file. The note also cautions that leveraged funds may short futures for reasons OTHER than the basis trade, so gross futures-short notional can overstate true basis-trade size."
+   "notes": "Fed FEDS Note (Mar 2024, Glicoes/Iorio/Monin/Petrasek): 'between early 2018 and mid-2019, hedge funds' net repo grew to a peak of $598 billion.' This is the repo-financing (cash) side, dated 'mid-2019' (approx date used here: 2019-06-30, imprecise). Same methodology confirmation as this node's own approach: the note states notional is 'calculated as the number of positions multiplied by the size of the futures contract,' i.e. it validates the contracts x face-value arithmetic used throughout this file. The note also cautions that leveraged funds may short futures for reasons OTHER than the basis trade, so gross futures-short notional can overstate true basis-trade size. | [attribution-repair] author attribution corrected — FEDS 'Quantifying Treasury Cash-Futures Basis Trades' (2024-03-08) citation_author metadata; 'Baker/Haynes' appear nowhere in the document (V5 audit)"
   },
   {
    "field": "sr1140_2020_2024_sample_mean_hedge_fund_futures_short",
@@ -167,7 +167,7 @@
    "sources": [
     "https://www.jpmorgan.com/insights/markets/fixed-income/sponsored-repo"
    ],
-   "notes": "TRIANGULATED, not a directly observed Sept-2019 point figure. Midpoint of the task/literature validation-anchor range ($100-185bn). Cross-checks: (1) JPMorgan 'primer on sponsored repo' cites MMFs holding $138bn of sponsored repo as of Dec-2018 (the cash-LENDING side; under FICC's matched-book structure this is a same-order-of-magnitude proxy for total sponsored-repo scale shortly before Sept 2019, since sponsored lending funds sponsored borrowing 1-for-1 through FICC's netting); (2) OFR's own centrally-cleared-repo microdata collection did not begin until October 2019 (NY Fed SR 1140), so no primary Sept-2019 daily print exists in the retrospective literature reviewed; (3) NY Fed SR1140's Jan-2020-Jun-2024 sample shows sponsored-borrowing-for-funding averaging $166.6bn/day over that LATER, much-larger-scale period, making the $100-185bn range plausible-to-generous for Sept 2019 specifically (the program was still young: FICC's sponsor-eligibility expansion was only April 2019)."
+   "notes": "TRIANGULATED, not a directly observed Sept-2019 point figure. Midpoint of the task/literature validation-anchor range ($100-185bn). Cross-checks: (1) JPMorgan 'primer on sponsored repo' cites MMFs holding $138bn of sponsored repo as of Dec-2018 (the cash-LENDING side; under FICC's matched-book structure this is a same-order-of-magnitude proxy for total sponsored-repo scale shortly before Sept 2019, since sponsored lending funds sponsored borrowing 1-for-1 through FICC's netting); (2) OFR's own centrally-cleared-repo microdata collection did not begin until October 2019 (NY Fed SR 1140), so no primary Sept-2019 daily print exists in the retrospective literature reviewed; (3) NY Fed SR1140's Jan-2020-Jun-2024 sample shows sponsored-borrowing-for-funding averaging $166.6bn/day over that LATER, much-larger-scale period, making the $100-185bn range plausible-to-generous for Sept 2019 specifically (the program was still young: FICC's sponsor-eligibility expansion was only April 2019). | [V2-reconciliation] V2 cross-ref: N17's tier-1 MMF-side sponsored lending (204.8/201.5) implies the program total was at least ~200bn — this anchor-midpoint estimate is likely low; see N17.ficc_sponsored_repo_counterparty_aug31 guidance."
   },
   {
    "field": "ficc_sponsored_repo_hf_share_of_borrowing_pct",
@@ -215,11 +215,11 @@
    "units": "USD_bn",
    "asof": "2019-09-13",
    "tier": 3,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf"
    ],
-   "notes": "Same residual arithmetic but substituting the task/literature $600-800bn zone (midpoint $700bn) for the financing need instead of this node's own $525.7bn CFTC computation: $700bn - $92.6bn sponsored = $607.4bn. Shown for comparison per the task's request to 'keep YOUR computed numbers; log disagreements' -- this node's primary/recommended figure is the $433.1bn computation above, which uses directly-observed Sept-2019 CFTC data rather than an unweighted literature range that may reflect a later-2019/2020 peak."
+   "notes": "Same residual arithmetic but substituting the task/literature $600-800bn zone (midpoint $700bn) for the financing need instead of this node's own $525.7bn CFTC computation: $700bn - $92.6bn sponsored = $607.4bn. Shown for comparison per the task's request to 'keep YOUR computed numbers; log disagreements' -- this node's primary/recommended figure is the $433.1bn computation above, which uses directly-observed Sept-2019 CFTC data rather than an unweighted literature range that may reflect a later-2019/2020 peak. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "typical_haircut_bilateral_ust_gc_pct_2020_vintage",
@@ -265,11 +265,11 @@
    "units": "count",
    "asof": "2019-09-13",
    "tier": 4,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf"
    ],
-   "notes": "Task-anchor / literature-consistent lower bound on realized (not theoretical-max) leverage for basis-trade funds; below the 50x theoretical haircut-implied ceiling, reflecting internal risk limits, prime-broker margining above bare repo haircuts, and variation-margin buffers on the futures leg. Not independently re-derived in this pass; carried as the task's own anchor."
+   "notes": "Task-anchor / literature-consistent lower bound on realized (not theoretical-max) leverage for basis-trade funds; below the 50x theoretical haircut-implied ceiling, reflecting internal risk limits, prime-broker margining above bare repo haircuts, and variation-margin buffers on the futures leg. Not independently re-derived in this pass; carried as the task's own anchor. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "implied_leverage_realistic_range_high",
@@ -277,11 +277,11 @@
    "units": "count",
    "asof": "2019-09-13",
    "tier": 4,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf"
    ],
-   "notes": "Upper bound coincides with the haircut-implied theoretical maximum (50x at 2% haircut); see implied_max_leverage_at_2pct_haircut."
+   "notes": "Upper bound coincides with the haircut-implied theoretical maximum (50x at 2% haircut); see implied_max_leverage_at_2pct_haircut. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "cme_im_hike_timing_pre_window",

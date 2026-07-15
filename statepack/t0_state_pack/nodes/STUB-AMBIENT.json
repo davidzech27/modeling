@@ -10,11 +10,11 @@
    "units": "USD_bn",
    "asof": "2019-09-30",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
    ],
-   "notes": "Z.1 Table L.207 (Federal Funds and Security Repurchase Agreements), 'State and Local Governments' sector, security-RP ASSET (cash-lender) side, Q3 2019, from the Dec-12-2019 release vintage. This is the closest full-quarter reading bracketing t0 (2019-09-13 falls in Q3). Represents municipal treasuries / LGIP-type direct repo investment of idle operating and bond-proceeds cash."
+   "notes": "Z.1 Table L.207 (Federal Funds and Security Repurchase Agreements), 'State and Local Governments' sector, security-RP ASSET (cash-lender) side, Q3 2019, from the Dec-12-2019 release vintage. This is the closest full-quarter reading bracketing t0 (2019-09-13 falls in Q3). Represents municipal treasuries / LGIP-type direct repo investment of idle operating and bond-proceeds cash. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "munis_lgips_direct_repo_q2_2019_dec_vintage",
@@ -22,11 +22,11 @@
    "units": "USD_bn",
    "asof": "2019-06-30",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
    ],
-   "notes": "Same series, Q2 2019, Dec-2019-release vintage. Included for the time series and to expose the cross-vintage conflict below."
+   "notes": "Same series, Q2 2019, Dec-2019-release vintage. Included for the time series and to expose the cross-vintage conflict below. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "munis_lgips_direct_repo_q2_2019_sept_vintage",
@@ -70,11 +70,11 @@
    "units": "USD_bn",
    "asof": "2019-09-30",
    "tier": 2,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
    ],
-   "notes": "Cross-check reading of the same nominal series ('Nonfinancial Corporate Business' RP-asset line) directly off Z.1 Table L.207, Dec-2019 vintage, Q3 2019. Differs from the FRED CSV pull ($11.0bn) by ~$1.3bn — minor variance, most likely rounding/extraction noise from automated table-reading rather than a substantive data conflict. The FRED CSV-sourced figure is treated as primary (machine-parsed, unambiguous series ID); this row is the corroborating cross-check."
+   "notes": "Cross-check reading of the same nominal series ('Nonfinancial Corporate Business' RP-asset line) directly off Z.1 Table L.207, Dec-2019 vintage, Q3 2019. Differs from the FRED CSV pull ($11.0bn) by ~$1.3bn — minor variance, most likely rounding/extraction noise from automated table-reading rather than a substantive data conflict. The FRED CSV-sourced figure is treated as primary (machine-parsed, unambiguous series ID); this row is the corroborating cross-check. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "other_funds_mutual_funds_repo_q3_2019",
@@ -82,11 +82,11 @@
    "units": "USD_bn",
    "asof": "2019-09-30",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
    ],
-   "notes": "Z.1 Table L.207, 'Mutual Funds' sector, RP-asset (cash-lender) side, Q3 2019. Explicitly EXCLUDES money market funds, which Z.1 reports as a separate sector ($1,172.5bn Q3 2019 RP assets) and which this stub's mission statement excludes (MMFs are handled by a dedicated node elsewhere in this simulation). This 'mutual funds' line captures non-MMF registered funds (e.g., ultra-short bond funds and similar vehicles) that hold repo directly as a cash-management tool."
+   "notes": "Z.1 Table L.207, 'Mutual Funds' sector, RP-asset (cash-lender) side, Q3 2019. Explicitly EXCLUDES money market funds, which Z.1 reports as a separate sector ($1,172.5bn Q3 2019 RP assets) and which this stub's mission statement excludes (MMFs are handled by a dedicated node elsewhere in this simulation). This 'mutual funds' line captures non-MMF registered funds (e.g., ultra-short bond funds and similar vehicles) that hold repo directly as a cash-management tool. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "other_funds_private_pension_repo_q2_2019",
@@ -94,11 +94,11 @@
    "units": "USD_bn",
    "asof": "2019-06-30",
    "tier": 3,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
    ],
-   "notes": "Z.1 L.207 'Private pension funds' RP-asset line, Q2 2019 (Q3 2019 reading not separately captured within this session's fetch budget; Q2 value carried forward as a same-order-of-magnitude proxy, hence tier 3 rather than 1 for the Q3 target date). Small and historically stable."
+   "notes": "Z.1 L.207 'Private pension funds' RP-asset line, Q2 2019 (Q3 2019 reading not separately captured within this session's fetch budget; Q2 value carried forward as a same-order-of-magnitude proxy, hence tier 3 rather than 1 for the Q3 target date). Small and historically stable. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "other_funds_life_insurance_repo_q3_2019",
@@ -106,11 +106,11 @@
    "units": "USD_bn",
    "asof": "2019-09-30",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
    ],
-   "notes": "Z.1 L.207 'Life insurance companies' RP-asset line, Q3 2019. Small direct holding — most insurer securities-lending cash reinvestment is believed to flow through custodian/agent-lender conduits rather than appear as insurers' own direct RP-asset line (see seclending row and open_questions)."
+   "notes": "Z.1 L.207 'Life insurance companies' RP-asset line, Q3 2019. Small direct holding — most insurer securities-lending cash reinvestment is believed to flow through custodian/agent-lender conduits rather than appear as insurers' own direct RP-asset line (see seclending row and open_questions). | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "other_funds_subtotal_q3_2019",
@@ -118,11 +118,11 @@
    "units": "USD_bn",
    "asof": "2019-09-30",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
    ],
-   "notes": "ARITHMETIC: mutual funds $100.9bn + private pension funds $3.1bn (Q2 proxy) + life insurance companies $2.6bn = $106.6bn. This is the 'asset managers/other funds outside MMF wrappers' decomposition row."
+   "notes": "ARITHMETIC: mutual funds $100.9bn + private pension funds $3.1bn (Q2 proxy) + life insurance companies $2.6bn = $106.6bn. This is the 'asset managers/other funds outside MMF wrappers' decomposition row. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "seclending_cash_collateralized_outstanding_q2_2019",
@@ -170,11 +170,11 @@
    "units": "USD_bn",
    "asof": "2019-09-30",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
    ],
-   "notes": "Context only — money market funds' own RP-asset holdings, Z.1 L.207 Q3 2019. MMFs are EXPLICITLY EXCLUDED from this ambient stub per the mission definition ('everything lending in repo that isn't MMFs, GSEs, or the Fed') and are handled by a separate node in this simulation. Shown here purely for scale: the ambient stub (~$347bn) is roughly 30% the size of the MMF repo book."
+   "notes": "Context only — money market funds' own RP-asset holdings, Z.1 L.207 Q3 2019. MMFs are EXPLICITLY EXCLUDED from this ambient stub per the mission definition ('everything lending in repo that isn't MMFs, GSEs, or the Fed') and are handled by a separate node in this simulation. Shown here purely for scale: the ambient stub (~$347bn) is roughly 30% the size of the MMF repo book. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "gse_repo_assets_q3_2019_excluded_context",
@@ -182,11 +182,11 @@
    "units": "USD_bn",
    "asof": "2019-09-30",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
    ],
-   "notes": "Context only — government-sponsored enterprises' RP-asset holdings (chiefly FHLBs), Z.1 L.207 Q3 2019. Excluded from this stub (separate GSE node)."
+   "notes": "Context only — government-sponsored enterprises' RP-asset holdings (chiefly FHLBs), Z.1 L.207 Q3 2019. Excluded from this stub (separate GSE node). | [retro-flag corrected: all cited sources postdate the window — V5 audit] | [V2-reconciliation] V2 reconciliation: N16 (Fannie+Freddie money-market placement, 9/30) 74.363 + N15 (FHLB fed funds sold 55.944 + resale agreements 52.597, 9/30) = 182.904 = 97.8% of this Z.1 L.207 'GSE' figure; the ~4.2 residual plausibly reflects other Z.1 GSE-sector members not modeled as nodes (Farm Credit System, FICO)."
   },
   {
    "field": "row_repo_assets_q3_2019_excluded_context",
@@ -194,11 +194,11 @@
    "units": "USD_bn",
    "asof": "2019-09-30",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
    ],
-   "notes": "Context only — Rest-of-World sector RP-asset holdings, Z.1 L.207 Q3 2019. Excluded from this stub; presumed handled by the STUB-ROW node visible elsewhere in this simulation run's directory."
+   "notes": "Context only — Rest-of-World sector RP-asset holdings, Z.1 L.207 Q3 2019. Excluded from this stub; presumed handled by the STUB-ROW node visible elsewhere in this simulation run's directory. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "dealer_repo_liabilities_q3_2019_context",
@@ -206,11 +206,11 @@
    "units": "USD_bn",
    "asof": "2019-09-30",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
    ],
-   "notes": "Context for the E06 edge — security brokers' and dealers' aggregate RP LIABILITIES (i.e., total cash borrowed in repo from all lender types combined), Z.1 L.207 Q3 2019. This stub's ~$347bn is one lender-side slice feeding into this larger dealer borrowing total; the rest comes from MMFs, GSEs, RoW, and the Fed (all handled elsewhere)."
+   "notes": "Context for the E06 edge — security brokers' and dealers' aggregate RP LIABILITIES (i.e., total cash borrowed in repo from all lender types combined), Z.1 L.207 Q3 2019. This stub's ~$347bn is one lender-side slice feeding into this larger dealer borrowing total; the rest comes from MMFs, GSEs, RoW, and the Fed (all handled elsewhere). | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "fed_onrrp_liabilities_q3_2019_context",
@@ -218,11 +218,11 @@
    "units": "USD_bn",
    "asof": "2019-09-30",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
    ],
-   "notes": "Context only — 'Monetary authority' RP liabilities (i.e., the Fed's ON RRP facility take-up: MMFs/GSEs/banks lending TO the Fed), Z.1 L.207 Q3 2019. Excluded from this stub (Fed handled by a separate node); shown to make clear this stub's cash flows toward dealers, not toward the Fed's own facility."
+   "notes": "Context only — 'Monetary authority' RP liabilities (i.e., the Fed's ON RRP facility take-up: MMFs/GSEs/banks lending TO the Fed), Z.1 L.207 Q3 2019. Excluded from this stub (Fed handled by a separate node); shown to make clear this stub's cash flows toward dealers, not toward the Fed's own facility. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "total_repo_market_size_q2_2019_context",

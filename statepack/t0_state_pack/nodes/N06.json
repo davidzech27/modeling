@@ -257,7 +257,7 @@
    "sources": [
     "https://www.treasurydirect.gov/TA_WS/securities/search"
    ],
-   "notes": "'estimatedAmountOfPubliclyHeldMaturingSecuritiesByType' field, identical ($24.000bn) across all three of the 9/16-settling auction records — this is Treasury's own figure for total privately-held marketable debt maturing/refunded on the 2019-09-16 settlement date, used in its own new-cash arithmetic (not tenor-specific despite the field name)."
+   "notes": "'estimatedAmountOfPubliclyHeldMaturingSecuritiesByType' field, identical ($24.000bn) across all three of the 9/16-settling auction records — this is Treasury's own figure for total privately-held marketable debt maturing/refunded on the 2019-09-16 settlement date, used in its own new-cash arithmetic (not tenor-specific despite the field name). | [V2-reconciliation] V2 provenance note: the 24.0 comes from TreasuryDirect's estimatedAmountOfPubliclyHeldMaturingSecuritiesByType field, which is NOT in statepack/primary/treasurydirect_auctions.json (that pull kept a reduced field set) — independently re-verifiable only with a fresh TreasuryDirect API call; indirectly corroborated by reproducing the widely-cited 54.0 net exactly."
   },
   {
    "field": "sept16_coupon_net_new_cash",

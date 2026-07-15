@@ -316,11 +316,11 @@
    "units": "USD_bn",
    "asof": "2019-09-16",
    "tier": 2,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
    ],
-   "notes": "'$54 billion of long-term Treasury debt settled on September 16' per Anbil-Anderson-Senyuz FEDS note -- this is the market-wide net settlement figure (central-pull scope per orchestrator); the dealer-specific $24.26bn takedown figure above is what N31 specifically had to absorb from the 3 coupon auctions."
+   "notes": "'$54 billion of long-term Treasury debt settled on September 16' per Anbil-Anderson-Senyuz FEDS note -- this is the market-wide net settlement figure (central-pull scope per orchestrator); the dealer-specific $24.26bn takedown figure above is what N31 specifically had to absorb from the 3 coupon auctions. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "sept16_3y_note_pd_takedown_share",
@@ -390,11 +390,11 @@
    "units": "text",
    "asof": "2019-09-20",
    "tier": 2,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
    ],
-   "notes": "All three subsequent daily $75bn overnight operations (9/18, 9/19, 9/20) were fully subscribed (i.e. take-up = offer size = $75bn each), per FEDS note. Central-pull item; not independently re-verified via full daily series."
+   "notes": "All three subsequent daily $75bn overnight operations (9/18, 9/19, 9/20) were fully subscribed (i.e. take-up = offer size = $75bn each), per FEDS note. Central-pull item; not independently re-verified via full daily series. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "fed_quarter_end_ops_announced_2019_09_20",
@@ -402,11 +402,11 @@
    "units": "text",
    "asof": "2019-09-20",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
    ],
-   "notes": "Desk announcement on the morning of Sept 20 of a schedule of repo operations explicitly designed to span the Sept 30 quarter-end, in addition to continuing daily overnight operations of $75bn through Oct 10. This is the operational bridge N31 relied on through the quarter-end echo date in the simulation window."
+   "notes": "Desk announcement on the morning of Sept 20 of a schedule of repo operations explicitly designed to span the Sept 30 quarter-end, in addition to continuing daily overnight operations of $75bn through Oct 10. This is the operational bridge N31 relied on through the quarter-end echo date in the simulation window. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "tmpg_fails_charge_formula",
@@ -438,11 +438,11 @@
    "units": "USD_bn",
    "asof": "2019-09-13",
    "tier": 2,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
    ],
-   "notes": "'Aggregate reserves fell to a multi-year low of less than $1.4 trillion in mid-September' -- system-wide context (not N31-specific) retained here because it is the binding backdrop constraint referenced throughout N31's charter. Central-pull item (FRED H.4.1) per task scope; cited from FEDS note text rather than independently re-pulled."
+   "notes": "'Aggregate reserves fell to a multi-year low of less than $1.4 trillion in mid-September' -- system-wide context (not N31-specific) retained here because it is the binding backdrop constraint referenced throughout N31's charter. Central-pull item (FRED H.4.1) per task scope; cited from FEDS note text rather than independently re-pulled. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "corporate_tax_drain_estimate",
@@ -499,11 +499,11 @@
    "units": "text",
    "asof": "2019-04-01",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
    ],
-   "notes": "Relevant to the 'sponsored-repo sponsorship capacity' charter constraint: the sponsor pool had just been widened five months before the crisis, meaning sponsorship capacity was still ramping and concentrated among a subset of eligible large-balance-sheet institutions as of Sept 2019."
+   "notes": "Relevant to the 'sponsored-repo sponsorship capacity' charter constraint: the sponsor pool had just been widened five months before the crisis, meaning sponsorship capacity was still ramping and concentrated among a subset of eligible large-balance-sheet institutions as of Sept 2019. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "fed_funds_target_range_sept13_2019",
@@ -511,11 +511,11 @@
    "units": "text",
    "asof": "2019-09-13",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
    ],
-   "notes": "The FOMC meeting (Sept 17-18) fell squarely inside the stress window -- N31 was pricing repo/funding stress simultaneously with a live, broadly-expected 25bp cut decision, complicating the read-through from elevated repo rates to the funds-rate path."
+   "notes": "The FOMC meeting (Sept 17-18) fell squarely inside the stress window -- N31 was pricing repo/funding stress simultaneously with a live, broadly-expected 25bp cut decision, complicating the read-through from elevated repo rates to the funds-rate path. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "auction_takedown_2019_09_16",

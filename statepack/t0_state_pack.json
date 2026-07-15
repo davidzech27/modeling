@@ -3,12 +3,12 @@
   "schema_version": "sept2019-statepack-v1",
   "t0": "2019-09-13",
   "window_end": "2019-10-11",
-  "build_timestamp": "2026-07-15T18:55:47+00:00",
+  "build_timestamp": "2026-07-15T18:59:40+00:00",
   "population_run_ids": [
    "20260713T2031Z-insession"
   ],
   "executor_note": "Population executed in-session by Claude Code research subagents (no ANTHROPIC_API_KEY in env — see DECISIONS.md D3); central primary pulls by statepack/fetch_primary.py.",
-  "readme_md": "# t0 State Pack — September 2019 Repo Crisis (t0 = 2019-09-13)\n\nSingle-file deliverable per the 2026-07-13 scope amendments: the populated,\nreconciled, tiered, sourced node-and-edge state for the Sept-2019 repo-crisis\nmodule of the US financial-system simulation. Phases 3-7 (engine, agents,\ncalibration, validation) were cancelled; this file is the terminal artifact.\n\n## Schema\n- `meta` — build metadata, this README, per-node coverage + tier distribution.\n- `nodes.<ID>` — per-node state: `ledger[]` (field/value/units/asof/tier/\n  retrospective/sources/notes; some entries carry `daily_series`), `dist[]`\n  (partition vectors), `charter_md`, `outlook_md` (vintage-disciplined: only\n  what was knowable 2019-09-13), `relationship_memos[]`, `intraday_clock[]`,\n  `validation_anchors[]`, `open_questions[]`.\n- `edges[]` — GLOBAL deduped edge cells: edge_family (E02 reserves, E04\n  facilities, E05 fed funds, E06 repo, E08 FHLB advances, E10 UST, E23 fund\n  shares, E26 futures, E33 margin), segment (triparty|GCF|FICC_DVP|sponsored|\n  uncleared_bilateral|fed_funds), canonical from/to classes, stock_value\n  (USD_bn), terms, asof, tier, sources, reported_by, resolution_note.\n- `line_matrix` — MMF-complex -> dealer repo exposures: `aug31_realized` (the\n  simulation's line-cap base), `sep30_realized_for_validation` (POST-EVENT —\n  keep behind the hindsight firewall).\n- `rate_tables` — NY Fed official daily series 2019-09-03..2019-10-11 with\n  volume-weighted percentiles and volumes: `sofr_daily`, `effr_daily`,\n  `bgcr_tgcr_daily`, `obfr_daily`. These are MH-REPO / MH-FF market state AND\n  the grading key. Rates publish next business day (~8am secured / ~9am\n  unsecured) — vintage matters.\n- `tape_index[]` — the E38 document catalog (dated stubs with citations; no\n  full text, per amendment).\n- `conflicts[]` — every dedupe/cross-check disagreement with both values, both\n  sources, and the resolution.\n- `open_questions_rollup[]` — every hole, with the node that reported it.\n- `qa` — spot-check table + conservation residuals (repo_cash, fed_funds,\n  reserves).\n\n## Consumption notes\n- Some nodes repeat a ledger `field` name at different `asof` dates (Q2/Q3\n  brackets, daily series) — always key on **(field, asof)**, never field alone.\n  A few aggregates use a labeled period instead of a date (e.g. N21's\n  `multi_year_avg`) — documented exception, not an error.\n- Post-t0 meta-references identified by the vintage audit are surgically\n  removed from `outlook_md`/`charter_md` at build time and recorded verbatim\n  per-node under `vintage_redactions`; a node without that key had no\n  redactions applied.\n- `conflicts[]` has two shapes: build-level adjudications carry structured\n  value/source/resolution fields; researcher-reported entries are prose\n  (`detail`) with values and sources inline — a limit of the upstream\n  population schema, by design.\n- Stock vs flow bases are labeled in notes wherever both exist (FR2004 stocks\n  vs GCF/DVP daily activity; tri-party collateral stock vs daily UST activity).\n\n## Tier legend\n1 = read directly off an authoritative primary source; 2 = triangulated to\nfirst digit; 3 = order-of-magnitude / residual inference (arithmetic shown in\nnotes); 4 = judgment parameter (reasoning stated). `retrospective: true` means\nthe SOURCE postdates the window — allowed for ledger reconstruction, forbidden\ninside outlook_md beliefs.\n\n## Provenance\nPopulation: 18 research jobs executed in-session by Claude Code subagents\n(same contract as population/populate_sept2019_nodes.py; no ANTHROPIC_API_KEY\nwas available — DECISIONS.md D3). Central tier-1 pulls: statepack/\nfetch_primary.py (NY Fed markets API, FRED, Treasury FiscalData,\nTreasuryDirect). Reconciliation: statepack/build.py (edge dedupe rule and\nsource hierarchy per handoff §6).\n\n## Coverage snapshot\n- N10: 51 ledger / 10 edges / charter 1085w / tiers {'tier1': 50, 'tier2': 8, 'tier3': 2, 'tier4': 1}\n- N06: 41 ledger / 13 edges / charter 644w / tiers {'tier1': 53, 'tier2': 1}\n- N11: 53 ledger / 5 edges / charter 917w / tiers {'tier1': 29, 'tier2': 17, 'tier3': 8, 'tier4': 4}\n- N12: 38 ledger / 4 edges / charter 731w / tiers {'tier1': 27, 'tier2': 10, 'tier3': 4, 'tier4': 1}\n- N15: 23 ledger / 6 edges / charter 906w / tiers {'tier1': 26, 'tier2': 1, 'tier3': 1, 'tier4': 1}\n- N16: 24 ledger / 3 edges / charter 540w / tiers {'tier1': 14, 'tier2': 8, 'tier3': 4, 'tier4': 1}\n- N17: 74 ledger / 24 edges / charter 1037w / tiers {'tier1': 59, 'tier2': 30, 'tier3': 8, 'tier4': 1}\n- N31: 42 ledger / 7 edges / charter 1336w / tiers {'tier1': 37, 'tier2': 10, 'tier3': 1, 'tier4': 1}\n- N21: 28 ledger / 5 edges / charter 1060w / tiers {'tier1': 7, 'tier2': 14, 'tier3': 5, 'tier4': 7}\n- N02: 17 ledger / 3 edges / charter 720w / tiers {'tier1': 8, 'tier2': 6, 'tier3': 4, 'tier4': 2}\n- N14: 38 ledger / 8 edges / charter 1831w / tiers {'tier1': 41, 'tier2': 3, 'tier3': 2}\n- N46: 30 ledger / 3 edges / charter 1194w / tiers {'tier1': 27, 'tier2': 3, 'tier3': 3}\n- MH-REPO: 37 ledger / 6 edges / charter 1459w / tiers {'tier1': 23, 'tier2': 14, 'tier3': 6}\n- MH-FF: 26 ledger / 2 edges / charter 1608w / tiers {'tier1': 16, 'tier2': 6, 'tier3': 6}\n- MH-UST: 18 ledger / 12 edges / charter 909w / tiers {'tier1': 25, 'tier2': 1, 'tier3': 2, 'tier4': 2}\n- STUB-ROW: 10 ledger / 4 edges / charter 1328w / tiers {'tier1': 9, 'tier2': 2, 'tier3': 2, 'tier4': 1}\n- STUB-AMBIENT: 23 ledger / 1 edges / charter 1593w / tiers {'tier1': 12, 'tier2': 8, 'tier3': 4}\n- TAPE: 0 ledger / 38 edges / charter 610w / tiers {'tier1': 22, 'tier2': 16}\n\n## Conservation status\n- repo_cash: ORDER-CONSISTENT (range ~350-640) — point estimate NOT robust; see caveats (V4 red-team, DECISIONS.md D12)\n- fed_funds: OK\n- reserves: OK",
+  "readme_md": "# t0 State Pack — September 2019 Repo Crisis (t0 = 2019-09-13)\n\nSingle-file deliverable per the 2026-07-13 scope amendments: the populated,\nreconciled, tiered, sourced node-and-edge state for the Sept-2019 repo-crisis\nmodule of the US financial-system simulation. Phases 3-7 (engine, agents,\ncalibration, validation) were cancelled; this file is the terminal artifact.\n\n## Schema\n- `meta` — build metadata, this README, per-node coverage + tier distribution.\n- `nodes.<ID>` — per-node state: `ledger[]` (field/value/units/asof/tier/\n  retrospective/sources/notes; some entries carry `daily_series`), `dist[]`\n  (partition vectors), `charter_md`, `outlook_md` (vintage-disciplined: only\n  what was knowable 2019-09-13), `relationship_memos[]`, `intraday_clock[]`,\n  `validation_anchors[]`, `open_questions[]`.\n- `edges[]` — GLOBAL deduped edge cells: edge_family (E02 reserves, E04\n  facilities, E05 fed funds, E06 repo, E08 FHLB advances, E10 UST, E23 fund\n  shares, E26 futures, E33 margin), segment (triparty|GCF|FICC_DVP|sponsored|\n  uncleared_bilateral|fed_funds), canonical from/to classes, stock_value\n  (USD_bn), terms, asof, tier, sources, reported_by, resolution_note.\n- `line_matrix` — MMF-complex -> dealer repo exposures: `aug31_realized` (the\n  simulation's line-cap base), `sep30_realized_for_validation` (POST-EVENT —\n  keep behind the hindsight firewall).\n- `rate_tables` — NY Fed official daily series 2019-09-03..2019-10-11 with\n  volume-weighted percentiles and volumes: `sofr_daily`, `effr_daily`,\n  `bgcr_tgcr_daily`, `obfr_daily`. These are MH-REPO / MH-FF market state AND\n  the grading key. Rates publish next business day (~8am secured / ~9am\n  unsecured) — vintage matters.\n- `tape_index[]` — the E38 document catalog (dated stubs with citations; no\n  full text, per amendment).\n- `conflicts[]` — every dedupe/cross-check disagreement with both values, both\n  sources, and the resolution.\n- `open_questions_rollup[]` — every hole, with the node that reported it.\n- `qa` — spot-check table + conservation residuals (repo_cash, fed_funds,\n  reserves).\n\n## Consumption notes\n- Some nodes repeat a ledger `field` name at different `asof` dates (Q2/Q3\n  brackets, daily series) — always key on **(field, asof)**, never field alone.\n  A few aggregates use a labeled period instead of a date (e.g. N21's\n  `multi_year_avg`) — documented exception, not an error.\n- Post-t0 meta-references identified by the vintage audit are surgically\n  removed from `outlook_md`/`charter_md` at build time and recorded verbatim\n  per-node under `vintage_redactions`; a node without that key had no\n  redactions applied.\n- `conflicts[]` has two shapes: build-level adjudications carry structured\n  value/source/resolution fields; researcher-reported entries are prose\n  (`detail`) with values and sources inline — a limit of the upstream\n  population schema, by design.\n- Stock vs flow bases are labeled in notes wherever both exist (FR2004 stocks\n  vs GCF/DVP daily activity; tri-party collateral stock vs daily UST activity).\n\n## Tier legend\n1 = read directly off an authoritative primary source; 2 = triangulated to\nfirst digit; 3 = order-of-magnitude / residual inference (arithmetic shown in\nnotes); 4 = judgment parameter (reasoning stated). `retrospective: true` means\nthe SOURCE postdates the window — allowed for ledger reconstruction, forbidden\ninside outlook_md beliefs.\n\n## Provenance\nPopulation: 18 research jobs executed in-session by Claude Code subagents\n(same contract as population/populate_sept2019_nodes.py; no ANTHROPIC_API_KEY\nwas available — DECISIONS.md D3). Central tier-1 pulls: statepack/\nfetch_primary.py (NY Fed markets API, FRED, Treasury FiscalData,\nTreasuryDirect). Reconciliation: statepack/build.py (edge dedupe rule and\nsource hierarchy per handoff §6).\n\n## Coverage snapshot\n- N10: 51 ledger / 10 edges / charter 1085w / tiers {'tier1': 50, 'tier2': 8, 'tier3': 2, 'tier4': 1}\n- N06: 41 ledger / 13 edges / charter 644w / tiers {'tier1': 53, 'tier2': 1}\n- N11: 53 ledger / 5 edges / charter 917w / tiers {'tier1': 29, 'tier2': 17, 'tier3': 8, 'tier4': 4}\n- N12: 38 ledger / 4 edges / charter 731w / tiers {'tier1': 27, 'tier2': 10, 'tier3': 4, 'tier4': 1}\n- N15: 23 ledger / 6 edges / charter 906w / tiers {'tier1': 26, 'tier2': 1, 'tier3': 1, 'tier4': 1}\n- N16: 24 ledger / 3 edges / charter 540w / tiers {'tier1': 14, 'tier2': 8, 'tier3': 4, 'tier4': 1}\n- N17: 74 ledger / 24 edges / charter 1037w / tiers {'tier1': 59, 'tier2': 30, 'tier3': 8, 'tier4': 1}\n- N31: 42 ledger / 7 edges / charter 1336w / tiers {'tier1': 37, 'tier2': 10, 'tier3': 1, 'tier4': 1}\n- N21: 28 ledger / 5 edges / charter 1060w / tiers {'tier1': 7, 'tier2': 14, 'tier3': 5, 'tier4': 7}\n- N02: 17 ledger / 3 edges / charter 720w / tiers {'tier1': 8, 'tier2': 6, 'tier3': 4, 'tier4': 2}\n- N14: 38 ledger / 8 edges / charter 1831w / tiers {'tier1': 41, 'tier2': 3, 'tier3': 2}\n- N46: 30 ledger / 3 edges / charter 1194w / tiers {'tier1': 27, 'tier2': 3, 'tier3': 3}\n- MH-REPO: 37 ledger / 6 edges / charter 1459w / tiers {'tier1': 23, 'tier2': 14, 'tier3': 6}\n- MH-FF: 26 ledger / 2 edges / charter 1608w / tiers {'tier1': 15, 'tier2': 6, 'tier3': 7}\n- MH-UST: 18 ledger / 12 edges / charter 909w / tiers {'tier1': 25, 'tier2': 1, 'tier3': 2, 'tier4': 2}\n- STUB-ROW: 10 ledger / 4 edges / charter 1328w / tiers {'tier1': 9, 'tier2': 2, 'tier3': 2, 'tier4': 1}\n- STUB-AMBIENT: 23 ledger / 1 edges / charter 1593w / tiers {'tier1': 12, 'tier2': 8, 'tier3': 4}\n- TAPE: 0 ledger / 38 edges / charter 610w / tiers {'tier1': 22, 'tier2': 16}\n\n## Conservation status\n- repo_cash: ORDER-CONSISTENT (range ~350-640) — point estimate NOT robust; see caveats (V4 red-team, DECISIONS.md D12)\n- fed_funds: OK\n- reserves: OK",
   "coverage": {
    "N10": {
     "ledger_fields": 51,
@@ -195,9 +195,9 @@
     "outlook_words": 369,
     "open_questions": 6,
     "tier_distribution": {
-     "tier1": 16,
+     "tier1": 15,
      "tier2": 6,
-     "tier3": 6
+     "tier3": 7
     }
    },
    "MH-UST": {
@@ -466,7 +466,7 @@
      "sources": [
       "https://www.federalreserve.gov/releases/h41/20190919/"
      ],
-     "notes": "H.4.1 week ended 2019-09-18 (published 2019-09-19). Falls within task validation-anchor trough range of 1.39-1.45T."
+     "notes": "H.4.1 week ended 2019-09-18 (published 2019-09-19). Falls within task validation-anchor trough range of 1.39-1.45T. | [V2-reconciliation] V2 basis note: this value is WRESBAL (H.4.1 WEEK-AVERAGE for the week ended 9/18), not WRBWFRBL (Wednesday LEVEL, 1,385.4 for the same week — see the central-pull reserve_balances_wed_level entry). Both tier-1 H.4.1 series; do not treat as interchangeable point-in-time levels."
     },
     {
      "field": "currency_in_circulation",
@@ -490,7 +490,7 @@
      "sources": [
       "https://www.federalreserve.gov/releases/h41/20190912/"
      ],
-     "notes": "U.S. Treasury General Account, pre-tax-date reading."
+     "notes": "U.S. Treasury General Account, pre-tax-date reading. | [V2-reconciliation] V2 naming note: nearest pre-t0 H.4.1 Wednesday reading (9/11), not the literal 9/13 value — see N06 tga_closing_balance_daily for the exact-date figure (215.579 close on 9/13)."
     },
     {
      "field": "tga_balance_post_tax_date",
@@ -1412,7 +1412,7 @@
      "sources": [
       "https://www.treasurydirect.gov/TA_WS/securities/search"
      ],
-     "notes": "'estimatedAmountOfPubliclyHeldMaturingSecuritiesByType' field, identical ($24.000bn) across all three of the 9/16-settling auction records — this is Treasury's own figure for total privately-held marketable debt maturing/refunded on the 2019-09-16 settlement date, used in its own new-cash arithmetic (not tenor-specific despite the field name)."
+     "notes": "'estimatedAmountOfPubliclyHeldMaturingSecuritiesByType' field, identical ($24.000bn) across all three of the 9/16-settling auction records — this is Treasury's own figure for total privately-held marketable debt maturing/refunded on the 2019-09-16 settlement date, used in its own new-cash arithmetic (not tenor-specific despite the field name). | [V2-reconciliation] V2 provenance note: the 24.0 comes from TreasuryDirect's estimatedAmountOfPubliclyHeldMaturingSecuritiesByType field, which is NOT in statepack/primary/treasurydirect_auctions.json (that pull kept a reduced field set) — independently re-verifiable only with a fresh TreasuryDirect API call; indirectly corroborated by reproducing the widely-cited 54.0 net exactly."
     },
     {
      "field": "sept16_coupon_net_new_cash",
@@ -1863,12 +1863,12 @@
      "units": "USD_bn",
      "asof": "2019-09-13",
      "tier": 2,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
       "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
      ],
-     "notes": "Triangulated: Afonso et al. state reserves 'dipped below $1.4tn' on Mon 9/16 after declining ~$65bn that day; FEDS note says reserves fell ~$120bn over two business days (9/16-9/17). Back-solving implies pre-drain (Fri 9/13) level of roughly $1.45-1.55tn. Published weekly via H.4.1 (central pull, not re-fetched); treat as order-of-magnitude bracket, not a precise daily figure."
+     "notes": "Triangulated: Afonso et al. state reserves 'dipped below $1.4tn' on Mon 9/16 after declining ~$65bn that day; FEDS note says reserves fell ~$120bn over two business days (9/16-9/17). Back-solving implies pre-drain (Fri 9/13) level of roughly $1.45-1.55tn. Published weekly via H.4.1 (central pull, not re-fetched); treat as order-of-magnitude bracket, not a precise daily figure. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "Total reserve balances, system aggregate, trough",
@@ -1947,7 +1947,7 @@
     },
     {
      "field": "SOFR, 2019-09-13 (pre-crisis)",
-     "value": 2.43,
+     "value": 2.2,
      "units": "percent",
      "asof": "2019-09-13",
      "tier": 1,
@@ -1956,7 +1956,7 @@
       "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
       "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market"
      ],
-     "notes": "Given in task context / NY Fed rate tables (central pull). Confirmed consistent across FEDS note and Wikipedia summary."
+     "notes": "Given in task context / NY Fed rate tables (central pull). Confirmed consistent across FEDS note and Wikipedia summary. | [value-corrected from 2.43] V2 audit: 2.43 is the 2019-09-16 SOFR print, not t0 — 9/13 SOFR was 2.20 (rate_tables.sofr_daily; confirmed by MH-REPO sofr_t0 and the QA spot-checks)"
     },
     {
      "field": "SOFR, 2019-09-17 (peak)",
@@ -2458,11 +2458,11 @@
      "units": "percent",
      "asof": "2019-01-01",
      "tier": 2,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/econres/notes/feds-notes/how-do-us-global-systemically-important-banks-lower-their-capital-surcharges-20200131.html"
      ],
-     "notes": "Search-derived (Method II, based on year-end-2017 data per Fed's annual G-SIB list methodology)."
+     "notes": "Search-derived (Method II, based on year-end-2017 data per Fed's annual G-SIB list methodology). | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "G-SIB surcharge, Goldman Sachs, applicable 2019",
@@ -2470,11 +2470,11 @@
      "units": "percent",
      "asof": "2019-01-01",
      "tier": 2,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/econres/notes/feds-notes/how-do-us-global-systemically-important-banks-lower-their-capital-surcharges-20200131.html"
      ],
-     "notes": "Search-derived; included for cross-reference even though GS is a DIST nuance case (broker-dealer-centric BHC), not core Tier A."
+     "notes": "Search-derived; included for cross-reference even though GS is a DIST nuance case (broker-dealer-centric BHC), not core Tier A. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "G-SIB surcharge, JPM/BAC/C, applicable 2019 — precise figures",
@@ -2482,11 +2482,11 @@
      "units": "percent",
      "asof": "2019-01-01",
      "tier": 4,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/econres/notes/feds-notes/how-do-us-global-systemically-important-banks-lower-their-capital-surcharges-20200131.html"
      ],
-     "notes": "NOT independently confirmed via primary source this session despite search attempts. General market knowledge suggests JPM carried the highest US G-SIB surcharge (~3.5%) with Citi and BAC lower (~2.0-3.0%), but we decline to assert precise figures without a verified citation — logged as open_question. Do not treat as invented fact; null pending better sourcing."
+     "notes": "NOT independently confirmed via primary source this session despite search attempts. General market knowledge suggests JPM carried the highest US G-SIB surcharge (~3.5%) with Citi and BAC lower (~2.0-3.0%), but we decline to assert precise figures without a verified citation — logged as open_question. Do not treat as invented fact; null pending better sourcing. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "FHLB advances — propensity to increase borrowing after a reserve shock (SFOS Feb 2019)",
@@ -2508,9 +2508,9 @@
      "tier": 4,
      "retrospective": true,
      "sources": [
-      "https://www.fhlb-of.com/ofweb_userWeb/resources/"
+      "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
      ],
-     "notes": "Could not locate a verified system-wide FHLB-advances aggregate for Sept 2019 this session (individual small-bank 10-Ks surfaced instead of system totals) — logged as open_question/null rather than invented. Qualitatively, FHLBs are known (Afonso et al.) to have shifted lending from fed funds toward repo on 9/16-9/17, and Tier B banks are understood to be proportionally more FHLB-advance-dependent than Tier A G-SIBs."
+     "notes": "Could not locate a verified system-wide FHLB-advances aggregate for Sept 2019 this session (individual small-bank 10-Ks surfaced instead of system totals) — logged as open_question/null rather than invented. Qualitatively, FHLBs are known (Afonso et al.) to have shifted lending from fed funds toward repo on 9/16-9/17, and Tier B banks are understood to be proportionally more FHLB-advance-dependent than Tier A G-SIBs. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/resources/ — cited page is a soft-error shell; repointed to the Q2-2019 CFR PDF"
     }
    ],
    "dist": [
@@ -3443,9 +3443,9 @@
      "tier": 1,
      "retrospective": false,
      "sources": [
-      "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+      "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
      ],
-     "notes": "System-wide combined advances, Q2 2019 Combined Financial Report (period ended 6/30/2019). Falls inside the task-provided validation-anchor zone of $680-730bn. This report would have been publicly available before t0 (2019-09-13); combined financial reports are typically released 6-8 weeks after quarter-end."
+     "notes": "System-wide combined advances, Q2 2019 Combined Financial Report (period ended 6/30/2019). Falls inside the task-provided validation-anchor zone of $680-730bn. This report would have been publicly available before t0 (2019-09-13); combined financial reports are typically released 6-8 weeks after quarter-end. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
     },
     {
      "field": "total_advances_outstanding_q3_2019",
@@ -3455,9 +3455,9 @@
      "tier": 1,
      "retrospective": true,
      "sources": [
-      "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+      "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
      ],
-     "notes": "Q3 2019 Combined Financial Report (period ended 9/30/2019), published after t0 (~November 2019). ~4.4% decline from Q2. Falls below the task-provided anchor zone of $680-730bn -- see conflicts[]."
+     "notes": "Q3 2019 Combined Financial Report (period ended 9/30/2019), published after t0 (~November 2019). ~4.4% decline from Q2. Falls below the task-provided anchor zone of $680-730bn -- see conflicts[]. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
     },
     {
      "field": "total_assets_q2_2019",
@@ -3467,9 +3467,9 @@
      "tier": 1,
      "retrospective": false,
      "sources": [
-      "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+      "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
      ],
-     "notes": "System-wide combined total assets, Q2 2019 Combined Financial Report."
+     "notes": "System-wide combined total assets, Q2 2019 Combined Financial Report. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
     },
     {
      "field": "total_assets_q3_2019",
@@ -3479,9 +3479,9 @@
      "tier": 1,
      "retrospective": true,
      "sources": [
-      "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+      "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
      ],
-     "notes": "Q3 2019 Combined Financial Report; ~3.3% decline in total assets from Q2, broadly in line with the advances and investment-book declines."
+     "notes": "Q3 2019 Combined Financial Report; ~3.3% decline in total assets from Q2, broadly in line with the advances and investment-book declines. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
     },
     {
      "field": "fed_funds_sold_q2_2019",
@@ -3491,9 +3491,9 @@
      "tier": 1,
      "retrospective": false,
      "sources": [
-      "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+      "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
      ],
-     "notes": "Overnight/short-term unsecured cash lending (E05), primarily to banks and FBO branches. Q2 2019 Combined Financial Report, investments note."
+     "notes": "Overnight/short-term unsecured cash lending (E05), primarily to banks and FBO branches. Q2 2019 Combined Financial Report, investments note. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
     },
     {
      "field": "fed_funds_sold_q3_2019",
@@ -3503,9 +3503,9 @@
      "tier": 1,
      "retrospective": true,
      "sources": [
-      "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+      "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
      ],
-     "notes": "Q3 2019 Combined Financial Report. Decline vs Q2 is directionally consistent with (but not proof of, since it is a single quarter-end snapshot) the intraday/intraweek fed-funds-to-repo rotation and holdback described in NY Fed SR918 for 9/16-9/17."
+     "notes": "Q3 2019 Combined Financial Report. Decline vs Q2 is directionally consistent with (but not proof of, since it is a single quarter-end snapshot) the intraday/intraweek fed-funds-to-repo rotation and holdback described in NY Fed SR918 for 9/16-9/17. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
     },
     {
      "field": "interest_bearing_deposits_q2_2019",
@@ -3515,9 +3515,9 @@
      "tier": 1,
      "retrospective": false,
      "sources": [
-      "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+      "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
      ],
-     "notes": "Interest-bearing deposits held as part of the investment/liquidity portfolio, Q2 2019 Combined Financial Report."
+     "notes": "Interest-bearing deposits held as part of the investment/liquidity portfolio, Q2 2019 Combined Financial Report. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
     },
     {
      "field": "interest_bearing_deposits_q3_2019",
@@ -3527,9 +3527,9 @@
      "tier": 1,
      "retrospective": true,
      "sources": [
-      "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+      "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
      ],
-     "notes": "Q3 2019 Combined Financial Report."
+     "notes": "Q3 2019 Combined Financial Report. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
     },
     {
      "field": "securities_purchased_under_agreements_to_resell_q2_2019",
@@ -3539,9 +3539,9 @@
      "tier": 1,
      "retrospective": false,
      "sources": [
-      "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+      "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
      ],
-     "notes": "Reverse repo placement (E06) -- FHLB System lending cash against securities collateral. Q2 2019 Combined Financial Report."
+     "notes": "Reverse repo placement (E06) -- FHLB System lending cash against securities collateral. Q2 2019 Combined Financial Report. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
     },
     {
      "field": "securities_purchased_under_agreements_to_resell_q3_2019",
@@ -3551,9 +3551,9 @@
      "tier": 1,
      "retrospective": true,
      "sources": [
-      "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+      "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
      ],
-     "notes": "Q3 2019 Combined Financial Report. Both fed funds sold and this repo line declined into Q3 -- the quarter-end snapshot does not show a simple substitution from fed funds into repo; SR918's rotation narrative is specifically about 2019-09-16 (a single day), a higher frequency than this quarter-end comparison can resolve."
+     "notes": "Q3 2019 Combined Financial Report. Both fed funds sold and this repo line declined into Q3 -- the quarter-end snapshot does not show a simple substitution from fed funds into repo; SR918's rotation narrative is specifically about 2019-09-16 (a single day), a higher frequency than this quarter-end comparison can resolve. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
     },
     {
      "field": "consolidated_obligations_discount_notes_q2_2019",
@@ -3563,9 +3563,9 @@
      "tier": 1,
      "retrospective": false,
      "sources": [
-      "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+      "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
      ],
-     "notes": "Short-term consolidated obligation (CO) funding, Q2 2019 Combined Financial Report."
+     "notes": "Short-term consolidated obligation (CO) funding, Q2 2019 Combined Financial Report. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
     },
     {
      "field": "consolidated_obligations_discount_notes_q3_2019",
@@ -3575,9 +3575,9 @@
      "tier": 1,
      "retrospective": true,
      "sources": [
-      "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+      "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
      ],
-     "notes": "Q3 2019 Combined Financial Report; discount notes fell materially more than bonds, shortening the System's average CO funding tenor somewhat by Q3."
+     "notes": "Q3 2019 Combined Financial Report; discount notes fell materially more than bonds, shortening the System's average CO funding tenor somewhat by Q3. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
     },
     {
      "field": "consolidated_obligations_bonds_q2_2019",
@@ -3587,9 +3587,9 @@
      "tier": 1,
      "retrospective": false,
      "sources": [
-      "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+      "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
      ],
-     "notes": "Longer-term CO (bond) funding, Q2 2019 Combined Financial Report."
+     "notes": "Longer-term CO (bond) funding, Q2 2019 Combined Financial Report. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
     },
     {
      "field": "consolidated_obligations_bonds_q3_2019",
@@ -3599,9 +3599,9 @@
      "tier": 1,
      "retrospective": true,
      "sources": [
-      "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+      "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
      ],
-     "notes": "Q3 2019 Combined Financial Report; essentially flat vs Q2 while discount notes fell."
+     "notes": "Q3 2019 Combined Financial Report; essentially flat vs Q2 while discount notes fell. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
     },
     {
      "field": "number_of_fhlbanks",
@@ -3612,9 +3612,9 @@
      "retrospective": false,
      "sources": [
       "https://www.fhfa.gov/advisory-bulletin/ab-2018-07",
-      "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+      "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
      ],
-     "notes": "11 district FHLBanks plus the Office of Finance (joint COs issuance arm). Structural fact, not date-sensitive."
+     "notes": "11 district FHLBanks plus the Office of Finance (joint COs issuance arm). Structural fact, not date-sensitive. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
     },
     {
      "field": "sloc_commitments_outstanding",
@@ -3622,11 +3622,11 @@
      "units": "USD_bn",
      "asof": "2017-12-31",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.fhfa.gov/sites/default/files/2023-06/AB-2018-07-FHLB-Liquidity-Guidance.pdf"
      ],
-     "notes": "Standby letters of credit outstanding, year-end 2017, cited in FHFA AB 2018-07 (issued Aug 23, 2018) as context for the SLOC liquidity-reserve requirement. Up from $29.2bn at year-end 2007. A more current (2019) SLOC figure was not located in sources reviewed -- dated reference only."
+     "notes": "Standby letters of credit outstanding, year-end 2017, cited in FHFA AB 2018-07 (issued Aug 23, 2018) as context for the SLOC liquidity-reserve requirement. Up from $29.2bn at year-end 2007. A more current (2019) SLOC figure was not located in sources reviewed -- dated reference only. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "base_case_liquidity_measurement_period_days",
@@ -3634,11 +3634,11 @@
      "units": "text",
      "asof": "2019-09-13",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.fhfa.gov/sites/default/files/2023-06/AB-2018-07-FHLB-Liquidity-Guidance.pdf"
      ],
-     "notes": "FHFA-mandated range (AB 2018-07) for days of positive cash flow a FHLBank must be able to sustain without capital-markets (CO) access. Initial phased measurement began 2019-03-31; full measurement period scheduled to phase in by 2019-12-31. The specific n chosen within this range for each bank is set via a non-public DBR supervisory letter that was not located."
+     "notes": "FHFA-mandated range (AB 2018-07) for days of positive cash flow a FHLBank must be able to sustain without capital-markets (CO) access. Initial phased measurement began 2019-03-31; full measurement period scheduled to phase in by 2019-12-31. The specific n chosen within this range for each bank is set via a non-public DBR supervisory letter that was not located. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "sloc_liquidity_reserve_pct_of_commitments",
@@ -3646,11 +3646,11 @@
      "units": "percent",
      "asof": "2019-09-13",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.fhfa.gov/sites/default/files/2023-06/AB-2018-07-FHLB-Liquidity-Guidance.pdf"
      ],
-     "notes": "FHFA-mandated range (AB 2018-07) for the liquidity reserve held against outstanding SLOC commitments, effective 2019-03-31. Specific percentage within range set by non-public supervisory letter."
+     "notes": "FHFA-mandated range (AB 2018-07) for the liquidity reserve held against outstanding SLOC commitments, effective 2019-03-31. Specific percentage within range set by non-public supervisory letter. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "funding_gap_limit_3month_pct",
@@ -3658,11 +3658,11 @@
      "units": "percent",
      "asof": "2019-09-13",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.fhfa.gov/sites/default/files/2023-06/AB-2018-07-FHLB-Liquidity-Guidance.pdf"
      ],
-     "notes": "FHFA funding-gap ceiling (AB 2018-07), 3-month horizon, effective 2018-12-31."
+     "notes": "FHFA funding-gap ceiling (AB 2018-07), 3-month horizon, effective 2018-12-31. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "funding_gap_limit_1year_pct",
@@ -3670,11 +3670,11 @@
      "units": "percent",
      "asof": "2019-09-13",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.fhfa.gov/sites/default/files/2023-06/AB-2018-07-FHLB-Liquidity-Guidance.pdf"
      ],
-     "notes": "FHFA funding-gap ceiling (AB 2018-07), 1-year horizon, effective 2018-12-31."
+     "notes": "FHFA funding-gap ceiling (AB 2018-07), 1-year horizon, effective 2018-12-31. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "fed_funds_market_share_pct",
@@ -3698,9 +3698,9 @@
      "tier": 3,
      "retrospective": false,
      "sources": [
-      "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+      "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
      ],
-     "notes": "Order-of-magnitude estimate of typical daily overnight fed-funds placement, triangulated from quarter-end fed-funds-sold balance-sheet snapshots ($55.9-74.8bn across the 2019 Combined Financial Reports). No daily flow/volume time series specific to FHLBs was located; this range matches the task-provided behavior-parameter guidance."
+     "notes": "Order-of-magnitude estimate of typical daily overnight fed-funds placement, triangulated from quarter-end fed-funds-sold balance-sheet snapshots ($55.9-74.8bn across the 2019 Combined Financial Reports). No daily flow/volume time series specific to FHLBs was located; this range matches the task-provided behavior-parameter guidance. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
     },
     {
      "field": "holdback_intensity_peak_stress_pct",
@@ -4449,7 +4449,7 @@
      "sources": [
       "https://cranedata.com/archives/all-articles/7911/"
      ],
-     "notes": "POST-EVENT VALIDATION. 33.0% of total holdings, down from 35.9% Aug-31 -- consistent with the 'post-crisis reallocation' validation anchor (funds shifted toward bills after the stress). Top-10 sum ($796.4bn)/total = 65.5%, matches published percentage sum exactly."
+     "notes": "POST-EVENT VALIDATION. 33.0% of total holdings, down from 35.9% Aug-31 -- consistent with the 'post-crisis reallocation' validation anchor (funds shifted toward bills after the stress). Top-10 sum ($796.4bn)/total = 65.5%, matches published percentage sum exactly. | [V2-reconciliation] V2 reconciliation: same-date Z.1 L.207 MMF repo (STUB-AMBIENT context) is 1,172.5 — the 3.7% gap vs this Crane/N-MFP 1,216 is source METHODOLOGY (fund-level tabulation vs Flow-of-Funds sector construction), not vintage; the larger Aug-31 gap (1,293 vs 1,172.5) is genuinely month-end-vs-quarter-end."
     },
     {
      "field": "repo_treasury_collateral_sept30",
@@ -4497,7 +4497,7 @@
      "sources": [
       "https://cranedata.com/archives/all-articles/7869/"
      ],
-     "notes": "FICC as named repo counterparty = 15.8% of total repo = ALL of MMFs' FICC-sponsored repo exposure (MMFs cannot be direct FICC/GCF members; all FICC-line exposure is via the sponsored program). Corroborated qualitatively by NY Fed SR918 Figure 11 (sponsored-repo share climbing toward mid-teens % through 2019)."
+     "notes": "FICC as named repo counterparty = 15.8% of total repo = ALL of MMFs' FICC-sponsored repo exposure (MMFs cannot be direct FICC/GCF members; all FICC-line exposure is via the sponsored program). Corroborated qualitatively by NY Fed SR918 Figure 11 (sponsored-repo share climbing toward mid-teens % through 2019). | [V2-reconciliation] V2 consumer guidance: this tier-1 MMF-side sponsored exposure (204.8 Aug-31 / 201.5 Sep-30) implies total FICC sponsored-program size was AT LEAST ~200bn in Sept 2019, since MMFs were the dominant sponsored cash lender; N46's ~100-185 and N21's 142.5 'program total' figures are anchor/literature-derived tier-3 and likely stale — use this figure for MMF-side sponsored cash supply, treat those as soft floor-checks; MH-REPO's 150 is the hedge-fund BORROWING side (Oct 2019), a different leg."
     },
     {
      "field": "ficc_sponsored_repo_counterparty_sept30",
@@ -4905,7 +4905,7 @@
      "sources": [
       "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
      ],
-     "notes": "Government MMF AUM grew $264bn April-August 2019 (driven by reach-for-yield vs. sticky bank deposit rates), which the paper estimates drove $159bn of the increase in MMF Treasury-repo lending over the same period -- context for why dealers had become accustomed to abundant, growing MMF repo supply right before it reversed."
+     "notes": "Government MMF AUM grew $264bn April-August 2019 (driven by reach-for-yield vs. sticky bank deposit rates), which the paper estimates drove $159bn of the increase in MMF Treasury-repo lending over the same period -- context for why dealers had become accustomed to abundant, growing MMF repo supply right before it reversed. | [V2-reconciliation] V2 cross-ref: MH-REPO carries 251 for the identical Apr-Aug window (EPR 2021, total industry) vs this 264 (SR918, government funds only) — consistent only if prime/muni AUM shrank ~13 concurrently; unconfirmed, flagged."
     },
     {
      "field": "treasury_repo_lending_growth_apr_aug2019_nyfed",
@@ -4961,11 +4961,11 @@
      "units": "percent",
      "asof": "2019-09-17",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
      ],
-     "notes": "SOFR published same/next business day by NY Fed -- contemporaneously public fact, not retrospective, even though sourced here via a later paper reproducing the NY Fed series. NY Fed SR918 gives 'over 5 percent' (chart shows ~5.25%); OFR WP23-04 gives tri-party rate reaching 3.06% spread over fed funds target on the same day."
+     "notes": "SOFR published same/next business day by NY Fed -- contemporaneously public fact, not retrospective, even though sourced here via a later paper reproducing the NY Fed series. NY Fed SR918 gives 'over 5 percent' (chart shows ~5.25%); OFR WP23-04 gives tri-party rate reaching 3.06% spread over fed funds target on the same day. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "sofr_p99_sept17",
@@ -4973,11 +4973,11 @@
      "units": "percent",
      "asof": "2019-09-17",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
      ],
-     "notes": "99th percentile of SOFR-underlying transactions reached ~9%. Confirms task framing's P99 figure."
+     "notes": "99th percentile of SOFR-underlying transactions reached ~9%. Confirms task framing's P99 figure. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "effr_ceiling_breach_date",
@@ -4985,11 +4985,11 @@
      "units": "date",
      "asof": "2019-09-17",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
      ],
-     "notes": "EFFR broke above the FOMC's target range ceiling (2.30% at the time) on Sept 17, 2019."
+     "notes": "EFFR broke above the FOMC's target range ceiling (2.30% at the time) on Sept 17, 2019. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "fed_repo_op_sept17_max_size",
@@ -5023,11 +5023,11 @@
      "units": "text",
      "asof": "2019-09-25",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
      ],
-     "notes": "Overnight operation size increased to $100bn, term operation size to $60bn; reverted to $75bn overnight after quarter-end."
+     "notes": "Overnight operation size increased to $100bn, term operation size to $60bn; reverted to $75bn overnight after quarter-end. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "fed_bill_purchase_and_ample_reserves_announcement_date",
@@ -5144,11 +5144,11 @@
      "units": "USD_bn",
      "asof": "2019-09-13",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
      ],
-     "notes": "Aggregate bank reserves dipped below $1.4tn in mid-September 2019, lowest since 2011 (down from $2.8tn peak in 2014). This is almost certainly a CENTRAL PULL item (FRED H.4.1) already sourced by the orchestrator directly; included here only because it is the direct structural precondition for this node's tax-date behavior."
+     "notes": "Aggregate bank reserves dipped below $1.4tn in mid-September 2019, lowest since 2011 (down from $2.8tn peak in 2014). This is almost certainly a CENTRAL PULL item (FRED H.4.1) already sourced by the orchestrator directly; included here only because it is the direct structural precondition for this node's tax-date behavior. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "reserves_decline_sept16_single_day",
@@ -5156,11 +5156,11 @@
      "units": "USD_bn",
      "asof": "2019-09-16",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
      ],
-     "notes": "Single-day reserve decline on Sept 16, 2019, reaching the lowest level since 2011 (quickly partially reversed Sept 17). Likely duplicative of central FRED H.4.1 pull; retained for node-local narrative continuity."
+     "notes": "Single-day reserve decline on Sept 16, 2019, reaching the lowest level since 2011 (quickly partially reversed Sept 17). Likely duplicative of central FRED H.4.1 pull; retained for node-local narrative continuity. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     }
    ],
    "dist": [
@@ -5888,11 +5888,11 @@
      "units": "USD_bn",
      "asof": "2019-09-16",
      "tier": 2,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
      ],
-     "notes": "'$54 billion of long-term Treasury debt settled on September 16' per Anbil-Anderson-Senyuz FEDS note -- this is the market-wide net settlement figure (central-pull scope per orchestrator); the dealer-specific $24.26bn takedown figure above is what N31 specifically had to absorb from the 3 coupon auctions."
+     "notes": "'$54 billion of long-term Treasury debt settled on September 16' per Anbil-Anderson-Senyuz FEDS note -- this is the market-wide net settlement figure (central-pull scope per orchestrator); the dealer-specific $24.26bn takedown figure above is what N31 specifically had to absorb from the 3 coupon auctions. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "sept16_3y_note_pd_takedown_share",
@@ -5962,11 +5962,11 @@
      "units": "text",
      "asof": "2019-09-20",
      "tier": 2,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
      ],
-     "notes": "All three subsequent daily $75bn overnight operations (9/18, 9/19, 9/20) were fully subscribed (i.e. take-up = offer size = $75bn each), per FEDS note. Central-pull item; not independently re-verified via full daily series."
+     "notes": "All three subsequent daily $75bn overnight operations (9/18, 9/19, 9/20) were fully subscribed (i.e. take-up = offer size = $75bn each), per FEDS note. Central-pull item; not independently re-verified via full daily series. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "fed_quarter_end_ops_announced_2019_09_20",
@@ -5974,11 +5974,11 @@
      "units": "text",
      "asof": "2019-09-20",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
      ],
-     "notes": "Desk announcement on the morning of Sept 20 of a schedule of repo operations explicitly designed to span the Sept 30 quarter-end, in addition to continuing daily overnight operations of $75bn through Oct 10. This is the operational bridge N31 relied on through the quarter-end echo date in the simulation window."
+     "notes": "Desk announcement on the morning of Sept 20 of a schedule of repo operations explicitly designed to span the Sept 30 quarter-end, in addition to continuing daily overnight operations of $75bn through Oct 10. This is the operational bridge N31 relied on through the quarter-end echo date in the simulation window. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "tmpg_fails_charge_formula",
@@ -6010,11 +6010,11 @@
      "units": "USD_bn",
      "asof": "2019-09-13",
      "tier": 2,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
      ],
-     "notes": "'Aggregate reserves fell to a multi-year low of less than $1.4 trillion in mid-September' -- system-wide context (not N31-specific) retained here because it is the binding backdrop constraint referenced throughout N31's charter. Central-pull item (FRED H.4.1) per task scope; cited from FEDS note text rather than independently re-pulled."
+     "notes": "'Aggregate reserves fell to a multi-year low of less than $1.4 trillion in mid-September' -- system-wide context (not N31-specific) retained here because it is the binding backdrop constraint referenced throughout N31's charter. Central-pull item (FRED H.4.1) per task scope; cited from FEDS note text rather than independently re-pulled. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "corporate_tax_drain_estimate",
@@ -6071,11 +6071,11 @@
      "units": "text",
      "asof": "2019-04-01",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
      ],
-     "notes": "Relevant to the 'sponsored-repo sponsorship capacity' charter constraint: the sponsor pool had just been widened five months before the crisis, meaning sponsorship capacity was still ramping and concentrated among a subset of eligible large-balance-sheet institutions as of Sept 2019."
+     "notes": "Relevant to the 'sponsored-repo sponsorship capacity' charter constraint: the sponsor pool had just been widened five months before the crisis, meaning sponsorship capacity was still ramping and concentrated among a subset of eligible large-balance-sheet institutions as of Sept 2019. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "fed_funds_target_range_sept13_2019",
@@ -6083,11 +6083,11 @@
      "units": "text",
      "asof": "2019-09-13",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
      ],
-     "notes": "The FOMC meeting (Sept 17-18) fell squarely inside the stress window -- N31 was pricing repo/funding stress simultaneously with a live, broadly-expected 25bp cut decision, complicating the read-through from elevated repo rates to the funds-rate path."
+     "notes": "The FOMC meeting (Sept 17-18) fell squarely inside the stress window -- N31 was pricing repo/funding stress simultaneously with a live, broadly-expected 25bp cut decision, complicating the read-through from elevated repo rates to the funds-rate path. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "auction_takedown_2019_09_16",
@@ -6359,7 +6359,7 @@
      "sources": [
       "https://www.federalreserve.gov/econres/notes/feds-notes/quantifying-treasury-cash-futures-basis-trades-20240308.html"
      ],
-     "notes": "Fed FEDS Note (Mar 2024, Baker/Haynes/et al.): 'between early 2018 and mid-2019, hedge funds' net repo grew to a peak of $598 billion.' This is the repo-financing (cash) side, dated 'mid-2019' (approx date used here: 2019-06-30, imprecise). Same methodology confirmation as this node's own approach: the note states notional is 'calculated as the number of positions multiplied by the size of the futures contract,' i.e. it validates the contracts x face-value arithmetic used throughout this file. The note also cautions that leveraged funds may short futures for reasons OTHER than the basis trade, so gross futures-short notional can overstate true basis-trade size."
+     "notes": "Fed FEDS Note (Mar 2024, Glicoes/Iorio/Monin/Petrasek): 'between early 2018 and mid-2019, hedge funds' net repo grew to a peak of $598 billion.' This is the repo-financing (cash) side, dated 'mid-2019' (approx date used here: 2019-06-30, imprecise). Same methodology confirmation as this node's own approach: the note states notional is 'calculated as the number of positions multiplied by the size of the futures contract,' i.e. it validates the contracts x face-value arithmetic used throughout this file. The note also cautions that leveraged funds may short futures for reasons OTHER than the basis trade, so gross futures-short notional can overstate true basis-trade size. | [attribution-repair] author attribution corrected — FEDS 'Quantifying Treasury Cash-Futures Basis Trades' (2024-03-08) citation_author metadata; 'Baker/Haynes' appear nowhere in the document (V5 audit)"
     },
     {
      "field": "sr1140_2020_2024_sample_mean_hedge_fund_futures_short",
@@ -6432,7 +6432,7 @@
      "sources": [
       "https://www.jpmorgan.com/insights/markets/fixed-income/sponsored-repo"
      ],
-     "notes": "TRIANGULATED, not a directly observed Sept-2019 point figure. Midpoint of the task/literature validation-anchor range ($100-185bn). Cross-checks: (1) JPMorgan 'primer on sponsored repo' cites MMFs holding $138bn of sponsored repo as of Dec-2018 (the cash-LENDING side; under FICC's matched-book structure this is a same-order-of-magnitude proxy for total sponsored-repo scale shortly before Sept 2019, since sponsored lending funds sponsored borrowing 1-for-1 through FICC's netting); (2) OFR's own centrally-cleared-repo microdata collection did not begin until October 2019 (NY Fed SR 1140), so no primary Sept-2019 daily print exists in the retrospective literature reviewed; (3) NY Fed SR1140's Jan-2020-Jun-2024 sample shows sponsored-borrowing-for-funding averaging $166.6bn/day over that LATER, much-larger-scale period, making the $100-185bn range plausible-to-generous for Sept 2019 specifically (the program was still young: FICC's sponsor-eligibility expansion was only April 2019)."
+     "notes": "TRIANGULATED, not a directly observed Sept-2019 point figure. Midpoint of the task/literature validation-anchor range ($100-185bn). Cross-checks: (1) JPMorgan 'primer on sponsored repo' cites MMFs holding $138bn of sponsored repo as of Dec-2018 (the cash-LENDING side; under FICC's matched-book structure this is a same-order-of-magnitude proxy for total sponsored-repo scale shortly before Sept 2019, since sponsored lending funds sponsored borrowing 1-for-1 through FICC's netting); (2) OFR's own centrally-cleared-repo microdata collection did not begin until October 2019 (NY Fed SR 1140), so no primary Sept-2019 daily print exists in the retrospective literature reviewed; (3) NY Fed SR1140's Jan-2020-Jun-2024 sample shows sponsored-borrowing-for-funding averaging $166.6bn/day over that LATER, much-larger-scale period, making the $100-185bn range plausible-to-generous for Sept 2019 specifically (the program was still young: FICC's sponsor-eligibility expansion was only April 2019). | [V2-reconciliation] V2 cross-ref: N17's tier-1 MMF-side sponsored lending (204.8/201.5) implies the program total was at least ~200bn — this anchor-midpoint estimate is likely low; see N17.ficc_sponsored_repo_counterparty_aug31 guidance."
     },
     {
      "field": "ficc_sponsored_repo_hf_share_of_borrowing_pct",
@@ -6480,11 +6480,11 @@
      "units": "USD_bn",
      "asof": "2019-09-13",
      "tier": 3,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf"
      ],
-     "notes": "Same residual arithmetic but substituting the task/literature $600-800bn zone (midpoint $700bn) for the financing need instead of this node's own $525.7bn CFTC computation: $700bn - $92.6bn sponsored = $607.4bn. Shown for comparison per the task's request to 'keep YOUR computed numbers; log disagreements' -- this node's primary/recommended figure is the $433.1bn computation above, which uses directly-observed Sept-2019 CFTC data rather than an unweighted literature range that may reflect a later-2019/2020 peak."
+     "notes": "Same residual arithmetic but substituting the task/literature $600-800bn zone (midpoint $700bn) for the financing need instead of this node's own $525.7bn CFTC computation: $700bn - $92.6bn sponsored = $607.4bn. Shown for comparison per the task's request to 'keep YOUR computed numbers; log disagreements' -- this node's primary/recommended figure is the $433.1bn computation above, which uses directly-observed Sept-2019 CFTC data rather than an unweighted literature range that may reflect a later-2019/2020 peak. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "typical_haircut_bilateral_ust_gc_pct_2020_vintage",
@@ -6530,11 +6530,11 @@
      "units": "count",
      "asof": "2019-09-13",
      "tier": 4,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf"
      ],
-     "notes": "Task-anchor / literature-consistent lower bound on realized (not theoretical-max) leverage for basis-trade funds; below the 50x theoretical haircut-implied ceiling, reflecting internal risk limits, prime-broker margining above bare repo haircuts, and variation-margin buffers on the futures leg. Not independently re-derived in this pass; carried as the task's own anchor."
+     "notes": "Task-anchor / literature-consistent lower bound on realized (not theoretical-max) leverage for basis-trade funds; below the 50x theoretical haircut-implied ceiling, reflecting internal risk limits, prime-broker margining above bare repo haircuts, and variation-margin buffers on the futures leg. Not independently re-derived in this pass; carried as the task's own anchor. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "implied_leverage_realistic_range_high",
@@ -6542,11 +6542,11 @@
      "units": "count",
      "asof": "2019-09-13",
      "tier": 4,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.financialresearch.gov/briefs/files/OFRBr_2020_01_Basis-Trades.pdf"
      ],
-     "notes": "Upper bound coincides with the haircut-implied theoretical maximum (50x at 2% haircut); see implied_max_leverage_at_2pct_haircut."
+     "notes": "Upper bound coincides with the haircut-implied theoretical maximum (50x at 2% haircut); see implied_max_leverage_at_2pct_haircut. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "cme_im_hike_timing_pre_window",
@@ -7859,12 +7859,12 @@
      "units": "qualitative",
      "asof": "2019-09-13",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf",
       "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1140.pdf"
      ],
-     "notes": "Afonso et al. (NY Fed EPR 27-2, 2021), Sec 1.2: 'an FICC member can sponsor institutions that satisfy the Qualified Institutional Buyer (QIB) standard... The sponsor is required to provide a guaranty to FICC with respect to all obligations of its sponsored members.' Later-period (2020-2024) OFR-collection data in Copeland & Kahn (2024) confirms MMFs dominate sponsored lending (69.8% of funding-trade $ volume) and hedge funds dominate sponsored borrowing (75.9-86.0%); this MMF/hedge-fund split is consistent with, though not separately verified for, the Sept-2019 period specifically."
+     "notes": "Afonso et al. (NY Fed EPR 27-2, 2021), Sec 1.2: 'an FICC member can sponsor institutions that satisfy the Qualified Institutional Buyer (QIB) standard... The sponsor is required to provide a guaranty to FICC with respect to all obligations of its sponsored members.' Later-period (2020-2024) OFR-collection data in Copeland & Kahn (2024) confirms MMFs dominate sponsored lending (69.8% of funding-trade $ volume) and hedge funds dominate sponsored borrowing (75.9-86.0%); this MMF/hedge-fund split is consistent with, though not separately verified for, the Sept-2019 period specifically. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "FICC Sponsored Repo netting benefit mechanism",
@@ -7872,11 +7872,11 @@
      "units": "qualitative",
      "asof": "2019-09-13",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
      ],
-     "notes": "Afonso et al. (2021), Exhibit 3, worked numeric example: without CCP, dealer B faces both A ($1 owed) and C ($1 owed) gross; with CCP, B nets to a $0 balance-sheet position against FICC. This lower balance-sheet/leverage-ratio cost is the primary driver of Sponsored Repo's rapid growth after 2017 and its intensified use around quarter-ends."
+     "notes": "Afonso et al. (2021), Exhibit 3, worked numeric example: without CCP, dealer B faces both A ($1 owed) and C ($1 owed) gross; with CCP, B nets to a $0 balance-sheet position against FICC. This lower balance-sheet/leverage-ratio cost is the primary driver of Sponsored Repo's rapid growth after 2017 and its intensified use around quarter-ends. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "Sponsoring/Sponsored member counts (bracketing data points -- no clean Sept-2019 point sourced)",
@@ -7897,12 +7897,12 @@
      "units": "USD_bn",
      "asof": "2019-09-13",
      "tier": 3,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1140.pdf",
       "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
      ],
-     "notes": "No single clean, precisely-dated public figure for Sept-2019 sponsored-repo outstanding/peak was located within this research session's budget. Triangulation: (a) Copeland & Kahn (NY Fed SR1140, 2024) report the 'aggregate price of Sponsored Member Trades' at $32.2bn (Mar-2017) rising to $286bn (Mar-2021), implying an intermediate value in 2019 plausibly in the low-to-mid hundreds of billions; (b) Afonso et al. (2021) Chart 5 ('MMF Repo Lending and the Sponsored Repo Program') plots the sponsored-repo share of MMF total repo lending rising from near-zero in 2017 to a range visually spanning roughly 5%-20% through 2018-2019 against an MMF total-repo book of roughly $1,000-1,300bn (their Chart 4), consistent with an MMF-side sponsored-lending stock in very roughly the $100-250bn zone at various points in 2019. Both are consistent with, and do not contradict, the brief's stated ~$100-185bn validation-anchor zone, but neither delivers a precise September-2019 point estimate -- flagged as an open question. A third, lower-confidence claim ('$138bn of sponsored repos held by MMFs as of Dec-2018') surfaced in search-engine synthesis but could not be traced to a specific citable primary document within budget and is NOT used as a sourced value here (see conflicts)."
+     "notes": "No single clean, precisely-dated public figure for Sept-2019 sponsored-repo outstanding/peak was located within this research session's budget. Triangulation: (a) Copeland & Kahn (NY Fed SR1140, 2024) report the 'aggregate price of Sponsored Member Trades' at $32.2bn (Mar-2017) rising to $286bn (Mar-2021), implying an intermediate value in 2019 plausibly in the low-to-mid hundreds of billions; (b) Afonso et al. (2021) Chart 5 ('MMF Repo Lending and the Sponsored Repo Program') plots the sponsored-repo share of MMF total repo lending rising from near-zero in 2017 to a range visually spanning roughly 5%-20% through 2018-2019 against an MMF total-repo book of roughly $1,000-1,300bn (their Chart 4), consistent with an MMF-side sponsored-lending stock in very roughly the $100-250bn zone at various points in 2019. Both are consistent with, and do not contradict, the brief's stated ~$100-185bn validation-anchor zone, but neither delivers a precise September-2019 point estimate -- flagged as an open question. A third, lower-confidence claim ('$138bn of sponsored repos held by MMFs as of Dec-2018') surfaced in search-engine synthesis but could not be traced to a specific citable primary document within budget and is NOT used as a sourced value here (see conflicts). | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "Sept-2019 stress mechanism specific to FICC Sponsored Repo (MMF pullback)",
@@ -7910,11 +7910,11 @@
      "units": "qualitative",
      "asof": "2019-09-17",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
      ],
-     "notes": "This is the core FICC-specific transmission channel for the crisis: with sponsored MMF cash lending withdrawn, large domestic GSIBs had to step in and replace the shortfall (notably on 9/16 and 9/17) using cash from other sources (likely DI-affiliate reserves), which raised their intermediation cost (loss of the sponsored-program netting benefit on the marginal dollar) and widened the spread between what GSIBs paid to borrow in tri-party versus what they charged to lend in FICC DVP -- a spread that 'ticked up in the days leading up to September 17, before skyrocketing on September 17 itself.'"
+     "notes": "This is the core FICC-specific transmission channel for the crisis: with sponsored MMF cash lending withdrawn, large domestic GSIBs had to step in and replace the shortfall (notably on 9/16 and 9/17) using cash from other sources (likely DI-affiliate reserves), which raised their intermediation cost (loss of the sponsored-program netting benefit on the marginal dollar) and widened the spread between what GSIBs paid to borrow in tri-party versus what they charged to lend in FICC DVP -- a spread that 'ticked up in the days leading up to September 17, before skyrocketing on September 17 itself.' | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "Hedge-fund sponsored-borrowing contribution to the Sept-2019 spike (found to be minor)",
@@ -7922,11 +7922,11 @@
      "units": "qualitative",
      "asof": "2019-09-18",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
      ],
-     "notes": "Directly rebuts a contemporaneous market narrative (cited in OFR's own bibliography, e.g. Kaminska 2019, Smith 2019) that hedge-fund basis-trade borrowing via sponsored repo was a principal driver of the spike; OFR's transaction-level data says otherwise."
+     "notes": "Directly rebuts a contemporaneous market narrative (cited in OFR's own bibliography, e.g. Kaminska 2019, Smith 2019) that hedge-fund basis-trade borrowing via sponsored repo was a principal driver of the spike; OFR's transaction-level data says otherwise. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "FICC/GSD Clearing Fund - aggregate Required Fund Deposit (pre-haircut)",
@@ -7934,11 +7934,11 @@
      "units": "USD_bn",
      "asof": "2019-12-31",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
      ],
-     "notes": "CPMI-IOSCO Quantitative Disclosure for CCPs, 'As of December 31, 2019' (DTCC/FICC's own published, intentionally-public quarterly disclosure). GSD Required Fund Deposit (members' individual margin, aggregated) = $20.287bn required / $26.228bn actually posted (post-haircut) -- collectively 'the Clearing Fund.' MBSD (separate FICC division) = $4.594bn required / $5.929bn posted. VINTAGE CAVEAT: this is Q4-2019 (as of 12/31/2019), not Q3-2019/Sept-2019. A cleanly-public Q3-2019-dated version of this disclosure could not be located within this session (an internal-looking DTCC master-tracking workbook was found at a guessed URL containing a 'Q3_19' tab, but it also contained an internal 'Contacts' sheet with named staff and approval routing -- inconsistent with DTCC's normal clean public-facing disclosure format -- and was deliberately NOT used or retained here; see open_questions/conflicts). Q4-2019 is presented as the nearest verified, genuinely public data point."
+     "notes": "CPMI-IOSCO Quantitative Disclosure for CCPs, 'As of December 31, 2019' (DTCC/FICC's own published, intentionally-public quarterly disclosure). GSD Required Fund Deposit (members' individual margin, aggregated) = $20.287bn required / $26.228bn actually posted (post-haircut) -- collectively 'the Clearing Fund.' MBSD (separate FICC division) = $4.594bn required / $5.929bn posted. VINTAGE CAVEAT: this is Q4-2019 (as of 12/31/2019), not Q3-2019/Sept-2019. A cleanly-public Q3-2019-dated version of this disclosure could not be located within this session (an internal-looking DTCC master-tracking workbook was found at a guessed URL containing a 'Q3_19' tab, but it also contained an internal 'Contacts' sheet with named staff and approval routing -- inconsistent with DTCC's normal clean public-facing disclosure format -- and was deliberately NOT used or retained here; see open_questions/conflicts). Q4-2019 is presented as the nearest verified, genuinely public data point. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "FICC/GSD Clearing Fund - aggregate Required Fund Deposit (post-haircut, posted)",
@@ -7946,11 +7946,11 @@
      "units": "USD_bn",
      "asof": "2019-12-31",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
      ],
-     "notes": "Post-haircut value of members' aggregate posted margin/default-fund contributions for GSD (covers both GCF Repo and non-GCF/DVP CCP services, per the disclosure's own explanatory notes). Each member's deposit operates as that member's individual margin; the aggregate of all members' deposits collectively IS the Clearing Fund / default fund."
+     "notes": "Post-haircut value of members' aggregate posted margin/default-fund contributions for GSD (covers both GCF Repo and non-GCF/DVP CCP services, per the disclosure's own explanatory notes). Each member's deposit operates as that member's individual margin; the aggregate of all members' deposits collectively IS the Clearing Fund / default fund. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "FICC Kccp (minimum own-capital-at-risk contribution, quarter-end)",
@@ -7958,11 +7958,11 @@
      "units": "USD_bn",
      "asof": "2019-12-31",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
      ],
-     "notes": "GSD 'Kccp' (qualifying-CCP capital requirement per relevant law) = $594mm as of 2019-12-31; n/a for MBSD."
+     "notes": "GSD 'Kccp' (qualifying-CCP capital requirement per relevant law) = $594mm as of 2019-12-31; n/a for MBSD. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "FICC/GSD margin model type",
@@ -7970,11 +7970,11 @@
      "units": "qualitative",
      "asof": "2019-12-31",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
      ],
-     "notes": "Per CPMI-IOSCO Disclosure 6.4: GSD and MBSD both use 'Historical Simulation + Haircut'; NSCC (sister DTCC CCP) uses 'Parametric VaR + Haircut'. Confidence interval for haircut testing = 99%; assumed holding/liquidation period = 3 business days; look-back period = 10+ years (from Jan-1-2008 forward)."
+     "notes": "Per CPMI-IOSCO Disclosure 6.4: GSD and MBSD both use 'Historical Simulation + Haircut'; NSCC (sister DTCC CCP) uses 'Parametric VaR + Haircut'. Confidence interval for haircut testing = 99%; assumed holding/liquidation period = 3 business days; look-back period = 10+ years (from Jan-1-2008 forward). | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "FICC/GSD initial-margin backtesting performance",
@@ -7982,11 +7982,11 @@
      "units": "qualitative",
      "asof": "2019-12-31",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
      ],
-     "notes": "MBSD: 99.3% (112 breaches / 16,434 observations). Peak breach size GSD $96mm, average breach size $8mm."
+     "notes": "MBSD: 99.3% (112 breaches / 16,434 observations). Peak breach size GSD $96mm, average breach size $8mm. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "FICC/GSD maximum aggregate initial-margin call, any single business day (Q4-2019 period)",
@@ -7994,11 +7994,11 @@
      "units": "USD_bn",
      "asof": "2019-12-31",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
      ],
-     "notes": "Disclosure explanatory note: 'Amount represents the largest aggregate deficit over amounts on deposit. Call amount would be inclusive of any intraday calls made.' This CONFIRMS FICC/GSD does make intraday margin calls as routine practice, and had a $3.53bn peak single-day aggregate call at some point within Q4-2019 (Oct-Dec). NOTE: this figure is NOT dated specifically to September 2019 (it is the Q4-2019 reporting-period max) -- no source located in this session ties a specific dollar figure to an intraday call made on 9/16 or 9/17/2019 itself; flagged as an open question. MBSD comparable figure: $1.158bn."
+     "notes": "Disclosure explanatory note: 'Amount represents the largest aggregate deficit over amounts on deposit. Call amount would be inclusive of any intraday calls made.' This CONFIRMS FICC/GSD does make intraday margin calls as routine practice, and had a $3.53bn peak single-day aggregate call at some point within Q4-2019 (Oct-Dec). NOTE: this figure is NOT dated specifically to September 2019 (it is the Q4-2019 reporting-period max) -- no source located in this session ties a specific dollar figure to an intraday call made on 9/16 or 9/17/2019 itself; flagged as an open question. MBSD comparable figure: $1.158bn. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "FICC/GSD average and maximum daily variation-margin flow (Q4-2019 period)",
@@ -8009,11 +8009,11 @@
      "units": "USD_bn",
      "asof": "2019-12-31",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
      ],
-     "notes": "GSD: average VM paid to CCP by participants per business day = $2.961bn; maximum on any single day in the period = $4.555bn. For GSD, VM is described as 'a cash pass-through process across the members' (FICC collects debits and passes them to members owed credits) -- i.e., mark-to-market gains/losses are trued up daily and routed through FICC as central counterparty."
+     "notes": "GSD: average VM paid to CCP by participants per business day = $2.961bn; maximum on any single day in the period = $4.555bn. For GSD, VM is described as 'a cash pass-through process across the members' (FICC collects debits and passes them to members owed credits) -- i.e., mark-to-market gains/losses are trued up daily and routed through FICC as central counterparty. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "FICC/GSD Capped Contingency Liquidity Facility (CCLF)",
@@ -8021,11 +8021,11 @@
      "units": "USD_bn",
      "asof": "2019-12-31",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
      ],
-     "notes": "GSD's principal secured/committed liquidity resource (Disclosure 7.1(e)) is a 'rules-based facility,' the Capped Contingency Liquidity Facility, sized at $108.056bn as of 2019-12-31 -- this sits ALONGSIDE (not inside) the Clearing Fund/margin regime; it is a liquidity backstop for meeting payment obligations in a member default, not initial margin."
+     "notes": "GSD's principal secured/committed liquidity resource (Disclosure 7.1(e)) is a 'rules-based facility,' the Capped Contingency Liquidity Facility, sized at $108.056bn as of 2019-12-31 -- this sits ALONGSIDE (not inside) the Clearing Fund/margin regime; it is a liquidity backstop for meeting payment obligations in a member default, not initial margin. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "FICC/GSD DvP settlement coverage",
@@ -8033,11 +8033,11 @@
      "units": "percent",
      "asof": "2019-12-31",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
      ],
-     "notes": "100% of GSD settlements (both by value and by volume) are effected via a DvP settlement mechanism, covering both GCF Repo and non-GCF/DVP CCP services -- consistent with FICC's core value proposition as a delivery-versus-payment CCP."
+     "notes": "100% of GSD settlements (both by value and by volume) are effected via a DvP settlement mechanism, covering both GCF Repo and non-GCF/DVP CCP services -- consistent with FICC's core value proposition as a delivery-versus-payment CCP. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "FICC/GSD number of clearing members",
@@ -8045,11 +8045,11 @@
      "units": "count",
      "asof": "2019-12-31",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4-1.pdf"
      ],
-     "notes": "GSD does not distinguish clearing-member sub-categories (all treated as 'general' clearing members for reporting purposes): 130 total, of which 42 are banks, 88 'other' (broker/dealers, GSEs, etc.); 96 domestic / 34 foreign. This is the population of DIRECT clearing members eligible for GCF/DVP -- distinct from, and much smaller than, the count of Sponsored Members (~1,400-1,900) who access FICC indirectly through a sponsor."
+     "notes": "GSD does not distinguish clearing-member sub-categories (all treated as 'general' clearing members for reporting purposes): 130 total, of which 42 are banks, 88 'other' (broker/dealers, GSEs, etc.); 96 domestic / 34 foreign. This is the population of DIRECT clearing members eligible for GCF/DVP -- distinct from, and much smaller than, the count of Sponsored Members (~1,400-1,900) who access FICC indirectly through a sponsor. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "DTCC GCF Repo Index publication mechanics",
@@ -8081,12 +8081,12 @@
      "units": "qualitative",
      "asof": "2019-09-13",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1140.pdf",
       "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
      ],
-     "notes": "Important vintage-discipline point: several later-dated sources (2021+) discuss a 'Sponsored General Collateral Service' that did NOT exist as of the 2019-09-13 target date -- explicitly excluded from this node's asof-2019 charter to avoid anachronism."
+     "notes": "Important vintage-discipline point: several later-dated sources (2021+) discuss a 'Sponsored General Collateral Service' that did NOT exist as of the 2019-09-13 target date -- explicitly excluded from this node's asof-2019 charter to avoid anachronism. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     }
    ],
    "dist": [],
@@ -8194,11 +8194,11 @@
      "units": "USD_bn",
      "asof": "2019-09-17",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
      ],
-     "notes": "Combined transaction volume underlying the SOFR calculation (tri-party ex-GCF + GCF + FICC DVP with lower-quartile specials trim) on 2019-09-17: $1.18 trillion, +$20bn vs 2019-09-16. This is a volume figure complementing (not duplicating) the central-pull daily SOFR rate table."
+     "notes": "Combined transaction volume underlying the SOFR calculation (tri-party ex-GCF + GCF + FICC DVP with lower-quartile specials trim) on 2019-09-17: $1.18 trillion, +$20bn vs 2019-09-16. This is a volume figure complementing (not duplicating) the central-pull daily SOFR rate table. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "gcf_repo_adv_2018",
@@ -8304,11 +8304,11 @@
      "units": "USD_bn",
      "asof": "2019-09-16",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
      ],
-     "notes": "Gross Treasury coupon/note/bond issuance settling 2019-09-16: $78bn. RESIDUAL ARITHMETIC per source: net new cash draw ≈ $19bn after $24bn of nominal coupon maturities + $35bn of Cash Management Bill (CMB) maturities that same morning (78 - 24 - 35 = 19). Source: OFR Working Paper 23-04."
+     "notes": "Gross Treasury coupon/note/bond issuance settling 2019-09-16: $78bn. RESIDUAL ARITHMETIC per source: net new cash draw ≈ $19bn after $24bn of nominal coupon maturities + $35bn of Cash Management Bill (CMB) maturities that same morning (78 - 24 - 35 = 19). Source: OFR Working Paper 23-04. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "corporate_tax_mmf_aum_decline_sept1316",
@@ -8316,12 +8316,12 @@
      "units": "USD_bn",
      "asof": "2019-09-16",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso",
       "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
      ],
-     "notes": "MMF total assets under management decreased cumulatively by $34bn on Sept 13 and 16, 2019 combined (Afonso et al. EPR), mainly from institutional funds whose corporate-client investors paid quarterly taxes; magnitude 'similar to other recent corporate tax dates.' Cross-check: OFR anatomy paper independently reports a close figure, ~$35bn decrease in MMF total assets on Sept 16 alone vs. the week prior — both figures triangulate to the same event; treated as tier-1/2 given independent-source agreement within $1bn."
+     "notes": "MMF total assets under management decreased cumulatively by $34bn on Sept 13 and 16, 2019 combined (Afonso et al. EPR), mainly from institutional funds whose corporate-client investors paid quarterly taxes; magnitude 'similar to other recent corporate tax dates.' Cross-check: OFR anatomy paper independently reports a close figure, ~$35bn decrease in MMF total assets on Sept 16 alone vs. the week prior — both figures triangulate to the same event; treated as tier-1/2 given independent-source agreement within $1bn. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "mmf_repo_lending_contraction_sept1017",
@@ -8329,11 +8329,11 @@
      "units": "USD_bn",
      "asof": "2019-09-10_to_2019-09-17",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
      ],
-     "notes": "Repo lending BY money market funds contracted by $43bn between September 10 and 17, 2019 — larger than implied by the historical AUM-to-repo-lending relationship (~$0.67 per $1 of AUM change), suggesting the pullback exceeded what tax-date AUM effects alone would predict."
+     "notes": "Repo lending BY money market funds contracted by $43bn between September 10 and 17, 2019 — larger than implied by the historical AUM-to-repo-lending relationship (~$0.67 per $1 of AUM change), suggesting the pullback exceeded what tax-date AUM effects alone would predict. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "mmf_repo_lending_contraction_aug20sept17",
@@ -8341,11 +8341,11 @@
      "units": "USD_bn",
      "asof": "2019-08-20_to_2019-09-17",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
      ],
-     "notes": "Cumulative decline in MMF repo lending of about $60bn between August 20 and September 17, 2019 — described as the largest monthly decrease since early 2018. A further $31bn contraction followed between Sept 17-24."
+     "notes": "Cumulative decline in MMF repo lending of about $60bn between August 20 and September 17, 2019 — described as the largest monthly decrease since early 2018. A further $31bn contraction followed between Sept 17-24. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "mmf_aum_growth_aprAug2019",
@@ -8353,11 +8353,11 @@
      "units": "USD_bn",
      "asof": "2019-04_to_2019-08",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
      ],
-     "notes": "MMF assets under management grew $251bn from April to August 2019, driving a $235bn increase in MMF repo lending (yield-seeking amid attractive MMF yields vs. sticky bank deposit rates). This expansion — concentrated in the FICC sponsored-repo channel per Chart 5 of the same source — reversed sharply in early August as MMFs rotated into term T-bills ahead of an expected FOMC rate cut, priming the funding-supply fragility that the Sept 16 tax/settlement shock then hit."
+     "notes": "MMF assets under management grew $251bn from April to August 2019, driving a $235bn increase in MMF repo lending (yield-seeking amid attractive MMF yields vs. sticky bank deposit rates). This expansion — concentrated in the FICC sponsored-repo channel per Chart 5 of the same source — reversed sharply in early August as MMFs rotated into term T-bills ahead of an expected FOMC rate cut, priming the funding-supply fragility that the Sept 16 tax/settlement shock then hit. | [retro-flag corrected: all cited sources postdate the window — V5 audit] | [V2-reconciliation] V2 cross-ref: N17 carries 264 for the identical window (SR918, government-only vs this total-industry 251); see N17 note."
     },
     {
      "field": "fed_repo_op_20190917_size_max",
@@ -8464,11 +8464,11 @@
      "units": "date",
      "asof": "2019",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
      ],
-     "notes": "J.P. Morgan stopped serving the market as a tri-party clearing bank in 2017 (per EPR footnote 11); Bank of New York Mellon (BNYM) was the sole tri-party clearing bank by 2019 — a structural concentration point relevant to clearing-bank intraday credit capacity."
+     "notes": "J.P. Morgan stopped serving the market as a tri-party clearing bank in 2017 (per EPR footnote 11); Bank of New York Mellon (BNYM) was the sole tri-party clearing bank by 2019 — a structural concentration point relevant to clearing-bank intraday credit capacity. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "sponsored_repo_program_milestones",
@@ -8476,11 +8476,11 @@
      "units": "text",
      "asof": "2019",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
      ],
-     "notes": "FICC Sponsored Repo Service history. A sponsored institution (MMF, hedge fund, etc.) meeting the Qualified Institutional Buyer (QIB) standard can access the FICC-cleared interdealer market through an FICC-member sponsor, who guarantees the sponsored member's obligations to FICC. Key benefit: balance-sheet netting eligibility for the sponsoring dealer. Note: a separate, newer 'Sponsored General Collateral' service began trading only in Sept 2021 — explicitly out of scope for the Sept-2019 state (per OFR anatomy paper footnote)."
+     "notes": "FICC Sponsored Repo Service history. A sponsored institution (MMF, hedge fund, etc.) meeting the Qualified Institutional Buyer (QIB) standard can access the FICC-cleared interdealer market through an FICC-member sponsor, who guarantees the sponsored member's obligations to FICC. Key benefit: balance-sheet netting eligibility for the sponsoring dealer. Note: a separate, newer 'Sponsored General Collateral' service began trading only in Sept 2021 — explicitly out of scope for the Sept-2019 state (per OFR anatomy paper footnote). | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "gse_float_period_sept16",
@@ -8488,11 +8488,11 @@
      "units": "text",
      "asof": "2019-09-16",
      "tier": 2,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
      ],
-     "notes": "GSEs hold cash (or invest it in repo) in the ~5 days leading up to their MBS principal-and-interest payment dates (historically the 15th for Freddie Mac, 25th for Fannie Mae, pre-Single Security/Uniform MBS alignment). Sept 16 fell in the window after Freddie's payment (float ending) and before Fannie's float-building began, plausibly a net cash-outflow window from repo markets that week — cited by OFR as a contributing structural factor layered onto the tax/settlement shock."
+     "notes": "GSEs hold cash (or invest it in repo) in the ~5 days leading up to their MBS principal-and-interest payment dates (historically the 15th for Freddie Mac, 25th for Fannie Mae, pre-Single Security/Uniform MBS alignment). Sept 16 fell in the window after Freddie's payment (float ending) and before Fannie's float-building began, plausibly a net cash-outflow window from repo markets that week — cited by OFR as a contributing structural factor layered onto the tax/settlement shock. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "dvp_market_participant_note",
@@ -8500,12 +8500,12 @@
      "units": "text",
      "asof": "2019",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf",
       "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
      ],
-     "notes": "Participant-access matrix synthesized from OFR anatomy paper Figure 2/3 and EPR Exhibits 1-4. On Sept 17-18, the Fed's emergency liquidity was lent to primary dealers and foreign banks specifically THROUGH the tri-party market channel (OFR anatomy paper Section 4.1) — i.e., the Fed's repo operations settle as tri-party transactions with primary dealers as counterparty, then those dealers on-lent a portion into DVP (OFR anatomy paper Table 2: coefficient 0.46 of every Fed dollar borrowed passed through to DVP lending 9:30-10:00am on 9/17)."
+     "notes": "Participant-access matrix synthesized from OFR anatomy paper Figure 2/3 and EPR Exhibits 1-4. On Sept 17-18, the Fed's emergency liquidity was lent to primary dealers and foreign banks specifically THROUGH the tri-party market channel (OFR anatomy paper Section 4.1) — i.e., the Fed's repo operations settle as tri-party transactions with primary dealers as counterparty, then those dealers on-lent a portion into DVP (OFR anatomy paper Table 2: coefficient 0.46 of every Fed dollar borrowed passed through to DVP lending 9:30-10:00am on 9/17). | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "effr_target_range_pre_fomc_cut",
@@ -8513,11 +8513,11 @@
      "units": "percent",
      "asof": "2019-08-01_to_2019-09-18",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.newyorkfed.org/medialibrary/media/markets/omo/omo2019-pdf.pdf"
      ],
-     "notes": "Fed funds target range in effect through Sept 18, 2019 (IOER 2.10%, ON RRP 2.00%) — the range EFFR (2.30% on 9/17) breached on the upside. The FOMC's Sept 17-18 meeting concluded Sept 18 with a 25bp cut to 1.75-2.00% (IOER 1.80%), effective Sept 19 — i.e., the crisis peaked on the final day of the OLD, higher target range."
+     "notes": "Fed funds target range in effect through Sept 18, 2019 (IOER 2.10%, ON RRP 2.00%) — the range EFFR (2.30% on 9/17) breached on the upside. The FOMC's Sept 17-18 meeting concluded Sept 18 with a 25bp cut to 1.75-2.00% (IOER 1.80%), effective Sept 19 — i.e., the crisis peaked on the final day of the OLD, higher target range. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "fed_funds_volume_avg_2019",
@@ -8537,11 +8537,11 @@
      "units": "text",
      "asof": "2019-09",
      "tier": 2,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
      ],
-     "notes": "Structural backdrop: rapid Treasury issuance growth increased dealer balance-sheet financing needs via repo just as reserve supply was declining — the 'confluence of factors' framing common to all four post-mortems reviewed."
+     "notes": "Structural backdrop: rapid Treasury issuance growth increased dealer balance-sheet financing needs via repo just as reserve supply was declining — the 'confluence of factors' framing common to all four post-mortems reviewed. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "fedwire_securities_close_times",
@@ -9113,11 +9113,11 @@
      "units": "date",
      "asof": "2019-09-19",
      "tier": 1,
-     "retrospective": true,
+     "retrospective": false,
      "sources": [
       "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a1.htm"
      ],
-     "notes": "Set by the September 18, 2019 FOMC Implementation Note (25bp cut from 2.00-2.25%), effective the next day. Not known/decided as of t0=9/13 (a cut was priced by fed funds futures but not confirmed); include here for window-state completeness, excluded from outlook_md per vintage discipline."
+     "notes": "Set by the September 18, 2019 FOMC Implementation Note (25bp cut from 2.00-2.25%), effective the next day. Not known/decided as of t0=9/13 (a cut was priced by fed funds futures but not confirmed); include here for window-state completeness, excluded from outlook_md per vintage discipline. | [retro-flag corrected: all cited sources are contemporaneous (in-window) — V5 audit]"
     },
     {
      "field": "ioer_rate_2019-08-01",
@@ -9137,11 +9137,11 @@
      "units": "percent",
      "asof": "2019-09-19",
      "tier": 1,
-     "retrospective": true,
+     "retrospective": false,
      "sources": [
       "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a1.htm"
      ],
-     "notes": "20bp below top of new 1.75-2.00% range. Total IOER decline from the prior 2.10% setting = 30bp: 25bp mechanically tracks the FOMC's 25bp target-range cut, plus an incremental 5bp technical widening of the IOER-to-top-of-range spread (from top-15bp to top-20bp), explicitly to 'foster trading in the federal funds market at rates well within the FOMC's target range.' CLARIFICATION OF BRIEF WORDING: the task brief's phrase 'a 30bp technical component alongside the 25bp policy cut' is here interpreted as 'the total 30bp move, achieved alongside/via the 25bp range cut' -- the purely incremental/technical portion is 5bp, consistent with the size of every prior technical adjustment (June 2018, Dec 2018, May 2019 were each 5bp). Logged as a conflict for build-team attention."
+     "notes": "20bp below top of new 1.75-2.00% range. Total IOER decline from the prior 2.10% setting = 30bp: 25bp mechanically tracks the FOMC's 25bp target-range cut, plus an incremental 5bp technical widening of the IOER-to-top-of-range spread (from top-15bp to top-20bp), explicitly to 'foster trading in the federal funds market at rates well within the FOMC's target range.' CLARIFICATION OF BRIEF WORDING: the task brief's phrase 'a 30bp technical component alongside the 25bp policy cut' is here interpreted as 'the total 30bp move, achieved alongside/via the 25bp range cut' -- the purely incremental/technical portion is 5bp, consistent with the size of every prior technical adjustment (June 2018, Dec 2018, May 2019 were each 5bp). Logged as a conflict for build-team attention. | [retro-flag corrected: all cited sources are contemporaneous (in-window) — V5 audit]"
     },
     {
      "field": "ioer_technical_widening_component_2019-09-19",
@@ -9149,11 +9149,11 @@
      "units": "count",
      "asof": "2019-09-19",
      "tier": 1,
-     "retrospective": true,
+     "retrospective": false,
      "sources": [
       "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a1.htm"
      ],
-     "notes": "Value in basis points (schema has no bp unit; recorded as count). This is the incremental part of the 30bp total IOER cut not explained by the 25bp target-range cut alone. See conflicts."
+     "notes": "Value in basis points (schema has no bp unit; recorded as count). This is the incremental part of the 30bp total IOER cut not explained by the 25bp target-range cut alone. See conflicts. | [retro-flag corrected: all cited sources are contemporaneous (in-window) — V5 audit]"
     },
     {
      "field": "on_rrp_rate_2019-09-19",
@@ -9161,11 +9161,11 @@
      "units": "percent",
      "asof": "2019-09-19",
      "tier": 1,
-     "retrospective": true,
+     "retrospective": false,
      "sources": [
       "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a1.htm"
      ],
-     "notes": "ON RRP offering rate set 5bp below the bottom of the new 1.75-2.00% range, completing the corridor (ON RRP floor / IOER-adjacent ceiling anchor)."
+     "notes": "ON RRP offering rate set 5bp below the bottom of the new 1.75-2.00% range, completing the corridor (ON RRP floor / IOER-adjacent ceiling anchor). | [retro-flag corrected: all cited sources are contemporaneous (in-window) — V5 audit]"
     },
     {
      "field": "ioer_technical_adjustment_2018-06",
@@ -9210,12 +9210,12 @@
      "value": 1340,
      "units": "USD_bn",
      "asof": "2019-09-16",
-     "tier": 1,
+     "tier": 3,
      "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
      ],
-     "notes": "Fed FEDS note: aggregate reserve balances fell to ~$1.34 trillion around 9/13 and 9/16, the lowest level since 2012 -- the proximate scarcity condition behind the whole episode. Contemporaneously observable in real time (with a few days' lag) via the Fed's weekly H.4.1 release, so not purely a hindsight fact, but the precise figure here is sourced from the retrospective FEDS note."
+     "notes": "Fed FEDS note: aggregate reserve balances fell to ~$1.34 trillion around 9/13 and 9/16, the lowest level since 2012 -- the proximate scarcity condition behind the whole episode. Contemporaneously observable in real time (with a few days' lag) via the Fed's weekly H.4.1 release, so not purely a hindsight fact, but the precise figure here is sourced from the retrospective FEDS note. | [tier 1->3] V2 audit: this $1,340bn 'lowest since 2012' figure from the FEDS note is flagged by N10's own conflicts log as likely erroneous vs the H.4.1 primary read (Wed 9/18 level 1,385.4; week avg 1,394.1); N11 carries 1,390 per Afonso et al. ('lowest since 2011'). H.4.1 wins on the source hierarchy — downgraded from tier 1 (read-off of a secondary claim) to tier 3."
     },
     {
      "field": "effr_breach_mechanism_summary",
@@ -9249,11 +9249,11 @@
      "units": "USD_bn",
      "asof": "2019-09-17",
      "tier": 1,
-     "retrospective": true,
+     "retrospective": false,
      "sources": [
       "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917"
      ],
-     "notes": "First overnight Treasury/agency/agency-MBS repo operation since the financial crisis; explicitly stated purpose was 'to help maintain the federal funds rate within the target range of 2 to 2-1/4 percent' -- i.e., an operation in the repo market undertaken specifically to defend the fed-funds ceiling. Minimum bid rate 2.10%. Scheduled 9:30-9:45am ET, actually ran 9:55-10:10am ET due to a technical delay. Ownership note: the repo-market stock/flow data itself belongs to MH-REPO; recorded here only for fed-funds-breach-mechanism context."
+     "notes": "First overnight Treasury/agency/agency-MBS repo operation since the financial crisis; explicitly stated purpose was 'to help maintain the federal funds rate within the target range of 2 to 2-1/4 percent' -- i.e., an operation in the repo market undertaken specifically to defend the fed-funds ceiling. Minimum bid rate 2.10%. Scheduled 9:30-9:45am ET, actually ran 9:55-10:10am ET due to a technical delay. Ownership note: the repo-market stock/flow data itself belongs to MH-REPO; recorded here only for fed-funds-breach-mechanism context. | [retro-flag corrected: all cited sources are contemporaneous (in-window) — V5 audit]"
     },
     {
      "field": "ny_fed_repo_operation_2019-09-17_taken_up",
@@ -10044,11 +10044,11 @@
      "units": "USD_bn",
      "asof": "2019-09-30",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
      ],
-     "notes": "Z.1 Table L.207 (Federal Funds and Security Repurchase Agreements), 'State and Local Governments' sector, security-RP ASSET (cash-lender) side, Q3 2019, from the Dec-12-2019 release vintage. This is the closest full-quarter reading bracketing t0 (2019-09-13 falls in Q3). Represents municipal treasuries / LGIP-type direct repo investment of idle operating and bond-proceeds cash."
+     "notes": "Z.1 Table L.207 (Federal Funds and Security Repurchase Agreements), 'State and Local Governments' sector, security-RP ASSET (cash-lender) side, Q3 2019, from the Dec-12-2019 release vintage. This is the closest full-quarter reading bracketing t0 (2019-09-13 falls in Q3). Represents municipal treasuries / LGIP-type direct repo investment of idle operating and bond-proceeds cash. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "munis_lgips_direct_repo_q2_2019_dec_vintage",
@@ -10056,11 +10056,11 @@
      "units": "USD_bn",
      "asof": "2019-06-30",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
      ],
-     "notes": "Same series, Q2 2019, Dec-2019-release vintage. Included for the time series and to expose the cross-vintage conflict below."
+     "notes": "Same series, Q2 2019, Dec-2019-release vintage. Included for the time series and to expose the cross-vintage conflict below. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "munis_lgips_direct_repo_q2_2019_sept_vintage",
@@ -10104,11 +10104,11 @@
      "units": "USD_bn",
      "asof": "2019-09-30",
      "tier": 2,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
      ],
-     "notes": "Cross-check reading of the same nominal series ('Nonfinancial Corporate Business' RP-asset line) directly off Z.1 Table L.207, Dec-2019 vintage, Q3 2019. Differs from the FRED CSV pull ($11.0bn) by ~$1.3bn — minor variance, most likely rounding/extraction noise from automated table-reading rather than a substantive data conflict. The FRED CSV-sourced figure is treated as primary (machine-parsed, unambiguous series ID); this row is the corroborating cross-check."
+     "notes": "Cross-check reading of the same nominal series ('Nonfinancial Corporate Business' RP-asset line) directly off Z.1 Table L.207, Dec-2019 vintage, Q3 2019. Differs from the FRED CSV pull ($11.0bn) by ~$1.3bn — minor variance, most likely rounding/extraction noise from automated table-reading rather than a substantive data conflict. The FRED CSV-sourced figure is treated as primary (machine-parsed, unambiguous series ID); this row is the corroborating cross-check. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "other_funds_mutual_funds_repo_q3_2019",
@@ -10116,11 +10116,11 @@
      "units": "USD_bn",
      "asof": "2019-09-30",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
      ],
-     "notes": "Z.1 Table L.207, 'Mutual Funds' sector, RP-asset (cash-lender) side, Q3 2019. Explicitly EXCLUDES money market funds, which Z.1 reports as a separate sector ($1,172.5bn Q3 2019 RP assets) and which this stub's mission statement excludes (MMFs are handled by a dedicated node elsewhere in this simulation). This 'mutual funds' line captures non-MMF registered funds (e.g., ultra-short bond funds and similar vehicles) that hold repo directly as a cash-management tool."
+     "notes": "Z.1 Table L.207, 'Mutual Funds' sector, RP-asset (cash-lender) side, Q3 2019. Explicitly EXCLUDES money market funds, which Z.1 reports as a separate sector ($1,172.5bn Q3 2019 RP assets) and which this stub's mission statement excludes (MMFs are handled by a dedicated node elsewhere in this simulation). This 'mutual funds' line captures non-MMF registered funds (e.g., ultra-short bond funds and similar vehicles) that hold repo directly as a cash-management tool. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "other_funds_private_pension_repo_q2_2019",
@@ -10128,11 +10128,11 @@
      "units": "USD_bn",
      "asof": "2019-06-30",
      "tier": 3,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
      ],
-     "notes": "Z.1 L.207 'Private pension funds' RP-asset line, Q2 2019 (Q3 2019 reading not separately captured within this session's fetch budget; Q2 value carried forward as a same-order-of-magnitude proxy, hence tier 3 rather than 1 for the Q3 target date). Small and historically stable."
+     "notes": "Z.1 L.207 'Private pension funds' RP-asset line, Q2 2019 (Q3 2019 reading not separately captured within this session's fetch budget; Q2 value carried forward as a same-order-of-magnitude proxy, hence tier 3 rather than 1 for the Q3 target date). Small and historically stable. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "other_funds_life_insurance_repo_q3_2019",
@@ -10140,11 +10140,11 @@
      "units": "USD_bn",
      "asof": "2019-09-30",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
      ],
-     "notes": "Z.1 L.207 'Life insurance companies' RP-asset line, Q3 2019. Small direct holding — most insurer securities-lending cash reinvestment is believed to flow through custodian/agent-lender conduits rather than appear as insurers' own direct RP-asset line (see seclending row and open_questions)."
+     "notes": "Z.1 L.207 'Life insurance companies' RP-asset line, Q3 2019. Small direct holding — most insurer securities-lending cash reinvestment is believed to flow through custodian/agent-lender conduits rather than appear as insurers' own direct RP-asset line (see seclending row and open_questions). | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "other_funds_subtotal_q3_2019",
@@ -10152,11 +10152,11 @@
      "units": "USD_bn",
      "asof": "2019-09-30",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
      ],
-     "notes": "ARITHMETIC: mutual funds $100.9bn + private pension funds $3.1bn (Q2 proxy) + life insurance companies $2.6bn = $106.6bn. This is the 'asset managers/other funds outside MMF wrappers' decomposition row."
+     "notes": "ARITHMETIC: mutual funds $100.9bn + private pension funds $3.1bn (Q2 proxy) + life insurance companies $2.6bn = $106.6bn. This is the 'asset managers/other funds outside MMF wrappers' decomposition row. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "seclending_cash_collateralized_outstanding_q2_2019",
@@ -10204,11 +10204,11 @@
      "units": "USD_bn",
      "asof": "2019-09-30",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
      ],
-     "notes": "Context only — money market funds' own RP-asset holdings, Z.1 L.207 Q3 2019. MMFs are EXPLICITLY EXCLUDED from this ambient stub per the mission definition ('everything lending in repo that isn't MMFs, GSEs, or the Fed') and are handled by a separate node in this simulation. Shown here purely for scale: the ambient stub (~$347bn) is roughly 30% the size of the MMF repo book."
+     "notes": "Context only — money market funds' own RP-asset holdings, Z.1 L.207 Q3 2019. MMFs are EXPLICITLY EXCLUDED from this ambient stub per the mission definition ('everything lending in repo that isn't MMFs, GSEs, or the Fed') and are handled by a separate node in this simulation. Shown here purely for scale: the ambient stub (~$347bn) is roughly 30% the size of the MMF repo book. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "gse_repo_assets_q3_2019_excluded_context",
@@ -10216,11 +10216,11 @@
      "units": "USD_bn",
      "asof": "2019-09-30",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
      ],
-     "notes": "Context only — government-sponsored enterprises' RP-asset holdings (chiefly FHLBs), Z.1 L.207 Q3 2019. Excluded from this stub (separate GSE node)."
+     "notes": "Context only — government-sponsored enterprises' RP-asset holdings (chiefly FHLBs), Z.1 L.207 Q3 2019. Excluded from this stub (separate GSE node). | [retro-flag corrected: all cited sources postdate the window — V5 audit] | [V2-reconciliation] V2 reconciliation: N16 (Fannie+Freddie money-market placement, 9/30) 74.363 + N15 (FHLB fed funds sold 55.944 + resale agreements 52.597, 9/30) = 182.904 = 97.8% of this Z.1 L.207 'GSE' figure; the ~4.2 residual plausibly reflects other Z.1 GSE-sector members not modeled as nodes (Farm Credit System, FICO)."
     },
     {
      "field": "row_repo_assets_q3_2019_excluded_context",
@@ -10228,11 +10228,11 @@
      "units": "USD_bn",
      "asof": "2019-09-30",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
      ],
-     "notes": "Context only — Rest-of-World sector RP-asset holdings, Z.1 L.207 Q3 2019. Excluded from this stub; presumed handled by the STUB-ROW node visible elsewhere in this simulation run's directory."
+     "notes": "Context only — Rest-of-World sector RP-asset holdings, Z.1 L.207 Q3 2019. Excluded from this stub; presumed handled by the STUB-ROW node visible elsewhere in this simulation run's directory. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "dealer_repo_liabilities_q3_2019_context",
@@ -10240,11 +10240,11 @@
      "units": "USD_bn",
      "asof": "2019-09-30",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
      ],
-     "notes": "Context for the E06 edge — security brokers' and dealers' aggregate RP LIABILITIES (i.e., total cash borrowed in repo from all lender types combined), Z.1 L.207 Q3 2019. This stub's ~$347bn is one lender-side slice feeding into this larger dealer borrowing total; the rest comes from MMFs, GSEs, RoW, and the Fed (all handled elsewhere)."
+     "notes": "Context for the E06 edge — security brokers' and dealers' aggregate RP LIABILITIES (i.e., total cash borrowed in repo from all lender types combined), Z.1 L.207 Q3 2019. This stub's ~$347bn is one lender-side slice feeding into this larger dealer borrowing total; the rest comes from MMFs, GSEs, RoW, and the Fed (all handled elsewhere). | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "fed_onrrp_liabilities_q3_2019_context",
@@ -10252,11 +10252,11 @@
      "units": "USD_bn",
      "asof": "2019-09-30",
      "tier": 1,
-     "retrospective": false,
+     "retrospective": true,
      "sources": [
       "https://www.federalreserve.gov/releases/z1/20191212/html/l207.htm"
      ],
-     "notes": "Context only — 'Monetary authority' RP liabilities (i.e., the Fed's ON RRP facility take-up: MMFs/GSEs/banks lending TO the Fed), Z.1 L.207 Q3 2019. Excluded from this stub (Fed handled by a separate node); shown to make clear this stub's cash flows toward dealers, not toward the Fed's own facility."
+     "notes": "Context only — 'Monetary authority' RP liabilities (i.e., the Fed's ON RRP facility take-up: MMFs/GSEs/banks lending TO the Fed), Z.1 L.207 Q3 2019. Excluded from this stub (Fed handled by a separate node); shown to make clear this stub's cash flows toward dealers, not toward the Fed's own facility. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
     },
     {
      "field": "total_repo_market_size_q2_2019_context",
@@ -11347,9 +11347,9 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Fed funds sold, Q2 2019 Combined Financial Report, routed here through the fed-funds hub (MH-FF). Ultimate counterparties are predominantly branches/agencies of foreign banking organizations (N12), per Federal Reserve market-structure research, with a remainder to domestic banks (N11); the exact split was not quantified in sources reviewed (see open_questions). Per the ~90% validation anchor, FHLBs are the dominant supplier into this market.",
+   "notes": "Fed funds sold, Q2 2019 Combined Financial Report, routed here through the fed-funds hub (MH-FF). Ultimate counterparties are predominantly branches/agencies of foreign banking organizations (N12), per Federal Reserve market-structure research, with a remainder to domestic banks (N11); the exact split was not quantified in sources reviewed (see open_questions). Per the ~90% validation anchor, FHLBs are the dominant supplier into this market. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)",
    "from_class_canonical": "N15_fhlb",
    "to_class_canonical": "MHFF_hub",
    "reported_by": [
@@ -11372,10 +11372,10 @@
    "tier": 1,
    "retrospective": true,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36",
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf",
     "https://www.newyorkfed.org/research/staff_reports/sr918.html"
    ],
-   "notes": "Fed funds sold, Q3 2019 Combined Financial Report -- decline into the stress quarter. NY Fed SR918 (tier1, retrospective) additionally documents FHLBs reducing fed-funds lending at higher (intraday/intraweek) frequency specifically on 2019-09-16 and 2019-09-17, a dynamic not visible in this quarter-end stock figure -- see ledger field holdback_intensity_peak_stress_pct and charter_md.",
+   "notes": "Fed funds sold, Q3 2019 Combined Financial Report -- decline into the stress quarter. NY Fed SR918 (tier1, retrospective) additionally documents FHLBs reducing fed-funds lending at higher (intraday/intraweek) frequency specifically on 2019-09-16 and 2019-09-17, a dynamic not visible in this quarter-end stock figure -- see ledger field holdback_intensity_peak_stress_pct and charter_md. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)",
    "from_class_canonical": "N15_fhlb",
    "to_class_canonical": "MHFF_hub",
    "reported_by": [
@@ -11398,9 +11398,9 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Securities purchased under agreements to resell (reverse repo placement), Q2 2019 Combined Financial Report. This is the venue SR918 describes FHLBs rotating INTO on 2019-09-16 at the expense of fed-funds lending (E05).",
+   "notes": "Securities purchased under agreements to resell (reverse repo placement), Q2 2019 Combined Financial Report. This is the venue SR918 describes FHLBs rotating INTO on 2019-09-16 at the expense of fed-funds lending (E05). | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)",
    "from_class_canonical": "N15_fhlb",
    "to_class_canonical": "MHREPO_hub",
    "reported_by": [
@@ -11423,9 +11423,9 @@
    "tier": 1,
    "retrospective": true,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Q3 2019 Combined Financial Report. Also declined vs Q2 (not just fed funds sold), so the quarter-end snapshot shows overall investment-book shrinkage rather than a clean venue substitution; the substitution narrative in SR918 is specifically about 2019-09-16 (a single day), not the quarter as a whole.",
+   "notes": "Q3 2019 Combined Financial Report. Also declined vs Q2 (not just fed funds sold), so the quarter-end snapshot shows overall investment-book shrinkage rather than a clean venue substitution; the substitution narrative in SR918 is specifically about 2019-09-16 (a single day), not the quarter as a whole. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)",
    "from_class_canonical": "N15_fhlb",
    "to_class_canonical": "MHREPO_hub",
    "reported_by": [
@@ -11448,10 +11448,10 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36",
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf",
     "https://www.fhfa.gov/sites/default/files/2023-06/AB-2018-07-FHLB-Liquidity-Guidance.pdf"
    ],
-   "notes": "Advances outstanding, Q2 2019 Combined Financial Report. Secured lending to System members only (domestic depositories/insurers/CDFIs) -- foreign banking organization branches (N12) are NOT members and are NOT eligible for advances, unlike for E05/E06. Spans overnight to long-term maturities, not a single tenor. FHFA regulation requires FHLBanks to offer advances to all members even during market disruption (AB 2018-07); this edge is not expected to contract on the stress-day mechanism modeled by this simulation, unlike E05/E06.",
+   "notes": "Advances outstanding, Q2 2019 Combined Financial Report. Secured lending to System members only (domestic depositories/insurers/CDFIs) -- foreign banking organization branches (N12) are NOT members and are NOT eligible for advances, unlike for E05/E06. Spans overnight to long-term maturities, not a single tenor. FHFA regulation requires FHLBanks to offer advances to all members even during market disruption (AB 2018-07); this edge is not expected to contract on the stress-day mechanism modeled by this simulation, unlike E05/E06. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)",
    "from_class_canonical": "N15_fhlb",
    "to_class_canonical": "N11_banks",
    "reported_by": [
@@ -11474,9 +11474,9 @@
    "tier": 1,
    "retrospective": true,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Q3 2019 Combined Financial Report; ~4.4% decline from Q2 despite the advances-first mandate -- most plausibly ordinary member-level demand/prepayment/refinancing dynamics rather than FHLB-side rationing (FHLBs do not choose to shrink advances), but the specific driver of the QoQ decline was not researched further here. Flagged in open_questions/conflicts relative to the task's $680-730bn validation anchor.",
+   "notes": "Q3 2019 Combined Financial Report; ~4.4% decline from Q2 despite the advances-first mandate -- most plausibly ordinary member-level demand/prepayment/refinancing dynamics rather than FHLB-side rationing (FHLBs do not choose to shrink advances), but the specific driver of the QoQ decline was not researched further here. Flagged in open_questions/conflicts relative to the task's $680-730bn validation anchor. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)",
    "from_class_canonical": "N15_fhlb",
    "to_class_canonical": "N11_banks",
    "reported_by": [
@@ -12152,11 +12152,11 @@
    },
    "asof": "2019-09-13",
    "tier": 4,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
    ],
-   "notes": "QUALITATIVE NOTE, not a quantified transactional edge. MMFs and the Fed's foreign/international repo pool (FIMA repo facility, official-institution counterparty) both compete for the SAME scarce dealer balance-sheet/intermediation capacity, especially around quarter-ends when dealers retreat from intermediation to manage GSIB-surcharge and leverage-ratio snapshot dates. No source located within budget that quantifies MMF vs. FIMA-pool crowding-out directly; flagged as an open question. Judgment (tier 4): this competition is structurally real (both are 'cash in search of dealer balance sheet') but was a SECOND-ORDER factor in Sept 2019 specifically, since the FIMA repo facility as an active, publicly-used tool was still nascent pre-2019/2020 relative to its later (2021+) prominence.",
+   "notes": "QUALITATIVE NOTE, not a quantified transactional edge. MMFs and the Fed's foreign/international repo pool (FIMA repo facility, official-institution counterparty) both compete for the SAME scarce dealer balance-sheet/intermediation capacity, especially around quarter-ends when dealers retreat from intermediation to manage GSIB-surcharge and leverage-ratio snapshot dates. No source located within budget that quantifies MMF vs. FIMA-pool crowding-out directly; flagged as an open question. Judgment (tier 4): this competition is structurally real (both are 'cash in search of dealer balance sheet') but was a SECOND-ORDER factor in Sept 2019 specifically, since the FIMA repo facility as an active, publicly-used tool was still nascent pre-2019/2020 relative to its later (2021+) prominence. | [retro-flag corrected: all cited sources postdate the window — V5 audit]",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
@@ -12794,12 +12794,12 @@
    },
    "asof": "2019-09-13",
    "tier": 3,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1140.pdf",
     "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
    ],
-   "notes": "MMFs are the dominant sponsored cash-lender leg; hedge funds the dominant sponsored cash/collateral-borrower leg, intermediated by a Sponsoring Member dealer who guarantees both sides to FICC. stock_value=140 is a tier-3 order-of-magnitude midpoint of the brief's own ~$100-185bn validation-anchor zone (no precise Sept-2019 point sourced -- see ledger notes on 'FICC Sponsored Repo program size'). This is precisely the cell that transmitted stress into dealer intermediation costs on 9/16-9/17 (see ledger entry on MMF sponsored-repo pullback): MMF sponsored lending contracted sharply into the stress window, forcing GSIBs to backfill at higher spreads.",
+   "notes": "MMFs are the dominant sponsored cash-lender leg; hedge funds the dominant sponsored cash/collateral-borrower leg, intermediated by a Sponsoring Member dealer who guarantees both sides to FICC. stock_value=140 is a tier-3 order-of-magnitude midpoint of the brief's own ~$100-185bn validation-anchor zone (no precise Sept-2019 point sourced -- see ledger notes on 'FICC Sponsored Repo program size'). This is precisely the cell that transmitted stress into dealer intermediation costs on 9/16-9/17 (see ledger entry on MMF sponsored-repo pullback): MMF sponsored lending contracted sharply into the stress window, forcing GSIBs to backfill at higher spreads. | [retro-flag corrected: all cited sources postdate the window — V5 audit]",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
@@ -12949,11 +12949,11 @@
    },
    "asof": "2019-09-13",
    "tier": 3,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
    ],
-   "notes": "RESIDUAL estimate (see ledger + dist notes for full arithmetic; plausible range $1.5-2.2T). Primary venue for hedge-fund leverage (incl. Treasury cash-futures basis-trade financing) and the primary venue for primary-dealer bilateral repo lending per OFR anatomy paper Section 2.1. Haircut left null: later OFR non-centrally-cleared bilateral repo (NCCBR) pilot data (launched 2022, well post-2019) characterizes much of this book as zero/very-low haircut for dealer-to-hedge-fund UST financing, but that evidence is RETROSPECTIVE and should not be read as a Sept-2019-dated observation — flagged explicitly, not asserted as t0 fact.",
+   "notes": "RESIDUAL estimate (see ledger + dist notes for full arithmetic; plausible range $1.5-2.2T). Primary venue for hedge-fund leverage (incl. Treasury cash-futures basis-trade financing) and the primary venue for primary-dealer bilateral repo lending per OFR anatomy paper Section 2.1. Haircut left null: later OFR non-centrally-cleared bilateral repo (NCCBR) pilot data (launched 2022, well post-2019) characterizes much of this book as zero/very-low haircut for dealer-to-hedge-fund UST financing, but that evidence is RETROSPECTIVE and should not be read as a Sept-2019-dated observation — flagged explicitly, not asserted as t0 fact. | [retro-flag corrected: all cited sources postdate the window — V5 audit]",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED",
    "reported_by": [
@@ -16152,6 +16152,44 @@
   }
  ],
  "conflicts": [
+  {
+   "where": "BUILD citation repairs (V5 audit)",
+   "detail": "23 source URLs repointed from nav-shell pages to the verified CFR PDFs; 1 author attribution corrected; retrospective flag normalized on 67 entries (all-post-window sources -> true) and 5 entries (all-in-window sources -> false). FRED/API evergreen sources left to researcher judgment (legitimately ambiguous). Every touched entry carries an inline repair marker.",
+   "resolution": "mechanical normalization to the README's stated rule"
+  },
+  {
+   "where": "N11.SOFR, 2019-09-13 (pre-crisis)",
+   "value_a": 2.43,
+   "sources_a": [
+    "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
+    "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market"
+   ],
+   "value_b": 2.2,
+   "sources_b": [
+    "rate_tables.sofr_daily (NY Fed API central pull)"
+   ],
+   "resolution": "V2 audit: 2.43 is the 2019-09-16 SOFR print, not t0 — 9/13 SOFR was 2.20 (rate_tables.sofr_daily; confirmed by MH-REPO sofr_t0 and the QA spot-checks)"
+  },
+  {
+   "where": "9/16 settlement net figure — dual basis (V2 #6)",
+   "detail": "78.0 gross − 24.0 maturing coupons = 54.0 (Treasury net-new-cash convention, matches FEDS note); 78.0 − 24.0 − 35.0 CMB maturing same morning = 19.0 (OFR WP23-04 all-cash-flows convention). 54 and 19 differ by exactly the 35.0 CMB (MH-UST). The 24.0 is Treasury's own auction-record field, not an unidentified 2016-vintage bond — MH-UST's related open question can be closed.",
+   "resolution": "RESOLVED: both conventions correct under their own definitions"
+  },
+  {
+   "where": "tri-party UST anchor vs $300bn/day (MH-REPO researcher conflict) (V2 #11)",
+   "detail": "MH-REPO could not reconcile the brief's '~1.4-1.6T tri-party UST collateral' anchor against its $300bn/day activity figure — but N14's tier-1 STOCK read answers it: tri-party UST collateral VALUE was 1,323.29 on 2019-08-09 (NY Fed tri-party data workbook, independently re-read). Stock ~1.3T vs flow ~0.3T/day are different bases.",
+   "resolution": "RESOLVED: see N14.tripartyrepo_UST_collateral_value_aug2019"
+  },
+  {
+   "where": "reserve trough retrospective figures (V2 #12)",
+   "detail": "MH-FF 1,340 ('lowest since 2012', FEDS note) vs N11 1,390 ('lowest since 2011', Afonso et al.) vs H.4.1 primary (Wed 9/18 level 1,385.4; week avg 1,394.1). N10's conflicts log already flags the 1,340 as likely erroneous.",
+   "resolution": "H.4.1 primary wins (source hierarchy); MH-FF entry downgraded to tier 3 with cross-reference"
+  },
+  {
+   "where": "FICC sponsored program size (V2 #7)",
+   "detail": "N17 tier-1 MMF-side exposure 204.8 (8/31) / 201.5 (9/30) vs N46 ~100-185 (tier 3) vs N21 142.5 (tier 3, anchor midpoint) vs MH-REPO 150 (HF borrowing side, Oct 2019). The tier-1 MMF figure implies program total >= ~200bn.",
+   "resolution": "consumer guidance added to N17/N21 entries; tier-3 totals retained as labeled soft checks, not caps"
+  },
   {
    "where": "N10 (researcher-reported)",
    "detail": "One secondary summarization of the Anbil-Anderson-Senyuz FEDS note ('What Happened in Money Markets in September 2019?') initially rendered the reserve trough as '$1.34 trillion, the lowest level since 2012'. This could not be corroborated and conflicts with both the task's own validation-anchor range (1.39-1.45T) and this node's direct tier-1 H.4.1 read for the week ended 2019-09-18 ($1,394.1bn / ~$1.39T). The H.4.1 primary figure is treated as authoritative in this state pack; the '$1.34T, since 2012' figure is flagged as likely erroneous (probable summarization artifact).",

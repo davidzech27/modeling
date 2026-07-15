@@ -10,12 +10,12 @@
    "units": "USD_bn",
    "asof": "2019-09-13",
    "tier": 2,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
     "https://www.newyorkfed.org/medialibrary/media/research/epr/2021/epr_2021_market-events_afonso.pdf"
    ],
-   "notes": "Triangulated: Afonso et al. state reserves 'dipped below $1.4tn' on Mon 9/16 after declining ~$65bn that day; FEDS note says reserves fell ~$120bn over two business days (9/16-9/17). Back-solving implies pre-drain (Fri 9/13) level of roughly $1.45-1.55tn. Published weekly via H.4.1 (central pull, not re-fetched); treat as order-of-magnitude bracket, not a precise daily figure."
+   "notes": "Triangulated: Afonso et al. state reserves 'dipped below $1.4tn' on Mon 9/16 after declining ~$65bn that day; FEDS note says reserves fell ~$120bn over two business days (9/16-9/17). Back-solving implies pre-drain (Fri 9/13) level of roughly $1.45-1.55tn. Published weekly via H.4.1 (central pull, not re-fetched); treat as order-of-magnitude bracket, not a precise daily figure. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "Total reserve balances, system aggregate, trough",
@@ -94,7 +94,7 @@
   },
   {
    "field": "SOFR, 2019-09-13 (pre-crisis)",
-   "value": 2.43,
+   "value": 2.2,
    "units": "percent",
    "asof": "2019-09-13",
    "tier": 1,
@@ -103,7 +103,7 @@
     "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm",
     "https://en.wikipedia.org/wiki/September_2019_events_in_the_U.S._repo_market"
    ],
-   "notes": "Given in task context / NY Fed rate tables (central pull). Confirmed consistent across FEDS note and Wikipedia summary."
+   "notes": "Given in task context / NY Fed rate tables (central pull). Confirmed consistent across FEDS note and Wikipedia summary. | [value-corrected from 2.43] V2 audit: 2.43 is the 2019-09-16 SOFR print, not t0 — 9/13 SOFR was 2.20 (rate_tables.sofr_daily; confirmed by MH-REPO sofr_t0 and the QA spot-checks)"
   },
   {
    "field": "SOFR, 2019-09-17 (peak)",
@@ -605,11 +605,11 @@
    "units": "percent",
    "asof": "2019-01-01",
    "tier": 2,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/econres/notes/feds-notes/how-do-us-global-systemically-important-banks-lower-their-capital-surcharges-20200131.html"
    ],
-   "notes": "Search-derived (Method II, based on year-end-2017 data per Fed's annual G-SIB list methodology)."
+   "notes": "Search-derived (Method II, based on year-end-2017 data per Fed's annual G-SIB list methodology). | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "G-SIB surcharge, Goldman Sachs, applicable 2019",
@@ -617,11 +617,11 @@
    "units": "percent",
    "asof": "2019-01-01",
    "tier": 2,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/econres/notes/feds-notes/how-do-us-global-systemically-important-banks-lower-their-capital-surcharges-20200131.html"
    ],
-   "notes": "Search-derived; included for cross-reference even though GS is a DIST nuance case (broker-dealer-centric BHC), not core Tier A."
+   "notes": "Search-derived; included for cross-reference even though GS is a DIST nuance case (broker-dealer-centric BHC), not core Tier A. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "G-SIB surcharge, JPM/BAC/C, applicable 2019 — precise figures",
@@ -629,11 +629,11 @@
    "units": "percent",
    "asof": "2019-01-01",
    "tier": 4,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/econres/notes/feds-notes/how-do-us-global-systemically-important-banks-lower-their-capital-surcharges-20200131.html"
    ],
-   "notes": "NOT independently confirmed via primary source this session despite search attempts. General market knowledge suggests JPM carried the highest US G-SIB surcharge (~3.5%) with Citi and BAC lower (~2.0-3.0%), but we decline to assert precise figures without a verified citation — logged as open_question. Do not treat as invented fact; null pending better sourcing."
+   "notes": "NOT independently confirmed via primary source this session despite search attempts. General market knowledge suggests JPM carried the highest US G-SIB surcharge (~3.5%) with Citi and BAC lower (~2.0-3.0%), but we decline to assert precise figures without a verified citation — logged as open_question. Do not treat as invented fact; null pending better sourcing. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "FHLB advances — propensity to increase borrowing after a reserve shock (SFOS Feb 2019)",
@@ -655,9 +655,9 @@
    "tier": 4,
    "retrospective": true,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/resources/"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Could not locate a verified system-wide FHLB-advances aggregate for Sept 2019 this session (individual small-bank 10-Ks surfaced instead of system totals) — logged as open_question/null rather than invented. Qualitatively, FHLBs are known (Afonso et al.) to have shifted lending from fed funds toward repo on 9/16-9/17, and Tier B banks are understood to be proportionally more FHLB-advance-dependent than Tier A G-SIBs."
+   "notes": "Could not locate a verified system-wide FHLB-advances aggregate for Sept 2019 this session (individual small-bank 10-Ks surfaced instead of system totals) — logged as open_question/null rather than invented. Qualitatively, FHLBs are known (Afonso et al.) to have shifted lending from fed funds toward repo on 9/16-9/17, and Tier B banks are understood to be proportionally more FHLB-advance-dependent than Tier A G-SIBs. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/resources/ — cited page is a soft-error shell; repointed to the Q2-2019 CFR PDF"
   }
  ],
  "dist": [

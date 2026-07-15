@@ -127,11 +127,11 @@
    "units": "date",
    "asof": "2019-09-19",
    "tier": 1,
-   "retrospective": true,
+   "retrospective": false,
    "sources": [
     "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a1.htm"
    ],
-   "notes": "Set by the September 18, 2019 FOMC Implementation Note (25bp cut from 2.00-2.25%), effective the next day. Not known/decided as of t0=9/13 (a cut was priced by fed funds futures but not confirmed); include here for window-state completeness, excluded from outlook_md per vintage discipline."
+   "notes": "Set by the September 18, 2019 FOMC Implementation Note (25bp cut from 2.00-2.25%), effective the next day. Not known/decided as of t0=9/13 (a cut was priced by fed funds futures but not confirmed); include here for window-state completeness, excluded from outlook_md per vintage discipline. | [retro-flag corrected: all cited sources are contemporaneous (in-window) — V5 audit]"
   },
   {
    "field": "ioer_rate_2019-08-01",
@@ -151,11 +151,11 @@
    "units": "percent",
    "asof": "2019-09-19",
    "tier": 1,
-   "retrospective": true,
+   "retrospective": false,
    "sources": [
     "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a1.htm"
    ],
-   "notes": "20bp below top of new 1.75-2.00% range. Total IOER decline from the prior 2.10% setting = 30bp: 25bp mechanically tracks the FOMC's 25bp target-range cut, plus an incremental 5bp technical widening of the IOER-to-top-of-range spread (from top-15bp to top-20bp), explicitly to 'foster trading in the federal funds market at rates well within the FOMC's target range.' CLARIFICATION OF BRIEF WORDING: the task brief's phrase 'a 30bp technical component alongside the 25bp policy cut' is here interpreted as 'the total 30bp move, achieved alongside/via the 25bp range cut' -- the purely incremental/technical portion is 5bp, consistent with the size of every prior technical adjustment (June 2018, Dec 2018, May 2019 were each 5bp). Logged as a conflict for build-team attention."
+   "notes": "20bp below top of new 1.75-2.00% range. Total IOER decline from the prior 2.10% setting = 30bp: 25bp mechanically tracks the FOMC's 25bp target-range cut, plus an incremental 5bp technical widening of the IOER-to-top-of-range spread (from top-15bp to top-20bp), explicitly to 'foster trading in the federal funds market at rates well within the FOMC's target range.' CLARIFICATION OF BRIEF WORDING: the task brief's phrase 'a 30bp technical component alongside the 25bp policy cut' is here interpreted as 'the total 30bp move, achieved alongside/via the 25bp range cut' -- the purely incremental/technical portion is 5bp, consistent with the size of every prior technical adjustment (June 2018, Dec 2018, May 2019 were each 5bp). Logged as a conflict for build-team attention. | [retro-flag corrected: all cited sources are contemporaneous (in-window) — V5 audit]"
   },
   {
    "field": "ioer_technical_widening_component_2019-09-19",
@@ -163,11 +163,11 @@
    "units": "count",
    "asof": "2019-09-19",
    "tier": 1,
-   "retrospective": true,
+   "retrospective": false,
    "sources": [
     "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a1.htm"
    ],
-   "notes": "Value in basis points (schema has no bp unit; recorded as count). This is the incremental part of the 30bp total IOER cut not explained by the 25bp target-range cut alone. See conflicts."
+   "notes": "Value in basis points (schema has no bp unit; recorded as count). This is the incremental part of the 30bp total IOER cut not explained by the 25bp target-range cut alone. See conflicts. | [retro-flag corrected: all cited sources are contemporaneous (in-window) — V5 audit]"
   },
   {
    "field": "on_rrp_rate_2019-09-19",
@@ -175,11 +175,11 @@
    "units": "percent",
    "asof": "2019-09-19",
    "tier": 1,
-   "retrospective": true,
+   "retrospective": false,
    "sources": [
     "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a1.htm"
    ],
-   "notes": "ON RRP offering rate set 5bp below the bottom of the new 1.75-2.00% range, completing the corridor (ON RRP floor / IOER-adjacent ceiling anchor)."
+   "notes": "ON RRP offering rate set 5bp below the bottom of the new 1.75-2.00% range, completing the corridor (ON RRP floor / IOER-adjacent ceiling anchor). | [retro-flag corrected: all cited sources are contemporaneous (in-window) — V5 audit]"
   },
   {
    "field": "ioer_technical_adjustment_2018-06",
@@ -224,12 +224,12 @@
    "value": 1340,
    "units": "USD_bn",
    "asof": "2019-09-16",
-   "tier": 1,
+   "tier": 3,
    "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
    ],
-   "notes": "Fed FEDS note: aggregate reserve balances fell to ~$1.34 trillion around 9/13 and 9/16, the lowest level since 2012 -- the proximate scarcity condition behind the whole episode. Contemporaneously observable in real time (with a few days' lag) via the Fed's weekly H.4.1 release, so not purely a hindsight fact, but the precise figure here is sourced from the retrospective FEDS note."
+   "notes": "Fed FEDS note: aggregate reserve balances fell to ~$1.34 trillion around 9/13 and 9/16, the lowest level since 2012 -- the proximate scarcity condition behind the whole episode. Contemporaneously observable in real time (with a few days' lag) via the Fed's weekly H.4.1 release, so not purely a hindsight fact, but the precise figure here is sourced from the retrospective FEDS note. | [tier 1->3] V2 audit: this $1,340bn 'lowest since 2012' figure from the FEDS note is flagged by N10's own conflicts log as likely erroneous vs the H.4.1 primary read (Wed 9/18 level 1,385.4; week avg 1,394.1); N11 carries 1,390 per Afonso et al. ('lowest since 2011'). H.4.1 wins on the source hierarchy — downgraded from tier 1 (read-off of a secondary claim) to tier 3."
   },
   {
    "field": "effr_breach_mechanism_summary",
@@ -263,11 +263,11 @@
    "units": "USD_bn",
    "asof": "2019-09-17",
    "tier": 1,
-   "retrospective": true,
+   "retrospective": false,
    "sources": [
     "https://www.newyorkfed.org/markets/opolicy/operating_policy_190917"
    ],
-   "notes": "First overnight Treasury/agency/agency-MBS repo operation since the financial crisis; explicitly stated purpose was 'to help maintain the federal funds rate within the target range of 2 to 2-1/4 percent' -- i.e., an operation in the repo market undertaken specifically to defend the fed-funds ceiling. Minimum bid rate 2.10%. Scheduled 9:30-9:45am ET, actually ran 9:55-10:10am ET due to a technical delay. Ownership note: the repo-market stock/flow data itself belongs to MH-REPO; recorded here only for fed-funds-breach-mechanism context."
+   "notes": "First overnight Treasury/agency/agency-MBS repo operation since the financial crisis; explicitly stated purpose was 'to help maintain the federal funds rate within the target range of 2 to 2-1/4 percent' -- i.e., an operation in the repo market undertaken specifically to defend the fed-funds ceiling. Minimum bid rate 2.10%. Scheduled 9:30-9:45am ET, actually ran 9:55-10:10am ET due to a technical delay. Ownership note: the repo-market stock/flow data itself belongs to MH-REPO; recorded here only for fed-funds-breach-mechanism context. | [retro-flag corrected: all cited sources are contemporaneous (in-window) — V5 audit]"
   },
   {
    "field": "ny_fed_repo_operation_2019-09-17_taken_up",

@@ -141,6 +141,239 @@ def canon_seg(raw):
 # --------------------------------------------------------------------------- load
 
 # ---------------------------------------------------------------------------
+# Citation repairs (V5 audit; see DECISIONS.md D14). Old URL -> (new URL, reason).
+SOURCE_REPAIRS = {
+    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36":
+        ("https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf",
+         "cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF "
+         "content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; "
+         "Q3 figures: .../resources/2019Q3CFR.pdf)"),
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/":
+        ("https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf",
+         "cited page is a soft-error shell; repointed to the Q2-2019 CFR PDF"),
+}
+# Note-text repairs: (node, wrong text, corrected text, reason).
+NOTE_REPAIRS = [
+    ("N21", "Baker/Haynes/et al.", "Glicoes/Iorio/Monin/Petrasek",
+     "author attribution corrected — FEDS 'Quantifying Treasury Cash-Futures Basis "
+     "Trades' (2024-03-08) citation_author metadata; 'Baker/Haynes' appear nowhere in "
+     "the document (V5 audit)"),
+]
+# Retrospective-flag normalization (V5 audit): sources whose publication demonstrably
+# POSTDATES the window (2019-10-11) — an entry citing ONLY these must be retrospective.
+POST_WINDOW_PATTERNS = [
+    r"feds-notes/what-happened-in-money-markets",           # 2020-02-27
+    r"epr_2021|epr/2021", r"sr918", r"sr974", r"sr1140",    # 2020-2022 staff reports
+    r"OFRBr_2020_01", r"OFRwp-23-04",
+    r"quantifying-treasury-cash-futures-basis-trades",       # 2024
+    r"AB-2018-07-FHLB-Liquidity-Guidance\.pdf",              # /2023-06/ file path
+    r"CPMI-IOSCO-Quantitative-Disclosure-Results-2019-Q4",   # published Q1-2020
+    r"r_qt1912",                                             # BIS QR 2019-12-08
+    r"libertystreeteconomics\.newyorkfed\.org/202[0-9]",
+    r"federalreserve\.gov/econres/notes/feds-notes/.*-202[0-9]",
+    r"nber\.org/papers/", r"omo2019-pdf\.pdf",               # OMO annual report (2020)
+    r"fool\.com/earnings/call-transcripts/2019/10",          # 2019-10-16 (post-window)
+    r"wallstreetonparade\.com/2019/1[12]",
+    r"releases/z1/2019(1[12])",                              # Dec-2019 Z.1 release
+    r"/20(2[0-9])[/-]",                                      # generic 2020+ path dates
+]
+# Sources demonstrably in-window or earlier (an entry citing ONLY these is NOT retrospective).
+IN_WINDOW_PATTERNS = [
+    r"operating_policy_19(0[1-9]|10)",                       # NY Fed 2019 Jan-Oct statements
+    r"pressreleases/monetary2019(0[1-9]|10)",
+    r"ecb\.mp190912", r"press-releases/sm7\d\d",
+    r"releases/h41/2019(09|10(0[1-9]|1[01])?)",
+    r"rules/final/2010",
+]
+
+
+def _src_class(url):
+    for pat in POST_WINDOW_PATTERNS:
+        if re.search(pat, url or "", re.I):
+            return "post"
+    for pat in IN_WINDOW_PATTERNS:
+        if re.search(pat, url or "", re.I):
+            return "in"
+    return "ambiguous"
+
+
+def repair_citations(nodes, conflicts):
+    """Apply V5 citation repairs + retrospective-flag normalization (DECISIONS D14)."""
+    n_src, n_note, n_retro_t, n_retro_f = 0, 0, 0, 0
+    for nid, st in nodes.items():
+        for section in ("ledger", "edges", "dist"):
+            for e in st.get(section, []):
+                srcs = e.get("sources") or []
+                for i, u in enumerate(list(srcs)):
+                    if u in SOURCE_REPAIRS:
+                        new, why = SOURCE_REPAIRS[u]
+                        srcs[i] = new
+                        e["notes"] = (str(e.get("notes", "")) +
+                                      f" | [citation-repair] was {u} — {why}").strip(" |")
+                        n_src += 1
+                e["sources"] = list(dict.fromkeys(srcs))
+                for rn, wrong, right, why in NOTE_REPAIRS:
+                    if rn == nid and wrong in str(e.get("notes", "")):
+                        e["notes"] = str(e["notes"]).replace(wrong, right) + \
+                            f" | [attribution-repair] {why}"
+                        n_note += 1
+                # retrospective normalization (skip entries with no sources)
+                if not srcs or "retrospective" not in e:
+                    continue
+                classes = {_src_class(u) for u in srcs}
+                if classes == {"post"} and e.get("retrospective") is False:
+                    e["retrospective"] = True
+                    e["notes"] = (str(e.get("notes", "")) +
+                                  " | [retro-flag corrected: all cited sources postdate "
+                                  "the window — V5 audit]").strip(" |")
+                    n_retro_t += 1
+                elif classes == {"in"} and e.get("retrospective") is True:
+                    e["retrospective"] = False
+                    e["notes"] = (str(e.get("notes", "")) +
+                                  " | [retro-flag corrected: all cited sources are "
+                                  "contemporaneous (in-window) — V5 audit]").strip(" |")
+                    n_retro_f += 1
+    if n_src or n_note or n_retro_t or n_retro_f:
+        conflicts.append({
+            "where": "BUILD citation repairs (V5 audit)",
+            "detail": (f"{n_src} source URLs repointed from nav-shell pages to the verified "
+                       f"CFR PDFs; {n_note} author attribution corrected; retrospective flag "
+                       f"normalized on {n_retro_t} entries (all-post-window sources -> true) "
+                       f"and {n_retro_f} entries (all-in-window sources -> false). FRED/API "
+                       "evergreen sources left to researcher judgment (legitimately "
+                       "ambiguous). Every touched entry carries an inline repair marker."),
+            "resolution": "mechanical normalization to the README's stated rule",
+        })
+    return n_src, n_note, n_retro_t, n_retro_f
+
+
+# ---------------------------------------------------------------------------
+# V2 cross-node reconciliations (see DECISIONS.md D15).
+VALUE_CORRECTIONS = [
+    ("N11", r"^SOFR, 2019-09-13", 2.43, 2.20,
+     "V2 audit: 2.43 is the 2019-09-16 SOFR print, not t0 — 9/13 SOFR was 2.20 "
+     "(rate_tables.sofr_daily; confirmed by MH-REPO sofr_t0 and the QA spot-checks)"),
+]
+TIER_ADJUSTMENTS = [
+    ("MH-FF", r"reserve_balances_level_mid_sept", 3,
+     "V2 audit: this $1,340bn 'lowest since 2012' figure from the FEDS note is flagged "
+     "by N10's own conflicts log as likely erroneous vs the H.4.1 primary read "
+     "(Wed 9/18 level 1,385.4; week avg 1,394.1); N11 carries 1,390 per Afonso et al. "
+     "('lowest since 2011'). H.4.1 wins on the source hierarchy — downgraded from "
+     "tier 1 (read-off of a secondary claim) to tier 3."),
+]
+RECONCILIATION_NOTES = [
+    ("STUB-AMBIENT", r"gse_repo_assets_q3_2019_excluded_context",
+     "V2 reconciliation: N16 (Fannie+Freddie money-market placement, 9/30) 74.363 + "
+     "N15 (FHLB fed funds sold 55.944 + resale agreements 52.597, 9/30) = 182.904 = "
+     "97.8% of this Z.1 L.207 'GSE' figure; the ~4.2 residual plausibly reflects other "
+     "Z.1 GSE-sector members not modeled as nodes (Farm Credit System, FICO)."),
+    ("N17", r"^repo_total_sept30$",
+     "V2 reconciliation: same-date Z.1 L.207 MMF repo (STUB-AMBIENT context) is "
+     "1,172.5 — the 3.7% gap vs this Crane/N-MFP 1,216 is source METHODOLOGY "
+     "(fund-level tabulation vs Flow-of-Funds sector construction), not vintage; the "
+     "larger Aug-31 gap (1,293 vs 1,172.5) is genuinely month-end-vs-quarter-end."),
+    ("N10", r"reserve_balances_stress_trough",
+     "V2 basis note: this value is WRESBAL (H.4.1 WEEK-AVERAGE for the week ended "
+     "9/18), not WRBWFRBL (Wednesday LEVEL, 1,385.4 for the same week — see the "
+     "central-pull reserve_balances_wed_level entry). Both tier-1 H.4.1 series; do "
+     "not treat as interchangeable point-in-time levels."),
+    ("N10", r"^tga_balance_t0$",
+     "V2 naming note: nearest pre-t0 H.4.1 Wednesday reading (9/11), not the literal "
+     "9/13 value — see N06 tga_closing_balance_daily for the exact-date figure "
+     "(215.579 close on 9/13)."),
+    ("N17", r"ficc_sponsored_repo_counterparty_aug31",
+     "V2 consumer guidance: this tier-1 MMF-side sponsored exposure (204.8 Aug-31 / "
+     "201.5 Sep-30) implies total FICC sponsored-program size was AT LEAST ~200bn in "
+     "Sept 2019, since MMFs were the dominant sponsored cash lender; N46's ~100-185 "
+     "and N21's 142.5 'program total' figures are anchor/literature-derived tier-3 "
+     "and likely stale — use this figure for MMF-side sponsored cash supply, treat "
+     "those as soft floor-checks; MH-REPO's 150 is the hedge-fund BORROWING side "
+     "(Oct 2019), a different leg."),
+    ("N21", r"ficc_sponsored_repo_total_outstanding_est",
+     "V2 cross-ref: N17's tier-1 MMF-side sponsored lending (204.8/201.5) implies the "
+     "program total was at least ~200bn — this anchor-midpoint estimate is likely low; "
+     "see N17.ficc_sponsored_repo_counterparty_aug31 guidance."),
+    ("N17", r"govt_mmf_aum_growth_apr_aug2019_nyfed",
+     "V2 cross-ref: MH-REPO carries 251 for the identical Apr-Aug window (EPR 2021, "
+     "total industry) vs this 264 (SR918, government funds only) — consistent only if "
+     "prime/muni AUM shrank ~13 concurrently; unconfirmed, flagged."),
+    ("MH-REPO", r"mmf_aum_growth_aprAug2019",
+     "V2 cross-ref: N17 carries 264 for the identical window (SR918, government-only "
+     "vs this total-industry 251); see N17 note."),
+    ("N06", r"sept16_coupon_maturing_refunded",
+     "V2 provenance note: the 24.0 comes from TreasuryDirect's "
+     "estimatedAmountOfPubliclyHeldMaturingSecuritiesByType field, which is NOT in "
+     "statepack/primary/treasurydirect_auctions.json (that pull kept a reduced field "
+     "set) — independently re-verifiable only with a fresh TreasuryDirect API call; "
+     "indirectly corroborated by reproducing the widely-cited 54.0 net exactly."),
+]
+V2_RESOLUTIONS = [
+    {"where": "9/16 settlement net figure — dual basis (V2 #6)",
+     "detail": ("78.0 gross − 24.0 maturing coupons = 54.0 (Treasury net-new-cash "
+                "convention, matches FEDS note); 78.0 − 24.0 − 35.0 CMB maturing same "
+                "morning = 19.0 (OFR WP23-04 all-cash-flows convention). 54 and 19 "
+                "differ by exactly the 35.0 CMB (MH-UST). The 24.0 is Treasury's own "
+                "auction-record field, not an unidentified 2016-vintage bond — "
+                "MH-UST's related open question can be closed."),
+     "resolution": "RESOLVED: both conventions correct under their own definitions"},
+    {"where": "tri-party UST anchor vs $300bn/day (MH-REPO researcher conflict) (V2 #11)",
+     "detail": ("MH-REPO could not reconcile the brief's '~1.4-1.6T tri-party UST "
+                "collateral' anchor against its $300bn/day activity figure — but N14's "
+                "tier-1 STOCK read answers it: tri-party UST collateral VALUE was "
+                "1,323.29 on 2019-08-09 (NY Fed tri-party data workbook, independently "
+                "re-read). Stock ~1.3T vs flow ~0.3T/day are different bases."),
+     "resolution": "RESOLVED: see N14.tripartyrepo_UST_collateral_value_aug2019"},
+    {"where": "reserve trough retrospective figures (V2 #12)",
+     "detail": ("MH-FF 1,340 ('lowest since 2012', FEDS note) vs N11 1,390 ('lowest "
+                "since 2011', Afonso et al.) vs H.4.1 primary (Wed 9/18 level 1,385.4; "
+                "week avg 1,394.1). N10's conflicts log already flags the 1,340 as "
+                "likely erroneous."),
+     "resolution": "H.4.1 primary wins (source hierarchy); MH-FF entry downgraded to "
+                   "tier 3 with cross-reference"},
+    {"where": "FICC sponsored program size (V2 #7)",
+     "detail": ("N17 tier-1 MMF-side exposure 204.8 (8/31) / 201.5 (9/30) vs N46 "
+                "~100-185 (tier 3) vs N21 142.5 (tier 3, anchor midpoint) vs MH-REPO "
+                "150 (HF borrowing side, Oct 2019). The tier-1 MMF figure implies "
+                "program total >= ~200bn."),
+     "resolution": "consumer guidance added to N17/N21 entries; tier-3 totals retained "
+                   "as labeled soft checks, not caps"},
+]
+
+
+def apply_v2_reconciliations(nodes, conflicts):
+    applied = 0
+    for nid, pat, wrong, right, why in VALUE_CORRECTIONS:
+        for e in nodes.get(nid, {}).get("ledger", []):
+            if re.search(pat, e.get("field", "")) and fnum(e.get("value")) == wrong:
+                e["value"] = right
+                e["notes"] = (str(e.get("notes", "")) +
+                              f" | [value-corrected from {wrong}] {why}").strip(" |")
+                conflicts.append({"where": f"{nid}.{e['field']}",
+                                  "value_a": wrong, "sources_a": e.get("sources", []),
+                                  "value_b": right,
+                                  "sources_b": ["rate_tables.sofr_daily (NY Fed API central pull)"],
+                                  "resolution": why})
+                applied += 1
+    for nid, pat, new_tier, why in TIER_ADJUSTMENTS:
+        for e in nodes.get(nid, {}).get("ledger", []):
+            if re.search(pat, e.get("field", "")):
+                old = e.get("tier")
+                e["tier"] = new_tier
+                e["notes"] = (str(e.get("notes", "")) +
+                              f" | [tier {old}->{new_tier}] {why}").strip(" |")
+                applied += 1
+    for nid, pat, note in RECONCILIATION_NOTES:
+        for e in nodes.get(nid, {}).get("ledger", []):
+            if re.search(pat, e.get("field", "")):
+                e["notes"] = (str(e.get("notes", "")) + " | [V2-reconciliation] " + note).strip(" |")
+                applied += 1
+                break
+    conflicts.extend(V2_RESOLUTIONS)
+    return applied
+
+
+# ---------------------------------------------------------------------------
 # Vintage sanitization (populated from the V1 hindsight audit; see DECISIONS.md D12).
 # Each entry: exact substring to remove from the node's outlook_md / charter_md.
 # Removed text is preserved verbatim in the node's `vintage_redactions` list so the
@@ -749,6 +982,8 @@ def build(run_dir=None):
     print(f"run dir: {run_dir}\nnodes loaded: {len(nodes)}/18; missing: {missing or 'none'}")
 
     normalize_entries(nodes, problems, open_qs)
+    repair_citations(nodes, conflicts)
+    apply_v2_reconciliations(nodes, conflicts)
     apply_vintage_redactions(nodes, conflicts)
     inject_central(nodes, conflicts)
     fred = jload(os.path.join(PRIMARY, "fred_series.json"))

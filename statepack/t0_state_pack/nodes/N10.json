@@ -158,7 +158,7 @@
    "sources": [
     "https://www.federalreserve.gov/releases/h41/20190919/"
    ],
-   "notes": "H.4.1 week ended 2019-09-18 (published 2019-09-19). Falls within task validation-anchor trough range of 1.39-1.45T."
+   "notes": "H.4.1 week ended 2019-09-18 (published 2019-09-19). Falls within task validation-anchor trough range of 1.39-1.45T. | [V2-reconciliation] V2 basis note: this value is WRESBAL (H.4.1 WEEK-AVERAGE for the week ended 9/18), not WRBWFRBL (Wednesday LEVEL, 1,385.4 for the same week — see the central-pull reserve_balances_wed_level entry). Both tier-1 H.4.1 series; do not treat as interchangeable point-in-time levels."
   },
   {
    "field": "currency_in_circulation",
@@ -182,7 +182,7 @@
    "sources": [
     "https://www.federalreserve.gov/releases/h41/20190912/"
    ],
-   "notes": "U.S. Treasury General Account, pre-tax-date reading."
+   "notes": "U.S. Treasury General Account, pre-tax-date reading. | [V2-reconciliation] V2 naming note: nearest pre-t0 H.4.1 Wednesday reading (9/11), not the literal 9/13 value — see N06 tga_closing_balance_daily for the exact-date figure (215.579 close on 9/13)."
   },
   {
    "field": "tga_balance_post_tax_date",

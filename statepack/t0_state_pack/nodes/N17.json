@@ -182,7 +182,7 @@
    "sources": [
     "https://cranedata.com/archives/all-articles/7911/"
    ],
-   "notes": "POST-EVENT VALIDATION. 33.0% of total holdings, down from 35.9% Aug-31 -- consistent with the 'post-crisis reallocation' validation anchor (funds shifted toward bills after the stress). Top-10 sum ($796.4bn)/total = 65.5%, matches published percentage sum exactly."
+   "notes": "POST-EVENT VALIDATION. 33.0% of total holdings, down from 35.9% Aug-31 -- consistent with the 'post-crisis reallocation' validation anchor (funds shifted toward bills after the stress). Top-10 sum ($796.4bn)/total = 65.5%, matches published percentage sum exactly. | [V2-reconciliation] V2 reconciliation: same-date Z.1 L.207 MMF repo (STUB-AMBIENT context) is 1,172.5 — the 3.7% gap vs this Crane/N-MFP 1,216 is source METHODOLOGY (fund-level tabulation vs Flow-of-Funds sector construction), not vintage; the larger Aug-31 gap (1,293 vs 1,172.5) is genuinely month-end-vs-quarter-end."
   },
   {
    "field": "repo_treasury_collateral_sept30",
@@ -230,7 +230,7 @@
    "sources": [
     "https://cranedata.com/archives/all-articles/7869/"
    ],
-   "notes": "FICC as named repo counterparty = 15.8% of total repo = ALL of MMFs' FICC-sponsored repo exposure (MMFs cannot be direct FICC/GCF members; all FICC-line exposure is via the sponsored program). Corroborated qualitatively by NY Fed SR918 Figure 11 (sponsored-repo share climbing toward mid-teens % through 2019)."
+   "notes": "FICC as named repo counterparty = 15.8% of total repo = ALL of MMFs' FICC-sponsored repo exposure (MMFs cannot be direct FICC/GCF members; all FICC-line exposure is via the sponsored program). Corroborated qualitatively by NY Fed SR918 Figure 11 (sponsored-repo share climbing toward mid-teens % through 2019). | [V2-reconciliation] V2 consumer guidance: this tier-1 MMF-side sponsored exposure (204.8 Aug-31 / 201.5 Sep-30) implies total FICC sponsored-program size was AT LEAST ~200bn in Sept 2019, since MMFs were the dominant sponsored cash lender; N46's ~100-185 and N21's 142.5 'program total' figures are anchor/literature-derived tier-3 and likely stale — use this figure for MMF-side sponsored cash supply, treat those as soft floor-checks; MH-REPO's 150 is the hedge-fund BORROWING side (Oct 2019), a different leg."
   },
   {
    "field": "ficc_sponsored_repo_counterparty_sept30",
@@ -638,7 +638,7 @@
    "sources": [
     "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
    ],
-   "notes": "Government MMF AUM grew $264bn April-August 2019 (driven by reach-for-yield vs. sticky bank deposit rates), which the paper estimates drove $159bn of the increase in MMF Treasury-repo lending over the same period -- context for why dealers had become accustomed to abundant, growing MMF repo supply right before it reversed."
+   "notes": "Government MMF AUM grew $264bn April-August 2019 (driven by reach-for-yield vs. sticky bank deposit rates), which the paper estimates drove $159bn of the increase in MMF Treasury-repo lending over the same period -- context for why dealers had become accustomed to abundant, growing MMF repo supply right before it reversed. | [V2-reconciliation] V2 cross-ref: MH-REPO carries 251 for the identical Apr-Aug window (EPR 2021, total industry) vs this 264 (SR918, government funds only) — consistent only if prime/muni AUM shrank ~13 concurrently; unconfirmed, flagged."
   },
   {
    "field": "treasury_repo_lending_growth_apr_aug2019_nyfed",
@@ -694,11 +694,11 @@
    "units": "percent",
    "asof": "2019-09-17",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
    ],
-   "notes": "SOFR published same/next business day by NY Fed -- contemporaneously public fact, not retrospective, even though sourced here via a later paper reproducing the NY Fed series. NY Fed SR918 gives 'over 5 percent' (chart shows ~5.25%); OFR WP23-04 gives tri-party rate reaching 3.06% spread over fed funds target on the same day."
+   "notes": "SOFR published same/next business day by NY Fed -- contemporaneously public fact, not retrospective, even though sourced here via a later paper reproducing the NY Fed series. NY Fed SR918 gives 'over 5 percent' (chart shows ~5.25%); OFR WP23-04 gives tri-party rate reaching 3.06% spread over fed funds target on the same day. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "sofr_p99_sept17",
@@ -706,11 +706,11 @@
    "units": "percent",
    "asof": "2019-09-17",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
    ],
-   "notes": "99th percentile of SOFR-underlying transactions reached ~9%. Confirms task framing's P99 figure."
+   "notes": "99th percentile of SOFR-underlying transactions reached ~9%. Confirms task framing's P99 figure. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "effr_ceiling_breach_date",
@@ -718,11 +718,11 @@
    "units": "date",
    "asof": "2019-09-17",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
    ],
-   "notes": "EFFR broke above the FOMC's target range ceiling (2.30% at the time) on Sept 17, 2019."
+   "notes": "EFFR broke above the FOMC's target range ceiling (2.30% at the time) on Sept 17, 2019. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "fed_repo_op_sept17_max_size",
@@ -756,11 +756,11 @@
    "units": "text",
    "asof": "2019-09-25",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
    ],
-   "notes": "Overnight operation size increased to $100bn, term operation size to $60bn; reverted to $75bn overnight after quarter-end."
+   "notes": "Overnight operation size increased to $100bn, term operation size to $60bn; reverted to $75bn overnight after quarter-end. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "fed_bill_purchase_and_ample_reserves_announcement_date",
@@ -877,11 +877,11 @@
    "units": "USD_bn",
    "asof": "2019-09-13",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
    ],
-   "notes": "Aggregate bank reserves dipped below $1.4tn in mid-September 2019, lowest since 2011 (down from $2.8tn peak in 2014). This is almost certainly a CENTRAL PULL item (FRED H.4.1) already sourced by the orchestrator directly; included here only because it is the direct structural precondition for this node's tax-date behavior."
+   "notes": "Aggregate bank reserves dipped below $1.4tn in mid-September 2019, lowest since 2011 (down from $2.8tn peak in 2014). This is almost certainly a CENTRAL PULL item (FRED H.4.1) already sourced by the orchestrator directly; included here only because it is the direct structural precondition for this node's tax-date behavior. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "reserves_decline_sept16_single_day",
@@ -889,11 +889,11 @@
    "units": "USD_bn",
    "asof": "2019-09-16",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr918.pdf"
    ],
-   "notes": "Single-day reserve decline on Sept 16, 2019, reaching the lowest level since 2011 (quickly partially reversed Sept 17). Likely duplicative of central FRED H.4.1 pull; retained for node-local narrative continuity."
+   "notes": "Single-day reserve decline on Sept 16, 2019, reaching the lowest level since 2011 (quickly partially reversed Sept 17). Likely duplicative of central FRED H.4.1 pull; retained for node-local narrative continuity. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   }
  ],
  "dist": [
@@ -1706,11 +1706,11 @@
    },
    "asof": "2019-09-13",
    "tier": 4,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
    ],
-   "notes": "QUALITATIVE NOTE, not a quantified transactional edge. MMFs and the Fed's foreign/international repo pool (FIMA repo facility, official-institution counterparty) both compete for the SAME scarce dealer balance-sheet/intermediation capacity, especially around quarter-ends when dealers retreat from intermediation to manage GSIB-surcharge and leverage-ratio snapshot dates. No source located within budget that quantifies MMF vs. FIMA-pool crowding-out directly; flagged as an open question. Judgment (tier 4): this competition is structurally real (both are 'cash in search of dealer balance sheet') but was a SECOND-ORDER factor in Sept 2019 specifically, since the FIMA repo facility as an active, publicly-used tool was still nascent pre-2019/2020 relative to its later (2021+) prominence.",
+   "notes": "QUALITATIVE NOTE, not a quantified transactional edge. MMFs and the Fed's foreign/international repo pool (FIMA repo facility, official-institution counterparty) both compete for the SAME scarce dealer balance-sheet/intermediation capacity, especially around quarter-ends when dealers retreat from intermediation to manage GSIB-surcharge and leverage-ratio snapshot dates. No source located within budget that quantifies MMF vs. FIMA-pool crowding-out directly; flagged as an open question. Judgment (tier 4): this competition is structurally real (both are 'cash in search of dealer balance sheet') but was a SECOND-ORDER factor in Sept 2019 specifically, since the FIMA repo facility as an active, publicly-used tool was still nascent pre-2019/2020 relative to its later (2021+) prominence. | [retro-flag corrected: all cited sources postdate the window — V5 audit]",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED"
   }

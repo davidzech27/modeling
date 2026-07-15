@@ -34,11 +34,11 @@
    "units": "USD_bn",
    "asof": "2019-09-17",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.federalreserve.gov/econres/notes/feds-notes/what-Happened-in-Money-Markets-in-September-2019-20200227.htm"
    ],
-   "notes": "Combined transaction volume underlying the SOFR calculation (tri-party ex-GCF + GCF + FICC DVP with lower-quartile specials trim) on 2019-09-17: $1.18 trillion, +$20bn vs 2019-09-16. This is a volume figure complementing (not duplicating) the central-pull daily SOFR rate table."
+   "notes": "Combined transaction volume underlying the SOFR calculation (tri-party ex-GCF + GCF + FICC DVP with lower-quartile specials trim) on 2019-09-17: $1.18 trillion, +$20bn vs 2019-09-16. This is a volume figure complementing (not duplicating) the central-pull daily SOFR rate table. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "gcf_repo_adv_2018",
@@ -144,11 +144,11 @@
    "units": "USD_bn",
    "asof": "2019-09-16",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
    ],
-   "notes": "Gross Treasury coupon/note/bond issuance settling 2019-09-16: $78bn. RESIDUAL ARITHMETIC per source: net new cash draw ≈ $19bn after $24bn of nominal coupon maturities + $35bn of Cash Management Bill (CMB) maturities that same morning (78 - 24 - 35 = 19). Source: OFR Working Paper 23-04."
+   "notes": "Gross Treasury coupon/note/bond issuance settling 2019-09-16: $78bn. RESIDUAL ARITHMETIC per source: net new cash draw ≈ $19bn after $24bn of nominal coupon maturities + $35bn of Cash Management Bill (CMB) maturities that same morning (78 - 24 - 35 = 19). Source: OFR Working Paper 23-04. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "corporate_tax_mmf_aum_decline_sept1316",
@@ -156,12 +156,12 @@
    "units": "USD_bn",
    "asof": "2019-09-16",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso",
     "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
    ],
-   "notes": "MMF total assets under management decreased cumulatively by $34bn on Sept 13 and 16, 2019 combined (Afonso et al. EPR), mainly from institutional funds whose corporate-client investors paid quarterly taxes; magnitude 'similar to other recent corporate tax dates.' Cross-check: OFR anatomy paper independently reports a close figure, ~$35bn decrease in MMF total assets on Sept 16 alone vs. the week prior — both figures triangulate to the same event; treated as tier-1/2 given independent-source agreement within $1bn."
+   "notes": "MMF total assets under management decreased cumulatively by $34bn on Sept 13 and 16, 2019 combined (Afonso et al. EPR), mainly from institutional funds whose corporate-client investors paid quarterly taxes; magnitude 'similar to other recent corporate tax dates.' Cross-check: OFR anatomy paper independently reports a close figure, ~$35bn decrease in MMF total assets on Sept 16 alone vs. the week prior — both figures triangulate to the same event; treated as tier-1/2 given independent-source agreement within $1bn. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "mmf_repo_lending_contraction_sept1017",
@@ -169,11 +169,11 @@
    "units": "USD_bn",
    "asof": "2019-09-10_to_2019-09-17",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
    ],
-   "notes": "Repo lending BY money market funds contracted by $43bn between September 10 and 17, 2019 — larger than implied by the historical AUM-to-repo-lending relationship (~$0.67 per $1 of AUM change), suggesting the pullback exceeded what tax-date AUM effects alone would predict."
+   "notes": "Repo lending BY money market funds contracted by $43bn between September 10 and 17, 2019 — larger than implied by the historical AUM-to-repo-lending relationship (~$0.67 per $1 of AUM change), suggesting the pullback exceeded what tax-date AUM effects alone would predict. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "mmf_repo_lending_contraction_aug20sept17",
@@ -181,11 +181,11 @@
    "units": "USD_bn",
    "asof": "2019-08-20_to_2019-09-17",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
    ],
-   "notes": "Cumulative decline in MMF repo lending of about $60bn between August 20 and September 17, 2019 — described as the largest monthly decrease since early 2018. A further $31bn contraction followed between Sept 17-24."
+   "notes": "Cumulative decline in MMF repo lending of about $60bn between August 20 and September 17, 2019 — described as the largest monthly decrease since early 2018. A further $31bn contraction followed between Sept 17-24. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "mmf_aum_growth_aprAug2019",
@@ -193,11 +193,11 @@
    "units": "USD_bn",
    "asof": "2019-04_to_2019-08",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
    ],
-   "notes": "MMF assets under management grew $251bn from April to August 2019, driving a $235bn increase in MMF repo lending (yield-seeking amid attractive MMF yields vs. sticky bank deposit rates). This expansion — concentrated in the FICC sponsored-repo channel per Chart 5 of the same source — reversed sharply in early August as MMFs rotated into term T-bills ahead of an expected FOMC rate cut, priming the funding-supply fragility that the Sept 16 tax/settlement shock then hit."
+   "notes": "MMF assets under management grew $251bn from April to August 2019, driving a $235bn increase in MMF repo lending (yield-seeking amid attractive MMF yields vs. sticky bank deposit rates). This expansion — concentrated in the FICC sponsored-repo channel per Chart 5 of the same source — reversed sharply in early August as MMFs rotated into term T-bills ahead of an expected FOMC rate cut, priming the funding-supply fragility that the Sept 16 tax/settlement shock then hit. | [retro-flag corrected: all cited sources postdate the window — V5 audit] | [V2-reconciliation] V2 cross-ref: N17 carries 264 for the identical window (SR918, government-only vs this total-industry 251); see N17 note."
   },
   {
    "field": "fed_repo_op_20190917_size_max",
@@ -304,11 +304,11 @@
    "units": "date",
    "asof": "2019",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
    ],
-   "notes": "J.P. Morgan stopped serving the market as a tri-party clearing bank in 2017 (per EPR footnote 11); Bank of New York Mellon (BNYM) was the sole tri-party clearing bank by 2019 — a structural concentration point relevant to clearing-bank intraday credit capacity."
+   "notes": "J.P. Morgan stopped serving the market as a tri-party clearing bank in 2017 (per EPR footnote 11); Bank of New York Mellon (BNYM) was the sole tri-party clearing bank by 2019 — a structural concentration point relevant to clearing-bank intraday credit capacity. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "sponsored_repo_program_milestones",
@@ -316,11 +316,11 @@
    "units": "text",
    "asof": "2019",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
    ],
-   "notes": "FICC Sponsored Repo Service history. A sponsored institution (MMF, hedge fund, etc.) meeting the Qualified Institutional Buyer (QIB) standard can access the FICC-cleared interdealer market through an FICC-member sponsor, who guarantees the sponsored member's obligations to FICC. Key benefit: balance-sheet netting eligibility for the sponsoring dealer. Note: a separate, newer 'Sponsored General Collateral' service began trading only in Sept 2021 — explicitly out of scope for the Sept-2019 state (per OFR anatomy paper footnote)."
+   "notes": "FICC Sponsored Repo Service history. A sponsored institution (MMF, hedge fund, etc.) meeting the Qualified Institutional Buyer (QIB) standard can access the FICC-cleared interdealer market through an FICC-member sponsor, who guarantees the sponsored member's obligations to FICC. Key benefit: balance-sheet netting eligibility for the sponsoring dealer. Note: a separate, newer 'Sponsored General Collateral' service began trading only in Sept 2021 — explicitly out of scope for the Sept-2019 state (per OFR anatomy paper footnote). | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "gse_float_period_sept16",
@@ -328,11 +328,11 @@
    "units": "text",
    "asof": "2019-09-16",
    "tier": 2,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
    ],
-   "notes": "GSEs hold cash (or invest it in repo) in the ~5 days leading up to their MBS principal-and-interest payment dates (historically the 15th for Freddie Mac, 25th for Fannie Mae, pre-Single Security/Uniform MBS alignment). Sept 16 fell in the window after Freddie's payment (float ending) and before Fannie's float-building began, plausibly a net cash-outflow window from repo markets that week — cited by OFR as a contributing structural factor layered onto the tax/settlement shock."
+   "notes": "GSEs hold cash (or invest it in repo) in the ~5 days leading up to their MBS principal-and-interest payment dates (historically the 15th for Freddie Mac, 25th for Fannie Mae, pre-Single Security/Uniform MBS alignment). Sept 16 fell in the window after Freddie's payment (float ending) and before Fannie's float-building began, plausibly a net cash-outflow window from repo markets that week — cited by OFR as a contributing structural factor layered onto the tax/settlement shock. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "dvp_market_participant_note",
@@ -340,12 +340,12 @@
    "units": "text",
    "asof": "2019",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf",
     "https://www.newyorkfed.org/research/epr/2021/epr_2021_market-events_afonso"
    ],
-   "notes": "Participant-access matrix synthesized from OFR anatomy paper Figure 2/3 and EPR Exhibits 1-4. On Sept 17-18, the Fed's emergency liquidity was lent to primary dealers and foreign banks specifically THROUGH the tri-party market channel (OFR anatomy paper Section 4.1) — i.e., the Fed's repo operations settle as tri-party transactions with primary dealers as counterparty, then those dealers on-lent a portion into DVP (OFR anatomy paper Table 2: coefficient 0.46 of every Fed dollar borrowed passed through to DVP lending 9:30-10:00am on 9/17)."
+   "notes": "Participant-access matrix synthesized from OFR anatomy paper Figure 2/3 and EPR Exhibits 1-4. On Sept 17-18, the Fed's emergency liquidity was lent to primary dealers and foreign banks specifically THROUGH the tri-party market channel (OFR anatomy paper Section 4.1) — i.e., the Fed's repo operations settle as tri-party transactions with primary dealers as counterparty, then those dealers on-lent a portion into DVP (OFR anatomy paper Table 2: coefficient 0.46 of every Fed dollar borrowed passed through to DVP lending 9:30-10:00am on 9/17). | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "effr_target_range_pre_fomc_cut",
@@ -353,11 +353,11 @@
    "units": "percent",
    "asof": "2019-08-01_to_2019-09-18",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.newyorkfed.org/medialibrary/media/markets/omo/omo2019-pdf.pdf"
    ],
-   "notes": "Fed funds target range in effect through Sept 18, 2019 (IOER 2.10%, ON RRP 2.00%) — the range EFFR (2.30% on 9/17) breached on the upside. The FOMC's Sept 17-18 meeting concluded Sept 18 with a 25bp cut to 1.75-2.00% (IOER 1.80%), effective Sept 19 — i.e., the crisis peaked on the final day of the OLD, higher target range."
+   "notes": "Fed funds target range in effect through Sept 18, 2019 (IOER 2.10%, ON RRP 2.00%) — the range EFFR (2.30% on 9/17) breached on the upside. The FOMC's Sept 17-18 meeting concluded Sept 18 with a 25bp cut to 1.75-2.00% (IOER 1.80%), effective Sept 19 — i.e., the crisis peaked on the final day of the OLD, higher target range. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "fed_funds_volume_avg_2019",
@@ -377,11 +377,11 @@
    "units": "text",
    "asof": "2019-09",
    "tier": 2,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
    ],
-   "notes": "Structural backdrop: rapid Treasury issuance growth increased dealer balance-sheet financing needs via repo just as reserve supply was declining — the 'confluence of factors' framing common to all four post-mortems reviewed."
+   "notes": "Structural backdrop: rapid Treasury issuance growth increased dealer balance-sheet financing needs via repo just as reserve supply was declining — the 'confluence of factors' framing common to all four post-mortems reviewed. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "fedwire_securities_close_times",
@@ -804,11 +804,11 @@
    },
    "asof": "2019-09-13",
    "tier": 3,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.financialresearch.gov/working-papers/files/OFRwp-23-04_anatomy-of-the-repo-rate-spikes-in-september-2019.pdf"
    ],
-   "notes": "RESIDUAL estimate (see ledger + dist notes for full arithmetic; plausible range $1.5-2.2T). Primary venue for hedge-fund leverage (incl. Treasury cash-futures basis-trade financing) and the primary venue for primary-dealer bilateral repo lending per OFR anatomy paper Section 2.1. Haircut left null: later OFR non-centrally-cleared bilateral repo (NCCBR) pilot data (launched 2022, well post-2019) characterizes much of this book as zero/very-low haircut for dealer-to-hedge-fund UST financing, but that evidence is RETROSPECTIVE and should not be read as a Sept-2019-dated observation — flagged explicitly, not asserted as t0 fact.",
+   "notes": "RESIDUAL estimate (see ledger + dist notes for full arithmetic; plausible range $1.5-2.2T). Primary venue for hedge-fund leverage (incl. Treasury cash-futures basis-trade financing) and the primary venue for primary-dealer bilateral repo lending per OFR anatomy paper Section 2.1. Haircut left null: later OFR non-centrally-cleared bilateral repo (NCCBR) pilot data (launched 2022, well post-2019) characterizes much of this book as zero/very-low haircut for dealer-to-hedge-fund UST financing, but that evidence is RETROSPECTIVE and should not be read as a Sept-2019-dated observation — flagged explicitly, not asserted as t0 fact. | [retro-flag corrected: all cited sources postdate the window — V5 audit]",
    "from_class_canonical": "UNMAPPED",
    "to_class_canonical": "UNMAPPED"
   },

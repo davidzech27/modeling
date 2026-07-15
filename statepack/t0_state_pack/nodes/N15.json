@@ -12,9 +12,9 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "System-wide combined advances, Q2 2019 Combined Financial Report (period ended 6/30/2019). Falls inside the task-provided validation-anchor zone of $680-730bn. This report would have been publicly available before t0 (2019-09-13); combined financial reports are typically released 6-8 weeks after quarter-end."
+   "notes": "System-wide combined advances, Q2 2019 Combined Financial Report (period ended 6/30/2019). Falls inside the task-provided validation-anchor zone of $680-730bn. This report would have been publicly available before t0 (2019-09-13); combined financial reports are typically released 6-8 weeks after quarter-end. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
   },
   {
    "field": "total_advances_outstanding_q3_2019",
@@ -24,9 +24,9 @@
    "tier": 1,
    "retrospective": true,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Q3 2019 Combined Financial Report (period ended 9/30/2019), published after t0 (~November 2019). ~4.4% decline from Q2. Falls below the task-provided anchor zone of $680-730bn -- see conflicts[]."
+   "notes": "Q3 2019 Combined Financial Report (period ended 9/30/2019), published after t0 (~November 2019). ~4.4% decline from Q2. Falls below the task-provided anchor zone of $680-730bn -- see conflicts[]. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
   },
   {
    "field": "total_assets_q2_2019",
@@ -36,9 +36,9 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "System-wide combined total assets, Q2 2019 Combined Financial Report."
+   "notes": "System-wide combined total assets, Q2 2019 Combined Financial Report. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
   },
   {
    "field": "total_assets_q3_2019",
@@ -48,9 +48,9 @@
    "tier": 1,
    "retrospective": true,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Q3 2019 Combined Financial Report; ~3.3% decline in total assets from Q2, broadly in line with the advances and investment-book declines."
+   "notes": "Q3 2019 Combined Financial Report; ~3.3% decline in total assets from Q2, broadly in line with the advances and investment-book declines. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
   },
   {
    "field": "fed_funds_sold_q2_2019",
@@ -60,9 +60,9 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Overnight/short-term unsecured cash lending (E05), primarily to banks and FBO branches. Q2 2019 Combined Financial Report, investments note."
+   "notes": "Overnight/short-term unsecured cash lending (E05), primarily to banks and FBO branches. Q2 2019 Combined Financial Report, investments note. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
   },
   {
    "field": "fed_funds_sold_q3_2019",
@@ -72,9 +72,9 @@
    "tier": 1,
    "retrospective": true,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Q3 2019 Combined Financial Report. Decline vs Q2 is directionally consistent with (but not proof of, since it is a single quarter-end snapshot) the intraday/intraweek fed-funds-to-repo rotation and holdback described in NY Fed SR918 for 9/16-9/17."
+   "notes": "Q3 2019 Combined Financial Report. Decline vs Q2 is directionally consistent with (but not proof of, since it is a single quarter-end snapshot) the intraday/intraweek fed-funds-to-repo rotation and holdback described in NY Fed SR918 for 9/16-9/17. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
   },
   {
    "field": "interest_bearing_deposits_q2_2019",
@@ -84,9 +84,9 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Interest-bearing deposits held as part of the investment/liquidity portfolio, Q2 2019 Combined Financial Report."
+   "notes": "Interest-bearing deposits held as part of the investment/liquidity portfolio, Q2 2019 Combined Financial Report. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
   },
   {
    "field": "interest_bearing_deposits_q3_2019",
@@ -96,9 +96,9 @@
    "tier": 1,
    "retrospective": true,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Q3 2019 Combined Financial Report."
+   "notes": "Q3 2019 Combined Financial Report. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
   },
   {
    "field": "securities_purchased_under_agreements_to_resell_q2_2019",
@@ -108,9 +108,9 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Reverse repo placement (E06) -- FHLB System lending cash against securities collateral. Q2 2019 Combined Financial Report."
+   "notes": "Reverse repo placement (E06) -- FHLB System lending cash against securities collateral. Q2 2019 Combined Financial Report. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
   },
   {
    "field": "securities_purchased_under_agreements_to_resell_q3_2019",
@@ -120,9 +120,9 @@
    "tier": 1,
    "retrospective": true,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Q3 2019 Combined Financial Report. Both fed funds sold and this repo line declined into Q3 -- the quarter-end snapshot does not show a simple substitution from fed funds into repo; SR918's rotation narrative is specifically about 2019-09-16 (a single day), a higher frequency than this quarter-end comparison can resolve."
+   "notes": "Q3 2019 Combined Financial Report. Both fed funds sold and this repo line declined into Q3 -- the quarter-end snapshot does not show a simple substitution from fed funds into repo; SR918's rotation narrative is specifically about 2019-09-16 (a single day), a higher frequency than this quarter-end comparison can resolve. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
   },
   {
    "field": "consolidated_obligations_discount_notes_q2_2019",
@@ -132,9 +132,9 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Short-term consolidated obligation (CO) funding, Q2 2019 Combined Financial Report."
+   "notes": "Short-term consolidated obligation (CO) funding, Q2 2019 Combined Financial Report. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
   },
   {
    "field": "consolidated_obligations_discount_notes_q3_2019",
@@ -144,9 +144,9 @@
    "tier": 1,
    "retrospective": true,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Q3 2019 Combined Financial Report; discount notes fell materially more than bonds, shortening the System's average CO funding tenor somewhat by Q3."
+   "notes": "Q3 2019 Combined Financial Report; discount notes fell materially more than bonds, shortening the System's average CO funding tenor somewhat by Q3. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
   },
   {
    "field": "consolidated_obligations_bonds_q2_2019",
@@ -156,9 +156,9 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Longer-term CO (bond) funding, Q2 2019 Combined Financial Report."
+   "notes": "Longer-term CO (bond) funding, Q2 2019 Combined Financial Report. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
   },
   {
    "field": "consolidated_obligations_bonds_q3_2019",
@@ -168,9 +168,9 @@
    "tier": 1,
    "retrospective": true,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Q3 2019 Combined Financial Report; essentially flat vs Q2 while discount notes fell."
+   "notes": "Q3 2019 Combined Financial Report; essentially flat vs Q2 while discount notes fell. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
   },
   {
    "field": "number_of_fhlbanks",
@@ -181,9 +181,9 @@
    "retrospective": false,
    "sources": [
     "https://www.fhfa.gov/advisory-bulletin/ab-2018-07",
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "11 district FHLBanks plus the Office of Finance (joint COs issuance arm). Structural fact, not date-sensitive."
+   "notes": "11 district FHLBanks plus the Office of Finance (joint COs issuance arm). Structural fact, not date-sensitive. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
   },
   {
    "field": "sloc_commitments_outstanding",
@@ -191,11 +191,11 @@
    "units": "USD_bn",
    "asof": "2017-12-31",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.fhfa.gov/sites/default/files/2023-06/AB-2018-07-FHLB-Liquidity-Guidance.pdf"
    ],
-   "notes": "Standby letters of credit outstanding, year-end 2017, cited in FHFA AB 2018-07 (issued Aug 23, 2018) as context for the SLOC liquidity-reserve requirement. Up from $29.2bn at year-end 2007. A more current (2019) SLOC figure was not located in sources reviewed -- dated reference only."
+   "notes": "Standby letters of credit outstanding, year-end 2017, cited in FHFA AB 2018-07 (issued Aug 23, 2018) as context for the SLOC liquidity-reserve requirement. Up from $29.2bn at year-end 2007. A more current (2019) SLOC figure was not located in sources reviewed -- dated reference only. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "base_case_liquidity_measurement_period_days",
@@ -203,11 +203,11 @@
    "units": "text",
    "asof": "2019-09-13",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.fhfa.gov/sites/default/files/2023-06/AB-2018-07-FHLB-Liquidity-Guidance.pdf"
    ],
-   "notes": "FHFA-mandated range (AB 2018-07) for days of positive cash flow a FHLBank must be able to sustain without capital-markets (CO) access. Initial phased measurement began 2019-03-31; full measurement period scheduled to phase in by 2019-12-31. The specific n chosen within this range for each bank is set via a non-public DBR supervisory letter that was not located."
+   "notes": "FHFA-mandated range (AB 2018-07) for days of positive cash flow a FHLBank must be able to sustain without capital-markets (CO) access. Initial phased measurement began 2019-03-31; full measurement period scheduled to phase in by 2019-12-31. The specific n chosen within this range for each bank is set via a non-public DBR supervisory letter that was not located. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "sloc_liquidity_reserve_pct_of_commitments",
@@ -215,11 +215,11 @@
    "units": "percent",
    "asof": "2019-09-13",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.fhfa.gov/sites/default/files/2023-06/AB-2018-07-FHLB-Liquidity-Guidance.pdf"
    ],
-   "notes": "FHFA-mandated range (AB 2018-07) for the liquidity reserve held against outstanding SLOC commitments, effective 2019-03-31. Specific percentage within range set by non-public supervisory letter."
+   "notes": "FHFA-mandated range (AB 2018-07) for the liquidity reserve held against outstanding SLOC commitments, effective 2019-03-31. Specific percentage within range set by non-public supervisory letter. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "funding_gap_limit_3month_pct",
@@ -227,11 +227,11 @@
    "units": "percent",
    "asof": "2019-09-13",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.fhfa.gov/sites/default/files/2023-06/AB-2018-07-FHLB-Liquidity-Guidance.pdf"
    ],
-   "notes": "FHFA funding-gap ceiling (AB 2018-07), 3-month horizon, effective 2018-12-31."
+   "notes": "FHFA funding-gap ceiling (AB 2018-07), 3-month horizon, effective 2018-12-31. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "funding_gap_limit_1year_pct",
@@ -239,11 +239,11 @@
    "units": "percent",
    "asof": "2019-09-13",
    "tier": 1,
-   "retrospective": false,
+   "retrospective": true,
    "sources": [
     "https://www.fhfa.gov/sites/default/files/2023-06/AB-2018-07-FHLB-Liquidity-Guidance.pdf"
    ],
-   "notes": "FHFA funding-gap ceiling (AB 2018-07), 1-year horizon, effective 2018-12-31."
+   "notes": "FHFA funding-gap ceiling (AB 2018-07), 1-year horizon, effective 2018-12-31. | [retro-flag corrected: all cited sources postdate the window — V5 audit]"
   },
   {
    "field": "fed_funds_market_share_pct",
@@ -267,9 +267,9 @@
    "tier": 3,
    "retrospective": false,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Order-of-magnitude estimate of typical daily overnight fed-funds placement, triangulated from quarter-end fed-funds-sold balance-sheet snapshots ($55.9-74.8bn across the 2019 Combined Financial Reports). No daily flow/volume time series specific to FHLBs was located; this range matches the task-provided behavior-parameter guidance."
+   "notes": "Order-of-magnitude estimate of typical daily overnight fed-funds placement, triangulated from quarter-end fed-funds-sold balance-sheet snapshots ($55.9-74.8bn across the 2019 Combined Financial Reports). No daily flow/volume time series specific to FHLBs was located; this range matches the task-provided behavior-parameter guidance. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)"
   },
   {
    "field": "holdback_intensity_peak_stress_pct",
@@ -302,9 +302,9 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Fed funds sold, Q2 2019 Combined Financial Report, routed here through the fed-funds hub (MH-FF). Ultimate counterparties are predominantly branches/agencies of foreign banking organizations (N12), per Federal Reserve market-structure research, with a remainder to domestic banks (N11); the exact split was not quantified in sources reviewed (see open_questions). Per the ~90% validation anchor, FHLBs are the dominant supplier into this market.",
+   "notes": "Fed funds sold, Q2 2019 Combined Financial Report, routed here through the fed-funds hub (MH-FF). Ultimate counterparties are predominantly branches/agencies of foreign banking organizations (N12), per Federal Reserve market-structure research, with a remainder to domestic banks (N11); the exact split was not quantified in sources reviewed (see open_questions). Per the ~90% validation anchor, FHLBs are the dominant supplier into this market. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)",
    "from_class_canonical": "N15_fhlb",
    "to_class_canonical": "MHFF_hub"
   },
@@ -324,10 +324,10 @@
    "tier": 1,
    "retrospective": true,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36",
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf",
     "https://www.newyorkfed.org/research/staff_reports/sr918.html"
    ],
-   "notes": "Fed funds sold, Q3 2019 Combined Financial Report -- decline into the stress quarter. NY Fed SR918 (tier1, retrospective) additionally documents FHLBs reducing fed-funds lending at higher (intraday/intraweek) frequency specifically on 2019-09-16 and 2019-09-17, a dynamic not visible in this quarter-end stock figure -- see ledger field holdback_intensity_peak_stress_pct and charter_md.",
+   "notes": "Fed funds sold, Q3 2019 Combined Financial Report -- decline into the stress quarter. NY Fed SR918 (tier1, retrospective) additionally documents FHLBs reducing fed-funds lending at higher (intraday/intraweek) frequency specifically on 2019-09-16 and 2019-09-17, a dynamic not visible in this quarter-end stock figure -- see ledger field holdback_intensity_peak_stress_pct and charter_md. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)",
    "from_class_canonical": "N15_fhlb",
    "to_class_canonical": "MHFF_hub"
   },
@@ -347,9 +347,9 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Securities purchased under agreements to resell (reverse repo placement), Q2 2019 Combined Financial Report. This is the venue SR918 describes FHLBs rotating INTO on 2019-09-16 at the expense of fed-funds lending (E05).",
+   "notes": "Securities purchased under agreements to resell (reverse repo placement), Q2 2019 Combined Financial Report. This is the venue SR918 describes FHLBs rotating INTO on 2019-09-16 at the expense of fed-funds lending (E05). | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)",
    "from_class_canonical": "N15_fhlb",
    "to_class_canonical": "MHREPO_hub"
   },
@@ -369,9 +369,9 @@
    "tier": 1,
    "retrospective": true,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Q3 2019 Combined Financial Report. Also declined vs Q2 (not just fed funds sold), so the quarter-end snapshot shows overall investment-book shrinkage rather than a clean venue substitution; the substitution narrative in SR918 is specifically about 2019-09-16 (a single day), not the quarter as a whole.",
+   "notes": "Q3 2019 Combined Financial Report. Also declined vs Q2 (not just fed funds sold), so the quarter-end snapshot shows overall investment-book shrinkage rather than a clean venue substitution; the substitution narrative in SR918 is specifically about 2019-09-16 (a single day), not the quarter as a whole. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)",
    "from_class_canonical": "N15_fhlb",
    "to_class_canonical": "MHREPO_hub"
   },
@@ -391,10 +391,10 @@
    "tier": 1,
    "retrospective": false,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36",
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf",
     "https://www.fhfa.gov/sites/default/files/2023-06/AB-2018-07-FHLB-Liquidity-Guidance.pdf"
    ],
-   "notes": "Advances outstanding, Q2 2019 Combined Financial Report. Secured lending to System members only (domestic depositories/insurers/CDFIs) -- foreign banking organization branches (N12) are NOT members and are NOT eligible for advances, unlike for E05/E06. Spans overnight to long-term maturities, not a single tenor. FHFA regulation requires FHLBanks to offer advances to all members even during market disruption (AB 2018-07); this edge is not expected to contract on the stress-day mechanism modeled by this simulation, unlike E05/E06.",
+   "notes": "Advances outstanding, Q2 2019 Combined Financial Report. Secured lending to System members only (domestic depositories/insurers/CDFIs) -- foreign banking organization branches (N12) are NOT members and are NOT eligible for advances, unlike for E05/E06. Spans overnight to long-term maturities, not a single tenor. FHFA regulation requires FHLBanks to offer advances to all members even during market disruption (AB 2018-07); this edge is not expected to contract on the stress-day mechanism modeled by this simulation, unlike E05/E06. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)",
    "from_class_canonical": "N15_fhlb",
    "to_class_canonical": "N11_banks"
   },
@@ -414,9 +414,9 @@
    "tier": 1,
    "retrospective": true,
    "sources": [
-    "https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36"
+    "https://www.fhlb-of.com/ofweb_userWeb/resources/2019Q2CFR.pdf"
    ],
-   "notes": "Q3 2019 Combined Financial Report; ~4.4% decline from Q2 despite the advances-first mandate -- most plausibly ordinary member-level demand/prepayment/refinancing dynamics rather than FHLB-side rationing (FHLBs do not choose to shrink advances), but the specific driver of the QoQ decline was not researched further here. Flagged in open_questions/conflicts relative to the task's $680-730bn validation anchor.",
+   "notes": "Q3 2019 Combined Financial Report; ~4.4% decline from Q2 despite the advances-first mandate -- most plausibly ordinary member-level demand/prepayment/refinancing dynamics rather than FHLB-side rationing (FHLBs do not choose to shrink advances), but the specific driver of the QoQ decline was not researched further here. Flagged in open_questions/conflicts relative to the task's $680-730bn validation anchor. | [citation-repair] was https://www.fhlb-of.com/ofweb_userWeb/pageBuilder/fhlbank-financial-data-36 — cited page is a JS nav shell; direct Q2-2019 Combined Financial Report PDF content-verified by V5 ('Advances totaled $689.4 billion at June 30, 2019'; Q3 figures: .../resources/2019Q3CFR.pdf)",
    "from_class_canonical": "N15_fhlb",
    "to_class_canonical": "N11_banks"
   }
