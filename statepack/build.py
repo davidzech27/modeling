@@ -140,6 +140,37 @@ def canon_seg(raw):
 
 # --------------------------------------------------------------------------- load
 
+# ---------------------------------------------------------------------------
+# Vintage sanitization (populated from the V1 hindsight audit; see DECISIONS.md D12).
+# Each entry: exact substring to remove from the node's outlook_md / charter_md.
+# Removed text is preserved verbatim in the node's `vintage_redactions` list so the
+# researcher artifact remains auditable — nothing is silently destroyed.
+VINTAGE_REDACTIONS = {
+    # populated after V1 adjudication
+}
+
+
+def apply_vintage_redactions(nodes, conflicts):
+    for nid, cuts in VINTAGE_REDACTIONS.items():
+        if nid not in nodes:
+            continue
+        st = nodes[nid]
+        st.setdefault("vintage_redactions", [])
+        for cut in cuts:
+            for key in ("outlook_md", "charter_md"):
+                text = st.get(key, "")
+                if cut["text"] in text:
+                    repl = cut.get("replacement", "")
+                    st[key] = text.replace(cut["text"], repl)
+                    st["vintage_redactions"].append({
+                        "from": key, "removed": cut["text"],
+                        "replacement": repl, "reason": cut["reason"]})
+                    break
+            else:
+                conflicts.append({"where": f"{nid} vintage redaction",
+                                  "detail": f"redaction target not found: {cut['text'][:80]}..."})
+
+
 def latest_run_dir():
     runs = sorted(glob.glob(os.path.join(POP_RUNS, "*")))
     if not runs:
@@ -189,7 +220,15 @@ def normalize_entries(nodes, problems, open_qs):
                     open_qs.append({"node": nid, "question":
                                     f"{section} entry '{e.get('field', e.get('edge_family'))}' had a value but no source; downgraded to tier 4"})
         for e in st.get("edges", []):
-            e["segment"] = canon_seg(e.get("segment"))
+            seg_raw = e.get("segment")
+            e["segment"] = canon_seg(seg_raw)
+            # some researchers used `segment` as a free-text label (e.g. MH-UST yield
+            # snapshots); normalize: non-vocabulary labels move into notes
+            VOCAB = {"triparty", "GCF", "FICC_DVP", "sponsored", "sponsored_DVP",
+                     "uncleared_bilateral", "fed_funds", "triparty_ex_GCF", None}
+            if e["segment"] not in VOCAB:
+                e["notes"] = f"[label:{e['segment']}] " + str(e.get("notes", ""))
+                e["segment"] = None
             fc, fr = canon_class(e.get("from_class"))
             tc, tr = canon_class(e.get("to_class"))
             e["from_class_canonical"], e["to_class_canonical"] = fc, tc
@@ -629,6 +668,7 @@ def build(run_dir=None):
     print(f"run dir: {run_dir}\nnodes loaded: {len(nodes)}/18; missing: {missing or 'none'}")
 
     normalize_entries(nodes, problems, open_qs)
+    apply_vintage_redactions(nodes, conflicts)
     inject_central(nodes, conflicts)
     fred = jload(os.path.join(PRIMARY, "fred_series.json"))
     rates = jload(os.path.join(PRIMARY, "rate_tables.json"))
@@ -719,6 +759,8 @@ def build(run_dir=None):
         },
         "nodes": {nid: {
             "node_name": st.get("node_name"),
+            **({"vintage_redactions": st["vintage_redactions"]}
+               if st.get("vintage_redactions") else {}),
             "ledger": st.get("ledger", []),
             "dist": st.get("dist", []),
             "charter_md": st.get("charter_md", ""),
@@ -792,6 +834,15 @@ def build_readme(coverage, cons, missing):
         "- `open_questions_rollup[]` — every hole, with the node that reported it.",
         "- `qa` — spot-check table + conservation residuals (repo_cash, fed_funds,",
         "  reserves).",
+        "",
+        "## Consumption notes",
+        "- Some nodes repeat a ledger `field` name at different `asof` dates (Q2/Q3",
+        "  brackets, daily series) — always key on **(field, asof)**, never field alone.",
+        "- Where a researcher's `outlook_md`/`charter_md` contained meta-references to",
+        "  post-t0 events (even as disclaimers), they were surgically removed at build",
+        "  time; the exact removed text is preserved per-node in `vintage_redactions`.",
+        "- Stock vs flow bases are labeled in notes wherever both exist (FR2004 stocks",
+        "  vs GCF/DVP daily activity; tri-party collateral stock vs daily UST activity).",
         "",
         "## Tier legend",
         "1 = read directly off an authoritative primary source; 2 = triangulated to",

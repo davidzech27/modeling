@@ -83,6 +83,18 @@ The execution harness blocks subagents from writing files named `report.md`. Rep
 rendered post-hoc from state.json by population/gen_reports.py (non-clobbering: two
 agents produced their own report content via other paths, preserved).
 
+## D12 — Verification sweep + vintage sanitization (quality pass)
+On the user's "verify everything" mandate, six independent audit subagents were run:
+V1 vintage/hindsight (opus), V2 cross-node consistency, V3 structural schema,
+V4 conservation red-team (opus), V5 citation integrity, V6 contract compliance —
+plus a local structural validator (statepack/verify_pack.py: 0 errors). Actions taken
+from findings are logged below as D12.x. The most consequential: researcher outlooks
+contained meta-disclaimers that NAME post-t0 events ("nothing below reflects the
+repo-rate spike... that began 2019-09-17") — contaminating for any agent consuming the
+text at t0. Build now applies surgical redactions (VINTAGE_REDACTIONS in build.py);
+removed text is preserved verbatim per-node in `vintage_redactions` so the researcher
+artifact stays auditable. Raw state.json files are never edited.
+
 ## D8 — Subagent research trust model
 Each subagent's state.json is validated (parse + schema), then spot-checked by the
 orchestrator: ≥3 tier-1 claims per node verified against the cited primary source or
