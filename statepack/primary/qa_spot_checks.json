@@ -442,12 +442,12 @@
  },
  {
   "node": "STUB-AMBIENT",
-  "claim": "decomposition total 346.7 in [300,400] prior; residual closure 435.3 vs 346.7",
+  "claim": "decomposition total 346.7 in [300,400] prior; residual closure order-consistency",
   "claimed": 346.7,
-  "verified": 435.3,
+  "verified": "as-built 435.3 / sponsored-corrected 640.1 (V4 red-team)",
   "method": "build conservation cross-check (independent decomposition vs handoff residual)",
   "pass": true,
-  "note": "gap 88.6 explained by flow-vs-stock interdealer proxies; inside [200,500] bracket"
+  "note": "V4 red-team: sponsored double-subtraction makes the point estimate non-robust; closure downgraded to order-consistent range ~350-640 with full sensitivity disclosed in qa.conservation_residuals.repo_cash.caveats. The independent decomposition (346.7) remains inside its own [300,400] prior."
  },
  {
   "node": "STUB-AMBIENT",

@@ -390,9 +390,13 @@ add("STUB-ROW", "ECB 9/12 package (depo -0.50, tiering, APP 20bn/mo from Nov 1)"
 add("STUB-AMBIENT", "munis/LGIPs direct repo Q3 = 144.1 (Z.1 L.207)", 144.1,
     "Z.1 Dec-2019 release citation; vintage conflict with Sept release (131.4) logged",
     "citation check + researcher-logged vintage conflict", None)
-add("STUB-AMBIENT", "decomposition total 346.7 in [300,400] prior; residual closure 435.3 vs 346.7",
-    346.7, 435.3, "build conservation cross-check (independent decomposition vs handoff residual)",
-    True, note="gap 88.6 explained by flow-vs-stock interdealer proxies; inside [200,500] bracket")
+add("STUB-AMBIENT", "decomposition total 346.7 in [300,400] prior; residual closure order-consistency",
+    346.7, "as-built 435.3 / sponsored-corrected 640.1 (V4 red-team)",
+    "build conservation cross-check (independent decomposition vs handoff residual)",
+    True, note="V4 red-team: sponsored double-subtraction makes the point estimate non-robust; "
+               "closure downgraded to order-consistent range ~350-640 with full sensitivity "
+               "disclosed in qa.conservation_residuals.repo_cash.caveats. The independent "
+               "decomposition (346.7) remains inside its own [300,400] prior.")
 add("STUB-AMBIENT", "corporates direct repo Q3 = 11.0 (FRED SRPSABSNNCB) vs 9.7 (L.207 read)",
     11.0, "both values carried; conflict logged", "researcher-logged conflict preserved", None)
 

@@ -546,24 +546,35 @@ def conservation(nodes, edges, fred):
     known = [v for v in (mmf_repo, gse, ambient_decomp) if v is not None]
     supply_known = sum(known) if len(known) == 3 else None
     implied_netting = (dealer_gross - supply_known) if (dealer_gross and supply_known) else None
-    # sourced cleared-interdealer proxies (FLOW basis: GCF 2018 ADV + FICC DVP daily activity,
-    # which for overnight books approximates outstanding)
     interdealer_proxy = (gcf or 0) + (dvp or 0)
     gap = (implied_netting - interdealer_proxy) if (implied_netting is not None and interdealer_proxy) else None
-    # handoff-literal residual: ambient = external demand - MMF - GSE
-    residual_ambient = (dealer_gross - interdealer_proxy - (mmf_repo or 0) - (gse or 0)) \
+    residual_as_built = (dealer_gross - interdealer_proxy - (mmf_repo or 0) - (gse or 0)) \
         if (dealer_gross and interdealer_proxy) else None
+    # V4 red-team correction: sponsored repo is a sub-channel of FICC DVP (MH-REPO §1.3) AND
+    # sits inside the MMF supply figure (line_matrix: 1,293 = triparty 1,088.2 + sponsored
+    # 204.8) — the as-built formula subtracts it twice. Correcting either way adds it back.
+    residual_sponsored_corrected = (round(residual_as_built + sponsored, 1)
+                                    if (residual_as_built is not None and sponsored) else None)
+    # month-end Fed ON RRP inside the MMF repo figure (not dealer-facing)
+    rrp_aug30 = None
+    try:
+        with open(os.path.join(PRIMARY, "fred", "RRPONTSYD.csv"), encoding="utf-8") as fh:
+            for line in fh:
+                if line.startswith("2019-08-30"):
+                    rrp_aug30 = float(line.strip().split(",")[1])
+    except (OSError, ValueError):
+        pass
 
     res["repo_cash"] = {
-        "formula": ("Three-way reconciliation (bases labeled; see DECISIONS.md D9): "
+        "formula": ("Three-way reconciliation (bases labeled; see DECISIONS.md D9/D12): "
                     "(1) dealer external funding need = FR2004 gross repo (stock, 9/11) minus "
-                    "interdealer volumes (GCF 2018 ADV + FICC DVP daily activity — flow basis; "
-                    "overnight books make flow~stock); (2) external suppliers = MMF (N-MFP/Crane "
-                    "8/31 stock) + GSE (10-Q interpolated) + AMBIENT (residual per handoff, "
-                    "bracket [200,500]); (3) STUB-AMBIENT's independent Z.1 decomposition "
-                    "cross-checks the residual. N21's borrowing sits inside dealer gross "
-                    "reverse-repo (intermediated) and is NOT added to demand; the Fed foreign "
-                    "repo pool is cash AT the Fed, excluded."),
+                    "interdealer volumes (GCF 2018 ADV + FICC DVP daily activity — flow basis); "
+                    "(2) external suppliers = MMF (N-MFP/Crane 8/31 stock) + GSE (10-Q "
+                    "interpolated) + AMBIENT (residual per handoff, bracket [200,500]); "
+                    "(3) STUB-AMBIENT's independent Z.1 decomposition cross-checks the residual. "
+                    "N21's borrowing sits inside dealer gross reverse-repo (intermediated) and "
+                    "is NOT added to demand; the Fed foreign repo pool is cash AT the Fed, "
+                    "excluded; Fed repo ops were zero pre-9/17 (verified)."),
         "dealer_gross_repo_stock_usd_bn_20190911": dealer_gross,
         "dealer_gross_reverse_repo_stock_usd_bn_20190911": dealer_reverse,
         "dealer_net_financing_usd_bn": (round(dealer_gross - dealer_reverse, 1)
@@ -573,26 +584,53 @@ def conservation(nodes, edges, fred):
                                           "memo_sponsored_inside_DVP": sponsored},
         "supply_mmf_usd_bn_aug31": mmf_repo,
         "supply_gse_usd_bn_t0interp": gse,
-        "ambient_residual_usd_bn_handoff_formula": (round(residual_ambient, 1)
-                                                    if residual_ambient is not None else None),
+        "ambient_residual_sensitivity_usd_bn": {
+            "as_built": (round(residual_as_built, 1) if residual_as_built is not None else None),
+            "sponsored_double_subtraction_corrected": residual_sponsored_corrected,
+            "as_built_plus_fed_rrp_adjustment": (round(residual_as_built + rrp_aug30, 1)
+                                                 if (residual_as_built is not None and rrp_aug30)
+                                                 else None),
+            "gcf_2019_vintage_adjustment_range": "+25 to +65 (GCF shrank through 2019; stale "
+                                                  "2018 ADV overstates the subtraction)",
+        },
         "ambient_bracket_usd_bn": [200, 500],
+        "bracket_test": {
+            "as_built_in_bracket": (None if residual_as_built is None
+                                    else bool(200 <= residual_as_built <= 500)),
+            "sponsored_corrected_in_bracket": (None if residual_sponsored_corrected is None
+                                               else bool(200 <= residual_sponsored_corrected <= 500)),
+            "independent_decomposition_in_own_prior_300_400": (
+                None if ambient_decomp is None else bool(300 <= ambient_decomp <= 400)),
+        },
         "ambient_independent_decomposition_usd_bn": ambient_decomp,
-        "residual_vs_decomposition_gap_usd_bn": (round(residual_ambient - ambient_decomp, 1)
-                                                 if (residual_ambient is not None and
-                                                     ambient_decomp is not None) else None),
         "implied_total_netting_usd_bn": (round(implied_netting, 1)
                                          if implied_netting is not None else None),
         "netting_gap_vs_sourced_proxies_usd_bn": (round(gap, 1) if gap is not None else None),
-        "residual_within_bracket": (None if residual_ambient is None
-                                    else bool(200 <= residual_ambient <= 500)),
-        "status": ("UNRESOLVED-INPUTS" if residual_ambient is None else
-                   ("OK" if 200 <= residual_ambient <= 500
-                    else "OUT-OF-BRACKET — investigate upstream")),
-        "caveats": ("Stock (FR2004, N-MFP) vs flow (GCF/DVP activity) bases are mixed where no "
-                    "stock measure exists pre-2022 (FR2004 segment split starts Jan 2022 — see "
-                    "N31 open questions); MMF figure is Aug-31 month-end (Crane/N-MFP) vs Z.1 "
-                    "Q3 1,172.5 (vintage conflict logged); treat the closure as "
-                    "order-consistency, not penny accounting."),
+        "order_consistent_range_usd_bn": [350, 640],
+        "status": ("UNRESOLVED-INPUTS" if residual_as_built is None else
+                   "ORDER-CONSISTENT (range ~350-640) — point estimate NOT robust; "
+                   "see caveats (V4 red-team, DECISIONS.md D12)"),
+        "caveats": ("Bases are mixed: FR2004/N-MFP are stocks; GCF (2018 ADV 134.1) and FICC "
+                    "DVP (700) are flow/activity proxies. The DVP proxy is contaminated: per "
+                    "MH-REPO, sponsored repo is a SUB-CHANNEL of DVP, and line_matrix splits "
+                    "the 1,293 MMF supply into triparty 1,088.2 + sponsored 204.8 — so the "
+                    "204.8 sponsored MMF leg is subtracted twice (once inside DVP-700, once "
+                    "inside MMF-1,293) from a 2,636.37 minuend that holds it only once. "
+                    "Correcting this either way (interdealer = 134.1 + (700-204.8) = 629.3, or "
+                    "add back only triparty 1,088.2) raises the residual to 640.1, OUTSIDE the "
+                    "[200,500] bracket; the as-built 435.3 holds only under the netting "
+                    "convention that leaves sponsored in both terms. Two smaller items push the "
+                    "same direction: the MMF stock includes ~8-12 of month-end Fed ON RRP "
+                    "(8/30 takeup 12.089, not dealer-facing) and GCF's stale 2018 ADV "
+                    "overstates 2019 interdealer by ~25-65. Pulling the other way, "
+                    "STUB-AMBIENT's independent Z.1 decomposition (346.7) is 88.6 BELOW the "
+                    "as-built residual, implying the interdealer proxy (834) is simultaneously "
+                    "undersized versus true FICC DVP outstanding. Treat the residual as "
+                    "order-consistent across ~350-640 depending on sponsored-netting / "
+                    "GCF-vintage / Fed-RRP treatment — NOT a pinned point. The weakest link is "
+                    "the DVP-vs-sponsored volume split, unresolvable pre-2022 (FR2004 segment "
+                    "split starts Jan 2022; OFR confirms no Sept-2019 uncleared-bilateral "
+                    "data). Fed-funds and reserves closures are unaffected."),
     }
 
     # --- fed funds ---
@@ -620,6 +658,13 @@ def conservation(nodes, edges, fred):
             "fbo_share_of_volume": (round(fbo_borrow / ff_vol, 3)
                                     if (fbo_borrow and ff_vol) else None),
         },
+        "input_selection_caveat": (
+            "t0 volume (53) is the pre-crisis local minimum; Sept-2019 mean is ~66 (range "
+            "46-89). The stock>=flow coverage check passes with the Q2 FHLB stock (74.8) and "
+            "t0 volume, but with Sept-mean volume (implied FHLB ~59.5) against the Q3 stock "
+            "(55.9) it would marginally fail — the FHLB fed-funds book was shrinking through "
+            "Q3 while term/overnight composition is unobserved. The FHLB->FBO arbitrage story "
+            "itself is robust (V4 red-team)."),
         "status": ("OK" if (ff_vol and fhlb_stock and implied_fhlb
                             and fhlb_stock >= implied_fhlb
                             and fbo_borrow and 0.5 <= fbo_borrow / ff_vol <= 1.0)
@@ -649,6 +694,12 @@ def conservation(nodes, edges, fred):
         "currency_usd_bn": cur, "tga_usd_bn": tga,
         "foreign_repo_pool_usd_bn": round(frp / 1000.0, 1) if frp else None,
         "other_residual_usd_bn": round(other, 1) if other is not None else None,
+        "definition_note": ("WCURCIR is currency in circulation (includes ~$40bn Treasury coin "
+                            "that is not a Fed liability); using Federal Reserve notes "
+                            "outstanding instead yields other ~109, closer to the true "
+                            "composition (capital ~39 + other deposits incl. GSE/DFMU/foreign "
+                            "~40-60 + ON-RRP-others + deferred items). Both variants sit "
+                            "inside [50,250] (V4 red-team)."),
         "status": ("OK" if other is not None and 50 <= other <= 250 else "REVIEW"),
     }
     return res

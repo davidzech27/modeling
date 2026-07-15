@@ -3,12 +3,12 @@
   "schema_version": "sept2019-statepack-v1",
   "t0": "2019-09-13",
   "window_end": "2019-10-11",
-  "build_timestamp": "2026-07-15T18:49:39+00:00",
+  "build_timestamp": "2026-07-15T18:53:54+00:00",
   "population_run_ids": [
    "20260713T2031Z-insession"
   ],
   "executor_note": "Population executed in-session by Claude Code research subagents (no ANTHROPIC_API_KEY in env — see DECISIONS.md D3); central primary pulls by statepack/fetch_primary.py.",
-  "readme_md": "# t0 State Pack — September 2019 Repo Crisis (t0 = 2019-09-13)\n\nSingle-file deliverable per the 2026-07-13 scope amendments: the populated,\nreconciled, tiered, sourced node-and-edge state for the Sept-2019 repo-crisis\nmodule of the US financial-system simulation. Phases 3-7 (engine, agents,\ncalibration, validation) were cancelled; this file is the terminal artifact.\n\n## Schema\n- `meta` — build metadata, this README, per-node coverage + tier distribution.\n- `nodes.<ID>` — per-node state: `ledger[]` (field/value/units/asof/tier/\n  retrospective/sources/notes; some entries carry `daily_series`), `dist[]`\n  (partition vectors), `charter_md`, `outlook_md` (vintage-disciplined: only\n  what was knowable 2019-09-13), `relationship_memos[]`, `intraday_clock[]`,\n  `validation_anchors[]`, `open_questions[]`.\n- `edges[]` — GLOBAL deduped edge cells: edge_family (E02 reserves, E04\n  facilities, E05 fed funds, E06 repo, E08 FHLB advances, E10 UST, E23 fund\n  shares, E26 futures, E33 margin), segment (triparty|GCF|FICC_DVP|sponsored|\n  uncleared_bilateral|fed_funds), canonical from/to classes, stock_value\n  (USD_bn), terms, asof, tier, sources, reported_by, resolution_note.\n- `line_matrix` — MMF-complex -> dealer repo exposures: `aug31_realized` (the\n  simulation's line-cap base), `sep30_realized_for_validation` (POST-EVENT —\n  keep behind the hindsight firewall).\n- `rate_tables` — NY Fed official daily series 2019-09-03..2019-10-11 with\n  volume-weighted percentiles and volumes: `sofr_daily`, `effr_daily`,\n  `bgcr_tgcr_daily`, `obfr_daily`. These are MH-REPO / MH-FF market state AND\n  the grading key. Rates publish next business day (~8am secured / ~9am\n  unsecured) — vintage matters.\n- `tape_index[]` — the E38 document catalog (dated stubs with citations; no\n  full text, per amendment).\n- `conflicts[]` — every dedupe/cross-check disagreement with both values, both\n  sources, and the resolution.\n- `open_questions_rollup[]` — every hole, with the node that reported it.\n- `qa` — spot-check table + conservation residuals (repo_cash, fed_funds,\n  reserves).\n\n## Consumption notes\n- Some nodes repeat a ledger `field` name at different `asof` dates (Q2/Q3\n  brackets, daily series) — always key on **(field, asof)**, never field alone.\n- Where a researcher's `outlook_md`/`charter_md` contained meta-references to\n  post-t0 events (even as disclaimers), they were surgically removed at build\n  time; the exact removed text is preserved per-node in `vintage_redactions`.\n- Stock vs flow bases are labeled in notes wherever both exist (FR2004 stocks\n  vs GCF/DVP daily activity; tri-party collateral stock vs daily UST activity).\n\n## Tier legend\n1 = read directly off an authoritative primary source; 2 = triangulated to\nfirst digit; 3 = order-of-magnitude / residual inference (arithmetic shown in\nnotes); 4 = judgment parameter (reasoning stated). `retrospective: true` means\nthe SOURCE postdates the window — allowed for ledger reconstruction, forbidden\ninside outlook_md beliefs.\n\n## Provenance\nPopulation: 18 research jobs executed in-session by Claude Code subagents\n(same contract as population/populate_sept2019_nodes.py; no ANTHROPIC_API_KEY\nwas available — DECISIONS.md D3). Central tier-1 pulls: statepack/\nfetch_primary.py (NY Fed markets API, FRED, Treasury FiscalData,\nTreasuryDirect). Reconciliation: statepack/build.py (edge dedupe rule and\nsource hierarchy per handoff §6).\n\n## Coverage snapshot\n- N10: 51 ledger / 10 edges / charter 1085w / tiers {'tier1': 50, 'tier2': 8, 'tier3': 2, 'tier4': 1}\n- N06: 41 ledger / 13 edges / charter 644w / tiers {'tier1': 53, 'tier2': 1}\n- N11: 53 ledger / 5 edges / charter 917w / tiers {'tier1': 29, 'tier2': 17, 'tier3': 8, 'tier4': 4}\n- N12: 38 ledger / 4 edges / charter 731w / tiers {'tier1': 27, 'tier2': 10, 'tier3': 4, 'tier4': 1}\n- N15: 23 ledger / 6 edges / charter 906w / tiers {'tier1': 26, 'tier2': 1, 'tier3': 1, 'tier4': 1}\n- N16: 24 ledger / 3 edges / charter 540w / tiers {'tier1': 14, 'tier2': 8, 'tier3': 4, 'tier4': 1}\n- N17: 74 ledger / 24 edges / charter 1037w / tiers {'tier1': 59, 'tier2': 30, 'tier3': 8, 'tier4': 1}\n- N31: 42 ledger / 7 edges / charter 1336w / tiers {'tier1': 37, 'tier2': 10, 'tier3': 1, 'tier4': 1}\n- N21: 28 ledger / 5 edges / charter 1060w / tiers {'tier1': 7, 'tier2': 14, 'tier3': 5, 'tier4': 7}\n- N02: 17 ledger / 3 edges / charter 720w / tiers {'tier1': 8, 'tier2': 6, 'tier3': 4, 'tier4': 2}\n- N14: 38 ledger / 8 edges / charter 1831w / tiers {'tier1': 41, 'tier2': 3, 'tier3': 2}\n- N46: 30 ledger / 3 edges / charter 1194w / tiers {'tier1': 27, 'tier2': 3, 'tier3': 3}\n- MH-REPO: 37 ledger / 6 edges / charter 1459w / tiers {'tier1': 23, 'tier2': 14, 'tier3': 6}\n- MH-FF: 26 ledger / 2 edges / charter 1608w / tiers {'tier1': 16, 'tier2': 6, 'tier3': 6}\n- MH-UST: 18 ledger / 12 edges / charter 909w / tiers {'tier1': 25, 'tier2': 1, 'tier3': 2, 'tier4': 2}\n- STUB-ROW: 10 ledger / 4 edges / charter 1328w / tiers {'tier1': 9, 'tier2': 2, 'tier3': 2, 'tier4': 1}\n- STUB-AMBIENT: 23 ledger / 1 edges / charter 1593w / tiers {'tier1': 12, 'tier2': 8, 'tier3': 4}\n- TAPE: 0 ledger / 38 edges / charter 610w / tiers {'tier1': 22, 'tier2': 16}\n\n## Conservation status\n- repo_cash: OK\n- fed_funds: OK\n- reserves: OK",
+  "readme_md": "# t0 State Pack — September 2019 Repo Crisis (t0 = 2019-09-13)\n\nSingle-file deliverable per the 2026-07-13 scope amendments: the populated,\nreconciled, tiered, sourced node-and-edge state for the Sept-2019 repo-crisis\nmodule of the US financial-system simulation. Phases 3-7 (engine, agents,\ncalibration, validation) were cancelled; this file is the terminal artifact.\n\n## Schema\n- `meta` — build metadata, this README, per-node coverage + tier distribution.\n- `nodes.<ID>` — per-node state: `ledger[]` (field/value/units/asof/tier/\n  retrospective/sources/notes; some entries carry `daily_series`), `dist[]`\n  (partition vectors), `charter_md`, `outlook_md` (vintage-disciplined: only\n  what was knowable 2019-09-13), `relationship_memos[]`, `intraday_clock[]`,\n  `validation_anchors[]`, `open_questions[]`.\n- `edges[]` — GLOBAL deduped edge cells: edge_family (E02 reserves, E04\n  facilities, E05 fed funds, E06 repo, E08 FHLB advances, E10 UST, E23 fund\n  shares, E26 futures, E33 margin), segment (triparty|GCF|FICC_DVP|sponsored|\n  uncleared_bilateral|fed_funds), canonical from/to classes, stock_value\n  (USD_bn), terms, asof, tier, sources, reported_by, resolution_note.\n- `line_matrix` — MMF-complex -> dealer repo exposures: `aug31_realized` (the\n  simulation's line-cap base), `sep30_realized_for_validation` (POST-EVENT —\n  keep behind the hindsight firewall).\n- `rate_tables` — NY Fed official daily series 2019-09-03..2019-10-11 with\n  volume-weighted percentiles and volumes: `sofr_daily`, `effr_daily`,\n  `bgcr_tgcr_daily`, `obfr_daily`. These are MH-REPO / MH-FF market state AND\n  the grading key. Rates publish next business day (~8am secured / ~9am\n  unsecured) — vintage matters.\n- `tape_index[]` — the E38 document catalog (dated stubs with citations; no\n  full text, per amendment).\n- `conflicts[]` — every dedupe/cross-check disagreement with both values, both\n  sources, and the resolution.\n- `open_questions_rollup[]` — every hole, with the node that reported it.\n- `qa` — spot-check table + conservation residuals (repo_cash, fed_funds,\n  reserves).\n\n## Consumption notes\n- Some nodes repeat a ledger `field` name at different `asof` dates (Q2/Q3\n  brackets, daily series) — always key on **(field, asof)**, never field alone.\n- Where a researcher's `outlook_md`/`charter_md` contained meta-references to\n  post-t0 events (even as disclaimers), they were surgically removed at build\n  time; the exact removed text is preserved per-node in `vintage_redactions`.\n- Stock vs flow bases are labeled in notes wherever both exist (FR2004 stocks\n  vs GCF/DVP daily activity; tri-party collateral stock vs daily UST activity).\n\n## Tier legend\n1 = read directly off an authoritative primary source; 2 = triangulated to\nfirst digit; 3 = order-of-magnitude / residual inference (arithmetic shown in\nnotes); 4 = judgment parameter (reasoning stated). `retrospective: true` means\nthe SOURCE postdates the window — allowed for ledger reconstruction, forbidden\ninside outlook_md beliefs.\n\n## Provenance\nPopulation: 18 research jobs executed in-session by Claude Code subagents\n(same contract as population/populate_sept2019_nodes.py; no ANTHROPIC_API_KEY\nwas available — DECISIONS.md D3). Central tier-1 pulls: statepack/\nfetch_primary.py (NY Fed markets API, FRED, Treasury FiscalData,\nTreasuryDirect). Reconciliation: statepack/build.py (edge dedupe rule and\nsource hierarchy per handoff §6).\n\n## Coverage snapshot\n- N10: 51 ledger / 10 edges / charter 1085w / tiers {'tier1': 50, 'tier2': 8, 'tier3': 2, 'tier4': 1}\n- N06: 41 ledger / 13 edges / charter 644w / tiers {'tier1': 53, 'tier2': 1}\n- N11: 53 ledger / 5 edges / charter 917w / tiers {'tier1': 29, 'tier2': 17, 'tier3': 8, 'tier4': 4}\n- N12: 38 ledger / 4 edges / charter 731w / tiers {'tier1': 27, 'tier2': 10, 'tier3': 4, 'tier4': 1}\n- N15: 23 ledger / 6 edges / charter 906w / tiers {'tier1': 26, 'tier2': 1, 'tier3': 1, 'tier4': 1}\n- N16: 24 ledger / 3 edges / charter 540w / tiers {'tier1': 14, 'tier2': 8, 'tier3': 4, 'tier4': 1}\n- N17: 74 ledger / 24 edges / charter 1037w / tiers {'tier1': 59, 'tier2': 30, 'tier3': 8, 'tier4': 1}\n- N31: 42 ledger / 7 edges / charter 1336w / tiers {'tier1': 37, 'tier2': 10, 'tier3': 1, 'tier4': 1}\n- N21: 28 ledger / 5 edges / charter 1060w / tiers {'tier1': 7, 'tier2': 14, 'tier3': 5, 'tier4': 7}\n- N02: 17 ledger / 3 edges / charter 720w / tiers {'tier1': 8, 'tier2': 6, 'tier3': 4, 'tier4': 2}\n- N14: 38 ledger / 8 edges / charter 1831w / tiers {'tier1': 41, 'tier2': 3, 'tier3': 2}\n- N46: 30 ledger / 3 edges / charter 1194w / tiers {'tier1': 27, 'tier2': 3, 'tier3': 3}\n- MH-REPO: 37 ledger / 6 edges / charter 1459w / tiers {'tier1': 23, 'tier2': 14, 'tier3': 6}\n- MH-FF: 26 ledger / 2 edges / charter 1608w / tiers {'tier1': 16, 'tier2': 6, 'tier3': 6}\n- MH-UST: 18 ledger / 12 edges / charter 909w / tiers {'tier1': 25, 'tier2': 1, 'tier3': 2, 'tier4': 2}\n- STUB-ROW: 10 ledger / 4 edges / charter 1328w / tiers {'tier1': 9, 'tier2': 2, 'tier3': 2, 'tier4': 1}\n- STUB-AMBIENT: 23 ledger / 1 edges / charter 1593w / tiers {'tier1': 12, 'tier2': 8, 'tier3': 4}\n- TAPE: 0 ledger / 38 edges / charter 610w / tiers {'tier1': 22, 'tier2': 16}\n\n## Conservation status\n- repo_cash: ORDER-CONSISTENT (range ~350-640) — point estimate NOT robust; see caveats (V4 red-team, DECISIONS.md D12)\n- fed_funds: OK\n- reserves: OK",
   "coverage": {
    "N10": {
     "ledger_fields": 51,
@@ -17287,12 +17287,12 @@
    },
    {
     "node": "STUB-AMBIENT",
-    "claim": "decomposition total 346.7 in [300,400] prior; residual closure 435.3 vs 346.7",
+    "claim": "decomposition total 346.7 in [300,400] prior; residual closure order-consistency",
     "claimed": 346.7,
-    "verified": 435.3,
+    "verified": "as-built 435.3 / sponsored-corrected 640.1 (V4 red-team)",
     "method": "build conservation cross-check (independent decomposition vs handoff residual)",
     "pass": true,
-    "note": "gap 88.6 explained by flow-vs-stock interdealer proxies; inside [200,500] bracket"
+    "note": "V4 red-team: sponsored double-subtraction makes the point estimate non-robust; closure downgraded to order-consistent range ~350-640 with full sensitivity disclosed in qa.conservation_residuals.repo_cash.caveats. The independent decomposition (346.7) remains inside its own [300,400] prior."
    },
    {
     "node": "STUB-AMBIENT",
@@ -17381,7 +17381,7 @@
   ],
   "conservation_residuals": {
    "repo_cash": {
-    "formula": "Three-way reconciliation (bases labeled; see DECISIONS.md D9): (1) dealer external funding need = FR2004 gross repo (stock, 9/11) minus interdealer volumes (GCF 2018 ADV + FICC DVP daily activity — flow basis; overnight books make flow~stock); (2) external suppliers = MMF (N-MFP/Crane 8/31 stock) + GSE (10-Q interpolated) + AMBIENT (residual per handoff, bracket [200,500]); (3) STUB-AMBIENT's independent Z.1 decomposition cross-checks the residual. N21's borrowing sits inside dealer gross reverse-repo (intermediated) and is NOT added to demand; the Fed foreign repo pool is cash AT the Fed, excluded.",
+    "formula": "Three-way reconciliation (bases labeled; see DECISIONS.md D9/D12): (1) dealer external funding need = FR2004 gross repo (stock, 9/11) minus interdealer volumes (GCF 2018 ADV + FICC DVP daily activity — flow basis); (2) external suppliers = MMF (N-MFP/Crane 8/31 stock) + GSE (10-Q interpolated) + AMBIENT (residual per handoff, bracket [200,500]); (3) STUB-AMBIENT's independent Z.1 decomposition cross-checks the residual. N21's borrowing sits inside dealer gross reverse-repo (intermediated) and is NOT added to demand; the Fed foreign repo pool is cash AT the Fed, excluded; Fed repo ops were zero pre-9/17 (verified).",
     "dealer_gross_repo_stock_usd_bn_20190911": 2636.37,
     "dealer_gross_reverse_repo_stock_usd_bn_20190911": 2016.27,
     "dealer_net_financing_usd_bn": 620.1,
@@ -17393,18 +17393,30 @@
     },
     "supply_mmf_usd_bn_aug31": 1293.0,
     "supply_gse_usd_bn_t0interp": 73.97,
-    "ambient_residual_usd_bn_handoff_formula": 435.3,
+    "ambient_residual_sensitivity_usd_bn": {
+     "as_built": 435.3,
+     "sponsored_double_subtraction_corrected": 640.1,
+     "as_built_plus_fed_rrp_adjustment": 447.4,
+     "gcf_2019_vintage_adjustment_range": "+25 to +65 (GCF shrank through 2019; stale 2018 ADV overstates the subtraction)"
+    },
     "ambient_bracket_usd_bn": [
      200,
      500
     ],
+    "bracket_test": {
+     "as_built_in_bracket": true,
+     "sponsored_corrected_in_bracket": false,
+     "independent_decomposition_in_own_prior_300_400": true
+    },
     "ambient_independent_decomposition_usd_bn": 346.7,
-    "residual_vs_decomposition_gap_usd_bn": 88.6,
     "implied_total_netting_usd_bn": 922.7,
     "netting_gap_vs_sourced_proxies_usd_bn": 88.6,
-    "residual_within_bracket": true,
-    "status": "OK",
-    "caveats": "Stock (FR2004, N-MFP) vs flow (GCF/DVP activity) bases are mixed where no stock measure exists pre-2022 (FR2004 segment split starts Jan 2022 — see N31 open questions); MMF figure is Aug-31 month-end (Crane/N-MFP) vs Z.1 Q3 1,172.5 (vintage conflict logged); treat the closure as order-consistency, not penny accounting."
+    "order_consistent_range_usd_bn": [
+     350,
+     640
+    ],
+    "status": "ORDER-CONSISTENT (range ~350-640) — point estimate NOT robust; see caveats (V4 red-team, DECISIONS.md D12)",
+    "caveats": "Bases are mixed: FR2004/N-MFP are stocks; GCF (2018 ADV 134.1) and FICC DVP (700) are flow/activity proxies. The DVP proxy is contaminated: per MH-REPO, sponsored repo is a SUB-CHANNEL of DVP, and line_matrix splits the 1,293 MMF supply into triparty 1,088.2 + sponsored 204.8 — so the 204.8 sponsored MMF leg is subtracted twice (once inside DVP-700, once inside MMF-1,293) from a 2,636.37 minuend that holds it only once. Correcting this either way (interdealer = 134.1 + (700-204.8) = 629.3, or add back only triparty 1,088.2) raises the residual to 640.1, OUTSIDE the [200,500] bracket; the as-built 435.3 holds only under the netting convention that leaves sponsored in both terms. Two smaller items push the same direction: the MMF stock includes ~8-12 of month-end Fed ON RRP (8/30 takeup 12.089, not dealer-facing) and GCF's stale 2018 ADV overstates 2019 interdealer by ~25-65. Pulling the other way, STUB-AMBIENT's independent Z.1 decomposition (346.7) is 88.6 BELOW the as-built residual, implying the interdealer proxy (834) is simultaneously undersized versus true FICC DVP outstanding. Treat the residual as order-consistent across ~350-640 depending on sponsored-netting / GCF-vintage / Fed-RRP treatment — NOT a pinned point. The weakest link is the DVP-vs-sponsored volume split, unresolvable pre-2022 (FR2004 segment split starts Jan 2022; OFR confirms no Sept-2019 uncleared-bilateral data). Fed-funds and reserves closures are unaffected."
    },
    "fed_funds": {
     "formula": "EFFR-eligible volume (NY Fed, t0 = 53bn/day, flow) vs implied FHLB lending (share x volume) vs FHLB balance-sheet fed-funds-sold stock (Q2, includes term - must be >= overnight flow) vs N12's implied FBO borrowing.",
@@ -17417,6 +17429,7 @@
      "fhlb_stock_covers_implied_flow": true,
      "fbo_share_of_volume": 0.887
     },
+    "input_selection_caveat": "t0 volume (53) is the pre-crisis local minimum; Sept-2019 mean is ~66 (range 46-89). The stock>=flow coverage check passes with the Q2 FHLB stock (74.8) and t0 volume, but with Sept-mean volume (implied FHLB ~59.5) against the Q3 stock (55.9) it would marginally fail — the FHLB fed-funds book was shrinking through Q3 while term/overnight composition is unobserved. The FHLB->FBO arbitrage story itself is robust (V4 red-team).",
     "status": "OK"
    },
    "reserves": {
@@ -17427,6 +17440,7 @@
     "tga_usd_bn": 185.3,
     "foreign_repo_pool_usd_bn": 290.6,
     "other_residual_usd_bn": 68.8,
+    "definition_note": "WCURCIR is currency in circulation (includes ~$40bn Treasury coin that is not a Fed liability); using Federal Reserve notes outstanding instead yields other ~109, closer to the true composition (capital ~39 + other deposits incl. GSE/DFMU/foreign ~40-60 + ON-RRP-others + deferred items). Both variants sit inside [50,250] (V4 red-team).",
     "status": "OK"
    }
   }
