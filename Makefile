@@ -1,4 +1,4 @@
-.PHONY: help populate fetch build validate all clean
+.PHONY: help populate fetch qa build validate all clean
 
 help:
 	@echo "Sept-2019 repo-crisis state pack (Phases 0-2 only; see inputs/SCOPE_AMENDMENTS.md)"
@@ -19,13 +19,16 @@ populate:
 fetch:
 	python3 statepack/fetch_primary.py
 
+qa:
+	python3 statepack/qa_checks.py
+
 build:
 	python3 statepack/build.py
 
 validate:
 	python3 statepack/build.py --validate-only
 
-all: fetch build validate
+all: fetch qa build validate
 
 clean:
 	rm -rf statepack/primary statepack/t0_state_pack statepack/t0_state_pack.json

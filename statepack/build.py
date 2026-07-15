@@ -479,7 +479,12 @@ def dedupe_edges(nodes, conflicts):
             base_key = (e.get("edge_family"), e.get("segment"),
                         side_key(e, "from"), side_key(e, "to"))
             merged = False
-            for pos in index.get(base_key, []):
+            # cross-endpoint merging applies to funding-STOCK families only; event-scoped
+            # flow cells (E10 settlements, E39 taxes, E26 futures, E33 margin) are often
+            # reported at different granularity by the two endpoints (single tranche vs
+            # aggregate) and must never be conflated (V6 audit remediation #2)
+            MERGEABLE = {"E02", "E05", "E06", "E08"}
+            for pos in (index.get(base_key, []) if e.get("edge_family") in MERGEABLE else []):
                 keep = out[pos]
                 if nid in keep["reported_by"]:
                     continue  # same reporter: distinct observation, never merge
@@ -758,7 +763,11 @@ def build(run_dir=None):
     # node conflicts/open questions roll up
     for nid, st in nodes.items():
         for c in st.get("conflicts", []):
-            conflicts.append({"where": f"{nid} (researcher-reported)", "detail": c})
+            conflicts.append({"where": f"{nid} (researcher-reported)", "detail": c,
+                              "resolution": ("researcher-logged prose (values and sources "
+                                             "inline in detail); carried unresolved unless a "
+                                             "central pull or build adjudication supersedes it "
+                                             "elsewhere in this list")})
         for q in st.get("open_questions", []):
             open_qs.append({"node": nid, "question": q})
     # build-mechanics notes (canonicalization etc.) are meta, not data holes
@@ -914,9 +923,16 @@ def build_readme(coverage, cons, missing):
         "## Consumption notes",
         "- Some nodes repeat a ledger `field` name at different `asof` dates (Q2/Q3",
         "  brackets, daily series) — always key on **(field, asof)**, never field alone.",
-        "- Where a researcher's `outlook_md`/`charter_md` contained meta-references to",
-        "  post-t0 events (even as disclaimers), they were surgically removed at build",
-        "  time; the exact removed text is preserved per-node in `vintage_redactions`.",
+        "  A few aggregates use a labeled period instead of a date (e.g. N21's",
+        "  `multi_year_avg`) — documented exception, not an error.",
+        "- Post-t0 meta-references identified by the vintage audit are surgically",
+        "  removed from `outlook_md`/`charter_md` at build time and recorded verbatim",
+        "  per-node under `vintage_redactions`; a node without that key had no",
+        "  redactions applied.",
+        "- `conflicts[]` has two shapes: build-level adjudications carry structured",
+        "  value/source/resolution fields; researcher-reported entries are prose",
+        "  (`detail`) with values and sources inline — a limit of the upstream",
+        "  population schema, by design.",
         "- Stock vs flow bases are labeled in notes wherever both exist (FR2004 stocks",
         "  vs GCF/DVP daily activity; tri-party collateral stock vs daily UST activity).",
         "",

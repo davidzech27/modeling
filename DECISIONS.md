@@ -91,9 +91,27 @@ plus a local structural validator (statepack/verify_pack.py: 0 errors). Actions 
 from findings are logged below as D12.x. The most consequential: researcher outlooks
 contained meta-disclaimers that NAME post-t0 events ("nothing below reflects the
 repo-rate spike... that began 2019-09-17") — contaminating for any agent consuming the
-text at t0. Build now applies surgical redactions (VINTAGE_REDACTIONS in build.py);
-removed text is preserved verbatim per-node in `vintage_redactions` so the researcher
-artifact stays auditable. Raw state.json files are never edited.
+text at t0. Build applies surgical redactions listed in VINTAGE_REDACTIONS
+(build.py) — the list is populated from the V1 audit's adjudicated findings, and until
+that population lands the pack ships UNredacted (V6 correctly flagged an interim
+overclaim here; wording fixed). Removed text is preserved verbatim per-node in
+`vintage_redactions` so the researcher artifact stays auditable. Raw state.json files
+are never edited.
+
+## D13 — Edge-dedupe over-merge fix + follow-ups (V6/V3 findings)
+The original dedupe keyed on (family, segment, from, to) only, silently collapsing one
+reporter's distinct observations (N06's three 9/16 auction tranches; N17's Aug-31 vs
+Sep-30 line-matrix cells) and generating ~22 spurious conflicts. Fixed to a two-stage
+rule: cross-endpoint merges only (different reporter, both values non-null, asof
+within 45 days), restricted to funding-STOCK families {E02, E05, E06, E08} — event-
+scoped flow cells (E10 settlements, E39 taxes, E26 futures, E33 margin) never merge,
+because endpoints legitimately report them at different granularity (single tranche vs
+auction aggregate). Effect: 78 -> 115+ global cells; conflicts 83 -> 61. Also from the
+sweep: non-vocabulary `segment` labels normalized into notes; researcher-reported
+conflicts wrapped with an explicit resolution field ("carried as researcher-logged
+prose") since the upstream population schema defines them as strings; `make qa` target
+added so a clean checkout reproduces the full 54-check spot-check corpus (previously
+only the 6 auto-anchors were wired into `make all`).
 
 ## D8 — Subagent research trust model
 Each subagent's state.json is validated (parse + schema), then spot-checked by the
